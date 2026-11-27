@@ -234,5 +234,9 @@
   {
     "q": "¿Con qué nota se aprueba un laboratorio?",
     "a": "Necesitas al menos el 60 % de las preguntas del quiz correctas. Si sacas menos, el lab queda en progreso y puedes volver a intentarlo cuantas veces quieras; los puntos del lab se suman solo la primera vez que lo apruebas."
+  },
+  {
+    "q": "¿Cómo funcionan las ligas semanales de La Ruta?",
+    "a": "Las ligas son una ruta que sube por los pisos térmicos de Colombia: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Cada semana, de lunes a domingo en hora de Colombia, entras a un grupo de hasta 20 personas de tu liga en cuanto ganas XP. El domingo a medianoche se cierra: sube el 25 % de arriba (si tiene al menos 50 XP en la semana) y baja el 20 % de abajo; en el Chigüiro nadie baja. Cada liga que superas te da su insignia, y quien termina primero en el Nevado gana la insignia Cima del Nevado. Míralo en la página Ligas."
   }
 ]

@@ -292,6 +292,15 @@ Base URL: `http://localhost:3000`
 |--------|------|------|-------------|
 | GET | `/api/ranking` | — | Tabla de clasificación global |
 
+### Ligas semanales — La Ruta (`/api/leagues`)
+
+| Método | Ruta | Auth | Descripción |
+|--------|------|------|-------------|
+| GET | `/api/leagues` | — | Catálogo de las 7 ligas (Chigüiro → Cóndor) |
+| GET | `/api/leagues/me` | Bearer | Mi liga, mi grupo de la semana con zonas de ascenso/descenso, historial e insignias |
+
+Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas son, por pisos térmicos: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Superar cada liga da su insignia; terminar primero en el Nevado da *Cima del Nevado*. Página: `/ligas`.
+
 ### Foro (`/api/forum`)
 
 | Método | Ruta | Auth | Descripción |
@@ -425,6 +434,10 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |
 | `certificates` | Certificados emitidos: se guardan al llegar al 100 % y se conservan aunque el curso crezca después |
 | `user_daily_activity` | XP por usuario y día (hora de Colombia) para rachas y metas diarias; la meta está en `users.daily_goal_xp` (20, 50 o 100) |
+| `leagues` | Catálogo de las 7 ligas de La Ruta (tier, especie, hábitat) |
+| `league_groups` | Grupos semanales de hasta 20 usuarios por liga (`week_start` = lunes) |
+| `league_memberships` | XP semanal, posición final y resultado (sube, se queda, baja, cima) de cada usuario por semana; la liga actual está en `users.league_tier` |
+| `badges` / `user_badges` | Catálogo de insignias y las que ganó cada usuario, con fecha |
 | `user_laboratory_views` | Quién abrió cada laboratorio y cuándo (analíticas de abandono) |
 | `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
