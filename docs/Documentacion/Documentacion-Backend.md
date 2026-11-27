@@ -210,7 +210,7 @@ POST /api/labs/:labId/submit
 
 4. SubmissionService.submit()
    └─ Verifica que el laboratorio exista y esté publicado
-   └─ Verifica que lleguen exactamente 5 respuestas
+   └─ Verifica que llegue una respuesta por cada pregunta del lab (mínimo 5)
    └─ Verifica que el usuario esté inscrito en el curso padre
    └─ Verifica que cada questionId pertenezca al lab
    └─ Para cada respuesta:
@@ -428,7 +428,7 @@ const sql = postgres(process.env.DATABASE_URL, {
 courses
   └── course_modules  (un curso tiene varios módulos)
         └── laboratories  (un módulo tiene varios laboratorios)
-              └── laboratory_questions  (un lab tiene exactamente 5 preguntas)
+              └── laboratory_questions  (un lab tiene mínimo 5 preguntas, máximo 20)
                     ├── laboratory_question_options  (opciones de respuesta múltiple)
                     └── question_activities  (actividad práctica, relación 1:1)
 ```

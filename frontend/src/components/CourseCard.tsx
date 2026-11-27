@@ -11,6 +11,8 @@ export interface Course {
   totalPoints: number
   isEnrolled: boolean
   completedLabsCount?: number
+  standardReference?: string | null
+  hasCertificate?: boolean
 }
 
 // `color` tints backgrounds/borders at low alpha, where any hue reads fine.
@@ -69,6 +71,16 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
             </span>
           )}
         </div>
+
+        {course.standardReference && (
+          <p
+            className="font-mono text-[10px] tracking-[0.16em] uppercase mb-2"
+            style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
+            title="Versión del estándar en la que se basa el contenido"
+          >
+            {course.standardReference}
+          </p>
+        )}
 
         {/* Title */}
         <h3

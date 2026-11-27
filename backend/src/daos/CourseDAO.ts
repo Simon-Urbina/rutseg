@@ -7,6 +7,8 @@ export interface CourseWithStats extends Course {
   totalPoints: number
   isEnrolled: boolean
   completedLabsCount: number
+  /** El usuario ya tiene el certificado emitido (se conserva aunque el curso crezca). */
+  hasCertificate: boolean
 }
 
 export class CourseDAO {
@@ -46,7 +48,12 @@ export class CourseDAO {
                   AND cm.course_id = c.id
               )`
             : sql`0`
-        } AS completed_labs_count
+        } AS completed_labs_count,
+        ${
+          userId
+            ? sql`EXISTS(SELECT 1 FROM certificates ct WHERE ct.user_id = ${userId} AND ct.course_id = c.id)`
+            : sql`FALSE`
+        } AS has_certificate
       FROM courses c
       LEFT JOIN (
         SELECT
@@ -93,7 +100,12 @@ export class CourseDAO {
                   AND cm.course_id  = c.id
               )`
             : sql`0`
-        } AS completed_labs_count
+        } AS completed_labs_count,
+        ${
+          userId
+            ? sql`EXISTS(SELECT 1 FROM certificates ct WHERE ct.user_id = ${userId} AND ct.course_id = c.id)`
+            : sql`FALSE`
+        } AS has_certificate
       FROM courses c
       LEFT JOIN (
         SELECT
@@ -121,10 +133,11 @@ export class CourseDAO {
     description?: string | null
     difficulty: Difficulty
     createdBy: string
+    standardReference?: string | null
   }): Promise<Course> {
     const [row] = await sql<Course[]>`
-      INSERT INTO courses (slug, title, description, difficulty, created_by)
-      VALUES (${data.slug}, ${data.title}, ${data.description ?? null}, ${data.difficulty}, ${data.createdBy})
+      INSERT INTO courses (slug, title, description, difficulty, created_by, standard_reference)
+      VALUES (${data.slug}, ${data.title}, ${data.description ?? null}, ${data.difficulty}, ${data.createdBy}, ${data.standardReference?.trim() || null})
       RETURNING *
     `
     return row
@@ -143,7 +156,7 @@ export class CourseDAO {
 
   static async update(
     id: string,
-    data: Partial<Pick<Course, 'slug' | 'title' | 'description' | 'difficulty' | 'isPublished'>>,
+    data: Partial<Pick<Course, 'slug' | 'title' | 'description' | 'difficulty' | 'isPublished' | 'standardReference'>>,
   ): Promise<Course | null> {
     const [row] = await sql<Course[]>`
       UPDATE courses SET
@@ -151,7 +164,13 @@ export class CourseDAO {
         title       = COALESCE(${data.title ?? null}, title),
         description = COALESCE(${data.description ?? null}, description),
         difficulty  = COALESCE(${data.difficulty ?? null}::course_diff, difficulty),
-        is_published = COALESCE(${data.isPublished ?? null}, is_published)
+        is_published = COALESCE(${data.isPublished ?? null}, is_published),
+        -- undefined = no tocar; '' = quitar la referencia
+        standard_reference = ${
+          data.standardReference === undefined
+            ? sql`standard_reference`
+            : sql`${data.standardReference?.trim() || null}`
+        }
       WHERE id = ${id}
       RETURNING *
     `

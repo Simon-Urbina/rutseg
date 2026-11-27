@@ -408,13 +408,14 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `users` | Usuarios con soft-delete (`deleted_at`) |
 | `courses` | Cursos con slug único y dificultad (`principiante`, `intermedio`, `avanzado`) |
 | `course_modules` | Módulos ordenados por posición dentro de un curso |
-| `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de exactamente 5 preguntas |
+| `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20) |
 | `laboratory_questions` | Preguntas tipo `multiple_choice` o `activity_response` |
 | `laboratory_question_options` | Opciones para preguntas de opción múltiple |
 | `question_activities` | Actividad práctica vinculada 1:1 a una pregunta |
 | `user_activity_progress` | Progreso del usuario por actividad |
 | `activity_action_logs` | Registro de cada intento en una actividad |
-| `submissions` | Envíos de quiz (exactamente 5 respuestas por envío) |
+| `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |
+| `certificates` | Certificados emitidos: se guardan al llegar al 100 % y se conservan aunque el curso crezca después |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio |
 | `course_enrollments` | Inscripciones usuario-curso |
 | `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel) |

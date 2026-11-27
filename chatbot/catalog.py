@@ -65,7 +65,12 @@ async def refresh_catalog() -> None:
         )
         _routes_text = "(sin cursos publicados por ahora)"
     else:
-        items = "; ".join(f"{c['title']} ({c['difficulty']})" for c in courses)
+        items = "; ".join(
+            f"{c['title']} ({c['difficulty']}"
+            + (f", {c['standardReference']}" if c.get('standardReference') else "")
+            + ")"
+            for c in courses
+        )
         n = len(courses)
         _catalog_text = (
             f"Catálogo actual: {n} curso{'s' if n != 1 else ''} publicado{'s' if n != 1 else ''} "

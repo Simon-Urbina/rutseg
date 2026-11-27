@@ -38,6 +38,9 @@ export interface Course {
   createdBy: string | null
   createdAt: Date
   updatedAt: Date
+  /** Estándar de referencia, p. ej. "OWASP Top 10:2025 · A01". null = sin estándar externo. */
+  standardReference: string | null
+  contentReviewedAt: Date | null
 }
 
 export interface CourseModule {

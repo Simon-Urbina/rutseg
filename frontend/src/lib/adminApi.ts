@@ -6,6 +6,7 @@ export interface AdminCourse {
   title: string
   description: string | null
   difficulty: 'principiante' | 'intermedio' | 'avanzado'
+  standardReference: string | null
   isPublished: boolean
   createdBy: string | null
   createdAt: string
@@ -192,7 +193,7 @@ export const adminApi = {
   // calcula el listado vía findAllWithStats) — el caller debe rellenarlos con 0 al crear.
   createCourse: (data: { slug: string; title: string; description?: string; difficulty: AdminCourse['difficulty'] }) =>
     api.post<Omit<AdminCourse, 'moduleCount' | 'labCount' | 'totalPoints'>>('/api/admin/courses', data),
-  updateCourse: (id: string, data: Partial<{ slug: string; title: string; description: string; difficulty: AdminCourse['difficulty']; isPublished: boolean }>) =>
+  updateCourse: (id: string, data: Partial<{ slug: string; title: string; description: string; difficulty: AdminCourse['difficulty']; isPublished: boolean; standardReference: string }>) =>
     api.put<AdminCourse>(`/api/admin/courses/${id}`, data),
   deleteCourse: (id: string) => api.delete<{ success: boolean }>(`/api/admin/courses/${id}`),
 

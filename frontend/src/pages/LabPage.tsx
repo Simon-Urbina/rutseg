@@ -1062,7 +1062,7 @@ export default function LabPage() {
               className="px-5 font-mono text-[10px] tracking-[0.28em] uppercase"
               style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: isDark ? '#3A5AB8' : '#1A3F96' }}
             >
-              // quiz · {data.lab.quizQuestionsRequired} preguntas
+              // quiz · {data.questions.length} preguntas
             </span>
           </div>
         </div>

@@ -30,6 +30,7 @@ END$$;
 CREATE OR REPLACE FUNCTION trg_updated_at()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public, pg_temp
 AS $$
 BEGIN
   NEW.updated_at = now();
@@ -130,6 +131,11 @@ BEFORE UPDATE ON courses
 FOR EACH ROW EXECUTE FUNCTION trg_updated_at();
 
 -- MODULES (antes course_units)
+-- Estándar de referencia del curso (p. ej. "OWASP Top 10:2025 · A01") y fecha de la
+-- última revisión del contenido contra ese estándar. NULL = curso sin estándar externo.
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS standard_reference VARCHAR(80);
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS content_reviewed_at DATE;
+
 CREATE TABLE IF NOT EXISTS course_modules (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   course_id uuid NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
@@ -159,7 +165,8 @@ CREATE TABLE IF NOT EXISTS laboratories (
   content_markdown TEXT NOT NULL,
   position INTEGER NOT NULL CHECK (position > 0),
   estimated_minutes INTEGER NOT NULL DEFAULT 10 CHECK (estimated_minutes > 0),
-  quiz_questions_required SMALLINT NOT NULL DEFAULT 5 CHECK (quiz_questions_required = 5),
+  quiz_questions_required SMALLINT NOT NULL DEFAULT 5
+    CONSTRAINT laboratories_quiz_questions_chk CHECK (quiz_questions_required BETWEEN 5 AND 20),
   points INTEGER NOT NULL DEFAULT 0 CHECK (points >= 0),
   is_published BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -179,7 +186,8 @@ FOR EACH ROW EXECUTE FUNCTION trg_updated_at();
 CREATE TABLE IF NOT EXISTS laboratory_questions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   laboratory_id uuid NOT NULL REFERENCES laboratories(id) ON DELETE CASCADE,
-  question_order SMALLINT NOT NULL CHECK (question_order BETWEEN 1 AND 5),
+  question_order SMALLINT NOT NULL
+    CONSTRAINT laboratory_questions_order_chk CHECK (question_order BETWEEN 1 AND 20),
   question_type VARCHAR(20) NOT NULL DEFAULT 'multiple_choice',
   question_text TEXT NOT NULL,
   explanation TEXT,
@@ -291,6 +299,7 @@ END$$;
 CREATE OR REPLACE FUNCTION trg_sync_user_activity_progress_from_action()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public, pg_temp
 AS $$
 BEGIN
   INSERT INTO user_activity_progress (
@@ -380,13 +389,15 @@ CREATE TABLE IF NOT EXISTS submissions (
   laboratory_id uuid NOT NULL REFERENCES laboratories(id) ON DELETE CASCADE,
   attempt_number INTEGER NOT NULL CHECK (attempt_number > 0),
   answers JSONB NOT NULL,
-  answered_questions_count SMALLINT NOT NULL DEFAULT 5 CHECK (answered_questions_count = 5),
-  correct_answers_count SMALLINT NOT NULL CHECK (correct_answers_count BETWEEN 0 AND 5),
+  answered_questions_count SMALLINT NOT NULL DEFAULT 5,
+  correct_answers_count SMALLINT NOT NULL,
   score_percent NUMERIC(5,2) NOT NULL CHECK (score_percent BETWEEN 0 AND 100),
   submitted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE(user_id, laboratory_id, attempt_number),
   CHECK (jsonb_typeof(answers) = 'array'),
-  CHECK (jsonb_array_length(answers) = 5)
+  CONSTRAINT submissions_answered_count_chk CHECK (answered_questions_count BETWEEN 5 AND 20),
+  CONSTRAINT submissions_correct_count_chk CHECK (correct_answers_count BETWEEN 0 AND answered_questions_count),
+  CONSTRAINT submissions_answers_length_chk CHECK (jsonb_array_length(answers) = answered_questions_count)
 );
 
 CREATE INDEX IF NOT EXISTS idx_submissions_user_laboratory ON submissions(user_id, laboratory_id);
@@ -421,6 +432,7 @@ FOR EACH ROW EXECUTE FUNCTION trg_updated_at();
 CREATE OR REPLACE FUNCTION trg_sync_user_laboratory_progress_from_submission()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public, pg_temp
 AS $$
 BEGIN
   INSERT INTO user_laboratory_progress (
@@ -469,6 +481,7 @@ FOR EACH ROW EXECUTE FUNCTION trg_sync_user_laboratory_progress_from_submission(
 CREATE OR REPLACE FUNCTION trg_award_laboratory_points()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_lab_points INTEGER;
@@ -510,7 +523,7 @@ ON CONFLICT DO NOTHING;
 
 -- Notas:
 -- 1) Arquitectura recomendada: Routes -> Controllers -> Services -> DAO -> Database.
--- 2) El backend debe validar que las 5 respuestas pertenezcan a preguntas del laboratorio.
+-- 2) El backend debe validar que haya una respuesta por cada pregunta del laboratorio (mínimo 5) y que pertenezcan a él.
 -- 3) score_percent y correct_answers_count se calculan en Services antes de insertar en submissions.
 -- 4) Para preguntas de tipo 'activity_response', Services debe comparar response_text contra user_activity_progress.generated_response.
 -- 5) El trigger trg_award_laboratory_points suma laboratories.points a users.points al completar un laboratorio por primera vez.
@@ -566,3 +579,37 @@ REVOKE ALL ON TABLE user_oauth_accounts FROM anon, authenticated;
 
 ALTER TABLE forum_comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_oauth_accounts ENABLE ROW LEVEL SECURITY;
+
+-- CERTIFICADOS EMITIDOS
+-- Se guarda una fila la primera vez que el usuario llega al 100 % de un curso.
+-- Así, agregar laboratorios o preguntas después no le quita el certificado.
+-- El código de verificación sigue siendo el HMAC(user_id, course_id) de utils/certificate.ts.
+CREATE TABLE IF NOT EXISTS certificates (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  course_id uuid NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  labs_count_at_issue INTEGER NOT NULL CHECK (labs_count_at_issue > 0),
+  issued_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(user_id, course_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_certificates_user_id ON certificates(user_id);
+
+-- Igual que forum_comments: solo el backend (rol postgres) accede a esta tabla.
+REVOKE ALL ON TABLE certificates FROM anon, authenticated;
+ALTER TABLE certificates ENABLE ROW LEVEL SECURITY;
+
+-- RLS en TODAS las tablas (así está en producción desde 2026-11): el backend usa el rol
+-- postgres (BYPASSRLS); sin policies, anon/authenticated no pueden leer ni escribir nada.
+ALTER TABLE users                       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE courses                     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE course_modules              ENABLE ROW LEVEL SECURITY;
+ALTER TABLE laboratories                ENABLE ROW LEVEL SECURITY;
+ALTER TABLE laboratory_questions        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE laboratory_question_options ENABLE ROW LEVEL SECURITY;
+ALTER TABLE question_activities         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_activity_progress      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE activity_action_logs        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE course_enrollments          ENABLE ROW LEVEL SECURITY;
+ALTER TABLE submissions                 ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_laboratory_progress    ENABLE ROW LEVEL SECURITY;

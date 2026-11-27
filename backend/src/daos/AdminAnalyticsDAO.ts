@@ -221,7 +221,12 @@ export class AdminAnalyticsDAO {
     // la NUMERIC(5,2) de entrada — GROUP BY score_percent (por nombre) se
     // resolvería contra la columna de entrada, no contra el cast.
     return sql<QuizScoreRow[]>`
-      SELECT score_percent::int AS score_percent, COUNT(*)::int AS count
+      -- Rangos de 20 puntos (0, 20, 40, 60, 80, 100): con quizzes de más de 5
+      -- preguntas los puntajes ya no son múltiplos exactos de 20.
+      SELECT
+        (CASE WHEN score_percent >= 100 THEN 100
+              ELSE FLOOR(score_percent / 20) * 20 END)::int AS score_percent,
+        COUNT(*)::int AS count
       FROM submissions
       GROUP BY 1
       ORDER BY 1

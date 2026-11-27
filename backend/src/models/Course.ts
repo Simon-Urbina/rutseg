@@ -15,10 +15,11 @@ export class Course {
     public createdBy: string | null = null,
   ) {}
 
-  static validate({ slug, title, difficulty }: {
+  static validate({ slug, title, difficulty, standardReference }: {
     slug: string
     title: string
     difficulty?: string
+    standardReference?: string | null
   }): string[] {
     const errors: string[] = []
     if (!slug || !/^[a-z0-9-]+$/.test(slug))
@@ -27,6 +28,8 @@ export class Course {
       errors.push('El título debe tener entre 3 y 180 caracteres.')
     if (difficulty && !Course.DIFFICULTIES.includes(difficulty as Difficulty))
       errors.push(`La dificultad debe ser una de: ${Course.DIFFICULTIES.join(', ')}.`)
+    if (standardReference != null && (typeof standardReference !== 'string' || standardReference.trim().length > 80))
+      errors.push('La referencia del estándar debe tener máximo 80 caracteres.')
     return errors
   }
 

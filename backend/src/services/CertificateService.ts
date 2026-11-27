@@ -3,6 +3,7 @@ import SVGtoPDF from 'svg-to-pdfkit'
 import { readFileSync } from 'fs'
 import { CourseDAO } from '../daos/CourseDAO.js'
 import { UserDAO } from '../daos/UserDAO.js'
+import { CertificateDAO } from '../daos/CertificateDAO.js'
 import { NotFoundError, ForbiddenError } from '../utils/errors.js'
 import { generateCertificateCode } from '../utils/certificate.js'
 import type { CourseWithStats } from '../daos/CourseDAO.js'
@@ -24,20 +25,32 @@ const COLORS = {
 
 export class CertificateService {
   /** Verifica matrícula y completitud del curso. Lanza ForbiddenError si el usuario
-   * no puede descargar el certificado todavía (no matriculado o curso incompleto). */
+   * no puede descargar el certificado todavía (no matriculado o curso incompleto).
+   * La primera vez que llega al 100 % el certificado queda guardado (tabla certificates):
+   * si después se agregan labs o preguntas al curso, lo conserva. */
   static async getCompletionStatus(
     userId: string,
     courseSlug: string,
-  ): Promise<{ course: CourseWithStats; isCompleted: boolean; completedLabsCount: number; labCount: number }> {
+  ): Promise<{ course: CourseWithStats; isCompleted: boolean; completedLabsCount: number; labCount: number; issuedAt: Date }> {
     const course = await CourseDAO.findBySlugWithStats(courseSlug, userId)
     if (!course) throw new NotFoundError('Curso no encontrado.')
     if (!course.isEnrolled) throw new ForbiddenError('Debes estar matriculado en este curso.')
 
-    const isCompleted = course.labCount > 0 && course.completedLabsCount === course.labCount
-    if (!isCompleted)
-      throw new ForbiddenError('Debes completar todos los laboratorios del curso para obtener el certificado.')
+    let issued = await CertificateDAO.find(userId, course.id)
+    if (!issued) {
+      const isCompleted = course.labCount > 0 && course.completedLabsCount === course.labCount
+      if (!isCompleted)
+        throw new ForbiddenError('Debes completar todos los laboratorios del curso para obtener el certificado.')
+      issued = await CertificateDAO.issue(userId, course.id, course.labCount)
+    }
 
-    return { course, isCompleted, completedLabsCount: course.completedLabsCount, labCount: course.labCount }
+    return {
+      course,
+      isCompleted: true,
+      completedLabsCount: course.completedLabsCount,
+      labCount: course.labCount,
+      issuedAt: issued.issuedAt,
+    }
   }
 
   /** Verificación pública de un certificado. Nunca lanza — un código o curso inválido
@@ -54,17 +67,21 @@ export class CertificateService {
     const expectedCode = generateCertificateCode(user.id, course.id)
     if (code.toUpperCase() !== expectedCode) return { valid: false }
 
-    const stats = await CourseDAO.findBySlugWithStats(courseSlug, user.id)
-    const isCompleted =
-      !!stats && stats.isEnrolled && stats.labCount > 0 && stats.completedLabsCount === stats.labCount
-    if (!isCompleted) return { valid: false }
+    // Válido si ya fue emitido (aunque el curso haya crecido después) o si hoy está al 100 %.
+    const issued = await CertificateDAO.find(user.id, course.id)
+    if (!issued) {
+      const stats = await CourseDAO.findBySlugWithStats(courseSlug, user.id)
+      const isCompleted =
+        !!stats && stats.isEnrolled && stats.labCount > 0 && stats.completedLabsCount === stats.labCount
+      if (!isCompleted) return { valid: false }
+    }
 
     return { valid: true, courseTitle: course.title, username: user.username }
   }
 
   /** Genera el PDF del certificado. No valida completitud — el llamador debe haber
    * pasado por getCompletionStatus() antes. */
-  static async generatePdf(user: TokenPayload, course: CourseWithStats): Promise<Buffer> {
+  static async generatePdf(user: TokenPayload, course: CourseWithStats, issuedAt: Date = new Date()): Promise<Buffer> {
     return new Promise((resolve, reject) => {
       const doc = new PDFDocument({ layout: 'landscape', size: 'LETTER', margin: 0 })
       const chunks: Buffer[] = []
@@ -119,7 +136,8 @@ export class CertificateService {
           80, bodyY + 130, { align: 'center', width: pageWidth - 160, lineGap: 4 },
         )
 
-      const dateStr = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })
+      // Fecha en que se emitió (completó el curso), no la fecha de descarga.
+      const dateStr = new Date(issuedAt).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Bogota' })
       doc.font('Helvetica').fontSize(11).fillColor(COLORS.ink)
         .text(`Fecha de finalización: ${dateStr}`, 0, bodyY + 188, { align: 'center' })
 

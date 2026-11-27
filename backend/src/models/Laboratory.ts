@@ -1,5 +1,7 @@
 export class Laboratory {
-  static readonly QUIZ_QUESTIONS_REQUIRED = 5
+  /** Un laboratorio publicado necesita al menos 5 preguntas (antes: exactamente 5). */
+  static readonly MIN_QUIZ_QUESTIONS = 5
+  static readonly MAX_QUIZ_QUESTIONS = 20
 
   constructor(
     public readonly id: string,

@@ -51,8 +51,8 @@ export class CourseController {
 
   static async getCertificate(c: Context) {
     const user = c.get('user') as TokenPayload
-    const { course } = await CertificateService.getCompletionStatus(user.id, c.req.param('slug')!)
-    const pdfBuffer = await CertificateService.generatePdf(user, course)
+    const { course, issuedAt } = await CertificateService.getCompletionStatus(user.id, c.req.param('slug')!)
+    const pdfBuffer = await CertificateService.generatePdf(user, course, issuedAt)
     c.header('Content-Type', 'application/pdf')
     c.header('Content-Disposition', `attachment; filename="rutseg-${course.slug}.pdf"`)
     // c.body() espera Uint8Array<ArrayBuffer>; Buffer es Uint8Array<ArrayBufferLike>, no asignable directamente.

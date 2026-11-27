@@ -9,6 +9,18 @@ import { PageShell, Breadcrumb } from './AdminCourseDetailPage'
 import ConfirmDeleteModal from './ConfirmDeleteModal'
 import QuestionEditor from './QuestionEditor'
 
+// Debe coincidir con Laboratory.MIN_QUIZ_QUESTIONS / MAX_QUIZ_QUESTIONS del backend.
+const MIN_QUIZ_QUESTIONS = 5
+const MAX_QUIZ_QUESTIONS = 20
+
+/** Casillas a mostrar: todas las preguntas existentes, los huecos hasta llegar a 5,
+ * y una casilla vacía extra para agregar la siguiente (hasta 20). */
+function quizSlots(questions: { questionOrder: number }[]): number[] {
+  const highest = questions.reduce((max, q) => Math.max(max, q.questionOrder), 0)
+  const total = Math.min(MAX_QUIZ_QUESTIONS, Math.max(MIN_QUIZ_QUESTIONS, highest + 1))
+  return Array.from({ length: total }, (_, i) => i + 1)
+}
+
 export default function AdminLabEditorPage() {
   const { courseSlug, moduleSlug, labSlug } = useParams<{ courseSlug: string; moduleSlug: string; labSlug: string }>()
   const { theme } = useTheme()
@@ -74,9 +86,9 @@ export default function AdminLabEditorPage() {
 
           <div className="space-y-4">
             <h2 className="font-display" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-              Preguntas ({lab.questions.length}/5)
+              Preguntas ({lab.questions.length} · mínimo {MIN_QUIZ_QUESTIONS})
             </h2>
-            {[1, 2, 3, 4, 5].map(order => {
+            {quizSlots(lab.questions).map(order => {
               const question = lab.questions.find(q => q.questionOrder === order) ?? null
               return (
                 <QuestionEditor
@@ -165,7 +177,7 @@ function NewLabForm({
         {loading ? 'Creando…' : 'Crear laboratorio'}
       </button>
       <p className="text-[13px]" style={{ color: '#4A70CC' }}>
-        Después de crearlo podrás agregar las 5 preguntas y publicarlo.
+        Después de crearlo podrás agregar sus preguntas (mínimo 5) y publicarlo.
       </p>
     </form>
   )

@@ -93,6 +93,17 @@ export class LaboratoryDAO {
     return row ?? null
   }
 
+  /** Mantiene quiz_questions_required igual al número real de preguntas (entre 5 y 20).
+   * Es informativo (se muestra en el lab); la calificación usa las preguntas reales. */
+  static async syncQuizQuestionsRequired(id: string): Promise<void> {
+    await sql`
+      UPDATE laboratories SET quiz_questions_required = LEAST(20, GREATEST(5, (
+        SELECT COUNT(*) FROM laboratory_questions WHERE laboratory_id = ${id}
+      )))
+      WHERE id = ${id}
+    `
+  }
+
   static async delete(id: string): Promise<boolean> {
     const rows = await sql`DELETE FROM laboratories WHERE id = ${id} RETURNING id`
     return rows.length > 0

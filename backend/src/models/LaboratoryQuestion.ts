@@ -3,7 +3,7 @@ import type { QuestionType } from '../types.js'
 export class LaboratoryQuestion {
   static readonly TYPES: QuestionType[] = ['multiple_choice', 'activity_response']
   static readonly MIN_ORDER = 1
-  static readonly MAX_ORDER = 5
+  static readonly MAX_ORDER = 20 // = Laboratory.MAX_QUIZ_QUESTIONS
 
   constructor(
     public readonly id: string,

@@ -5,7 +5,8 @@ type RawAnswer = {
 }
 
 export class Submission {
-  static readonly REQUIRED_ANSWERS = 5
+  static readonly MIN_ANSWERS = 5
+  static readonly MAX_ANSWERS = 20
 
   constructor(
     public readonly id: string,
@@ -29,8 +30,13 @@ export class Submission {
 
     if (!laboratoryId) errors.push('El ID del laboratorio es requerido.')
 
-    if (!Array.isArray(answers) || answers.length !== Submission.REQUIRED_ANSWERS)
-      errors.push(`El submission debe contener exactamente ${Submission.REQUIRED_ANSWERS} respuestas.`)
+    if (
+      !Array.isArray(answers) ||
+      answers.length < Submission.MIN_ANSWERS ||
+      answers.length > Submission.MAX_ANSWERS ||
+      (validQuestionIds && answers.length !== validQuestionIds.length)
+    )
+      errors.push(`El submission debe contener una respuesta por cada pregunta del laboratorio (mínimo ${Submission.MIN_ANSWERS}).`)
 
     if (answers && validQuestionIds) {
       const sentIds = answers.map(a => a.question_id)
@@ -57,7 +63,7 @@ export class Submission {
   /** Calcula el score a partir de las correcciones por pregunta. */
   static calculateScore(correctnessMap: boolean[]): { correctAnswersCount: number; scorePercent: number } {
     const correct = correctnessMap.filter(Boolean).length
-    const score = parseFloat(((correct / Submission.REQUIRED_ANSWERS) * 100).toFixed(2))
+    const score = parseFloat((correctnessMap.length > 0 ? (correct / correctnessMap.length) * 100 : 0).toFixed(2))
     return { correctAnswersCount: correct, scorePercent: score }
   }
 

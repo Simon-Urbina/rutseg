@@ -146,6 +146,7 @@ function EditCourseForm({
   const [slug, setSlug] = useState(course.slug)
   const [description, setDescription] = useState(course.description ?? '')
   const [difficulty, setDifficulty] = useState(course.difficulty)
+  const [standardReference, setStandardReference] = useState(course.standardReference ?? '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
@@ -154,7 +155,7 @@ function EditCourseForm({
     setSaving(true)
     setError('')
     try {
-      const updated = await adminApi.updateCourse(course.id, { title, slug, description, difficulty })
+      const updated = await adminApi.updateCourse(course.id, { title, slug, description, difficulty, standardReference })
       onUpdated({ ...course, ...updated })
     } catch (err: any) {
       setError(err.message)
@@ -190,6 +191,14 @@ function EditCourseForm({
       <AdminInput label="Slug" value={slug} onChange={setSlug} isDark={isDark} />
       <AdminTextarea label="Descripción" value={description} onChange={setDescription} isDark={isDark} rows={3} />
       <AdminSelect label="Dificultad" value={difficulty} onChange={v => setDifficulty(v as AdminCourse['difficulty'])} isDark={isDark} options={DIFFICULTIES} />
+      <AdminInput
+        label="Estándar de referencia"
+        value={standardReference}
+        onChange={setStandardReference}
+        isDark={isDark}
+        placeholder="OWASP Top 10:2025 · A01"
+        hint="Se muestra en la tarjeta y la página del curso. Déjalo vacío si el curso no sigue un estándar."
+      />
 
       {error && <ErrorBanner message={error} isDark={isDark} />}
 

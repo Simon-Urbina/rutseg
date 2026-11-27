@@ -29,11 +29,11 @@
   },
   {
     "q": "¿Cómo funciona el sistema de puntos?",
-    "a": "Cada laboratorio tiene una cantidad de puntos asignada. Para ganar esos puntos debes completar el lab: trabajar en las actividades de terminal y aprobar el quiz de 5 preguntas. Los puntos se suman automáticamente a tu perfil la primera vez que completas el lab."
+    "a": "Cada laboratorio tiene una cantidad de puntos asignada. Para ganar esos puntos debes completar el lab: trabajar en las actividades de terminal y aprobar el quiz (mínimo 5 preguntas). Los puntos se suman automáticamente a tu perfil la primera vez que completas el lab."
   },
   {
     "q": "¿Cuántas preguntas tiene el quiz de cada laboratorio?",
-    "a": "Cada laboratorio tiene exactamente 5 preguntas de quiz. Debes responder las 5 para enviar el intento. Puedes reintentar el quiz cuantas veces quieras; los puntos solo se otorgan la primera vez que lo completas exitosamente."
+    "a": "Cada laboratorio tiene un quiz de mínimo 5 preguntas (algunos tienen más). Debes responder todas las preguntas para enviar el intento. Puedes reintentar el quiz cuantas veces quieras; los puntos solo se otorgan la primera vez que lo completas exitosamente."
   },
   {
     "q": "¿Cuántas veces puedo intentar el quiz de un lab?",
@@ -49,7 +49,7 @@
   },
   {
     "q": "¿Cómo navego por un laboratorio?",
-    "a": "Dentro de un lab encontrarás: el contenido del laboratorio (explicación del tema en Markdown), las actividades prácticas de terminal y el quiz de 5 preguntas. Completa las actividades primero — las respuestas que obtienes en la terminal son las que necesitas para el quiz."
+    "a": "Dentro de un lab encontrarás: el contenido del laboratorio (explicación del tema en Markdown), las actividades prácticas de terminal y el quiz (mínimo 5 preguntas). Completa las actividades primero — las respuestas que obtienes en la terminal son las que necesitas para el quiz."
   },
   {
     "q": "¿Puedo acceder a los labs sin inscribirme en el curso?",

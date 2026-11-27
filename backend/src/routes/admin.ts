@@ -25,8 +25,8 @@ router.use('*', requireAdmin)
 /** Devuelve los motivos por los que un laboratorio no puede publicarse (vacío = listo). */
 async function getLabPublishBlockers(laboratoryId: string): Promise<string[]> {
   const questions = await LaboratoryQuestionDAO.findByLaboratoryId(laboratoryId)
-  if (questions.length !== 5) {
-    return [`El laboratorio debe tener exactamente 5 preguntas para publicarse (tiene ${questions.length}).`]
+  if (questions.length < Laboratory.MIN_QUIZ_QUESTIONS) {
+    return [`El laboratorio necesita al menos ${Laboratory.MIN_QUIZ_QUESTIONS} preguntas para publicarse (tiene ${questions.length}).`]
   }
   const blockers: string[] = []
   for (const q of questions) {
@@ -46,7 +46,7 @@ async function getLabPublishBlockers(laboratoryId: string): Promise<string[]> {
   return blockers
 }
 
-/** Verifica que un laboratorio tenga sus 5 preguntas completas antes de permitir publicarlo. */
+/** Verifica que un laboratorio tenga al menos 5 preguntas completas antes de permitir publicarlo. */
 async function assertLabReadyToPublish(laboratoryId: string): Promise<void> {
   const blockers = await getLabPublishBlockers(laboratoryId)
   if (blockers.length) throw new BadRequestError(blockers[0])
@@ -81,6 +81,7 @@ router.put('/courses/:id', async (c) => {
     slug: data.slug ?? existing.slug,
     title: data.title ?? existing.title,
     difficulty: data.difficulty ?? existing.difficulty,
+    standardReference: data.standardReference,
   })
   if (errors.length) throw new ValidationError(errors)
   const course = await CourseDAO.update(c.req.param('id'), data)
@@ -169,7 +170,10 @@ router.put('/labs/:id', async (c) => {
     points: data.points ?? existing.points,
   })
   if (errors.length) throw new ValidationError(errors)
-  if (data.isPublished === true) await assertLabReadyToPublish(existing.id)
+  if (data.isPublished === true) {
+    await assertLabReadyToPublish(existing.id)
+    await LaboratoryDAO.syncQuizQuestionsRequired(existing.id)
+  }
   const lab = await LaboratoryDAO.update(c.req.param('id'), data)
   if (!lab) throw new NotFoundError('Laboratorio no encontrado.')
   return c.json(lab)
@@ -185,11 +189,14 @@ router.delete('/labs/:id', async (c) => {
 router.post('/labs/:labId/questions', async (c) => {
   const labId = c.req.param('labId')
   const count = await LaboratoryQuestionDAO.countByLaboratoryId(labId)
-  if (count >= 5) throw new BadRequestError('El laboratorio ya tiene 5 preguntas.')
+  if (count >= Laboratory.MAX_QUIZ_QUESTIONS)
+    throw new BadRequestError(`El laboratorio ya tiene el máximo de ${Laboratory.MAX_QUIZ_QUESTIONS} preguntas.`)
   const data = await c.req.json()
   const errors = LaboratoryQuestion.validate(data)
   if (errors.length) throw new ValidationError(errors)
-  return c.json(await LaboratoryQuestionDAO.create({ ...data, laboratoryId: labId }), 201)
+  const question = await LaboratoryQuestionDAO.create({ ...data, laboratoryId: labId })
+  await LaboratoryDAO.syncQuizQuestionsRequired(labId)
+  return c.json(question, 201)
 })
 
 router.put('/questions/:id', async (c) => {
@@ -211,6 +218,7 @@ router.delete('/questions/:id', async (c) => {
   const existing = await LaboratoryQuestionDAO.findById(c.req.param('id'))
   if (!existing) throw new NotFoundError('Pregunta no encontrada.')
   await LaboratoryQuestionDAO.delete(existing.id)
+  await LaboratoryDAO.syncQuizQuestionsRequired(existing.laboratoryId)
   await autoUnpublishIfIncomplete(existing.laboratoryId)
   return c.json({ success: true })
 })

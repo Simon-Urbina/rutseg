@@ -7,7 +7,7 @@ RutSeg (rutseg.vercel.app) es una plataforma gratuita de aprendizaje de ciberseg
 Nota: la plataforma se llamó "CyberSec Labs" en una etapa anterior del proyecto; el nombre actual y único es RutSeg. Si alguien pregunta por "CyberSec Labs", confirma que es el nombre anterior de RutSeg.
 
 Estructura del contenido: Cursos → Módulos → Laboratorios.
-- Cada lab tiene contenido teórico en Markdown, actividades prácticas con terminal integrada y un quiz de exactamente 5 preguntas.
+- Cada lab tiene contenido teórico en Markdown, actividades prácticas con terminal integrada y un quiz de mínimo 5 preguntas (algunos labs tienen más).
 - Tipos de preguntas: selección múltiple y respuesta de actividad (el usuario ejecuta un comando en la terminal y envía la salida).
 - Dificultades: principiante, intermedio, avanzado.
 - Puntos: al completar un lab por primera vez, sus puntos se suman al perfil del usuario.

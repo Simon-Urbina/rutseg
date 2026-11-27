@@ -22,6 +22,8 @@ interface CourseDetail {
   totalPoints: number
   isEnrolled: boolean
   completedLabsCount?: number
+  standardReference?: string | null
+  hasCertificate?: boolean
 }
 
 interface CourseModule {
@@ -211,6 +213,15 @@ export default function CoursePage() {
                 Inscrito
               </span>
             )}
+            {course.standardReference && (
+              <span
+                className="font-mono text-[10px] tracking-[0.22em] px-3 py-1.5 rounded"
+                style={{ color: isDark ? '#7B9FE8' : '#1A3F96', background: 'rgba(37,150,190,0.08)', border: '1px solid rgba(37,150,190,0.25)' }}
+                title="Versión del estándar en la que se basa el contenido"
+              >
+                {course.standardReference}
+              </span>
+            )}
           </div>
 
           <h1
@@ -266,7 +277,7 @@ export default function CoursePage() {
           )}
 
           {/* Certificado */}
-          {course.isEnrolled && total > 0 && completed === total && (
+          {course.isEnrolled && (course.hasCertificate || (total > 0 && completed === total)) && (
             <div className="mt-6 animate-fade-up-3">
               <button
                 onClick={handleDownloadCertificate}
