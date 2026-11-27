@@ -1,4 +1,5 @@
 import { LeagueDAO, type League } from '../daos/LeagueDAO.js'
+import { BadRequestError } from '../utils/errors.js'
 
 /** Reglas de ascenso/descenso. Deben coincidir con close_pending_league_weeks() en la BD. */
 export const LEAGUE_RULES = {
@@ -67,5 +68,35 @@ export class LeagueService {
       history,
       badges,
     }
+  }
+
+  /** Insignias por celebrar. Antes cierra las semanas pendientes, para que un
+   * ascenso del domingo aparezca apenas el usuario vuelva a entrar. */
+  static async getUnseenBadges(userId: string) {
+    await LeagueDAO.closePendingWeeks()
+    const rows = await LeagueDAO.getUnseenBadges(userId)
+    const leagues = await LeagueDAO.getCatalog()
+    return rows.map(b => {
+      const next = b.category === 'liga' && b.leagueTier && b.leagueTier < 7
+        ? leagues.find(l => l.tier === b.leagueTier! + 1)
+        : null
+      return {
+        slug: b.slug,
+        name: b.name,
+        description: b.description,
+        category: b.category,
+        leagueTier: b.leagueTier,
+        earnedAt: b.earnedAt,
+        // Para el mensaje "¡Subiste a la Liga Cangrejo azul!"
+        nextLeague: next ? { tier: next.tier, name: next.name, habitat: next.habitat } : null,
+      }
+    })
+  }
+
+  static async markBadgesSeen(userId: string, slugs: unknown) {
+    if (!Array.isArray(slugs) || slugs.length > 20 || !slugs.every(s => typeof s === 'string' && s.length <= 60))
+      throw new BadRequestError('slugs debe ser una lista de insignias.')
+    await LeagueDAO.markBadgesSeen(userId, slugs as string[])
+    return { ok: true }
   }
 }

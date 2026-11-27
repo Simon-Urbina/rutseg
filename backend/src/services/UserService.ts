@@ -57,7 +57,7 @@ export class UserService {
         courseSlug: ct.courseSlug,
         standardReference: ct.standardReference,
         issuedAt: ct.issuedAt,
-        verifyPath: `/verify/${user.username}/${ct.courseSlug}/${generateCertificateCode(user.id, ct.courseId)}`,
+        verifyPath: `/verify/${encodeURIComponent(user.username)}/${ct.courseSlug}/${generateCertificateCode(user.id, ct.courseId)}`,
       })),
     }
   }

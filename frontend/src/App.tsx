@@ -34,6 +34,7 @@ import AdminUserDetailPage from './pages/admin/AdminUserDetailPage'
 import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage'
 import AdminFunnelPage from './pages/admin/AdminFunnelPage'
 import LeaguePage from './pages/LeaguePage'
+import BadgeCelebration from './components/BadgeCelebration'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -148,6 +149,7 @@ function AppShell() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <ChatWidget />
+      <BadgeCelebration />
       <CookieBanner />
     </div>
   )

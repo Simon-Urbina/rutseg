@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { notifyProgress } from '../lib/celebrate'
 import useSound from 'use-sound'
 import risingPercent from '../sounds/rising-percent.wav'
 import labFail from '../sounds/lab-fail.wav'
@@ -232,6 +233,7 @@ function TerminalPanel({
         setDone(true)
         setJustCompleted(true)
         onComplete(questionId, res.generatedResponse)
+        notifyProgress()
       } else {
         setHistory(h => [...h,
           { type: 'error', text: `bash: ${cmd}: command not found` },
@@ -950,6 +952,7 @@ export default function LabPage() {
     try {
       const res = await api.post<SubmissionResult>(`/api/labs/${data.lab.id}/submit`, { answers: answersArray })
       setResult(res)
+      notifyProgress()
     } catch (err: any) {
       setSubmitError(err.message)
     } finally {

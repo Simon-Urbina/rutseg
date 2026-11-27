@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:28px 32px;background:#EEF3FC;font-family:system-ui,Segoe UI,sans-serif;color:#0A1545}
+h2{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#1A3F96;margin:18px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:nowrap}
+figure{margin:0;width:150px;text-align:center}
+img{width:150px;height:auto;display:block}
+figcaption{font-size:12px;font-weight:600;margin-top:2px}
+figcaption span{display:block;font-weight:400;color:#2451C8;font-size:11px}
+.lock img{filter:grayscale(1) brightness(1.05);opacity:.45}
+</style></head><body>
+<h2>La Ruta — ligas</h2><div class="row" id="ligas"></div>
+<h2>Logros</h2><div class="row" id="logros"></div>
+<h2>Bloqueadas (así se ven antes de ganarlas)</h2><div class="row lock" id="lock"></div>
+<script>
+const ligas=[['liga-chiguiro-superada','Chigüiro','Llanura'],['liga-cangrejo-azul-superada','Cangrejo azul','Manglar'],['liga-guacamaya-superada','Guacamaya','Selva'],['liga-colibri-superada','Colibrí','Cafetal'],['liga-oso-de-anteojos-superada','Oso de anteojos','Bosque de niebla'],['liga-frailejon-superada','Frailejón','Páramo'],['cima-del-nevado','Cóndor','Cima del Nevado']];
+const logros=[['primer-laboratorio','Primer tramo','1.er lab aprobado'],['meta-cumplida','Jornada cumplida','1.ª meta diaria'],['racha-7','Siete soles','Racha de 7 días'],['racha-30','Luna llena','Racha de 30 días'],['racha-100','Cien días de camino','Racha de 100 días'],['primer-curso','Primera cumbre','1.er curso completo'],['owasp-top10-completo','Cordillera OWASP','Los 10 cursos OWASP']];
+const fig=([s,n,d])=>`<figure><img src="../../frontend/public/insignias/${s}.svg"><figcaption>${n}<span>${d}</span></figcaption></figure>`;
+document.getElementById('ligas').innerHTML=ligas.map(fig).join('');
+document.getElementById('logros').innerHTML=logros.map(fig).join('');
+document.getElementById('lock').innerHTML=[ligas[0],ligas[3],logros[2],logros[5]].map(fig).join('');
+</script></body></html>

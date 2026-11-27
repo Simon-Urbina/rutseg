@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
-import { leagueAccent, OUTCOME_LABELS, ACHIEVEMENT_ICONS } from '../lib/leagues'
+import { leagueAccent, OUTCOME_LABELS, LEAGUE_EMBLEMS, badgeImage, LOCKED_EMBLEM_STYLE } from '../lib/leagues'
 import Footer from '../components/Footer'
 
 interface League { tier: number; slug: string; name: string; habitat: string; description: string }
@@ -95,13 +95,12 @@ export default function LeaguePage() {
                       aria-current={isCurrent ? 'step' : undefined}
                       title={l.description}
                     >
-                      {/* Espacio para la ilustración (pendiente) */}
-                      <span
-                        className="w-11 h-11 rounded-full flex items-center justify-center font-mono text-[13px] font-bold shrink-0"
-                        style={{ background: passed || isCurrent ? color : 'transparent', border: `2px solid ${color}`, color: passed || isCurrent ? '#fff' : color }}
-                      >
-                        {passed && !isCurrent ? '✓' : l.tier}
-                      </span>
+                      <img
+                        src={badgeImage(LEAGUE_EMBLEMS[l.tier])}
+                        alt=""
+                        className="w-14 h-auto shrink-0"
+                        style={passed || isCurrent ? undefined : LOCKED_EMBLEM_STYLE}
+                      />
                       <span className="text-left sm:text-center">
                         <span className="block font-mono text-[9px] tracking-[0.14em] uppercase" style={{ color: kicker }}>{l.habitat}</span>
                         <span className="block text-[13px] font-semibold" style={{ color: text }}>{l.name}</span>
@@ -195,15 +194,8 @@ export default function LeaguePage() {
                 {data.badges.filter(b => b.category !== 'logro').map(b => {
                   const color = leagueAccent(b.leagueTier)
                   return (
-                    <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start" style={{ opacity: b.earnedAt ? 1 : 0.6 }}>
-                      {/* Espacio para la ilustración de la insignia (pendiente) */}
-                      <span
-                        className="w-12 h-12 rounded-xl flex items-center justify-center font-mono text-[13px] font-bold shrink-0"
-                        style={{ background: b.earnedAt ? color : 'transparent', border: `2px dashed ${color}`, color: b.earnedAt ? '#fff' : color }}
-                        aria-hidden="true"
-                      >
-                        {b.earnedAt ? '★' : b.leagueTier}
-                      </span>
+                    <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start">
+                      <img src={badgeImage(b.slug)} alt="" className="w-16 h-auto shrink-0" style={b.earnedAt ? undefined : LOCKED_EMBLEM_STYLE} />
                       <div>
                         <p className="text-[14px] font-semibold" style={{ color: text }}>{b.name}</p>
                         <p className="text-[12px]" style={{ color: muted }}>{b.description}</p>
@@ -222,14 +214,8 @@ export default function LeaguePage() {
               <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// logros</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {data.badges.filter(b => b.category === 'logro').map(b => (
-                  <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start" style={{ opacity: b.earnedAt ? 1 : 0.6 }}>
-                    <span
-                      className="w-12 h-12 rounded-xl flex items-center justify-center text-[22px] shrink-0"
-                      style={{ border: `2px ${b.earnedAt ? 'solid' : 'dashed'} ${muted}`, filter: b.earnedAt ? undefined : 'grayscale(1)' }}
-                      aria-hidden="true"
-                    >
-                      {ACHIEVEMENT_ICONS[b.slug] ?? '★'}
-                    </span>
+                  <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start">
+                    <img src={badgeImage(b.slug)} alt="" className="w-16 h-auto shrink-0" style={b.earnedAt ? undefined : LOCKED_EMBLEM_STYLE} />
                     <div>
                       <p className="text-[14px] font-semibold" style={{ color: text }}>{b.name}</p>
                       <p className="text-[12px]" style={{ color: muted }}>{b.description}</p>

@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/s/u/:username", "destination": "/api/share?type=u&username=:username" },
+    { "source": "/s/c/:username/:slug/:code", "destination": "/api/share?type=c&username=:username&slug=:slug&code=:code" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

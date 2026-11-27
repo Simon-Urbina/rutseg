@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { leagueAccent, ACHIEVEMENT_ICONS } from '../lib/leagues'
+import { leagueAccent, badgeImage } from '../lib/leagues'
 import { linkedInAddCertificationUrl, linkedInShareUrl } from '../lib/linkedin'
 
 interface PublicProfile {
@@ -168,7 +168,7 @@ export default function PublicProfilePage() {
                 </p>
                 {profile.profilePublic && (
                   <a
-                    href={linkedInShareUrl(`${window.location.origin}/u/${profile.username}`)}
+                    href={linkedInShareUrl(`${window.location.origin}/s/u/${encodeURIComponent(profile.username)}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-[12px] tracking-wide px-4 py-2 rounded-full"
@@ -296,16 +296,12 @@ export default function PublicProfilePage() {
                 <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
                   // insignias
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                   {profile.badges.map(b => (
-                    <span
-                      key={b.slug}
-                      title={b.description}
-                      className="px-4 py-2 rounded-full font-mono text-[12px] tracking-wide"
-                      style={{ border: `1px solid ${cardBorder}`, color: textSub }}
-                    >
-                      <span aria-hidden="true" className="mr-1.5">{b.category === 'logro' ? (ACHIEVEMENT_ICONS[b.slug] ?? '★') : '🏔️'}</span>{b.name}
-                    </span>
+                    <figure key={b.slug} className="text-center" title={b.description}>
+                      <img src={badgeImage(b.slug)} alt="" className="w-20 h-auto mx-auto" />
+                      <figcaption className="text-[11px] mt-1 leading-tight" style={{ color: textSub }}>{b.name}</figcaption>
+                    </figure>
                   ))}
                 </div>
               </div>
@@ -326,7 +322,8 @@ export default function PublicProfilePage() {
                 </p>
                 <ul className="space-y-3">
                   {profile.certificates.map(ct => {
-                    const certUrl = `${window.location.origin}${ct.verifyPath}`
+                    // Enlace para compartir: muestra la tarjeta del certificado en LinkedIn y lleva a /verify
+                    const certUrl = `${window.location.origin}${ct.verifyPath.replace(/^\/verify\//, '/s/c/')}`
                     const certId = ct.verifyPath.split('/').pop() ?? ''
                     return (
                       <li key={ct.courseSlug} className="flex flex-wrap items-center justify-between gap-3">
@@ -354,6 +351,17 @@ export default function PublicProfilePage() {
                               style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
                             >
                               Añadir a LinkedIn ↗
+                            </a>
+                          )}
+                          {profile.isOwner && (
+                            <a
+                              href={linkedInShareUrl(certUrl)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-mono text-[11px] px-3 py-1.5 rounded-full"
+                              style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
+                            >
+                              Publicar ↗
                             </a>
                           )}
                         </div>

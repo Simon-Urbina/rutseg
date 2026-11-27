@@ -89,6 +89,26 @@ export class LeagueDAO {
   }
 
   /** Todas las insignias, marcando cuáles ganó el usuario. */
+  /** Insignias ganadas cuya celebración el usuario todavía no ha visto. */
+  static async getUnseenBadges(userId: string): Promise<(BadgeRow & { description: string })[]> {
+    return sql<(BadgeRow & { description: string })[]>`
+      SELECT b.slug, b.name, b.description, b.league_tier, b.category, ub.earned_at
+      FROM user_badges ub
+      JOIN badges b ON b.slug = ub.badge_slug
+      WHERE ub.user_id = ${userId} AND ub.seen_at IS NULL
+      ORDER BY ub.earned_at, b.sort_order
+      LIMIT 10
+    `
+  }
+
+  static async markBadgesSeen(userId: string, slugs: string[]): Promise<void> {
+    if (slugs.length === 0) return
+    await sql`
+      UPDATE user_badges SET seen_at = now()
+      WHERE user_id = ${userId} AND badge_slug IN ${sql(slugs)} AND seen_at IS NULL
+    `
+  }
+
   static async getBadges(userId: string): Promise<BadgeRow[]> {
     return sql<BadgeRow[]>`
       SELECT b.slug, b.name, b.description, b.league_tier, b.category, ub.earned_at
