@@ -11,7 +11,7 @@ Plataforma de aprendizaje en ciberseguridad donde los usuarios se inscriben en c
 | Animaciones/UI | [motion](https://motion.dev/) (`motion/react`) — componentes de paginación y carrusel adaptados de [Watermelon UI](https://ui.watermelon.sh/home) |
 | Backend | Hono 4 |
 | Email | Gmail API (OAuth2 via HTTP) |
-| Chatbot | FastAPI + Python + Groq (llama-3.3-70b-versatile) |
+| Chatbot | FastAPI + Python + Groq (`openai/gpt-oss-120b`, ver `chatbot/config.py`) |
 | Base de datos | PostgreSQL en [Supabase](https://supabase.com/) |
 | Despliegue backend | [Railway](https://railway.app/) |
 | Despliegue frontend | [Vercel](https://vercel.com/) |
@@ -41,7 +41,10 @@ cybersec-labs/
 ├── chatbot/
 │   ├── main.py                  # FastAPI — endpoint /chat/stream (SSE)
 │   ├── config.py                # Cliente Groq (openai-compatible)
-│   ├── prompts.py               # System prompt con contexto de página
+│   ├── prompts.py               # System prompt con contexto de página (incluye la lección del lab abierto) y modo tutor
+│   ├── tutor_guard.py           # Corta la respuesta si Uchi empieza a regalar la respuesta del quiz
+│   ├── tests/test_tutor.py      # Pruebas offline del modo tutor (python tests/test_tutor.py)
+│   ├── evals/                   # Casos para probar a Uchi con el modelo real (python evals/run_eval.py)
 │   ├── retriever.py             # RAG con TF-IDF sobre knowledge.json
 │   ├── knowledge.json           # Base de conocimiento de la plataforma
 │   ├── requirements.txt         # Dependencias Python
@@ -158,6 +161,11 @@ source .venv/bin/activate   # macOS/Linux
 
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8002   # → http://localhost:8002
+
+# Pruebas del modo tutor (sin llamar al modelo)
+python tests/test_tutor.py
+# Con Uchi corriendo: casos contra el modelo real (revisa que no filtre respuestas)
+python evals/run_eval.py http://localhost:8002
 ```
 
 ---
@@ -416,6 +424,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `activity_action_logs` | Registro de cada intento en una actividad |
 | `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |
 | `certificates` | Certificados emitidos: se guardan al llegar al 100 % y se conservan aunque el curso crezca después |
+| `user_daily_activity` | XP por usuario y día (hora de Colombia) para rachas y metas diarias; la meta está en `users.daily_goal_xp` (20, 50 o 100) |
 | `user_laboratory_views` | Quién abrió cada laboratorio y cuándo (analíticas de abandono) |
 | `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |

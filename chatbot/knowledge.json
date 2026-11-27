@@ -222,5 +222,17 @@
   {
     "q": "¿Hay algún laboratorio de prueba sin necesidad de registrarme?",
     "a": "Sí. En /demo hay un mini-laboratorio público sobre conceptos básicos de ciberseguridad (phishing, contraseñas seguras, HTTPS, verificación en dos pasos) que no requiere cuenta ni inicio de sesión. Es una buena forma de probar el estilo de RutSeg antes de registrarte."
+  },
+  {
+    "q": "¿Cómo funciona la racha y la meta diaria?",
+    "a": "En el Dashboard ves tu racha (días seguidos en los que practicaste) y tu meta de hoy. Cada día ganas XP: +10 por el primer envío del quiz de un lab en el día, +10 por cada actividad de terminal lograda y +30 por aprobar un lab (60 % o más). Basta con sumar algo de XP en el día para mantener la racha; la meta diaria la eliges tú: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP). Los días se cuentan en hora de Colombia. El XP diario es aparte de los puntos del ranking."
+  },
+  {
+    "q": "¿Uchi me puede dar las respuestas del quiz?",
+    "a": "No. En los laboratorios Uchi funciona como tutor: te da pistas por escalones basadas en la lección (primero una pregunta guía, luego algo más concreto y luego un ejemplo parecido), pero no te dice cuál opción es la correcta ni te escribe el comando exacto de una actividad. Así aprendes de verdad. Después de enviar el quiz sí puede explicarte en detalle por qué fallaste."
+  },
+  {
+    "q": "¿Con qué nota se aprueba un laboratorio?",
+    "a": "Necesitas al menos el 60 % de las preguntas del quiz correctas. Si sacas menos, el lab queda en progreso y puedes volver a intentarlo cuantas veces quieras; los puntos del lab se suman solo la primera vez que lo apruebas."
   }
 ]
