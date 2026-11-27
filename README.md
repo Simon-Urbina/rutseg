@@ -1,6 +1,40 @@
-# RutSeg — Laboratorios de Ciberseguridad
+<p align="center">
+  <img src="docs/img/cangrejo-azul.png" width="112" alt="Insignia de la Liga Cangrejo azul">
+</p>
 
-Plataforma de aprendizaje en ciberseguridad donde los usuarios se inscriben en cursos, trabajan laboratorios prácticos, completan actividades interactivas y responden quizzes. Los usuarios acumulan puntos al completar laboratorios y pueden descargar un certificado en PDF al completar un curso al 100%. Incluye un panel de administración para gestionar cursos/módulos/labs/preguntas y usuarios, y una página pública de donaciones (`/donar`) para sostener la plataforma.
+<h1 align="center">RutSeg — Laboratorios de Ciberseguridad</h1>
+
+<p align="center">
+  Plataforma gratuita para aprender ciberseguridad haciendo: laboratorios con escenarios,<br>
+  actividades interactivas que se validan en el servidor y un tutor que guía sin regalar respuestas.
+</p>
+
+<p align="center">
+  <a href="https://rutseg.vercel.app"><strong>rutseg.vercel.app</strong></a> ·
+  <a href="#primeros-pasos">Primeros pasos</a> ·
+  <a href="#api--endpoints-disponibles">API</a> ·
+  <a href="PENDIENTES.md">Hoja de ruta</a>
+</p>
+
+<p align="center">
+  <img src="docs/img/plataforma.png" width="900" alt="Página de inicio de RutSeg y el visor de paquetes de un laboratorio del curso Redes y criptografía">
+  <br>
+  <sub>Inicio y visor de paquetes del curso <em>Redes y criptografía</em>. Arriba, la insignia de la Liga Cangrejo azul.</sub>
+</p>
+
+---
+
+## Qué ofrece
+
+- **13 cursos, 71 laboratorios y 86 actividades interactivas**: Fundamentos de ciberseguridad, los 10 cursos del OWASP Top 10:2025, Redes y criptografía, y Pentesting avanzado.
+- **8 tipos de actividad**, todas validadas en el servidor (la solución nunca llega al navegador): terminal simulada, revisión de código, clasificar, ordenar pasos, editor de peticiones HTTP, análisis de logs, visor de paquetes estilo Wireshark y visualizador de memoria.
+- **Uchi**, el asistente de la plataforma (RAG sobre la base de conocimiento). Dentro de un laboratorio trabaja en modo tutor: da pistas por escalones a partir de la lección y nunca entrega la respuesta del quiz.
+- **Progreso y constancia**: XP y meta diaria, rachas con protector, ligas semanales *La Ruta* (de la Llanura al Nevado, por los pisos térmicos de Colombia) e insignias de logros.
+- **Certificados en PDF** verificables públicamente, perfil público con privacidad configurable y botón *Añadir a LinkedIn*.
+- **Panel de administración**: editor de cursos, laboratorios, preguntas y actividades; gestión de usuarios; estadísticas y embudo de abandono por laboratorio.
+- **Cursos como código**: el contenido remodelado se escribe en Python y se valida antes de generar el SQL.
+- **Uso ético**: los laboratorios con técnicas ofensivas muestran el aviso legal de la Ley 1273 de 2009, y los temas sensibles (desbordamientos de memoria, Active Directory) se enseñan de forma conceptual y defensiva.
+- **Donaciones** en `/donar` (llave Bre-B o Wompi) para sostener la plataforma, que es gratuita.
 
 ## Stack tecnológico
 
@@ -13,6 +47,8 @@ Plataforma de aprendizaje en ciberseguridad donde los usuarios se inscriben en c
 | Email | Gmail API (OAuth2 via HTTP) |
 | Chatbot | FastAPI + Python + Groq (`openai/gpt-oss-120b`, ver `chatbot/config.py`) |
 | Base de datos | PostgreSQL en [Supabase](https://supabase.com/) |
+| Contenido de cursos | Python 3 (definición) → SQL (`backend/database/content/`) |
+| Automatización | GitHub Actions: keepalive y backup semanal cifrado de Supabase |
 | Despliegue backend | [Railway](https://railway.app/) |
 | Despliegue frontend | [Vercel](https://vercel.com/) |
 | Despliegue chatbot | [Railway](https://railway.app/) |
@@ -23,12 +59,14 @@ Plataforma de aprendizaje en ciberseguridad donde los usuarios se inscriben en c
 
 ```
 cybersec-labs/
+├── .github/workflows/          # Keepalive de Supabase cada 2 días y backup semanal cifrado
 ├── backend/
 │   ├── database/
 │   │   ├── schema.sql          # Esquema idempotente (seguro re-ejecutar)
-│   │   ├── content/            # Cursos escritos como código (Python) → build.py genera su SQL
+│   │   ├── content/            # Cursos escritos como código (Python) → build.py / build3.py generan su SQL
 │   │   ├── cursos/             # Seeds de cursos
 │   │   └── migrations/         # Migraciones fechadas
+│   ├── tests/activities.test.ts # Pruebas de la validación de actividades (bun run test)
 │   └── src/
 │       ├── index.ts             # Entrada Hono + CORS
 │       ├── db/index.ts          # Conexión postgres
@@ -40,28 +78,36 @@ cybersec-labs/
 │       ├── controllers/         # Manejo request/response
 │       ├── routes/              # Definición de rutas Hono
 │       ├── assets/logo.svg      # Copia local del logo, usada por CertificateService (PDF)
-│       └── utils/               # errors.ts, response.ts, email.ts, certificate.ts
+│       └── utils/               # activities.ts (validación de los 8 tipos de actividad), errors.ts,
+│                                # response.ts, email.ts, certificate.ts
 ├── chatbot/
 │   ├── main.py                  # FastAPI — endpoint /chat/stream (SSE)
 │   ├── config.py                # Cliente Groq (openai-compatible)
 │   ├── prompts.py               # System prompt con contexto de página (incluye la lección del lab abierto) y modo tutor
 │   ├── tutor_guard.py           # Corta la respuesta si Uchi empieza a regalar la respuesta del quiz
-│   ├── tests/test_tutor.py      # Pruebas offline del modo tutor (python tests/test_tutor.py)
+│   ├── tests/                   # Pruebas offline del modo tutor y del saludo con la racha
 │   ├── evals/                   # Casos para probar a Uchi con el modelo real (python evals/run_eval.py)
 │   ├── retriever.py             # RAG con TF-IDF sobre knowledge.json
 │   ├── knowledge.json           # Base de conocimiento de la plataforma
 │   ├── requirements.txt         # Dependencias Python
 │   └── railway.json             # Configuración de despliegue en Railway
+├── design/emblemas/             # Generadores de los emblemas SVG de ligas y logros
+├── docs/
+│   ├── Documentacion/           # Documentación técnica (backend, frontend, seguridad, errores)
+│   └── img/                     # Imágenes de este README
 └── frontend/
+    ├── api/share.ts             # Función de Vercel: tarjetas Open Graph de perfiles y certificados
+    ├── public/                  # insignias/ (emblemas), og/ (imágenes para compartir), logo
     └── src/
         ├── context/             # AuthContext, ThemeContext
-        ├── lib/                 # api.ts — cliente HTTP centralizado; adminApi.ts — cliente de /api/admin/*
-        ├── components/          # Header, Footer, CourseCard, Ranking, ChatWidget, modals…
+        ├── lib/                 # api.ts (cliente HTTP), adminApi.ts (/api/admin/*), leagues.ts (ligas e insignias)
+        ├── components/          # Header, Footer, CourseCard, ChatWidget, DailyGoalCard, BadgeCelebration…
+        │   └── activities/      # Panel de actividades y un componente por tipo (terminal, paquetes, memoria…)
         └── pages/               # Landing, Login, Register, ForgotPassword, ResetPassword,
-                                 # Dashboard, CoursePage, LabPage, PublicProfilePage,
-                                 # AboutPage, ForumPage, VerifyCertificatePage,
-                                 # PrivacyPolicyPage, TermsOfUsePage, DonatePage,
-                                 # DonationResultPage, NotFoundPage
+                                 # Dashboard, LeaguePage (/ligas), CoursePage, LabPage,
+                                 # TrialLabPage (/demo), PublicProfilePage, AboutPage,
+                                 # ForumPage, VerifyCertificatePage, PrivacyPolicyPage,
+                                 # TermsOfUsePage, DonatePage, DonationResultPage, NotFoundPage
             └── admin/           # Panel de administración (solo rol admin): cursos/módulos/labs/
                                  # preguntas, gestión de usuarios y estadísticas — ver
                                  # docs/Documentacion/Documentacion-Frontend.md §5
@@ -75,6 +121,7 @@ cybersec-labs/
 
 - [Bun](https://bun.sh/) instalado (incluye runtime, bundler y gestor de paquetes)
 - Una base de datos PostgreSQL (recomendado: Supabase)
+- Python 3 (solo para el chatbot y para regenerar los cursos escritos como código)
 
 ### 1. Clonar e instalar dependencias
 
@@ -136,11 +183,11 @@ VITE_CHATBOT_URL=http://localhost:8002
 
 ### 3. Inicializar la base de datos
 
-Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualquier cliente PostgreSQL). El script es idempotente: puede ejecutarse varias veces sin errores. Después corre los seeds de `backend/database/cursos/` y, mientras dure la remodelación de los cursos, las migraciones de contenido de `backend/database/migrations/` con fecha 2026-11-27 en adelante.
+Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualquier cliente PostgreSQL). El script es idempotente: puede ejecutarse varias veces sin errores. Después corre los seeds de `backend/database/cursos/` y las migraciones de `backend/database/migrations/` en orden de fecha (las de 2026-11-27 en adelante traen la remodelación de los cursos y las actividades interactivas).
 
 #### Cursos como código
 
-Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Hoy están así Fundamentos (`fundamentos*.py`, lo genera `build.py`), Redes y criptografía (`redes*.py`) y Pentesting avanzado (`pentest*.py`), estos dos con `build3.py`. Para cambiar un curso se edita su definición y se regenera el SQL:
+Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Hoy están así Fundamentos (`fundamentos*.py`, lo genera `build.py`), Redes y criptografía (`redes*.py`) y Pentesting avanzado (`pentest*.py`), estos dos con `build3.py`. Los 10 cursos OWASP siguen en sus seeds SQL hasta que les llegue su tanda de remodelación (ver [PENDIENTES](PENDIENTES.md)). Para cambiar un curso se edita su definición y se regenera el SQL:
 
 ```bash
 cd backend/database/content
@@ -289,7 +336,10 @@ Base URL: `http://localhost:3000`
 | PUT | `/api/users/me` | Bearer | Actualizar perfil (username, bio…) |
 | POST | `/api/users/me/password` | Bearer | Cambiar contraseña |
 | POST | `/api/users/me/avatar` | Bearer | Subir foto de perfil |
-| GET | `/api/users/:username` | — | Perfil público |
+| POST | `/api/users/me/link-google` | Bearer | Vincular una cuenta de Google a la cuenta actual |
+| GET | `/api/users/me/daily` | Bearer | XP de hoy, meta diaria, racha, protectores, liga actual y días recientes |
+| PUT | `/api/users/me/daily-goal` | Bearer | Cambiar la meta diaria (20, 50 o 100 XP) |
+| GET | `/api/users/:username` | Opcional | Perfil público: racha, liga, insignias y certificados (respeta la privacidad del perfil) |
 
 ### Cursos (`/api/courses`)
 
@@ -297,18 +347,22 @@ Base URL: `http://localhost:3000`
 |--------|------|------|-------------|
 | GET | `/api/courses` | Opcional | Listar cursos publicados |
 | GET | `/api/courses/:slug` | Opcional | Detalle de un curso |
+| GET | `/api/courses/:slug/nav` | — | Módulos y labs del curso para la navegación lateral |
 | POST | `/api/courses/:slug/enroll` | Bearer | Inscribirse en un curso |
+| DELETE | `/api/courses/:slug/enroll` | Bearer | Salir de un curso (queda registrado como abandono para las analíticas) |
 | GET | `/api/courses/:slug/modules` | — | Módulos del curso |
 | GET | `/api/courses/:slug/modules/:moduleSlug/labs` | — | Laboratorios del módulo |
 | GET | `/api/courses/:slug/modules/:moduleSlug/labs/:labSlug` | Bearer | Detalle de un laboratorio |
-| GET | `/api/courses/:slug/certificate` | Bearer | Descargar certificado de finalización en PDF (requiere 100% del curso completado) |
+| GET | `/api/courses/:slug/certificate` | Bearer | Descargar el certificado en PDF (requiere el curso al 100 %; una vez emitido se conserva) |
 
 ### Actividades y envíos
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| POST | `/api/activities/:activityId/attempt` | Bearer | Intentar una actividad práctica |
-| POST | `/api/labs/:labId/submit` | Bearer | Enviar quiz del laboratorio (5 respuestas) |
+| POST | `/api/activities/:activityId/attempt` | Bearer | Intentar una actividad práctica (el servidor la valida según su tipo) |
+| POST | `/api/labs/:labId/check` | Bearer | Revisar una pregunta de opción múltiple: devuelve si es correcta y su explicación |
+| POST | `/api/labs/:labId/submit` | Bearer | Enviar el quiz del laboratorio (una respuesta por pregunta, mínimo 5); se aprueba con 60 % |
+| GET | `/api/labs/:labId/submissions` | Bearer | Historial de envíos propios del laboratorio |
 
 ### Ranking
 
@@ -327,7 +381,7 @@ Base URL: `http://localhost:3000`
 
 Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas son, por pisos térmicos: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Superar cada liga da su insignia; terminar primero en el Nevado da *Cima del Nevado*. Página: `/ligas`.
 
-Los emblemas de las insignias son SVG en `frontend/public/insignias/<slug>.svg` (generadores en `design/emblemas/`).
+Los emblemas de las insignias son SVG en `frontend/public/insignias/<slug>.svg` (generadores en `design/emblemas/`). Se están reemplazando por ilustraciones nuevas con transparencia: `insignias/original/` guarda los PNG fuente e `insignias/webp/` las versiones para la web (ver [PENDIENTES](PENDIENTES.md) §2).
 
 **Compartir en redes:** `/s/u/:username` y `/s/c/:username/:slug/:code` los atiende la función de Vercel `frontend/api/share.ts`, que devuelve las etiquetas Open Graph del perfil o del certificado (imagen por liga en `frontend/public/og/`) y redirige a la página real. Usa la variable de entorno `API_URL` (o `VITE_API_URL`) para leer el perfil público del backend.
 
@@ -360,21 +414,24 @@ Los emblemas de las insignias son SVG en `frontend/public/insignias/<slug>.svg` 
 | GET | `/api/admin/labs/:id` | Detalle de un laboratorio con preguntas, opciones y actividades |
 | POST | `/api/admin/modules/:moduleId/labs` | Crear laboratorio |
 | PUT | `/api/admin/labs/:id` | Actualizar laboratorio (despublica solo si queda incompleto) |
+| GET | `/api/admin/labs/:id/estimated-minutes` | Tiempo estimado con `estimate_lab_minutes` (botón "Calcular tiempo") |
 | DELETE | `/api/admin/labs/:id` | Borrar laboratorio (cascada: preguntas, progreso) |
-| POST | `/api/admin/labs/:labId/questions` | Agregar pregunta (máx. 5) |
+| POST | `/api/admin/labs/:labId/questions` | Agregar pregunta (mínimo 5 para publicar, máximo 20) |
 | PUT | `/api/admin/questions/:id` | Actualizar pregunta |
 | DELETE | `/api/admin/questions/:id` | Borrar pregunta |
 | POST | `/api/admin/questions/:questionId/options` | Agregar opción de respuesta |
 | PUT | `/api/admin/questions/:questionId/options/:id` | Actualizar opción |
 | DELETE | `/api/admin/questions/:questionId/options/:id` | Borrar opción |
 | POST | `/api/admin/questions/:questionId/activity` | Crear actividad práctica |
-| PUT | `/api/admin/activities/:id` | Actualizar actividad |
+| PUT | `/api/admin/activities/:id` | Actualizar actividad (tipo, configuración, solución, comandos alternativos y pista) |
 | GET | `/api/admin/users?page=&limit=&search=` | Listado paginado de usuarios (búsqueda por username/email) |
 | GET | `/api/admin/users/:id` | Detalle de un usuario |
 | PUT | `/api/admin/users/:id` | Editar username/email/bio/rol (un admin no puede quitarse el rol a sí mismo) |
 | POST | `/api/admin/users/:id/password` | Establece una nueva contraseña sin pedir la actual |
 | DELETE | `/api/admin/users/:id` | Borra un usuario (soft-delete; un admin no puede auto-eliminarse) |
 | GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | KPIs y 11 gráficas del panel de estadísticas (usuarios, puntos, cursos, actividad) |
+| GET | `/api/admin/analytics/funnel` | Embudo de abandono: estado de cada estudiante por curso y dónde se quedó |
+| GET | `/api/admin/analytics/funnel/:courseId` | Embudo lab por lab, preguntas con más error y éxito de las actividades de un curso |
 
 ### Donaciones (`/api/donations`)
 
@@ -463,7 +520,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `activity_action_logs` | Registro de cada intento en una actividad |
 | `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |
 | `certificates` | Certificados emitidos: se guardan al llegar al 100 % y se conservan aunque el curso crezca después |
-| `user_daily_activity` | XP por usuario y día (hora de Colombia) para rachas y metas diarias; la meta está en `users.daily_goal_xp` (20, 50 o 100) | Los días cubiertos por un protector de racha quedan con `protected = TRUE`; los protectores guardados están en `users.streak_freezes` (se gana 1 cada 7 días de racha, máximo 2). `users.profile_public` controla si `/u/:username` es visible.
+| `user_daily_activity` | XP por usuario y día (hora de Colombia) para rachas y metas diarias; la meta está en `users.daily_goal_xp` (20, 50 o 100). Los días cubiertos por un protector de racha quedan con `protected = TRUE`; los protectores guardados están en `users.streak_freezes` (se gana 1 cada 7 días de racha, máximo 2). `users.profile_public` controla si `/u/:username` es visible |
 | `leagues` | Catálogo de las 7 ligas de La Ruta (tier, especie, hábitat) |
 | `league_groups` | Grupos semanales de hasta 20 usuarios por liga (`week_start` = lunes) |
 | `league_memberships` | XP semanal, posición final y resultado (sube, se queda, baja, cima) de cada usuario por semana; la liga actual está en `users.league_tier` |
@@ -473,12 +530,17 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
 | `course_enrollments` | Inscripciones usuario-curso |
 | `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel) |
+| `user_oauth_accounts` | Cuentas externas vinculadas (Google) para el login social |
 
 ### Triggers automáticos
 
 1. `activity_action_logs` INSERT → upserta `user_activity_progress`
 2. `submissions` INSERT → upserta `user_laboratory_progress`
 3. `user_laboratory_progress` cambia a `completed` (primera vez, con nota ≥ 60 %) → suma `laboratories.points` a `users.points`
+4. XP diario (`add_daily_xp`): +10 por el primer quiz del día en un lab, +10 por actividad lograda y +30 por lab aprobado. Al sumar XP también se asigna el grupo de la liga semanal y se otorgan los logros (`award_achievements`)
+5. `*_updated_at_trg` → mantiene `updated_at` en las tablas principales
+
+Funciones de contenido: `sync_course_content(jsonb)` (sincroniza un curso desde su definición, solo la ejecuta el dueño de la base), `estimate_lab_minutes` y `recommended_lab_points`.
 
 ---
 
@@ -486,7 +548,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 
 ### Base de datos — Supabase
 
-Ejecutar `backend/database/schema.sql` en el Editor SQL de Supabase.
+Ejecutar `backend/database/schema.sql` en el Editor SQL de Supabase y luego las migraciones de `backend/database/migrations/` que falten, en orden de fecha. El plan gratuito pausa el proyecto por inactividad: el workflow `.github/workflows/supabase-keepalive.yml` lo evita (secret `SUPABASE_DB_URL`) y `supabase-backup.yml` guarda un backup semanal cifrado (secret `BACKUP_PASSPHRASE`).
 
 ### Backend — Railway
 
@@ -537,6 +599,7 @@ Variables de entorno requeridas:
 VITE_API_URL=https://tu-backend.up.railway.app
 VITE_CHATBOT_URL=https://tu-chatbot.up.railway.app
 VITE_GOOGLE_CLIENT_ID=xxxxx.apps.googleusercontent.com
+API_URL=https://tu-backend.up.railway.app   # para la función api/share.ts (tarjetas al compartir)
 ```
 
 > **Login social:** en Google Cloud Console (Credentials → tu OAuth Client) agrega `https://rutseg.vercel.app` y `http://localhost:5173` en "Authorized JavaScript origins". Login con Microsoft pendiente de agregar (ver nota en la sección de variables de entorno del backend).
@@ -556,12 +619,14 @@ Todo vive en `docs/Documentacion/`:
 | [`Documentacion-Seguridad.md`](docs/Documentacion/Documentacion-Seguridad.md) | Auditoría de seguridad — ver pendientes abajo |
 | [`Documentacion-Errores-Historicos.md`](docs/Documentacion/Documentacion-Errores-Historicos.md) | Historial de bugs reales encontrados y corregidos desde el primer commit, con causa raíz y evidencia de cada uno |
 
+La hoja de ruta y el estado de cada cambio están en [`PENDIENTES.md`](PENDIENTES.md).
+
 ### Seguridad — pendientes conocidos
 
 Según la última auditoría (`Documentacion-Seguridad.md`, actualizada 2026-08-15):
 
 - ✅ **Rate limiting** — implementado en backend (`hono-rate-limiter`) y chatbot (`slowapi`). En `/api/auth/*` el límite es **por cuenta** (IP + email), no solo por IP, para que un grupo grande de personas en la misma red (ej. una demo en vivo) no se bloquee entre sí, mientras cada cuenta sigue protegida contra fuerza bruta. Pendiente: límite de tamaño de body.
-- 🔴 **Row Level Security (RLS) de Supabase no verificable desde el código** — requiere confirmarse manualmente en el panel de Supabase, no solo en `schema.sql`.
+- ✅ **Row Level Security (RLS)** — verificado en producción el 2026-11-26: activo en todas las tablas. `schema.sql` también lo activa, y las funciones de trigger tienen `search_path` fijo.
 - 🟡 **Sin registro de intentos de ataque** (auth fallida repetida, 403 en rutas admin, etc.) — no hay logging dedicado a detectar abuso.
 
 El resto de la auditoría (RBAC, protección de rutas, SQL parametrizado, manejo de errores, aislamiento del chatbot) está correcto. Ver el documento completo para detalle y el checklist priorizado.
