@@ -22,14 +22,23 @@ export class QuestionActivityDAO {
     instructionsMarkdown: string
     expectedActionKey: string
     successFeedback?: string
+    activityType?: string
+    config?: Record<string, unknown>
+    solution?: Record<string, unknown>
+    acceptedActionKeys?: string[]
+    hint?: string | null
   }): Promise<QuestionActivity> {
     const [row] = await sql<QuestionActivity[]>`
       INSERT INTO question_activities
-        (question_id, title, instructions_markdown, expected_action_key, success_feedback)
+        (question_id, title, instructions_markdown, expected_action_key, success_feedback,
+         activity_type, config, solution, accepted_action_keys, hint)
       VALUES (
         ${data.questionId}, ${data.title}, ${data.instructionsMarkdown},
         ${data.expectedActionKey},
-        ${data.successFeedback ?? 'Accion correcta. Usa esta respuesta en el quiz.'}
+        ${data.successFeedback ?? '¡Correcto! Actividad completada.'},
+        ${data.activityType ?? 'terminal'},
+        ${sql.json((data.config ?? {}) as never)}, ${sql.json((data.solution ?? {}) as never)},
+        ${data.acceptedActionKeys ?? []}, ${data.hint ?? null}
       )
       RETURNING *
     `
@@ -38,7 +47,7 @@ export class QuestionActivityDAO {
 
   static async update(
     id: string,
-    data: Partial<Pick<QuestionActivity, 'title' | 'instructionsMarkdown' | 'expectedActionKey' | 'successFeedback' | 'isPublished'>>,
+    data: Partial<Pick<QuestionActivity, 'title' | 'instructionsMarkdown' | 'expectedActionKey' | 'successFeedback' | 'isPublished' | 'activityType' | 'config' | 'solution' | 'acceptedActionKeys' | 'hint'>>,
   ): Promise<QuestionActivity | null> {
     const [row] = await sql<QuestionActivity[]>`
       UPDATE question_activities SET
@@ -46,7 +55,12 @@ export class QuestionActivityDAO {
         instructions_markdown = COALESCE(${data.instructionsMarkdown ?? null}, instructions_markdown),
         expected_action_key   = COALESCE(${data.expectedActionKey ?? null}, expected_action_key),
         success_feedback      = COALESCE(${data.successFeedback ?? null}, success_feedback),
-        is_published          = COALESCE(${data.isPublished ?? null}, is_published)
+        is_published          = COALESCE(${data.isPublished ?? null}, is_published),
+        activity_type         = COALESCE(${data.activityType ?? null}, activity_type),
+        config                = COALESCE(${data.config ? sql.json(data.config as never) : null}, config),
+        solution              = COALESCE(${data.solution ? sql.json(data.solution as never) : null}, solution),
+        accepted_action_keys  = COALESCE(${data.acceptedActionKeys ?? null}, accepted_action_keys),
+        hint                  = CASE WHEN ${data.hint !== undefined} THEN ${data.hint ?? null} ELSE hint END
       WHERE id = ${id}
       RETURNING *
     `

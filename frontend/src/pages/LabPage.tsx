@@ -12,6 +12,9 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { LogoIcon } from '../components/Logo'
 import { Sparkles } from '../components/Sparkles'
+import { SimpleMarkdown, mdToTerminalLines, extractCommand } from '../components/Markdown'
+import InteractiveActivityPanel, { ACTIVITY_LABELS } from '../components/activities/InteractiveActivityPanel'
+import type { ActivityType } from '../components/activities/types'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -19,6 +22,7 @@ interface LabData {
   lab: {
     id: string; slug: string; title: string; contentMarkdown: string
     estimatedMinutes: number; points: number; quizQuestionsRequired: number
+    ethicsNotice?: boolean
   }
   questions: Question[]
   progress: LabProgress | null
@@ -34,6 +38,8 @@ interface Question {
 
 interface Activity {
   id: string; title: string; instructionsMarkdown: string
+  activityType?: ActivityType
+  config?: Record<string, any>
   isCompleted: boolean; generatedResponse: string | null
 }
 
@@ -68,103 +74,10 @@ interface SubmissionHistory {
   submittedAt: string
 }
 
-// ─── Markdown ─────────────────────────────────────────────────────────────────
-
-function esc(s: string) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-}
-
-function inline(s: string) {
-  return esc(s)
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code class="md-inline">$1</code>')
-}
-
-function tableToHtml(block: string): string {
-  const rows = block.split('\n').filter(l => l.trim().startsWith('|'))
-  if (rows.length < 2) return ''
-  const cells = (row: string) => row.split('|').slice(1, -1).map(c => c.trim())
-  const head = cells(rows[0])
-  const body = rows.slice(2)
-  const th = head.map(h => `<th>${inline(h)}</th>`).join('')
-  const trs = body.map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')
-  return `<div class="md-table-wrap"><table class="md-table"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table></div>`
-}
-
-function markdownToHtml(md: string): string {
-  const blocks = md.replace(/\n[ \t]*-{3,}[ \t]*\n/g, '\n\n---\n\n').split(/\n\n+/)
-  return blocks.map(block => {
-    const b = block.trim()
-    if (!b) return ''
-    if (b.startsWith('```')) {
-      const code = b.replace(/^```\w*\n?/, '').replace(/\n?```$/, '').trim()
-      return `<pre class="md-pre"><code>${esc(code)}</code></pre>`
-    }
-    if (/^-{3,}$/.test(b)) return '<hr class="md-hr" />'
-    if (b.includes('|') && b.includes('\n')) return tableToHtml(b)
-    if (b.startsWith('## ')) return `<h2 class="md-h2">${inline(b.slice(3))}</h2>`
-    if (b.startsWith('### ')) return `<h3 class="md-h3">${inline(b.slice(4))}</h3>`
-    if (b.startsWith('> ')) {
-      const text = b.split('\n').map(l => l.replace(/^>\s?/, '')).join(' ')
-      return `<blockquote class="md-quote">${inline(text)}</blockquote>`
-    }
-    if (b.startsWith('- ') || b.startsWith('* ')) {
-      const items = b.split('\n').map(l => `<li>${inline(l.replace(/^[-*]\s+/, ''))}</li>`).join('')
-      return `<ul class="md-list">${items}</ul>`
-    }
-    if (/^\d+\.\s/.test(b)) {
-      const start = b.match(/^(\d+)\./)?.[1] ?? '1'
-      const items = b.split('\n').map(l => `<li>${inline(l.replace(/^\d+\.\s+/, ''))}</li>`).join('')
-      return `<ol class="md-list md-list-ordered" start="${start}">${items}</ol>`
-    }
-    return `<p class="md-p">${inline(b.replace(/\n/g, ' '))}</p>`
-  }).join('')
-}
-
-function mdToTerminalLines(md: string) {
-  type L = { type: 'heading' | 'text' | 'code' | 'blank'; text: string }
-  const lines: L[] = []
-  for (const block of md.split(/\n\n+/)) {
-    const b = block.trim()
-    if (!b) { lines.push({ type: 'blank', text: '' }); continue }
-    if (b.startsWith('```')) {
-      const code = b.replace(/^```\w*\n?/, '').replace(/\n?```$/, '').trim()
-      lines.push({ type: 'blank', text: '' })
-      for (const l of code.split('\n')) lines.push({ type: 'code', text: l })
-      lines.push({ type: 'blank', text: '' })
-    } else if (b.startsWith('#')) {
-      lines.push({ type: 'heading', text: b.replace(/^#+\s+/, '') })
-    } else {
-      const plain = b.replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*([^*\n]+)\*/g, '$1').replace(/`([^`]+)`/g, '$1')
-      for (const l of plain.split('\n')) if (l.trim()) lines.push({ type: 'text', text: l.trim().replace(/^>\s?/, '').replace(/^\d+\.\s+/, '') })
-    }
-  }
-  return lines
-}
-
 function formatDate(iso: string): string {
   const d = new Date(iso)
   const month = d.toLocaleDateString('es-CO', { month: 'long' })
   return `${d.getFullYear()} - ${d.getDate()} de ${month}`
-}
-
-function extractCommand(md: string): string {
-  const m = md.match(/```[^\n]*\n([\s\S]*?)```/)
-  if (!m) return ''
-  return m[1].trim().split('\n').filter(l => l.trim()).pop()?.trim() ?? ''
-}
-
-// ─── SimpleMarkdown ───────────────────────────────────────────────────────────
-
-function SimpleMarkdown({ content, isDark }: { content: string; isDark: boolean }) {
-  return (
-    <div
-      className="lab-prose"
-      dangerouslySetInnerHTML={{ __html: markdownToHtml(content) }}
-      data-dark={isDark}
-    />
-  )
 }
 
 // ─── Terminal side panel ──────────────────────────────────────────────────────
@@ -224,7 +137,7 @@ function TerminalPanel({
     setHistory(h => [...h, { type: 'input', text: `root@rutseg:~# ${cmd}` }])
     setBusy(true)
     try {
-      const res = await api.post<{ isCorrect: boolean; feedback: string; generatedResponse: string | null }>(
+      const res = await api.post<{ isCorrect: boolean; feedback: string; generatedResponse: string | null; nearMiss?: string | null; hint?: string | null }>(
         `/api/activities/${activity.id}/attempt`, { action: cmd },
       )
       if (res.isCorrect && res.generatedResponse) {
@@ -235,9 +148,12 @@ function TerminalPanel({
         onComplete(questionId, res.generatedResponse)
         notifyProgress()
       } else {
+        // Si la herramienta es la correcta, se da una pista en vez de "command not found"
         setHistory(h => [...h,
-          { type: 'error', text: `bash: ${cmd}: command not found` },
-          { type: 'text', text: res.feedback },
+          ...(res.nearMiss
+            ? [{ type: 'text' as const, text: `› ${res.nearMiss.replace(/`/g, '')}` }]
+            : [{ type: 'error' as const, text: `bash: ${cmd.split(' ')[0]}: no es el comando que pide la actividad` }, { type: 'text' as const, text: res.feedback }]),
+          ...(res.hint ? [{ type: 'code' as const, text: `Pista: ${res.hint}` }] : []),
         ])
         inputRef.current?.focus()
       }
@@ -745,7 +661,9 @@ function QuestionItem({
                   {q.activity.title}
                 </p>
                 <p className="text-[13px] mt-1" style={{ color: isDark ? '#4A70CC' : '#2596be' }}>
-                  Ejecuta el comando en la terminal, copia la respuesta y pégala abajo.
+                  {(q.activity.activityType ?? 'terminal') === 'terminal'
+                    ? 'Escribe el comando en la terminal. Cuando sea el correcto, tu respuesta queda registrada sola.'
+                    : `Actividad interactiva · ${ACTIVITY_LABELS[q.activity.activityType!] ?? ''}. Al resolverla, tu respuesta queda registrada sola.`}
                 </p>
               </div>
 
@@ -761,7 +679,7 @@ function QuestionItem({
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                     <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
                   </svg>
-                  Abrir terminal
+                  {(q.activity.activityType ?? 'terminal') === 'terminal' ? 'Abrir terminal' : 'Abrir actividad'}
                 </button>
               )}
 
@@ -1073,6 +991,20 @@ export default function LabPage() {
 
         {/* Lab content */}
         <section className="animate-fade-up-2">
+          {data.lab.ethicsNotice && (
+            <aside
+              className="mb-8 rounded-xl px-5 py-4 flex gap-3 items-start"
+              style={{ background: isDark ? 'rgba(245,197,0,0.06)' : 'rgba(245,197,0,0.10)', border: `1px solid ${isDark ? 'rgba(245,197,0,0.30)' : 'rgba(153,128,0,0.35)'}` }}
+              aria-label="Uso ético y legal"
+            >
+              <span aria-hidden="true" className="text-[18px] leading-none mt-0.5">⚖️</span>
+              <p className="text-[13.5px] leading-relaxed" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                <strong>Uso ético y legal.</strong> Practica estas técnicas solo en los entornos simulados de RutSeg, en sistemas propios o con
+                autorización por escrito del dueño. En Colombia, acceder sin permiso a un sistema informático o interceptar sus datos es delito
+                (Ley 1273 de 2009, artículos 269A y 269C).
+              </p>
+            </aside>
+          )}
           <SimpleMarkdown content={data.lab.contentMarkdown} isDark={isDark} />
         </section>
 
@@ -1088,6 +1020,9 @@ export default function LabPage() {
             </span>
           </div>
         </div>
+        <p className="text-center text-[13px] -mt-4 animate-fade-up-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+          Aprueba con el 60 % o más para ganar <strong>{data.lab.points} puntos</strong>.
+        </p>
 
         {/* Attempt history */}
         {attemptHistory.length > 0 && (
@@ -1216,7 +1151,16 @@ export default function LabPage() {
       <Footer />
 
       {/* Terminal side panel */}
-      {terminalActivity && (
+      {terminalActivity && (terminalActivity.activityType ?? 'terminal') !== 'terminal' && (
+        <InteractiveActivityPanel
+          activity={{ ...terminalActivity, activityType: terminalActivity.activityType!, config: terminalActivity.config ?? {} }}
+          questionId={terminalActivity.questionId}
+          isDark={isDark}
+          onClose={() => setTerminalActivity(null)}
+          onComplete={handleActivityComplete}
+        />
+      )}
+      {terminalActivity && (terminalActivity.activityType ?? 'terminal') === 'terminal' && (
         <TerminalPanel
           activity={terminalActivity}
           questionId={terminalActivity.questionId}

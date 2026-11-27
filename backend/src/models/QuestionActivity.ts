@@ -1,3 +1,5 @@
+import { validateActivityDefinition } from '../utils/activities.js'
+
 export class QuestionActivity {
   constructor(
     public readonly id: string,
@@ -11,17 +13,21 @@ export class QuestionActivity {
     public isPublished: boolean = false,
   ) {}
 
-  static validate({ title, instructionsMarkdown, expectedActionKey }: {
+  static validate({ title, instructionsMarkdown, expectedActionKey, activityType, config, solution }: {
     title: string
     instructionsMarkdown: string
     expectedActionKey: string
+    activityType?: string
+    config?: unknown
+    solution?: unknown
   }): string[] {
-    const errors: string[] = []
+    const errors: string[] = validateActivityDefinition(activityType ?? 'terminal', config ?? {}, solution ?? {})
     if (!title || title.trim().length < 3 || title.trim().length > 180)
       errors.push('El título debe tener entre 3 y 180 caracteres.')
     if (!instructionsMarkdown || instructionsMarkdown.trim().length === 0)
       errors.push('Las instrucciones en markdown no pueden estar vacías.')
-    if (!expectedActionKey || expectedActionKey.trim().length === 0)
+    // En las actividades interactivas la validación vive en `solution`; la clave queda como etiqueta.
+    if ((activityType ?? 'terminal') === 'terminal' && (!expectedActionKey || expectedActionKey.trim().length === 0))
       errors.push('La clave de acción esperada no puede estar vacía.')
     return errors
   }

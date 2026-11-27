@@ -52,6 +52,24 @@ export interface AdminActivity {
   expectedActionKey: string
   successFeedback: string
   isPublished: boolean
+  activityType?: string
+  config?: Record<string, unknown>
+  solution?: Record<string, unknown>
+  acceptedActionKeys?: string[]
+  hint?: string | null
+}
+
+/** Campos editables de una actividad (terminal o interactiva). */
+export interface AdminActivityInput {
+  title: string
+  instructionsMarkdown: string
+  expectedActionKey: string
+  successFeedback?: string
+  activityType?: string
+  config?: Record<string, unknown>
+  solution?: Record<string, unknown>
+  acceptedActionKeys?: string[]
+  hint?: string | null
 }
 
 export interface AdminQuestion {
@@ -229,9 +247,9 @@ export const adminApi = {
     api.delete<{ success: boolean }>(`/api/admin/questions/${questionId}/options/${id}`),
 
   // Actividad
-  createActivity: (questionId: string, data: { title: string; instructionsMarkdown: string; expectedActionKey: string; successFeedback?: string }) =>
+  createActivity: (questionId: string, data: AdminActivityInput) =>
     api.post<AdminActivity>(`/api/admin/questions/${questionId}/activity`, data),
-  updateActivity: (id: string, data: Partial<{ title: string; instructionsMarkdown: string; expectedActionKey: string; successFeedback: string; isPublished: boolean }>) =>
+  updateActivity: (id: string, data: Partial<AdminActivityInput & { isPublished: boolean }>) =>
     api.put<AdminActivity>(`/api/admin/activities/${id}`, data),
 
   // Usuario

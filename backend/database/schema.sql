@@ -1313,3 +1313,40 @@ WHERE b.slug = v.slug;
 
 ALTER TABLE user_badges ADD COLUMN IF NOT EXISTS seen_at TIMESTAMPTZ;
 CREATE INDEX IF NOT EXISTS idx_user_badges_unseen ON user_badges(user_id) WHERE seen_at IS NULL;
+
+-- =============================================================================
+-- Remodelación, tanda 1 (2026-11-27): actividades interactivas, terminal con
+-- respuestas alternativas y pistas, aviso ético y regla de puntos.
+-- El contenido de los cursos se ajusta en migrations/2026-11-27_tanda1_*.sql.
+-- =============================================================================
+ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS activity_type VARCHAR(20) NOT NULL DEFAULT 'terminal';
+ALTER TABLE question_activities DROP CONSTRAINT IF EXISTS question_activities_type_chk;
+ALTER TABLE question_activities ADD CONSTRAINT question_activities_type_chk
+  CHECK (activity_type IN ('terminal', 'code_review', 'classify', 'order', 'http', 'log'));
+ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS config JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS solution JSONB NOT NULL DEFAULT '{}'::jsonb;
+
+-- ── 2. Terminal: respuestas alternativas y pista ────────────────────────────
+ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS accepted_action_keys TEXT[] NOT NULL DEFAULT '{}';
+ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS hint TEXT;
+
+ALTER TABLE laboratories ADD COLUMN IF NOT EXISTS ethics_notice BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE OR REPLACE FUNCTION recommended_lab_points(p_lab uuid)
+RETURNS INTEGER
+LANGUAGE sql
+STABLE
+SET search_path = public, pg_temp
+AS $$
+  SELECT (CASE c.difficulty::text WHEN 'principiante' THEN 100 WHEN 'intermedio' THEN 150 ELSE 200 END)
+       + 50 * (
+           SELECT COUNT(*)::int
+           FROM question_activities a
+           JOIN laboratory_questions q ON q.id = a.question_id
+           WHERE q.laboratory_id = l.id AND a.is_published
+         )
+  FROM laboratories l
+  JOIN course_modules cm ON cm.id = l.module_id
+  JOIN courses c ON c.id = cm.course_id
+  WHERE l.id = p_lab
+$$;

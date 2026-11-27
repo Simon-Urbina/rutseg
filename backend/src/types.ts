@@ -74,6 +74,8 @@ export interface Laboratory {
   quizQuestionsRequired: number
   points: number
   isPublished: boolean
+  /** Muestra el aviso de uso ético y legal (labs con técnicas ofensivas). */
+  ethicsNotice?: boolean
   createdAt: Date
   updatedAt: Date
 }
@@ -105,6 +107,16 @@ export interface QuestionActivity {
   expectedActionKey: string
   successFeedback: string
   isPublished: boolean
+  /** 'terminal' | 'code_review' | 'classify' | 'order' | 'http' | 'log' */
+  activityType: string
+  /** Lo que ve el estudiante. */
+  config: Record<string, unknown>
+  /** Lo que valida el backend. Nunca se envía al navegador. */
+  solution: Record<string, unknown>
+  /** Otros comandos válidos (solo terminal). */
+  acceptedActionKeys: string[]
+  /** Pista que aparece tras dos intentos fallidos. */
+  hint: string | null
   createdAt: Date
   updatedAt: Date
 }

@@ -21,4 +21,13 @@ export class ActivityActionLogDAO {
     `
     return row
   }
+
+  /** Intentos fallidos de un usuario en una actividad (para decidir si mostrar la pista). */
+  static async countFailed(userId: string, activityId: string): Promise<number> {
+    const [row] = await sql<{ n: number }[]>`
+      SELECT COUNT(*)::int AS n FROM activity_action_logs
+      WHERE user_id = ${userId} AND activity_id = ${activityId} AND NOT is_correct
+    `
+    return row?.n ?? 0
+  }
 }

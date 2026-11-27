@@ -275,7 +275,11 @@ router.post('/questions/:questionId/activity', async (c) => {
   const errors = QuestionActivity.validate(data)
   if (errors.length) throw new ValidationError(errors)
   return c.json(
-    await QuestionActivityDAO.create({ ...data, questionId: c.req.param('questionId') }),
+    await QuestionActivityDAO.create({
+      ...data,
+      expectedActionKey: data.expectedActionKey || data.activityType || 'terminal',
+      questionId: c.req.param('questionId'),
+    }),
     201,
   )
 })
@@ -288,6 +292,9 @@ router.put('/activities/:id', async (c) => {
     title: data.title ?? existing.title,
     instructionsMarkdown: data.instructionsMarkdown ?? existing.instructionsMarkdown,
     expectedActionKey: data.expectedActionKey ?? existing.expectedActionKey,
+    activityType: data.activityType ?? existing.activityType,
+    config: data.config ?? existing.config,
+    solution: data.solution ?? existing.solution,
   })
   if (errors.length) throw new ValidationError(errors)
   const activity = await QuestionActivityDAO.update(c.req.param('id'), data)

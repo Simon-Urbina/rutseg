@@ -8,6 +8,7 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 import { CourseDAO } from '../daos/CourseDAO.js'
+import { publicActivityConfig } from '../utils/activities.js'
 import { CourseModuleDAO } from '../daos/CourseModuleDAO.js'
 import { CourseEnrollmentDAO } from '../daos/CourseEnrollmentDAO.js'
 import { LaboratoryDAO } from '../daos/LaboratoryDAO.js'
@@ -153,6 +154,9 @@ export class CourseService {
                 id: activity.id,
                 title: activity.title,
                 instructionsMarkdown: activity.instructionsMarkdown,
+                activityType: activity.activityType || 'terminal',
+                // Solo la parte pública: la solución nunca sale del backend
+                config: publicActivityConfig(activity.activityType, activity.config),
                 isCompleted: progress?.status === 'completed',
                 // Solo revelar la respuesta después de que el usuario completó la actividad
                 generatedResponse:
@@ -174,6 +178,7 @@ export class CourseService {
         estimatedMinutes: lab.estimatedMinutes,
         points: lab.points,
         quizQuestionsRequired: lab.quizQuestionsRequired,
+        ethicsNotice: lab.ethicsNotice === true,
         ...(role === 'admin' ? { isPublished: lab.isPublished } : {}),
       },
       questions: questionsWithDetails,

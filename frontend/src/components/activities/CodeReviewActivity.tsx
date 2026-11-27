@@ -1,0 +1,79 @@
+import { useState } from 'react'
+import type { ActivityBodyProps } from './types'
+
+/** Revisión de código: clic en la línea vulnerable y elegir el arreglo. */
+export default function CodeReviewActivity({ config, pal, busy, done, submit, last }: ActivityBodyProps) {
+  const lines: string[] = String(config.code ?? '').split('\n')
+  const fixes: { id: string; text: string }[] = config.fixes ?? []
+  const [line, setLine] = useState<number | null>(null)
+  const [fix, setFix] = useState<string | null>(null)
+  const lineOk = last?.details?.lineOk
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="text-[13px] font-semibold mb-2" style={{ color: pal.text }}>1. Haz clic en la línea vulnerable</p>
+        <div className="rounded-lg overflow-x-auto font-mono text-[12.5px]" style={{ background: pal.code, border: `1px solid ${pal.border}` }}>
+          {config.language && (
+            <div className="px-3 py-1.5 text-[10px] tracking-[0.18em] uppercase" style={{ color: pal.faint, borderBottom: `1px solid ${pal.border}` }}>
+              {config.language}
+            </div>
+          )}
+          <ol className="py-1" aria-label="Código para revisar">
+            {lines.map((text, i) => {
+              const n = i + 1
+              const active = line === n
+              const wrong = active && lineOk === false
+              return (
+                <li key={n}>
+                  <button
+                    type="button"
+                    disabled={done}
+                    onClick={() => setLine(n)}
+                    aria-pressed={active}
+                    className="w-full text-left flex gap-3 px-3 py-[3px] transition-colors"
+                    style={{
+                      background: active ? (wrong ? 'rgba(248,113,113,0.16)' : pal.selected) : 'transparent',
+                      borderLeft: `3px solid ${active ? (wrong ? pal.bad : pal.accent) : 'transparent'}`,
+                      color: pal.text,
+                    }}
+                  >
+                    <span className="select-none w-6 text-right shrink-0" style={{ color: pal.faint }}>{n}</span>
+                    <span className="whitespace-pre">{text || ' '}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </div>
+
+      <fieldset disabled={done}>
+        <legend className="text-[13px] font-semibold mb-2" style={{ color: pal.text }}>2. Elige el arreglo correcto</legend>
+        <div className="space-y-2">
+          {fixes.map(f => (
+            <label
+              key={f.id}
+              className="flex gap-3 items-start p-3 rounded-lg cursor-pointer text-[13px]"
+              style={{ border: `1px solid ${fix === f.id ? pal.accent : pal.border}`, background: fix === f.id ? pal.selected : 'transparent', color: pal.text }}
+            >
+              <input type="radio" name="fix" className="mt-1" checked={fix === f.id} onChange={() => setFix(f.id)} />
+              <span>{f.text}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {!done && (
+        <button
+          type="button"
+          className="btn-neon px-5 py-2.5 rounded-xl text-[13px] font-semibold disabled:opacity-50"
+          disabled={busy || line === null || fix === null}
+          onClick={() => submit({ line, fix })}
+        >
+          {busy ? 'Revisando…' : 'Comprobar'}
+        </button>
+      )}
+    </div>
+  )
+}

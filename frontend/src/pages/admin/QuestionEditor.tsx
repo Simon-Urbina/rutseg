@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { adminApi, type AdminQuestion, type AdminOption } from '../../lib/adminApi'
-import { AdminInput, AdminTextarea, ErrorBanner } from './AdminFormControls'
+import { AdminInput, AdminTextarea, AdminSelect, ErrorBanner } from './AdminFormControls'
 import { IconPlus, IconTrash, IconCheck } from './AdminIcons'
 import ConfirmDeleteModal from './ConfirmDeleteModal'
 
@@ -217,6 +217,19 @@ function ExistingQuestionEditor({
   )
 }
 
+/** Avisa si la opción correcta se puede adivinar por ser mucho más larga que las demás. */
+function lengthWarning(options: AdminOption[]): string | null {
+  const right = options.find(o => o.isCorrect)
+  const wrong = options.filter(o => !o.isCorrect)
+  if (!right || wrong.length === 0) return null
+  const longestWrong = Math.max(...wrong.map(o => o.optionText.trim().length))
+  const avgWrong = wrong.reduce((n, o) => n + o.optionText.trim().length, 0) / wrong.length
+  const len = right.optionText.trim().length
+  if (len > longestWrong && len > avgWrong * 1.3)
+    return `La opción correcta es la más larga (${len} caracteres contra ${Math.round(avgWrong)} de promedio). Los estudiantes pueden adivinarla: alarga las incorrectas o acorta la correcta.`
+  return null
+}
+
 function OptionsEditor({
   question, isDark, onChanged,
 }: { question: AdminQuestion; isDark: boolean; onChanged: (options: AdminOption[]) => void }) {
@@ -303,6 +316,11 @@ function OptionsEditor({
           </button>
         </div>
       ))}
+      {lengthWarning(question.options) && (
+        <p className="text-[12px] rounded-lg px-3 py-2" style={{ color: isDark ? '#F5C500' : '#7A6400', background: 'rgba(245,197,0,0.08)', border: '1px solid rgba(245,197,0,0.3)' }}>
+          {lengthWarning(question.options)}
+        </p>
+      )}
       <button onClick={handleAdd} className="flex items-center gap-2 text-[13px] font-medium" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         <IconPlus size={12} />
         Agregar opción
@@ -311,26 +329,88 @@ function OptionsEditor({
   )
 }
 
+/** Plantillas de configuración por tipo (el admin las ajusta). */
+const ACTIVITY_TEMPLATES: Record<string, { config: unknown; solution: unknown }> = {
+  code_review: {
+    config: { language: 'javascript', code: "const id = req.query.id\nconst sql = 'SELECT * FROM users WHERE id = ' + id\ndb.query(sql)", fixes: [{ id: 'a', text: 'Usar una consulta parametrizada' }, { id: 'b', text: 'Quitar las comillas del id' }] },
+    solution: { line: 2, fix: 'a' },
+  },
+  classify: {
+    config: { buckets: [{ id: 'si', label: 'Se registra' }, { id: 'no', label: 'Nunca se registra' }], items: [{ id: 'i1', text: 'Intento de login fallido' }, { id: 'i2', text: 'Contraseña del usuario' }, { id: 'i3', text: 'Cambio de rol de un usuario' }] },
+    solution: { answers: { i1: 'si', i2: 'no', i3: 'si' } },
+  },
+  order: {
+    config: { steps: [{ id: 's1', text: 'ClientHello' }, { id: 's2', text: 'ServerHello y certificado' }, { id: 's3', text: 'Intercambio de claves' }, { id: 's4', text: 'Finished' }] },
+    solution: { order: ['s1', 's2', 's3', 's4'] },
+  },
+  http: {
+    config: { host: 'https://campus.rutseg.lab', request: { method: 'GET', path: '/api/facturas/1001', headers: { Cookie: 'sesion=ana' }, body: '' } },
+    solution: { routes: [{ when: { method: 'GET', path: '/api/facturas/1001' }, response: { status: 200, body: '{"id":1001,"dueña":"ana"}' } }, { when: { method: 'GET', pathRegex: '^/api/facturas/\\d+$' }, response: { status: 200, body: '{"id":1002,"dueño":"luis"}' }, success: true, feedback: 'El servidor no verifica de quién es la factura: es un IDOR.' }], fallback: { status: 404, body: 'Not Found' } },
+  },
+  log: {
+    config: { columns: ['hora', 'ip', 'evento'], rows: [['10:00:01', '203.0.113.7', 'LOGIN_FAILED'], ['10:00:02', '203.0.113.7', 'LOGIN_FAILED'], ['10:00:05', '198.51.100.4', 'LOGIN_OK']], answerLabel: '¿Qué IP está haciendo fuerza bruta?' },
+    solution: { answer: '203.0.113.7', mode: 'ci' },
+  },
+}
+
+const TYPE_OPTIONS = [
+  { value: 'terminal', label: 'Terminal (comando)' },
+  { value: 'code_review', label: 'Revisión de código' },
+  { value: 'classify', label: 'Clasificar tarjetas' },
+  { value: 'order', label: 'Ordenar pasos' },
+  { value: 'http', label: 'Editor de peticiones HTTP' },
+  { value: 'log', label: 'Análisis de logs' },
+]
+
+const pretty = (v: unknown) => JSON.stringify(v ?? {}, null, 2)
+
 function ActivityEditor({
   question, isDark, onChanged,
 }: { question: AdminQuestion; isDark: boolean; onChanged: (activity: AdminQuestion['activity']) => void }) {
   const activity = question.activity
   const [title, setTitle] = useState(activity?.title ?? '')
   const [instructionsMarkdown, setInstructionsMarkdown] = useState(activity?.instructionsMarkdown ?? '')
+  const [activityType, setActivityType] = useState(activity?.activityType ?? 'terminal')
   const [expectedActionKey, setExpectedActionKey] = useState(activity?.expectedActionKey ?? '')
+  const [accepted, setAccepted] = useState((activity?.acceptedActionKeys ?? []).join('\n'))
+  const [hint, setHint] = useState(activity?.hint ?? '')
+  const [configText, setConfigText] = useState(pretty(activity?.config))
+  const [solutionText, setSolutionText] = useState(pretty(activity?.solution))
   const [successFeedback, setSuccessFeedback] = useState(activity?.successFeedback ?? '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const isTerminal = activityType === 'terminal'
+
+  const useTemplate = () => {
+    const t = ACTIVITY_TEMPLATES[activityType]
+    if (!t) return
+    setConfigText(pretty(t.config))
+    setSolutionText(pretty(t.solution))
+  }
 
   const handleSave = async () => {
     setSaving(true)
     setError('')
     try {
+      let config: Record<string, unknown> = {}
+      let solution: Record<string, unknown> = {}
+      if (!isTerminal) {
+        try { config = JSON.parse(configText); solution = JSON.parse(solutionText) }
+        catch { throw new Error('La configuración o la solución no son JSON válido.') }
+      }
+      const data = {
+        title, instructionsMarkdown, successFeedback: successFeedback || undefined,
+        activityType,
+        expectedActionKey: isTerminal ? expectedActionKey : activityType,
+        acceptedActionKeys: isTerminal ? accepted.split('\n').map(l => l.trim()).filter(Boolean) : [],
+        hint: hint.trim() || null,
+        config, solution,
+      }
       if (activity) {
-        const updated = await adminApi.updateActivity(activity.id, { title, instructionsMarkdown, expectedActionKey, successFeedback })
+        const updated = await adminApi.updateActivity(activity.id, data)
         onChanged({ ...activity, ...updated })
       } else {
-        const created = await adminApi.createActivity(question.id, { title, instructionsMarkdown, expectedActionKey, successFeedback: successFeedback || undefined })
+        const created = await adminApi.createActivity(question.id, data)
         onChanged(created)
       }
     } catch (err: any) {
@@ -345,6 +425,7 @@ function ActivityEditor({
       <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         Actividad práctica
       </p>
+      <AdminSelect label="Tipo de actividad" value={activityType} onChange={setActivityType} isDark={isDark} options={TYPE_OPTIONS} />
       <AdminInput label="Título de la actividad" value={title} onChange={setTitle} isDark={isDark} />
       <AdminTextarea
         label="Instrucciones"
@@ -355,7 +436,29 @@ function ActivityEditor({
         rows={5}
         mono
       />
-      <AdminInput label="Clave de acción esperada" value={expectedActionKey} onChange={setExpectedActionKey} isDark={isDark} placeholder="nmap -sV 10.10.10.1" />
+      {isTerminal ? (
+        <>
+          <AdminInput label="Comando esperado" value={expectedActionKey} onChange={setExpectedActionKey} isDark={isDark} placeholder="nmap -sV 10.10.10.1" />
+          <AdminTextarea
+            label="Otros comandos válidos"
+            hint="Uno por línea. Por ejemplo, el mismo comando con las opciones en otro orden."
+            value={accepted}
+            onChange={setAccepted}
+            isDark={isDark}
+            rows={3}
+            mono
+          />
+        </>
+      ) : (
+        <>
+          <button type="button" onClick={useTemplate} className="btn-ghost-light px-4 py-2 rounded-xl text-[12px]">
+            Cargar plantilla de este tipo
+          </button>
+          <AdminTextarea label="Configuración (la ve el estudiante, JSON)" value={configText} onChange={setConfigText} isDark={isDark} rows={8} mono />
+          <AdminTextarea label="Solución (privada, JSON)" hint="Nunca se envía al navegador: solo el servidor la usa para validar." value={solutionText} onChange={setSolutionText} isDark={isDark} rows={6} mono />
+        </>
+      )}
+      <AdminInput label="Pista (aparece tras 2 intentos fallidos)" value={hint} onChange={setHint} isDark={isDark} placeholder="Revisa qué parte de la URL identifica el recurso." />
       <AdminInput label="Mensaje de éxito" value={successFeedback} onChange={setSuccessFeedback} isDark={isDark} placeholder="¡Correcto! ..." />
       {error && <ErrorBanner message={error} isDark={isDark} />}
       <button onClick={handleSave} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[13px] disabled:opacity-50">
