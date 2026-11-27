@@ -9,6 +9,8 @@ router.put('/me', requireAuth, UserController.updateProfile)
 router.post('/me/password', requireAuth, UserController.changePassword)
 router.post('/me/link-google', requireAuth, UserController.linkGoogle)
 router.post('/me/avatar', requireAuth, UserController.updateAvatar)
+router.get('/me/daily', requireAuth, UserController.getDailyProgress)
+router.put('/me/daily-goal', requireAuth, UserController.setDailyGoal)
 router.get('/:username', UserController.getPublicProfile)
 
 export default router

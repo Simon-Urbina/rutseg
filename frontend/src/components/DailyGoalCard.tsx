@@ -1,0 +1,189 @@
+import { useEffect, useState } from 'react'
+import { api } from '../lib/api'
+
+interface DailyDay {
+  day: string
+  xp: number
+  quizzes: number
+  activities: number
+  labsCompleted: number
+  goalMet: boolean
+}
+
+interface DailyProgress {
+  goal: number
+  goalOptions: number[]
+  xpRules: { quiz: number; activity: number; labCompleted: number }
+  today: DailyDay
+  streak: { current: number; longest: number; activeToday: boolean }
+  days: DailyDay[]
+}
+
+const GOAL_LABELS: Record<number, string> = { 20: 'Relajada', 50: 'Normal', 100: 'Intensa' }
+
+function formatDay(day: string) {
+  // Mediodía para que la zona horaria del navegador no corra la fecha un día.
+  return new Date(`${day}T12:00:00`).toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' })
+}
+
+function FlameIcon({ color }: { color: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-1-.5-2-1-2.5 2.5 1 4.5 3.8 4.5 7A7 7 0 0 1 5 14.5C5 9.5 9.5 7 12 2z" />
+    </svg>
+  )
+}
+
+export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
+  const [data, setData] = useState<DailyProgress | null>(null)
+  const [error, setError] = useState('')
+  const [savingGoal, setSavingGoal] = useState<number | null>(null)
+
+  useEffect(() => {
+    api.get<DailyProgress>('/api/users/me/daily').then(setData).catch(err => setError(err.message))
+  }, [])
+
+  const changeGoal = async (goal: number) => {
+    if (!data || goal === data.goal) return
+    setSavingGoal(goal)
+    try {
+      setData(await api.put<DailyProgress>('/api/users/me/daily-goal', { dailyGoalXp: goal }))
+    } catch (err: any) {
+      setError(err.message)
+    } finally {
+      setSavingGoal(null)
+    }
+  }
+
+  const text = isDark ? '#EEF3FC' : '#0A1545'
+  const muted = isDark ? '#4A70CC' : '#2451C8'
+  const kicker = isDark ? '#3A5AB8' : '#1A3F96'
+  const flame = isDark ? '#F5C500' : '#998000'
+  const cian = '#2596be'
+  const emptyCell = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.08)'
+  const practicedCell = isDark ? 'rgba(37,150,190,0.45)' : 'rgba(37,150,190,0.35)'
+
+  if (error && !data) {
+    return <p className="text-[13px]" style={{ color: muted }}>No se pudo cargar tu racha: {error}</p>
+  }
+
+  const today = data?.today
+  const goal = data?.goal ?? 50
+  const pct = today ? Math.min(100, Math.round((today.xp / goal) * 100)) : 0
+  const streak = data?.streak
+
+  const streakHint = !streak
+    ? ''
+    : streak.activeToday
+      ? 'Hoy ya sumaste: tu racha está a salvo.'
+      : streak.current > 0
+        ? 'Practica hoy para no perderla.'
+        : 'Empieza hoy tu racha.'
+
+  return (
+    <section className="hud-panel p-7 animate-fade-up-2" aria-label="Racha y meta diaria">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Racha */}
+        <div>
+          <p className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: flame }}>
+            Racha
+          </p>
+          <div className="flex items-center gap-3">
+            <FlameIcon color={flame} />
+            <p className="num-display text-5xl font-bold leading-none" style={{ color: text }}>
+              {streak ? streak.current : '—'}
+            </p>
+            <span className="font-mono text-sm" style={{ color: muted }}>
+              {streak?.current === 1 ? 'día' : 'días'}
+            </span>
+          </div>
+          <p className="text-[13px] mt-3" style={{ color: muted }}>{streakHint}</p>
+          {streak && (
+            <p className="font-mono text-[11px] mt-1" style={{ color: kicker }}>
+              Récord: {streak.longest} {streak.longest === 1 ? 'día' : 'días'}
+            </p>
+          )}
+        </div>
+
+        {/* Meta de hoy */}
+        <div>
+          <p className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: cian }}>
+            Meta de hoy
+          </p>
+          <p className="num-display text-3xl font-bold leading-none" style={{ color: text }}>
+            {today ? today.xp : '—'}
+            <span className="font-mono text-sm ml-2" style={{ color: muted }}>/ {goal} XP</span>
+          </p>
+          <div
+            className="h-2 rounded-full mt-3 overflow-hidden"
+            style={{ background: emptyCell }}
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={goal}
+            aria-valuenow={today?.xp ?? 0}
+            aria-label="Progreso de la meta diaria"
+          >
+            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: cian }} />
+          </div>
+          <p className="text-[13px] mt-2" style={{ color: muted }}>
+            {!today ? '' : today.goalMet ? '¡Meta cumplida! 🎯' : `Te faltan ${goal - today.xp} XP.`}
+          </p>
+          {data && (
+            <p className="text-[11px] mt-1" style={{ color: kicker }}>
+              +{data.xpRules.quiz} quiz · +{data.xpRules.activity} actividad de terminal · +{data.xpRules.labCompleted} lab aprobado
+            </p>
+          )}
+          <div className="flex gap-2 mt-4" role="group" aria-label="Elegir meta diaria">
+            {(data?.goalOptions ?? [20, 50, 100]).map(option => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => changeGoal(option)}
+                disabled={!data || savingGoal !== null}
+                aria-pressed={option === goal}
+                className={`${option === goal ? 'btn-neon' : 'btn-ghost-light'} px-3 py-1.5 rounded-lg text-[12px] disabled:opacity-60`}
+                title={`${option} XP por día`}
+              >
+                {savingGoal === option ? '…' : (
+                  <>
+                    {GOAL_LABELS[option] ?? ''}
+                    <span className="block font-mono text-[11px] opacity-80">{option} XP</span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Últimas 4 semanas */}
+        <div>
+          <p className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: kicker }}>
+            Últimas 4 semanas
+          </p>
+          <div className="grid grid-cols-7 gap-1.5 max-w-[240px]">
+            {(data?.days ?? Array.from({ length: 28 }, () => null)).map((d, i) => {
+              const bg = !d ? emptyCell : d.goalMet ? cian : d.xp > 0 ? practicedCell : emptyCell
+              const label = d ? `${formatDay(d.day)}: ${d.xp} XP${d.goalMet ? ' (meta cumplida)' : ''}` : ''
+              const isToday = d && today && d.day === today.day
+              return (
+                <div
+                  key={d?.day ?? i}
+                  className="aspect-square rounded-[4px]"
+                  style={{ background: bg, outline: isToday ? `2px solid ${flame}` : undefined, outlineOffset: 1 }}
+                  title={label}
+                  aria-label={label}
+                  role="img"
+                />
+              )
+            })}
+          </div>
+          <div className="flex items-center gap-3 mt-3 text-[11px]" style={{ color: muted }}>
+            <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: emptyCell }} />Sin actividad</span>
+            <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: practicedCell }} />Practicaste</span>
+            <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: cian }} />Meta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

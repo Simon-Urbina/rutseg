@@ -15,6 +15,7 @@ interface PublicProfile {
   completedLabs: number
   rank: number | null
   enrolledCourses: { id: string; title: string; slug: string }[]
+  streak?: { current: number; longest: number }
 }
 
 // `color` tints backgrounds/borders/glows at low alpha, where any hue reads
@@ -190,11 +191,12 @@ export default function PublicProfilePage() {
             </div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: 'Posición', value: profile.rank ? `#${profile.rank}` : '—', accent: isDark ? (rankStyle?.color ?? textSub) : (rankStyle?.textColor ?? textSub) },
                 { label: 'Puntos', value: profile.points.toLocaleString('es-CO'), accent: isDark ? '#F5C500' : '#998000' },
                 { label: 'Labs completados', value: profile.completedLabs, accent: isDark ? '#4ade80' : '#2E7D46' },
+                { label: `Racha (récord ${profile.streak?.longest ?? 0})`, value: `${profile.streak?.current ?? 0} d`, accent: isDark ? '#F5C500' : '#998000' },
               ].map(({ label, value, accent }, i) => (
                 <div
                   key={label}

@@ -1,6 +1,7 @@
 import { UserDAO } from '../daos/UserDAO.js'
 import { CourseEnrollmentDAO } from '../daos/CourseEnrollmentDAO.js'
 import { UserOAuthDAO } from '../daos/UserOAuthDAO.js'
+import { DailyActivityDAO, DAILY_GOALS, DAILY_XP, type DailyGoal } from '../daos/DailyActivityDAO.js'
 import { verifyGoogleIdToken } from '../utils/oauthProviders.js'
 import { NotFoundError, ConflictError, UnauthorizedError, BadRequestError, ValidationError } from '../utils/errors.js'
 
@@ -12,10 +13,11 @@ export class UserService {
   static async getPublicProfile(username: string) {
     const user = await UserDAO.findByUsername(username)
     if (!user) throw new NotFoundError('Usuario no encontrado.')
-    const [completedLabs, rank, enrolledCourses] = await Promise.all([
+    const [completedLabs, rank, enrolledCourses, streak] = await Promise.all([
       UserDAO.countCompletedLabs(user.id),
       UserDAO.getRank(user.id),
       CourseEnrollmentDAO.findCourseSummariesByUserId(user.id),
+      DailyActivityDAO.getStreak(user.id),
     ])
     return {
       id: user.id,
@@ -27,7 +29,37 @@ export class UserService {
       completedLabs,
       rank,
       enrolledCourses,
+      streak: { current: streak.currentStreak, longest: streak.longestStreak },
     }
+  }
+
+  /** Racha, meta de hoy y los últimos 28 días (todo en hora de Colombia). */
+  static async getDailyProgress(userId: string) {
+    const [goal, streak, days] = await Promise.all([
+      DailyActivityDAO.getGoal(userId),
+      DailyActivityDAO.getStreak(userId),
+      DailyActivityDAO.getRecentDays(userId, 28),
+    ])
+    const today = days[days.length - 1]
+    return {
+      goal,
+      goalOptions: DAILY_GOALS,
+      xpRules: DAILY_XP,
+      today: { ...today, goalMet: today.xp >= goal },
+      streak: {
+        current: streak.currentStreak,
+        longest: streak.longestStreak,
+        activeToday: streak.activeToday,
+      },
+      days: days.map(d => ({ ...d, goalMet: d.xp >= goal })),
+    }
+  }
+
+  static async setDailyGoal(userId: string, goal: unknown) {
+    if (!DAILY_GOALS.includes(goal as DailyGoal))
+      throw new BadRequestError(`La meta diaria debe ser una de: ${DAILY_GOALS.join(', ')} XP.`)
+    await DailyActivityDAO.setGoal(userId, goal as DailyGoal)
+    return UserService.getDailyProgress(userId)
   }
 
   static async getMyProfile(userId: string) {

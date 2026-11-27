@@ -42,6 +42,17 @@ export class UserController {
     return c.json({ message: 'Foto de perfil actualizada.' })
   }
 
+  static async getDailyProgress(c: Context) {
+    const user = c.get('user') as TokenPayload
+    return c.json(await UserService.getDailyProgress(user.id))
+  }
+
+  static async setDailyGoal(c: Context) {
+    const user = c.get('user') as TokenPayload
+    const { dailyGoalXp } = await c.req.json()
+    return c.json(await UserService.setDailyGoal(user.id, dailyGoalXp))
+  }
+
   static async getPublicProfile(c: Context) {
     const { username } = c.req.param()
     return c.json(await UserService.getPublicProfile(username))
