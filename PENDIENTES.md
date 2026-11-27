@@ -99,6 +99,8 @@ El esquema actual es **muy relacional**: llaves foráneas, `UNIQUE`, `CHECK` y t
 - [x] El PDF muestra la fecha en que se completó el curso (antes mostraba la fecha de descarga).
 - [x] Migración aplicada en Supabase (2026-11-26): progreso y puntos idénticos antes y después; 4 certificados guardados; 10 cursos con su versión OWASP.
 - [ ] Desplegar el backend (Railway) y el frontend → en la **fase de pruebas final**.
+- [x] **Tiempos estimados realistas** en los 55 labs (2026-11-26): antes decían 15–60 min, ahora 6–11 min. Fórmula en la función SQL `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal, mínimo 5). Aplicado en Supabase y en todos los `.sql` de cursos y `seed.sql`. → En unas semanas, comparar en `/admin/analytics/abandono` si más gente empieza el Lab 1.
+- [ ] Admin: botón "Calcular tiempo" en el editor de labs que use `estimate_lab_minutes` (hoy el campo es manual y nace en 10 min). Mientras tanto, tras editar labs: `UPDATE laboratories SET estimated_minutes = estimate_lab_minutes(id);`
 - [ ] ⚠️ Bug existente, sin corregir (cambia la completitud): el trigger `trg_sync_user_laboratory_progress_from_submission` marca el lab como `completed` y da los puntos con **cualquier** envío, aunque saque 0 %. El 60 % mínimo solo afecta el mensaje del frontend. Decidir si se corrige solo hacia adelante, sin tocar los labs que ya están completados.
 
 - [ ] Objetivo: lecciones de **5–7 minutos**, un solo concepto cada una; más lecciones por módulo.

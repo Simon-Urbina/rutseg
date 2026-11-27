@@ -644,3 +644,35 @@ REVOKE ALL ON TABLE learning_events FROM anon, authenticated;
 ALTER TABLE user_laboratory_views ENABLE ROW LEVEL SECURITY;
 ALTER TABLE learning_events ENABLE ROW LEVEL SECURITY;
 
+-- TIEMPO ESTIMADO DE CADA LAB (ver migrations/2026-11-26_tiempos_estimados.sql)
+-- Lectura (contenido + instrucciones de actividades) a 150 palabras/min + 0,75 min por
+-- pregunta de selección múltiple + 3 min por actividad de terminal; mínimo 5 min.
+-- Recalcular tras editar labs: UPDATE laboratories SET estimated_minutes = estimate_lab_minutes(id);
+CREATE OR REPLACE FUNCTION estimate_lab_minutes(p_lab_id uuid)
+RETURNS integer
+LANGUAGE sql
+STABLE
+SET search_path = public, pg_temp
+AS $$
+  WITH counts AS (
+    SELECT
+      (SELECT COUNT(*) FROM regexp_split_to_table(btrim(l.content_markdown), '\s+') w WHERE w <> '') AS content_words,
+      (SELECT COALESCE(SUM((
+          SELECT COUNT(*) FROM regexp_split_to_table(btrim(qa.instructions_markdown), '\s+') w WHERE w <> '')), 0)
+        FROM question_activities qa
+        JOIN laboratory_questions q ON q.id = qa.question_id
+        WHERE q.laboratory_id = l.id) AS instruction_words,
+      (SELECT COUNT(*) FROM laboratory_questions q
+        WHERE q.laboratory_id = l.id AND q.question_type = 'multiple_choice') AS mc_questions,
+      (SELECT COUNT(*) FROM laboratory_questions q
+        WHERE q.laboratory_id = l.id AND q.question_type = 'activity_response') AS terminal_activities
+    FROM laboratories l
+    WHERE l.id = p_lab_id
+  )
+  SELECT GREATEST(5, CEIL(
+           (content_words + instruction_words) / 150.0
+           + 0.75 * mc_questions
+           + 3 * terminal_activities
+         ))::int
+  FROM counts
+$$;

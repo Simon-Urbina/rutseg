@@ -408,7 +408,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `users` | Usuarios con soft-delete (`deleted_at`) |
 | `courses` | Cursos con slug único y dificultad (`principiante`, `intermedio`, `avanzado`) |
 | `course_modules` | Módulos ordenados por posición dentro de un curso |
-| `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20) |
+| `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20). `estimated_minutes` se calcula con la función `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal) |
 | `laboratory_questions` | Preguntas tipo `multiple_choice` o `activity_response` |
 | `laboratory_question_options` | Opciones para preguntas de opción múltiple |
 | `question_activities` | Actividad práctica vinculada 1:1 a una pregunta |
