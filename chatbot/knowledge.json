@@ -238,5 +238,17 @@
   {
     "q": "¿Cómo funcionan las ligas semanales de La Ruta?",
     "a": "Las ligas son una ruta que sube por los pisos térmicos de Colombia: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Cada semana, de lunes a domingo en hora de Colombia, entras a un grupo de hasta 20 personas de tu liga en cuanto ganas XP. El domingo a medianoche se cierra: sube el 25 % de arriba (si tiene al menos 50 XP en la semana) y baja el 20 % de abajo; en el Chigüiro nadie baja. Cada liga que superas te da su insignia, y quien termina primero en el Nevado gana la insignia Cima del Nevado. Míralo en la página Ligas."
+  },
+  {
+    "q": "¿Qué es el protector de racha?",
+    "a": "Es un día de gracia para tu racha. Ganas un protector cada vez que llegas a 7 días seguidos (puedes guardar hasta 2). Si un día no practicas, al volver a sumar XP el protector cubre ese día y tu racha sigue; en el calendario del Dashboard ese día sale como Protegido. Si te faltan más días de los que tus protectores pueden cubrir, la racha vuelve a empezar."
+  },
+  {
+    "q": "¿Qué insignias puedo ganar?",
+    "a": "Hay dos tipos. Las de La Ruta se ganan al subir de liga (Liga Chigüiro superada, Liga Cangrejo azul superada… hasta Cima del Nevado). Los logros se ganan por tu avance: Primer laboratorio, Meta cumplida, Racha de 7, 30 y 100 días, Primer curso completo y OWASP Top 10 completo (los 10 cursos). Las ves en la página Ligas y en tu perfil público."
+  },
+  {
+    "q": "¿Puedo poner mi perfil en privado o compartir mi certificado en LinkedIn?",
+    "a": "Sí. En el Dashboard, en Editar perfil, desmarca Perfil público y solo tú verás tu perfil (tu username sigue saliendo en el ranking y en las ligas). Tus certificados se pueden seguir verificando con su código. Para LinkedIn, entra a tu perfil público (/u/tu-usuario): en cada curso completado está el botón Añadir a LinkedIn, que abre el formulario de Licencias y certificaciones con el nombre, la fecha, el código y el enlace de verificación ya llenos."
   }
 ]

@@ -433,11 +433,11 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `activity_action_logs` | Registro de cada intento en una actividad |
 | `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |
 | `certificates` | Certificados emitidos: se guardan al llegar al 100 % y se conservan aunque el curso crezca después |
-| `user_daily_activity` | XP por usuario y día (hora de Colombia) para rachas y metas diarias; la meta está en `users.daily_goal_xp` (20, 50 o 100) |
+| `user_daily_activity` | XP por usuario y día (hora de Colombia) para rachas y metas diarias; la meta está en `users.daily_goal_xp` (20, 50 o 100) | Los días cubiertos por un protector de racha quedan con `protected = TRUE`; los protectores guardados están en `users.streak_freezes` (se gana 1 cada 7 días de racha, máximo 2). `users.profile_public` controla si `/u/:username` es visible.
 | `leagues` | Catálogo de las 7 ligas de La Ruta (tier, especie, hábitat) |
 | `league_groups` | Grupos semanales de hasta 20 usuarios por liga (`week_start` = lunes) |
 | `league_memberships` | XP semanal, posición final y resultado (sube, se queda, baja, cima) de cada usuario por semana; la liga actual está en `users.league_tier` |
-| `badges` / `user_badges` | Catálogo de insignias y las que ganó cada usuario, con fecha |
+| `badges` / `user_badges` | Catálogo de insignias (`category`: `liga` = La Ruta, `logro` = primer lab, meta, rachas 7/30/100, cursos) y las que ganó cada usuario, con fecha. Los logros los otorga `award_achievements()` cada vez que el usuario gana XP |
 | `user_laboratory_views` | Quién abrió cada laboratorio y cuándo (analíticas de abandono) |
 | `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
