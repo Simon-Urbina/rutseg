@@ -50,12 +50,12 @@ export const VALIDATED_CHART_PALETTE = {
   grisAzulado: '#3A5AB8',
 } as const
 
-const AXIS_COLOR_DARK = '#4A70CC'
-const AXIS_COLOR_LIGHT = '#2451C8'
-const GRID_COLOR_DARK = 'rgba(74,112,204,0.15)'
-const GRID_COLOR_LIGHT = 'rgba(26,63,150,0.12)'
+export const AXIS_COLOR_DARK = '#4A70CC'
+export const AXIS_COLOR_LIGHT = '#2451C8'
+export const GRID_COLOR_DARK = 'rgba(74,112,204,0.15)'
+export const GRID_COLOR_LIGHT = 'rgba(26,63,150,0.12)'
 
-function tooltipStyle(isDark: boolean) {
+export function tooltipStyle(isDark: boolean) {
   return {
     contentStyle: {
       background: isDark ? '#0D1B46' : '#ffffff',
@@ -67,7 +67,7 @@ function tooltipStyle(isDark: boolean) {
   }
 }
 
-function ChartCard({ isDark, title, children }: { isDark: boolean; title: string; children: ReactNode }) {
+export function ChartCard({ isDark, title, children }: { isDark: boolean; title: string; children: ReactNode }) {
   return (
     <div
       className="hud-panel p-6"

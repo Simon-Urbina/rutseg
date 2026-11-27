@@ -613,3 +613,34 @@ ALTER TABLE activity_action_logs        ENABLE ROW LEVEL SECURITY;
 ALTER TABLE course_enrollments          ENABLE ROW LEVEL SECURITY;
 ALTER TABLE submissions                 ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_laboratory_progress    ENABLE ROW LEVEL SECURITY;
+
+-- ANALÍTICAS DE ABANDONO (ver migrations/2026-11-26_analiticas_abandono.sql)
+-- Quién abrió cada lab (una fila por usuario/lab, con contador).
+CREATE TABLE IF NOT EXISTS user_laboratory_views (
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  laboratory_id uuid NOT NULL REFERENCES laboratories(id) ON DELETE CASCADE,
+  first_viewed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_viewed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  view_count INTEGER NOT NULL DEFAULT 1 CHECK (view_count > 0),
+  PRIMARY KEY (user_id, laboratory_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_laboratory_views_lab ON user_laboratory_views(laboratory_id);
+
+-- Inscripciones y abandonos (al abandonar se borra course_enrollments; esto conserva el rastro).
+CREATE TABLE IF NOT EXISTS learning_events (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  course_id uuid NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  event_type VARCHAR(30) NOT NULL,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CONSTRAINT learning_events_type_chk CHECK (event_type IN ('course_enrolled', 'course_abandoned'))
+);
+CREATE INDEX IF NOT EXISTS idx_learning_events_course_type ON learning_events(course_id, event_type);
+CREATE INDEX IF NOT EXISTS idx_learning_events_user ON learning_events(user_id);
+
+REVOKE ALL ON TABLE user_laboratory_views FROM anon, authenticated;
+REVOKE ALL ON TABLE learning_events FROM anon, authenticated;
+ALTER TABLE user_laboratory_views ENABLE ROW LEVEL SECURITY;
+ALTER TABLE learning_events ENABLE ROW LEVEL SECURITY;
+

@@ -142,6 +142,14 @@ Hoy la terminal muestra instrucciones y el estudiante **copia la salida y la peg
 
 ## 6. Analíticas: dónde abandonan los estudiantes
 
+**Hecho 2026-11-26** — página `/admin/analytics/abandono` (también desde el panel admin):
+- [x] Estado por estudiante y curso: completó / activo / inactivo (7 días sin actividad) / abandonó, y "se quedó en" = primer lab sin completar.
+- [x] Embudo lab por lab (empezaron → completaron), preguntas con más % de error y éxito de las actividades de terminal.
+- [x] Tablas nuevas `user_laboratory_views` y `learning_events` (migración aplicada en Supabase). Las inscripciones actuales quedaron como eventos; los abandonos se registran antes de borrar la inscripción.
+- [x] Política de privacidad actualizada (datos de uso y región real del servidor: us-west-2).
+- Primera lectura con los datos reales: 35 participaciones (estudiante × curso) y solo 4 cursos completados. En *Fundamentos* 6 de 13 se quedan en L2 (Gobuster/curl), y en casi todos los cursos OWASP la gente no pasa del L1. **Ahí conviene empezar a acortar o rediseñar (§3 y §4).**
+- [ ] Eventos que siguen pendientes: tiempo dentro del lab, uso de pistas (cuando existan) y preguntas a Uchi.
+
 - [ ] **Eventos** (con usuario, curso, lección y marca de tiempo): `course_enrolled`, `lesson_started`, `lesson_completed`, `activity_attempt` (correcto/incorrecto), `hint_used`, `quiz_failed`, `terminal_opened`, `uchi_question`, `course_abandoned` (botón actual de abandonar).
 - [ ] **Embudo por curso:** inscrito → lección 1 → … → certificado. El punto de abandono es el último evento antes de 7 días sin actividad.
 - [ ] Por pregunta/actividad: % de fallo, intentos promedio y tiempo — las que más fallan son las primeras a revisar.

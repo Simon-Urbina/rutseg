@@ -52,6 +52,12 @@ const CARDS = [
     description: 'Gráficas y KPIs sobre usuarios, puntos, cursos y actividad de la plataforma.',
     icon: <IconChart />,
   },
+  {
+    to: '/admin/analytics/abandono',
+    title: 'Abandono',
+    description: 'En qué laboratorio se quedan los estudiantes y qué preguntas les cuestan más.',
+    icon: <IconChart />,
+  },
 ]
 
 export default function AdminDashboardPage() {

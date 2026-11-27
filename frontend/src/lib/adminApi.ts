@@ -251,4 +251,72 @@ export const adminApi = {
 
   // Analíticas
   getAnalytics: (range: AnalyticsRange) => api.get<AdminAnalytics>(`/api/admin/analytics?range=${range}`),
+  getFunnelSummary: () => api.get<FunnelSummary>('/api/admin/analytics/funnel'),
+  getFunnelCourse: (courseId: string) => api.get<FunnelCourseDetail>(`/api/admin/analytics/funnel/${courseId}`),
+}
+
+// ── Analíticas de abandono (embudo) ─────────────────────────────────────────
+export interface FunnelCourseSummary {
+  courseId: string
+  slug: string
+  title: string
+  totalLabs: number
+  participants: number
+  completed: number
+  active: number
+  inactive: number
+  abandoned: number
+  worstStep: number | null
+  worstLabTitle: string | null
+  worstStepCount: number
+}
+
+export interface FunnelSummary {
+  inactiveAfterDays: number
+  totals: { participants: number; completed: number; active: number; inactive: number; abandoned: number }
+  courses: FunnelCourseSummary[]
+}
+
+export interface FunnelLabRow {
+  step: number
+  laboratoryId: string
+  title: string
+  moduleTitle: string
+  started: number
+  completed: number
+  avgAttempts: number | null
+  avgBestScore: number | null
+  stuckActive: number
+  stuckInactive: number
+  stuckAbandoned: number
+}
+
+export interface FunnelQuestionRow {
+  questionId: string
+  step: number
+  labTitle: string
+  questionOrder: number
+  questionType: 'multiple_choice' | 'activity_response'
+  questionText: string
+  answers: number
+  incorrect: number
+  errorPercent: number
+}
+
+export interface FunnelActivityRow {
+  activityId: string
+  step: number
+  labTitle: string
+  title: string
+  usersTried: number
+  usersSucceeded: number
+  avgActionsPerUser: number
+}
+
+export interface FunnelCourseDetail {
+  course: { id: string; slug: string; title: string }
+  inactiveAfterDays: number
+  labs: FunnelLabRow[]
+  questions: FunnelQuestionRow[]
+  activities: FunnelActivityRow[]
 }

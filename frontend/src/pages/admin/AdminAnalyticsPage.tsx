@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
 import { adminApi, type AdminAnalytics, type AnalyticsRange } from '../../lib/adminApi'
 import { ErrorBanner } from './AdminFormControls'
@@ -91,9 +92,14 @@ export default function AdminAnalyticsPage() {
     <PageShell isDark={isDark}>
       <Breadcrumb isDark={isDark} items={[{ label: 'Panel', to: '/admin' }, { label: 'Estadísticas' }]} />
 
-      <h1 className="font-display mt-6 mb-8" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-        Estadísticas de la plataforma
-      </h1>
+      <div className="flex items-center justify-between flex-wrap gap-4 mt-6 mb-8">
+        <h1 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
+          Estadísticas de la plataforma
+        </h1>
+        <Link to="/admin/analytics/abandono" className="btn-ghost-light px-4 py-2 rounded-lg text-[13px]">
+          Ver dónde abandonan →
+        </Link>
+      </div>
 
       {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
 

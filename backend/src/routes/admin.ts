@@ -404,5 +404,7 @@ router.delete('/users/:id', async (c) => {
 })
 
 router.get('/analytics', AdminAnalyticsController.get)
+router.get('/analytics/funnel', AdminAnalyticsController.getFunnelSummary)
+router.get('/analytics/funnel/:courseId', AdminAnalyticsController.getFunnelCourse)
 
 export default router

@@ -55,7 +55,7 @@ const SECTIONS = [
             },
             {
               cat: 'Datos de actividad',
-              items: ['Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas'],
+              items: ['Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)'],
             },
             {
               cat: 'Datos técnicos',
@@ -96,7 +96,7 @@ const SECTIONS = [
             ['Funcionamiento de la plataforma', 'Registrar tu progreso en labs y cursos, calcular puntos, mostrar tu posición en el ranking y personalizar tu experiencia.'],
             ['Comunicaciones transaccionales', 'Enviar correos de verificación de cuenta y restablecimiento de contraseña. No enviamos publicidad ni newsletters sin tu consentimiento explícito.'],
             ['Perfil público', 'Mostrar tu username, bio y puntos en el ranking global y en tu perfil público (/u/:username), accesible sin necesidad de iniciar sesión.'],
-            ['Mejora del servicio', 'Analizar el uso agregado de la plataforma para mejorar el contenido y la experiencia educativa.'],
+            ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
           ].map(([title, body]) => (
             <div key={title as string} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.12)' }}>
               <p className="font-semibold text-[14px] mb-1">{title as string}</p>
@@ -122,7 +122,7 @@ const SECTIONS = [
             {
               name: 'Supabase (PostgreSQL)',
               role: 'Base de datos principal',
-              desc: 'Almacena todos los datos de cuenta, perfil, progreso y submissions. Los servidores se ubican en AWS (us-east-1). Supabase cumple con SOC 2 Type II.',
+              desc: 'Almacena todos los datos de cuenta, perfil, progreso y submissions. Los servidores se ubican en AWS (us-west-2, Oregón, EE. UU.). Supabase cumple con SOC 2 Type II.',
               url: 'https://supabase.com/privacy',
             },
             {
@@ -412,7 +412,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="flex flex-wrap gap-6 animate-fade-up-4">
             {[
-              { label: 'Última actualización', value: '12 de agosto de 2026' },
+              { label: 'Última actualización', value: '26 de noviembre de 2026' },
               { label: 'Versión', value: '1.1' },
               { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
             ].map(({ label, value }) => (

@@ -16,6 +16,7 @@ import { LaboratoryQuestionOptionDAO } from '../daos/LaboratoryQuestionOptionDAO
 import { QuestionActivityDAO } from '../daos/QuestionActivityDAO.js'
 import { UserActivityProgressDAO } from '../daos/UserActivityProgressDAO.js'
 import { UserLaboratoryProgressDAO } from '../daos/UserLaboratoryProgressDAO.js'
+import { LearningEventDAO } from '../daos/LearningEventDAO.js'
 import { NotFoundError, ForbiddenError, ConflictError } from '../utils/errors.js'
 import type { UserRole, CourseEnrollment } from '../types.js'
 
@@ -52,7 +53,9 @@ export class CourseService {
     if (!course || !course.isPublished) throw new NotFoundError('Curso no encontrado.')
     if (await CourseEnrollmentDAO.find(userId, course.id))
       throw new ConflictError('Ya estás inscrito en este curso.')
-    return CourseEnrollmentDAO.create(userId, course.id)
+    const enrollment = await CourseEnrollmentDAO.create(userId, course.id)
+    await LearningEventDAO.record(userId, course.id, 'course_enrolled')
+    return enrollment
   }
 
   static async unenrollUser(userId: string, courseSlug: string): Promise<void> {
@@ -60,6 +63,12 @@ export class CourseService {
     if (!course) throw new NotFoundError('Curso no encontrado.')
     if (!(await CourseEnrollmentDAO.find(userId, course.id)))
       throw new NotFoundError('No estás inscrito en este curso.')
+    // Se registra ANTES de borrar la inscripción: es lo único que queda de quién se fue y en qué punto.
+    const stats = await CourseDAO.findBySlugWithStats(courseSlug, userId)
+    await LearningEventDAO.record(userId, course.id, 'course_abandoned', {
+      completedLabs: stats?.completedLabsCount ?? 0,
+      totalLabs: stats?.labCount ?? 0,
+    })
     await CourseEnrollmentDAO.delete(userId, course.id)
   }
 
@@ -102,6 +111,9 @@ export class CourseService {
     const lab = await LaboratoryDAO.findBySlug(module.id, labSlug)
     if (!lab || (!lab.isPublished && role !== 'admin'))
       throw new NotFoundError('Laboratorio no encontrado.')
+
+    // Analíticas: quién abrió el lab (los admins no cuentan). No bloquea la respuesta.
+    if (role !== 'admin') void LearningEventDAO.recordLabView(userId, lab.id)
 
     const questions = await LaboratoryQuestionDAO.findByLaboratoryId(lab.id)
 
