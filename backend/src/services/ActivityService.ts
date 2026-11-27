@@ -29,7 +29,9 @@ export class ActivityService {
     const submitted = String(
       actionPayload.action ?? actionPayload.command ?? Object.values(actionPayload)[0] ?? '',
     ).trim()
-    const isCorrect = submitted === activity.expectedActionKey.trim()
+    // Se ignoran diferencias de espacios (dobles espacios, tabs) para no castigar el tipeo.
+    const normalize = (cmd: string) => cmd.trim().replace(/\s+/g, ' ')
+    const isCorrect = normalize(submitted) === normalize(activity.expectedActionKey)
 
     const generatedResponse = isCorrect ? generateActivityResponse(userId, activityId) : null
     const feedback = isCorrect

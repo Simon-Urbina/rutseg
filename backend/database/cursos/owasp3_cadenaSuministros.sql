@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'que-es-una-falla-de-cadena-de-suministro',
   'Qué es una Falla de Cadena de Suministro',
-  E'## El riesgo que la comunidad votó como el más urgente\n\nEn la encuesta comunitaria previa al OWASP Top 10 2025, exactamente el 50% de los participantes ubicó esta categoría en el puesto #1. Nació en el Top 10 de 2013 como "Uso de Componentes con Vulnerabilidades Conocidas", pero en 2025 su alcance creció: ya no es solo sobre dependencias vulnerables, sino sobre **todo el proceso** de construir, distribuir y actualizar software.\n\n## No es tu código, es todo lo que confías\n\nTu aplicación no es solo el código que escribiste. Es también:\n\n- Cada librería y framework que importaste (y las dependencias de esas dependencias).\n- El sistema operativo y el runtime sobre el que corre.\n- Las herramientas de tu pipeline de CI/CD.\n- Los repositorios y registries desde donde descargas paquetes.\n\nUn fallo en cualquiera de esos eslabones compromete tu aplicación exactamente igual que un fallo en tu propio código, aunque tu código sea perfecto.\n\n## Tres casos reales para entender el impacto\n\n| Caso | Qué pasó |\n|---|---|\n| **SolarWinds (2019)** | Un proveedor de confianza fue comprometido; su actualización de software, ya firmada y "legítima", distribuyó una puerta trasera a cerca de 18.000 organizaciones. |\n| **Log4Shell (2021)** | Una vulnerabilidad crítica en Log4j, una librería de logging usada por miles de aplicaciones Java sin que sus desarrolladores lo supieran, permitió ejecución remota de código a gran escala. |\n| **Gusanos de npm (2025)** | Ataques como Shai-Hulud publicaron versiones maliciosas de paquetes populares que, al instalarse, robaban credenciales y se auto-propagaban a otros paquetes del mismo desarrollador. |\n\nEn los tres casos, la organización afectada no tenía ningún bug en su propio código: confió en un eslabón externo que fue comprometido.\n\n## Por qué es tan difícil de detectar\n\nA diferencia de una inyección SQL, que se puede probar directamente contra la aplicación, un fallo de cadena de suministro depende de factores externos: qué versión exacta de cada dependencia usas, si esa versión sigue mantenida, y si alguien en algún punto de esa cadena fue comprometido. Por eso la prevención no es una prueba puntual, sino un proceso continuo de inventario y monitoreo.\n\n---\nCompleta el quiz para ganar **180 puntos**.',
-  1, 7, 180, TRUE
+  E'## El riesgo que la comunidad votó como el más urgente\n\nEn la encuesta comunitaria previa al OWASP Top 10 2025, exactamente el 50% de los participantes ubicó esta categoría en el puesto #1. Nació en el Top 10 de 2013 como "Uso de Componentes con Vulnerabilidades Conocidas", pero en 2025 su alcance creció: ya no es solo sobre dependencias vulnerables, sino sobre **todo el proceso** de construir, distribuir y actualizar software.\n\n## No es tu código, es todo lo que confías\n\nTu aplicación no es solo el código que escribiste. Es también:\n\n- Cada librería y framework que importaste (y las dependencias de esas dependencias).\n- El sistema operativo y el runtime sobre el que corre.\n- Las herramientas de tu pipeline de CI/CD.\n- Los repositorios y registries desde donde descargas paquetes.\n\nUn fallo en cualquiera de esos eslabones compromete tu aplicación exactamente igual que un fallo en tu propio código, aunque tu código sea perfecto.\n\n## Tres casos reales para entender el impacto\n\n| Caso | Qué pasó |\n|---|---|\n| **SolarWinds (2019)** | Un proveedor de confianza fue comprometido; su actualización de software, ya firmada y "legítima", distribuyó una puerta trasera a cerca de 18.000 organizaciones. |\n| **Log4Shell (2021)** | Una vulnerabilidad crítica en Log4j, una librería de logging usada por miles de aplicaciones Java sin que sus desarrolladores lo supieran, permitió ejecución remota de código a gran escala. |\n| **Gusanos de npm (2025)** | Ataques como Shai-Hulud publicaron versiones maliciosas de paquetes populares que, al instalarse, robaban credenciales y se auto-propagaban a otros paquetes del mismo desarrollador. |\n\nEn los tres casos, la organización afectada no tenía ningún bug en su propio código: confió en un eslabón externo que fue comprometido.\n\n## Por qué es tan difícil de detectar\n\nA diferencia de una inyección SQL, que se puede probar directamente contra la aplicación, un fallo de cadena de suministro depende de factores externos: qué versión exacta de cada dependencia usas, si esa versión sigue mantenida, y si alguien en algún punto de esa cadena fue comprometido. Por eso la prevención no es una prueba puntual, sino un proceso continuo de inventario y monitoreo.\n\n---\nCompleta el quiz para ganar **180 puntos**.\n\n## 🧪 Pruébalo tú: ¿de quién es ese paquete?\n\nCada dependencia es código de otra persona corriendo dentro de tu aplicación. En la pregunta 6 vas a revisar el `package.json` de Campus RutSeg, una plataforma ficticia, e investigar un paquete con un nombre sospechoso.',
+  1, 11, 180, TRUE
 FROM course_modules cm WHERE cm.slug = 'gestion-de-dependencias'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -601,6 +601,36 @@ FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id
 WHERE l.slug = 'verificacion-de-integridad-y-despliegues-escalonados' AND q.question_order = 5
 ON CONFLICT (question_id) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a03-cadena-suministro · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Investiga el paquete con nombre sospechoso del package.json de Campus RutSeg. Copia la respuesta generada.',
+  'Typosquatting: un paquete malicioso con un nombre casi igual al legítimo. Se previene revisando cada dependencia nueva, fijando versiones con un lockfile, usando herramientas de análisis de dependencias (npm audit, SCA) y desconfiando de paquetes recién publicados con scripts de instalación.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-una-falla-de-cadena-de-suministro' AND cm.slug = 'gestion-de-dependencias'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'Un nombre casi idéntico',
+  E'## Escenario\n\nAntes de hacer `npm install` en el proyecto de **Campus RutSeg**, revisas sus dependencias:\n\n```bash\ncat package.json\n```\n\n```\n"dependencies": {\n  "express": "^4.18.2",\n  "expresss": "^4.18.2",\n  "jsonwebtoken": "^9.0.2"\n}\n```\n\nUna de ellas tiene un nombre casi idéntico al de una librería famosa. A eso se le llama **typosquatting**: publicar un paquete malicioso con el nombre mal escrito de uno popular.\n\n## Tu misión\n\nConsulta en el registro de npm la información del paquete sospechoso (quién lo publicó y qué scripts ejecuta) con `npm view` seguido del nombre del paquete.\n\n> Escribe el nombre del paquete exactamente como aparece en el package.json.',
+  'npm view expresss',
+  'El paquete expresss fue publicado hace 3 días por una cuenta nueva, tiene 12 descargas y un script postinstall que descarga y ejecuta un archivo desde un servidor externo. Con npm install, ese código habría corrido en tu máquina y en tu pipeline. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-una-falla-de-cadena-de-suministro' AND cm.slug = 'gestion-de-dependencias' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'que-es-una-falla-de-cadena-de-suministro' AND cm.slug = 'gestion-de-dependencias';
 
 -- =============================================================================
 -- FIN DEL SEED

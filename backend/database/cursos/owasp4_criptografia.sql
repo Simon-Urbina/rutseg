@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'cifrado-simetrico-asimetrico-y-hashing',
   'Cifrado Simétrico, Asimétrico y Hashing',
-  E'## Tres herramientas, tres propósitos distintos\n\nUn error muy común es tratar "cifrado" y "hashing" como sinónimos. Son operaciones matemáticas completamente distintas, pensadas para problemas diferentes.\n\n| Operación | Reversible | Para qué sirve |\n|---|---|---|\n| Cifrado simétrico | Sí, con la misma clave | Proteger datos que necesitas recuperar en su forma original (ej. un archivo) |\n| Cifrado asimétrico | Sí, con la clave privada correspondiente | Intercambiar información sin haber compartido antes una clave secreta (ej. TLS) |\n| Hashing | No, es de una sola vía | Verificar integridad o identidad sin necesitar el dato original (ej. contraseñas) |\n\n## Cifrado simétrico\n\nUsa la **misma clave** para cifrar y descifrar. Es rápido, ideal para grandes volúmenes de datos, pero exige un problema aparte: ¿cómo le entregas esa clave a la otra parte sin que nadie más la intercepte?\n\n```\nTexto plano --[clave K]--> Texto cifrado --[misma clave K]--> Texto plano\n```\n\n## Cifrado asimétrico\n\nUsa un **par de claves matemáticamente relacionadas**: una pública (se puede compartir libremente) y una privada (nunca se comparte). Lo que se cifra con la pública solo se descifra con la privada correspondiente.\n\n```\nTexto plano --[clave pública de B]--> Texto cifrado --[clave privada de B]--> Texto plano\n```\n\nEsto resuelve el problema de intercambio de claves del cifrado simétrico, pero es más lento — por eso TLS en la práctica usa cifrado asimétrico solo al inicio de la conexión, para acordar una clave simétrica temporal.\n\n## Hashing: la vía de un solo sentido\n\nUn hash toma una entrada de cualquier tamaño y produce una salida de tamaño fijo, de forma que sea prácticamente imposible reconstruir la entrada original a partir de la salida.\n\n```bash\necho -n "contraseña123" | sha256sum\n```\n\nSi cambias un solo carácter de la entrada, el hash resultante cambia por completo — eso es lo que permite usarlo para verificar integridad ("¿este archivo es idéntico al original?") o identidad ("¿esta contraseña coincide con la que se guardó?") sin necesitar guardar el dato original.\n\n## Algoritmos que ya no deberían usarse\n\nMD5 y SHA-1 fueron diseñados como funciones de hash de propósito general, no específicamente para contraseñas, y hoy se consideran **criptográficamente rotos**: existen técnicas conocidas para generar colisiones (dos entradas distintas con el mismo hash) o para revertirlos con suficiente potencia de cómputo.\n\n---\nCompleta el quiz para ganar **120 puntos**.',
-  1, 7, 120, TRUE
+  E'## Tres herramientas, tres propósitos distintos\n\nUn error muy común es tratar "cifrado" y "hashing" como sinónimos. Son operaciones matemáticas completamente distintas, pensadas para problemas diferentes.\n\n| Operación | Reversible | Para qué sirve |\n|---|---|---|\n| Cifrado simétrico | Sí, con la misma clave | Proteger datos que necesitas recuperar en su forma original (ej. un archivo) |\n| Cifrado asimétrico | Sí, con la clave privada correspondiente | Intercambiar información sin haber compartido antes una clave secreta (ej. TLS) |\n| Hashing | No, es de una sola vía | Verificar integridad o identidad sin necesitar el dato original (ej. contraseñas) |\n\n## Cifrado simétrico\n\nUsa la **misma clave** para cifrar y descifrar. Es rápido, ideal para grandes volúmenes de datos, pero exige un problema aparte: ¿cómo le entregas esa clave a la otra parte sin que nadie más la intercepte?\n\n```\nTexto plano --[clave K]--> Texto cifrado --[misma clave K]--> Texto plano\n```\n\n## Cifrado asimétrico\n\nUsa un **par de claves matemáticamente relacionadas**: una pública (se puede compartir libremente) y una privada (nunca se comparte). Lo que se cifra con la pública solo se descifra con la privada correspondiente.\n\n```\nTexto plano --[clave pública de B]--> Texto cifrado --[clave privada de B]--> Texto plano\n```\n\nEsto resuelve el problema de intercambio de claves del cifrado simétrico, pero es más lento — por eso TLS en la práctica usa cifrado asimétrico solo al inicio de la conexión, para acordar una clave simétrica temporal.\n\n## Hashing: la vía de un solo sentido\n\nUn hash toma una entrada de cualquier tamaño y produce una salida de tamaño fijo, de forma que sea prácticamente imposible reconstruir la entrada original a partir de la salida.\n\n```bash\necho -n "contraseña123" | sha256sum\n```\n\nSi cambias un solo carácter de la entrada, el hash resultante cambia por completo — eso es lo que permite usarlo para verificar integridad ("¿este archivo es idéntico al original?") o identidad ("¿esta contraseña coincide con la que se guardó?") sin necesitar guardar el dato original.\n\n## Algoritmos que ya no deberían usarse\n\nMD5 y SHA-1 fueron diseñados como funciones de hash de propósito general, no específicamente para contraseñas, y hoy se consideran **criptográficamente rotos**: existen técnicas conocidas para generar colisiones (dos entradas distintas con el mismo hash) o para revertirlos con suficiente potencia de cómputo.\n\n---\nCompleta el quiz para ganar **120 puntos**.\n\n## 🧪 Pruébalo tú: un hash rápido no es un escondite\n\nEn la pregunta 6 vas a ver por qué un hash sin sal se puede "descifrar" sin descifrar nada: basta con calcular el hash de las contraseñas más comunes y comparar.',
+  1, 11, 120, TRUE
 FROM course_modules cm WHERE cm.slug = 'fundamentos-cifrado-hashing'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -601,6 +601,36 @@ FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id
 WHERE l.slug = 'aleatoriedad-criptografica-y-gestion-de-claves' AND q.question_order = 5
 ON CONFLICT (question_id) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a04-fallos-criptograficos · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Comprueba si el hash filtrado de ana corresponde a la contraseña 123456. Copia la respuesta generada.',
+  'SHA-256 sirve para verificar integridad, no para guardar contraseñas: es rápido y, sin sal, la misma contraseña siempre da el mismo hash. Para contraseñas se usa un algoritmo lento con sal (Argon2id, bcrypt o scrypt).'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'cifrado-simetrico-asimetrico-y-hashing' AND cm.slug = 'fundamentos-cifrado-hashing'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'La contraseña detrás del hash',
+  E'## Escenario\n\nAsí se calcula el SHA-256 de un texto en la terminal:\n\n```bash\necho -n hola | sha256sum\n```\n\n(`-n` evita que se agregue un salto de línea al texto.)\n\nEn una filtración de **Campus RutSeg**, una plataforma ficticia, aparece esta fila de la tabla de usuarios:\n\n- **usuario:** `ana`\n- **password_hash:** `8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92`\n\nSon 64 caracteres hexadecimales: parece un SHA-256 sin sal. La contraseña más usada del mundo es `123456`.\n\n## Tu misión\n\nCalcula el SHA-256 de `123456` y compáralo con el hash filtrado.\n\n> Usa el mismo formato del comando de ejemplo y cambia solo el texto.',
+  'echo -n 123456 | sha256sum',
+  '8d969eef…6c92: ¡coincide! La contraseña de ana era 123456. Con un hash rápido y sin sal, un atacante prueba miles de millones de contraseñas por segundo o usa tablas precalculadas. Por eso las contraseñas se guardan con algoritmos lentos y con sal: Argon2id, bcrypt o scrypt. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'cifrado-simetrico-asimetrico-y-hashing' AND cm.slug = 'fundamentos-cifrado-hashing' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'cifrado-simetrico-asimetrico-y-hashing' AND cm.slug = 'fundamentos-cifrado-hashing';
 
 -- =============================================================================
 -- FIN DEL SEED

@@ -69,8 +69,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'que-son-fallos-autenticacion',
   '¿Qué son los Fallos de Autenticación?',
-  E'## ¿Qué es un fallo de autenticación?\n\nLos **fallos de autenticación** ocurren cuando una aplicación no valida correctamente la identidad de una persona que intenta iniciar sesión o recuperar el acceso a una cuenta. Esto permite que un atacante se haga pasar por un usuario legítimo, acceda a información sensible o tome control de la cuenta.\n\nOWASP Top 10 2025 mantiene esta categoría en el puesto **#7** y la describe como procesos de inicio de sesión débiles o comprobaciones de identidad rotas.\n\n## Autenticación vs autorización\n\n| Concepto | Pregunta | Ejemplo |\n|---|---|---|\n| **Autenticación** | ¿Quién eres? | Iniciar sesión con usuario y contraseña |\n| **Autorización** | ¿Qué puedes hacer? | Ver si puedes entrar al panel de admin |\n\nUn sistema puede autenticar mal, aunque sus permisos estén bien definidos. En ese caso, el problema no está en el acceso a recursos, sino en verificar correctamente la identidad.\n\n## Fallos más comunes\n\n- Contraseñas débiles o reutilizadas.\n- Formularios de login sin rate limiting.\n- Mensajes de error que permiten enumerar usuarios.\n- Restablecimiento de contraseña inseguro.\n- MFA inexistente o mal aplicado.\n- Sesiones que no expiran o que pueden fijarse.\n\n## Señales de alerta\n\n- El backend responde diferente si un usuario existe o no.\n- No hay bloqueo temporal tras múltiples intentos fallidos.\n- Un token de sesión sigue válido después de cerrar sesión.\n- El enlace de recuperación no caduca o se puede reutilizar.\n\n## Idea clave\n\nSi un atacante logra suplantar a un usuario real, cualquier control posterior pierde valor. Por eso la autenticación debe diseñarse, probarse y monitorearse con el mismo rigor que los permisos.\n\n---\nCompleta el quiz para ganar **120 puntos**.\n',
-  1, 6, 120, TRUE
+  E'## ¿Qué es un fallo de autenticación?\n\nLos **fallos de autenticación** ocurren cuando una aplicación no valida correctamente la identidad de una persona que intenta iniciar sesión o recuperar el acceso a una cuenta. Esto permite que un atacante se haga pasar por un usuario legítimo, acceda a información sensible o tome control de la cuenta.\n\nOWASP Top 10 2025 mantiene esta categoría en el puesto **#7** y la describe como procesos de inicio de sesión débiles o comprobaciones de identidad rotas.\n\n## Autenticación vs autorización\n\n| Concepto | Pregunta | Ejemplo |\n|---|---|---|\n| **Autenticación** | ¿Quién eres? | Iniciar sesión con usuario y contraseña |\n| **Autorización** | ¿Qué puedes hacer? | Ver si puedes entrar al panel de admin |\n\nUn sistema puede autenticar mal, aunque sus permisos estén bien definidos. En ese caso, el problema no está en el acceso a recursos, sino en verificar correctamente la identidad.\n\n## Fallos más comunes\n\n- Contraseñas débiles o reutilizadas.\n- Formularios de login sin rate limiting.\n- Mensajes de error que permiten enumerar usuarios.\n- Restablecimiento de contraseña inseguro.\n- MFA inexistente o mal aplicado.\n- Sesiones que no expiran o que pueden fijarse.\n\n## Señales de alerta\n\n- El backend responde diferente si un usuario existe o no.\n- No hay bloqueo temporal tras múltiples intentos fallidos.\n- Un token de sesión sigue válido después de cerrar sesión.\n- El enlace de recuperación no caduca o se puede reutilizar.\n\n## Idea clave\n\nSi un atacante logra suplantar a un usuario real, cualquier control posterior pierde valor. Por eso la autenticación debe diseñarse, probarse y monitorearse con el mismo rigor que los permisos.\n\n---\nCompleta el quiz para ganar **120 puntos**.\n\n\n## 🧪 Pruébalo tú: el mensaje de error que habla de más\n\nUn login que responde distinto cuando el usuario existe y cuando no, le regala al atacante la lista de cuentas válidas. En la pregunta 6 lo vas a comprobar en Campus RutSeg, una plataforma ficticia.',
+  1, 10, 120, TRUE
 FROM course_modules cm WHERE cm.slug = 'fundamentos-autenticacion-segura'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -710,3 +710,32 @@ ON CONFLICT (question_id, option_order) DO NOTHING;
 
 -- Nota: este lab no tiene actividad de terminal — las 5 preguntas son multiple_choice.
 
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a07-fallos-autenticacion · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Comprueba si el login de Campus RutSeg revela qué usuarios existen. Copia la respuesta generada.',
+  'Mensajes distintos permiten enumerar usuarios. La respuesta debe ser idéntica (mismo texto, mismo código y tiempo parecido) exista o no la cuenta, y combinarse con límite de intentos y MFA.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-son-fallos-autenticacion' AND cm.slug = 'fundamentos-autenticacion-segura'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'El login que habla de más',
+  E'## Escenario\n\nAsí responde el login de **Campus RutSeg** con un usuario que **sí existe** (`ana`) y una contraseña cualquiera:\n\n```bash\ncurl -d usuario=ana -d clave=x https://campus.rutseg.lab/api/login\n```\n\n```\nHTTP/1.1 401 Unauthorized\n{"error":"Contraseña incorrecta"}\n```\n\n## Tu misión\n\nHaz la misma petición con un usuario que **no existe**: `noexiste`. Compara los mensajes.\n\n> Usa el mismo formato del comando de ejemplo y cambia solo el usuario.',
+  'curl -d usuario=noexiste -d clave=x https://campus.rutseg.lab/api/login',
+  'La respuesta fue {"error":"El usuario no existe"}. Como los mensajes son distintos, un atacante puede probar miles de nombres y quedarse solo con los que existen (enumeración de usuarios) para después atacar esas cuentas. El login debería responder siempre lo mismo: "Usuario o contraseña incorrectos". Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-son-fallos-autenticacion' AND cm.slug = 'fundamentos-autenticacion-segura' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'que-son-fallos-autenticacion' AND cm.slug = 'fundamentos-autenticacion-segura';

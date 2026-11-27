@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'que-es-un-manejo-inadecuado-de-excepciones',
   'Qué es un Manejo Inadecuado de Condiciones Excepcionales',
-  E'## Una categoría nueva en 2025\n\nEsta es una categoría completamente nueva del OWASP Top 10 2025. Antes, muchos de estos problemas se agrupaban bajo la etiqueta general de "mala calidad de código" — una descripción demasiado amplia como para guiar una corrección concreta. En 2025, OWASP le da nombre propio y agrupa 24 tipos de debilidad (CWE) relacionados.\n\n## Tres formas de fallar ante lo inesperado\n\nToda aplicación se va a encontrar, tarde o temprano, con una situación que no esperaba: un parámetro ausente, una conexión de red caída, una condición de memoria agotada. Lo que distingue a una aplicación bien diseñada no es que esas situaciones nunca ocurran, sino cómo responde cuando ocurren. OWASP identifica tres fallas posibles, y basta con que ocurra una para tener este problema:\n\n1. **No prevenir** la situación inusual desde el principio (por ejemplo, no validar un parámetro antes de usarlo).\n2. **No detectar** que la situación está ocurriendo (una excepción que se ignora silenciosamente).\n3. **No responder bien** una vez detectada (capturar el error pero no hacer nada útil con él).\n\n## Un ejemplo simple\n\n```\nfunción procesarPago(monto):\n    resultado = banco.cobrar(monto)   ← ¿qué pasa si esto lanza una excepción?\n    registrarVenta(resultado)\n    devolverConfirmacion()\n```\n\nSi `banco.cobrar()` lanza una excepción y nadie la captura, tres cosas pueden pasar según cómo esté construido el sistema: la aplicación se cae por completo (mala experiencia, pero al menos visible), la excepción se propaga hasta un manejador genérico que oculta el detalle (mejor, pero puede que nadie se entere), o —el peor caso— el código continúa ejecutándose como si el pago hubiera funcionado, registrando una venta que nunca se cobró.\n\n## Por qué "código de mala calidad" no era suficiente como categoría\n\nUn typo o una variable mal nombrada es mala calidad de código, pero no necesariamente un riesgo de seguridad. OWASP decidió separar específicamente los fallos de manejo de excepciones porque, a diferencia de un typo, **sí tienen un impacto directo y predecible en la seguridad**: exposición de información, denegación de servicio, o estados de datos corruptos que un atacante puede aprovechar deliberadamente.\n\n---\nCompleta el quiz para ganar **120 puntos**.',
-  1, 7, 120, TRUE
+  E'## Una categoría nueva en 2025\n\nEsta es una categoría completamente nueva del OWASP Top 10 2025. Antes, muchos de estos problemas se agrupaban bajo la etiqueta general de "mala calidad de código" — una descripción demasiado amplia como para guiar una corrección concreta. En 2025, OWASP le da nombre propio y agrupa 24 tipos de debilidad (CWE) relacionados.\n\n## Tres formas de fallar ante lo inesperado\n\nToda aplicación se va a encontrar, tarde o temprano, con una situación que no esperaba: un parámetro ausente, una conexión de red caída, una condición de memoria agotada. Lo que distingue a una aplicación bien diseñada no es que esas situaciones nunca ocurran, sino cómo responde cuando ocurren. OWASP identifica tres fallas posibles, y basta con que ocurra una para tener este problema:\n\n1. **No prevenir** la situación inusual desde el principio (por ejemplo, no validar un parámetro antes de usarlo).\n2. **No detectar** que la situación está ocurriendo (una excepción que se ignora silenciosamente).\n3. **No responder bien** una vez detectada (capturar el error pero no hacer nada útil con él).\n\n## Un ejemplo simple\n\n```\nfunción procesarPago(monto):\n    resultado = banco.cobrar(monto)   ← ¿qué pasa si esto lanza una excepción?\n    registrarVenta(resultado)\n    devolverConfirmacion()\n```\n\nSi `banco.cobrar()` lanza una excepción y nadie la captura, tres cosas pueden pasar según cómo esté construido el sistema: la aplicación se cae por completo (mala experiencia, pero al menos visible), la excepción se propaga hasta un manejador genérico que oculta el detalle (mejor, pero puede que nadie se entere), o —el peor caso— el código continúa ejecutándose como si el pago hubiera funcionado, registrando una venta que nunca se cobró.\n\n## Por qué "código de mala calidad" no era suficiente como categoría\n\nUn typo o una variable mal nombrada es mala calidad de código, pero no necesariamente un riesgo de seguridad. OWASP decidió separar específicamente los fallos de manejo de excepciones porque, a diferencia de un typo, **sí tienen un impacto directo y predecible en la seguridad**: exposición de información, denegación de servicio, o estados de datos corruptos que un atacante puede aprovechar deliberadamente.\n\n---\nCompleta el quiz para ganar **120 puntos**.\n\n## 🧪 Pruébalo tú: un error que cuenta demasiado\n\nCuando una aplicación no anticipa una entrada rara, el error puede terminar mostrando sus entrañas. En la pregunta 6 vas a mandarle a Campus RutSeg, una plataforma ficticia, un valor que no espera.',
+  1, 10, 120, TRUE
 FROM course_modules cm WHERE cm.slug = 'fail-open-vs-fail-closed-y-errores'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -606,6 +606,36 @@ INSERT INTO laboratory_question_options (question_id, option_order, option_text,
 SELECT q.id, 4, 'Deshabilitar CORS por completo para evitar el mensaje', FALSE FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id WHERE l.slug = 'manejo-centralizado-de-errores-leccion-de-un-caso-real' AND q.question_order = 5
 ON CONFLICT (question_id, option_order) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a10-condiciones-excepcionales · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Envía al catálogo de Campus RutSeg un valor de página que no espera. Copia la respuesta generada.',
+  'La aplicación no validó la entrada y dejó escapar la excepción con detalles internos. Se valida antes de usar el dato, se captura el error, se registra en el servidor y al usuario se le muestra un mensaje genérico.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-un-manejo-inadecuado-de-excepciones' AND cm.slug = 'fail-open-vs-fail-closed-y-errores'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'La página que no era un número',
+  E'## Escenario\n\nEl catálogo de **Campus RutSeg** se pagina así:\n\n```bash\ncurl https://campus.rutseg.lab/api/cursos?pagina=2\n```\n\n```\nHTTP/1.1 200 OK\n{"pagina":2,"cursos":[...]}\n```\n\nEl parámetro `pagina` debería ser un número. ¿Qué pasa si no lo es?\n\n## Tu misión\n\nPide la página `abc`.\n\n> Usa el mismo formato del comando de ejemplo y cambia solo el valor de pagina.',
+  'curl https://campus.rutseg.lab/api/cursos?pagina=abc',
+  'El servidor respondió 500 con el stack trace completo: la ruta /srv/campus/src/db/cursos.js, la versión de PostgreSQL y la consulta SQL que falló. Nadie validó el parámetro (no prevenir) y el error llegó crudo al usuario (manejo inadecuado). Lo correcto: validar la entrada, capturar la excepción, registrar el detalle en el servidor y responder un mensaje genérico. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-un-manejo-inadecuado-de-excepciones' AND cm.slug = 'fail-open-vs-fail-closed-y-errores' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'que-es-un-manejo-inadecuado-de-excepciones' AND cm.slug = 'fail-open-vs-fail-closed-y-errores';
 
 -- =============================================================================
 -- FIN DEL SEED

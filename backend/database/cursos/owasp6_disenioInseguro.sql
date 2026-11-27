@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'diseno-inseguro-vs-implementacion-insegura',
   'Diseño Inseguro vs Implementación Insegura',
-  E'## Dos tipos de fallo con causas y arreglos distintos\n\nEs tentador tratar toda vulnerabilidad como "un bug que hay que arreglar", pero OWASP distingue dos categorías con raíces completamente distintas:\n\n| | Fallo de implementación | Fallo de diseño |\n|---|---|---|\n| Causa | Un error al escribir el código de un control que sí se pensó | El control de seguridad necesario **nunca se diseñó** |\n| Ejemplo | Una consulta SQL sin parametrizar | Un flujo de recuperación de cuenta que nunca consideró que alguien podría abusarlo |\n| Se arregla con | Corregir esa parte del código | Rediseñar el flujo completo, no solo parchar una línea |\n\n**La idea central de esta categoría:** un diseño inseguro no se puede arreglar con una implementación perfecta. Si nadie diseñó un control contra cierto ataque, no importa cuán bien escrito esté el código: el control simplemente no existe.\n\n## Ejemplo real: preguntas de seguridad\n\nUn flujo clásico de recuperación de cuenta pregunta "¿cuál es el nombre de tu primera mascota?". El estándar NIST 800-63B, el OWASP ASVS y el propio OWASP Top 10 **prohíben explícitamente** este mecanismo, no porque esté mal implementado, sino porque está mal diseñado desde la raíz: más de una persona puede conocer la respuesta, así que nunca fue una prueba confiable de identidad, sin importar qué tan bien se codifique.\n\nLa solución no es "escribir mejor código para las preguntas de seguridad". Es eliminar el mecanismo y diseñar uno distinto.\n\n## Modelado de amenazas: pensar como atacante antes de construir\n\nEl **threat modeling** (modelado de amenazas) es la práctica de, durante el diseño, preguntarse sistemáticamente: ¿quién podría querer atacar esto, cómo lo haría, y qué necesitamos para evitarlo? Se aplica especialmente a los flujos críticos: autenticación, control de acceso, lógica de negocio central.\n\n```\nDiseño tradicional:    Construir → Lanzar → Esperar el primer incidente → Reaccionar\nDiseño con modelado:   Modelar amenazas → Diseñar controles → Construir → Lanzar\n```\n\n## Por qué esta categoría bajó dos puestos en 2025\n\nOWASP reporta una mejora real de la industria en threat modeling y diseño seguro desde que la categoría se introdujo en 2021 — evidencia de que pensar en el diseño, no solo en el código, sí reduce el riesgo con el tiempo.\n\n---\nCompleta el quiz para ganar **180 puntos**.',
-  1, 7, 180, TRUE
+  E'## Dos tipos de fallo con causas y arreglos distintos\n\nEs tentador tratar toda vulnerabilidad como "un bug que hay que arreglar", pero OWASP distingue dos categorías con raíces completamente distintas:\n\n| | Fallo de implementación | Fallo de diseño |\n|---|---|---|\n| Causa | Un error al escribir el código de un control que sí se pensó | El control de seguridad necesario **nunca se diseñó** |\n| Ejemplo | Una consulta SQL sin parametrizar | Un flujo de recuperación de cuenta que nunca consideró que alguien podría abusarlo |\n| Se arregla con | Corregir esa parte del código | Rediseñar el flujo completo, no solo parchar una línea |\n\n**La idea central de esta categoría:** un diseño inseguro no se puede arreglar con una implementación perfecta. Si nadie diseñó un control contra cierto ataque, no importa cuán bien escrito esté el código: el control simplemente no existe.\n\n## Ejemplo real: preguntas de seguridad\n\nUn flujo clásico de recuperación de cuenta pregunta "¿cuál es el nombre de tu primera mascota?". El estándar NIST 800-63B, el OWASP ASVS y el propio OWASP Top 10 **prohíben explícitamente** este mecanismo, no porque esté mal implementado, sino porque está mal diseñado desde la raíz: más de una persona puede conocer la respuesta, así que nunca fue una prueba confiable de identidad, sin importar qué tan bien se codifique.\n\nLa solución no es "escribir mejor código para las preguntas de seguridad". Es eliminar el mecanismo y diseñar uno distinto.\n\n## Modelado de amenazas: pensar como atacante antes de construir\n\nEl **threat modeling** (modelado de amenazas) es la práctica de, durante el diseño, preguntarse sistemáticamente: ¿quién podría querer atacar esto, cómo lo haría, y qué necesitamos para evitarlo? Se aplica especialmente a los flujos críticos: autenticación, control de acceso, lógica de negocio central.\n\n```\nDiseño tradicional:    Construir → Lanzar → Esperar el primer incidente → Reaccionar\nDiseño con modelado:   Modelar amenazas → Diseñar controles → Construir → Lanzar\n```\n\n## Por qué esta categoría bajó dos puestos en 2025\n\nOWASP reporta una mejora real de la industria en threat modeling y diseño seguro desde que la categoría se introdujo en 2021 — evidencia de que pensar en el diseño, no solo en el código, sí reduce el riesgo con el tiempo.\n\n---\nCompleta el quiz para ganar **180 puntos**.\n\n## 🧪 Pruébalo tú: la regla que nadie escribió\n\nUn fallo de diseño no es un error de tipeo: es una regla de negocio que nadie pensó. En la pregunta 6 vas a comprobar si la tienda de Campus RutSeg, una plataforma ficticia, pensó en algo tan simple como que no se puede comprar una cantidad negativa.',
+  1, 11, 180, TRUE
 FROM course_modules cm WHERE cm.slug = 'amenazas-de-diseno-y-modelado'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -606,6 +606,36 @@ INSERT INTO laboratory_question_options (question_id, option_order, option_text,
 SELECT q.id, 4, 'Con una licencia de software antivirus', FALSE FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id WHERE l.slug = 'patrones-de-diseno-seguro-y-sdl' AND q.question_order = 5
 ON CONFLICT (question_id, option_order) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a06-diseno-inseguro · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Comprueba si la tienda de Campus RutSeg valida que la cantidad sea positiva. Copia la respuesta generada.',
+  'Es un fallo de diseño: la regla ''cantidad > 0'' nunca se definió. Se detecta con historias de abuso y modelado de amenazas, y se corrige validando las reglas de negocio en el servidor.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'diseno-inseguro-vs-implementacion-insegura' AND cm.slug = 'amenazas-de-diseno-y-modelado'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'La tienda que te debe plata',
+  E'## Escenario\n\nLa tienda de **Campus RutSeg** vende cursos premium. Agregar un curso al carrito funciona así:\n\n```bash\ncurl -X POST https://campus.rutseg.lab/api/carrito -d producto=curso-pro -d cantidad=1\n```\n\n```\nHTTP/1.1 200 OK\n{"producto":"curso-pro","cantidad":1,"total":100000}\n```\n\nEl código hace exactamente lo que le pidieron: precio × cantidad. La pregunta es si alguien **diseñó** la regla "la cantidad debe ser mayor que cero".\n\n## Tu misión\n\nRepite la petición con una cantidad de `-1`.\n\n> Usa el mismo formato del comando de ejemplo y cambia solo el valor de cantidad.',
+  'curl -X POST https://campus.rutseg.lab/api/carrito -d producto=curso-pro -d cantidad=-1',
+  'El servidor aceptó cantidad=-1 y el total quedó en -100000: la tienda te debe plata. El código no tiene un error de programación, hace justo lo que se diseñó; el problema es que nadie diseñó la regla. Se arregla definiendo las reglas de negocio y sus abusos (modelado de amenazas) antes de programar. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'diseno-inseguro-vs-implementacion-insegura' AND cm.slug = 'amenazas-de-diseno-y-modelado' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'diseno-inseguro-vs-implementacion-insegura' AND cm.slug = 'amenazas-de-diseno-y-modelado';
 
 -- =============================================================================
 -- FIN DEL SEED

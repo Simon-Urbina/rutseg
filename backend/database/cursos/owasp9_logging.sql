@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'que-se-debe-registrar',
   'Qué se Debe Registrar (y Qué No)',
-  E'## El fallo silencioso\n\nA diferencia de una inyección SQL, un fallo de registro y alertas no se nota el día que ocurre. Se nota **meses o años después**, cuando alguien pregunta "¿desde cuándo estaba pasando esto?" y nadie tiene una respuesta, porque nadie lo registró.\n\nOWASP es explícito sobre esto: esta categoría es difícil de medir con datos de vulnerabilidades conocidas, precisamente porque su ausencia no deja el mismo rastro técnico que otros fallos. Aun así, la comunidad de seguridad la vota consistentemente como una de las diez más importantes.\n\n## Qué SÍ se debe registrar\n\n| Evento | Por qué importa |\n|---|---|\n| Inicios de sesión (exitosos y fallidos) | Un patrón de fallos repetidos indica un posible ataque de fuerza bruta |\n| Cambios de permisos o de rol | Permite detectar una escalada de privilegios no autorizada |\n| Transacciones de alto valor | Da un rastro de auditoría para disputas o fraude |\n| Fallos de validación en el servidor | Puede indicar que alguien está probando los límites de la aplicación |\n| Accesos denegados por control de acceso (403) | Un patrón de muchos 403 seguidos sugiere reconocimiento activo |\n\n## Qué NUNCA se debe registrar\n\n| Nunca en el log | Por qué |\n|---|---|\n| Contraseñas, aunque estén "solo de paso" | Un log comprometido no debería convertirse en una filtración de credenciales |\n| Números completos de tarjetas de crédito | Viola estándares como PCI DSS |\n| Tokens de sesión completos | Un atacante con acceso a logs podría secuestrar sesiones activas |\n| Datos personales sensibles sin necesidad | Multiplica el daño de cualquier filtración del propio log |\n\n## Registrar tanto éxitos como fallos\n\nUn error común es registrar solo los intentos de login **fallidos**. Sin registrar también los exitosos, es imposible responder preguntas como "¿esta cuenta inició sesión alguna vez desde ese país?" — el registro incompleto deja huecos justo donde más se necesitan.\n\n## La regla de oro\n\nPregúntate, por cada evento sensible de tu aplicación: si esto sale mal dentro de seis meses, ¿tendré suficiente información registrada hoy para reconstruir qué pasó?\n\n---\nCompleta el quiz para ganar **90 puntos**.',
-  1, 7, 90, TRUE
+  E'## El fallo silencioso\n\nA diferencia de una inyección SQL, un fallo de registro y alertas no se nota el día que ocurre. Se nota **meses o años después**, cuando alguien pregunta "¿desde cuándo estaba pasando esto?" y nadie tiene una respuesta, porque nadie lo registró.\n\nOWASP es explícito sobre esto: esta categoría es difícil de medir con datos de vulnerabilidades conocidas, precisamente porque su ausencia no deja el mismo rastro técnico que otros fallos. Aun así, la comunidad de seguridad la vota consistentemente como una de las diez más importantes.\n\n## Qué SÍ se debe registrar\n\n| Evento | Por qué importa |\n|---|---|\n| Inicios de sesión (exitosos y fallidos) | Un patrón de fallos repetidos indica un posible ataque de fuerza bruta |\n| Cambios de permisos o de rol | Permite detectar una escalada de privilegios no autorizada |\n| Transacciones de alto valor | Da un rastro de auditoría para disputas o fraude |\n| Fallos de validación en el servidor | Puede indicar que alguien está probando los límites de la aplicación |\n| Accesos denegados por control de acceso (403) | Un patrón de muchos 403 seguidos sugiere reconocimiento activo |\n\n## Qué NUNCA se debe registrar\n\n| Nunca en el log | Por qué |\n|---|---|\n| Contraseñas, aunque estén "solo de paso" | Un log comprometido no debería convertirse en una filtración de credenciales |\n| Números completos de tarjetas de crédito | Viola estándares como PCI DSS |\n| Tokens de sesión completos | Un atacante con acceso a logs podría secuestrar sesiones activas |\n| Datos personales sensibles sin necesidad | Multiplica el daño de cualquier filtración del propio log |\n\n## Registrar tanto éxitos como fallos\n\nUn error común es registrar solo los intentos de login **fallidos**. Sin registrar también los exitosos, es imposible responder preguntas como "¿esta cuenta inició sesión alguna vez desde ese país?" — el registro incompleto deja huecos justo donde más se necesitan.\n\n## La regla de oro\n\nPregúntate, por cada evento sensible de tu aplicación: si esto sale mal dentro de seis meses, ¿tendré suficiente información registrada hoy para reconstruir qué pasó?\n\n---\nCompleta el quiz para ganar **90 puntos**.\n\n## 🧪 Pruébalo tú: lo que nunca debe quedar en un log\n\nRegistrar mucho no es lo mismo que registrar bien. En la pregunta 6 vas a buscar en los logs de Campus RutSeg, una plataforma ficticia, algo que nunca debió escribirse ahí.',
+  1, 11, 90, TRUE
 FROM course_modules cm WHERE cm.slug = 'por-que-importa-el-logging'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -606,6 +606,36 @@ INSERT INTO laboratory_question_options (question_id, option_order, option_text,
 SELECT q.id, 4, 'Un algoritmo de cifrado recomendado', FALSE FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id WHERE l.slug = 'alertas-efectivas-y-honeytokens' AND q.question_order = 5
 ON CONFLICT (question_id, option_order) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a09-logging-alertas · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Busca en los logs de Campus RutSeg datos que nunca debieron registrarse. Copia la respuesta generada.',
+  'Los logs deben registrar el evento (quién, qué, cuándo, desde dónde), nunca los secretos. Contraseñas, tokens y datos personales sensibles se omiten o se enmascaran antes de escribir el log.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-se-debe-registrar' AND cm.slug = 'por-que-importa-el-logging'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'Lo que el log no debía guardar',
+  E'## Escenario\n\nTienes acceso de lectura a los logs de **Campus RutSeg**. Así se ven las últimas líneas:\n\n```bash\ntail -n 3 /var/log/campus/app.log\n```\n\n```\n2026-11-20 10:14:02 INFO login ok usuario=ana ip=181.52.10.4\n2026-11-20 10:14:09 INFO GET /api/cursos usuario=ana\n2026-11-20 10:15:31 WARN login fallido usuario=bruno ip=181.52.10.9\n```\n\nUn desarrollador dejó activado un modo de depuración que escribe el cuerpo completo de cada petición de login.\n\n## Tu misión\n\nBusca en ese mismo log las líneas que contienen la palabra `password`, usando `grep` seguido de la palabra y la ruta del log.\n\n> Usa la misma ruta del log del comando de ejemplo.',
+  'grep password /var/log/campus/app.log',
+  'Aparecieron 214 líneas como: DEBUG login body={"usuario":"bruno","password":"Bruno2026*"}. Las contraseñas quedaron en texto plano en el log, que lee más gente (soporte, proveedores de logs, backups) que la base de datos. Nunca se registran contraseñas, tokens, números de tarjeta ni datos sensibles: se omiten o se enmascaran. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-se-debe-registrar' AND cm.slug = 'por-que-importa-el-logging' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'que-se-debe-registrar' AND cm.slug = 'por-que-importa-el-logging';
 
 -- =============================================================================
 -- FIN DEL SEED

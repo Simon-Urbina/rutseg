@@ -14,7 +14,7 @@ INSERT INTO courses (slug, title, description, difficulty, is_published, created
 SELECT
   'owasp-a02-configuracion',
   'OWASP A02: Configuración de Seguridad',
-  'Domina la vulnerabilidad #1 del OWASP Top 10 2025 (subió desde el puesto #5). Aprende a identificar cuentas por defecto, archivos y paneles expuestos, cabeceras de seguridad HTTP faltantes y servicios en la nube mal configurados — el fallo más común y más fácil de prevenir de toda la lista.',
+  'Domina la vulnerabilidad #2 del OWASP Top 10 2025 (subió desde el puesto #5). Aprende a identificar cuentas por defecto, archivos y paneles expuestos, cabeceras de seguridad HTTP faltantes y servicios en la nube mal configurados — el fallo más común y más fácil de prevenir de toda la lista.',
   'principiante',
   TRUE,
   id
@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'que-es-configuracion-insegura',
   'Qué es una Configuración de Seguridad Insegura',
-  E'## La vulnerabilidad #1 del OWASP Top 10 2025\n\nLa **Configuración de Seguridad** (Security Misconfiguration) subió del puesto #5 al puesto **#1** en la edición 2025. No es casualidad: el 100% de las aplicaciones analizadas en el estudio de OWASP presentaban algún tipo de mala configuración.\n\nA diferencia de una inyección SQL o un XSS, este fallo casi nunca está en el código fuente. Vive en cómo se **instala, despliega y mantiene** el sistema: el servidor, el framework, la base de datos, el proveedor de nube y cada pieza intermedia.\n\n## Los síntomas más comunes\n\n| Síntoma | Ejemplo |\n|---|---|\n| Funciones innecesarias habilitadas | Puertos, servicios, cuentas de prueba o frameworks de testing activos en producción |\n| Cuentas por defecto sin cambiar | Panel de administración con usuario admin y contraseña admin |\n| Mensajes de error demasiado informativos | Un stack trace completo mostrado al usuario final |\n| Funciones de seguridad deshabilitadas | Un sistema actualizado que sigue con las protecciones antiguas desactivadas |\n| Configuración por defecto de servicios en la nube | Un bucket de almacenamiento con permisos abiertos a Internet |\n| Cabeceras de seguridad ausentes | El servidor no envía directivas como Content-Security-Policy |\n\n## No es un bug de código, es un problema de proceso\n\nUna inyección SQL se corrige cambiando una línea de código. Una mala configuración se corrige con un **proceso repetible**: si hoy alguien instala el servidor a mano y olvida un paso, la próxima persona que lo haga probablemente cometerá el mismo error.\n\nPor eso la recomendación central de OWASP no es "revisa la configuración una vez", sino automatizar el endurecimiento (hardening) para que sea imposible desplegar un entorno sin él.\n\n## Regla rápida para reconocerlo\n\nPregúntate: ¿esta falla existiría igual si el código fuente fuera perfecto? Si la respuesta es sí (porque el problema está en cómo se instaló o configuró algo), estás ante una Configuración de Seguridad insegura.\n\n---\nCompleta el quiz para ganar **90 puntos**.',
-  1, 6, 90, TRUE
+  E'## La vulnerabilidad #2 del OWASP Top 10 2025\n\nLa **Configuración de Seguridad** (Security Misconfiguration) subió del puesto #5 al puesto **#2** en la edición 2025. No es casualidad: el 100% de las aplicaciones analizadas en el estudio de OWASP presentaban algún tipo de mala configuración.\n\nA diferencia de una inyección SQL o un XSS, este fallo casi nunca está en el código fuente. Vive en cómo se **instala, despliega y mantiene** el sistema: el servidor, el framework, la base de datos, el proveedor de nube y cada pieza intermedia.\n\n## Los síntomas más comunes\n\n| Síntoma | Ejemplo |\n|---|---|\n| Funciones innecesarias habilitadas | Puertos, servicios, cuentas de prueba o frameworks de testing activos en producción |\n| Cuentas por defecto sin cambiar | Panel de administración con usuario admin y contraseña admin |\n| Mensajes de error demasiado informativos | Un stack trace completo mostrado al usuario final |\n| Funciones de seguridad deshabilitadas | Un sistema actualizado que sigue con las protecciones antiguas desactivadas |\n| Configuración por defecto de servicios en la nube | Un bucket de almacenamiento con permisos abiertos a Internet |\n| Cabeceras de seguridad ausentes | El servidor no envía directivas como Content-Security-Policy |\n\n## No es un bug de código, es un problema de proceso\n\nUna inyección SQL se corrige cambiando una línea de código. Una mala configuración se corrige con un **proceso repetible**: si hoy alguien instala el servidor a mano y olvida un paso, la próxima persona que lo haga probablemente cometerá el mismo error.\n\nPor eso la recomendación central de OWASP no es "revisa la configuración una vez", sino automatizar el endurecimiento (hardening) para que sea imposible desplegar un entorno sin él.\n\n## Regla rápida para reconocerlo\n\nPregúntate: ¿esta falla existiría igual si el código fuente fuera perfecto? Si la respuesta es sí (porque el problema está en cómo se instaló o configuró algo), estás ante una Configuración de Seguridad insegura.\n\n---\nCompleta el quiz para ganar **90 puntos**.\n\n## 🧪 Pruébalo tú: lo que el servidor deja ver\n\nUna mala configuración casi nunca se ve en el código: se ve **preguntándole al servidor**. La pregunta 6 te lleva a Campus RutSeg, una plataforma ficticia, a encontrar un archivo que nunca debió quedar publicado.',
+  1, 10, 90, TRUE
 FROM course_modules cm WHERE cm.slug = 'fundamentos-configuracion-segura'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -58,7 +58,7 @@ ON CONFLICT (module_id, slug) DO UPDATE SET
 INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
 SELECT l.id, 1, 'multiple_choice',
   'En el OWASP Top 10 2025, ¿en qué posición quedó la Configuración de Seguridad?',
-  'Quedó en el puesto #1, subiendo desde el puesto #5 de la edición anterior. El 100% de las aplicaciones analizadas presentaban algún tipo de mala configuración.'
+  'Quedó en el puesto #2, subiendo desde el puesto #5 de la edición anterior. El 100% de las aplicaciones analizadas presentaban algún tipo de mala configuración.'
 FROM laboratories l WHERE l.slug = 'que-es-configuracion-insegura'
 ON CONFLICT (laboratory_id, question_order) DO NOTHING;
 
@@ -92,7 +92,7 @@ ON CONFLICT (laboratory_id, question_order) DO NOTHING;
 
 -- Opciones Q1
 INSERT INTO laboratory_question_options (question_id, option_order, option_text, is_correct)
-SELECT q.id, 1, '#1 — subió desde el puesto #5', TRUE FROM laboratory_questions q
+SELECT q.id, 1, '#2 — subió desde el puesto #5', TRUE FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id WHERE l.slug = 'que-es-configuracion-insegura' AND q.question_order = 1
 ON CONFLICT (question_id, option_order) DO NOTHING;
 INSERT INTO laboratory_question_options (question_id, option_order, option_text, is_correct)
@@ -606,6 +606,36 @@ INSERT INTO laboratory_question_options (question_id, option_order, option_text,
 SELECT q.id, 4, 'Nunca, los valores por defecto del proveedor ya son seguros', FALSE FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id WHERE l.slug = 'nube-y-endurecimiento-del-sistema' AND q.question_order = 5
 ON CONFLICT (question_id, option_order) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a02-configuracion · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Encuentra el archivo de configuración que Campus RutSeg dejó expuesto en su servidor web. Copia la respuesta generada.',
+  'El .env nunca debe estar en la carpeta pública del servidor web. La corrección es de configuración: servir solo la carpeta pública, bloquear archivos ocultos (.env, .git) y guardar los secretos en un gestor de secretos.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-configuracion-insegura' AND cm.slug = 'fundamentos-configuracion-segura'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'El archivo que nunca debió publicarse',
+  E'## Escenario\n\nEstás revisando **Campus RutSeg** antes de su lanzamiento. Muchos sitios publican un `robots.txt` para decirle a los buscadores qué no indexar:\n\n```bash\ncurl https://campus.rutseg.lab/robots.txt\n```\n\n```\nUser-agent: *\nDisallow: /backup/\nDisallow: /.env\n```\n\n`robots.txt` no protege nada: les dice a los buscadores que no miren… y a un atacante, dónde mirar. El archivo `.env` suele guardar las variables de entorno: contraseñas de la base de datos y llaves de API.\n\n## Tu misión\n\nPídele al servidor el archivo de variables de entorno que aparece en `robots.txt`.\n\n> Usa el mismo formato del comando de ejemplo y cambia solo la ruta.',
+  'curl https://campus.rutseg.lab/.env',
+  'El servidor entregó el .env completo: DATABASE_URL con usuario y contraseña, JWT_SECRET y la llave de la pasarela de pagos. Nadie hackeó nada: el archivo quedó dentro de la carpeta pública del servidor web. Eso es una configuración insegura. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-configuracion-insegura' AND cm.slug = 'fundamentos-configuracion-segura' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'que-es-configuracion-insegura' AND cm.slug = 'fundamentos-configuracion-segura';
 
 -- =============================================================================
 -- FIN DEL SEED

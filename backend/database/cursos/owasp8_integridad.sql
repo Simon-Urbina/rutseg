@@ -45,8 +45,8 @@ INSERT INTO laboratories (module_id, slug, title, content_markdown, position, es
 SELECT cm.id,
   'que-es-un-fallo-de-integridad',
   'Qué es un Fallo de Integridad de Software y Datos',
-  E'## Un nivel más específico que la cadena de suministro\n\nEsta categoría es cercana a A03 (Fallos en la Cadena de Suministro), pero opera en un nivel más concreto: mientras A03 se enfoca en todo el proceso de construir y distribuir software, A08 se enfoca en el momento exacto en que **una pieza de código o de datos se trata como confiable sin haberlo verificado**.\n\n## La pregunta central\n\n¿Tu sistema verifica que lo que está a punto de ejecutar, cargar o procesar es realmente lo que dice ser, y no algo que fue alterado en el camino?\n\nSi la respuesta es "no lo verifica, simplemente confía", existe un fallo de integridad, sin importar qué tan buena sea la intención original del diseño.\n\n## Ejemplo real: dominios de soporte externos\n\nUna empresa usa un proveedor externo de soporte técnico y configura un registro DNS como `soporte.miempresa.com` apuntando al proveedor. El problema: todas las cookies del dominio `miempresa.com`, incluidas las de sesión autenticada, viajan también hacia ese subdominio externo. Cualquiera con acceso a la infraestructura del proveedor de soporte puede robar esas cookies y secuestrar sesiones de usuarios reales.\n\nAquí no hubo ningún "hackeo" técnico: la empresa simplemente confió en la integridad de un tercero sin aislar ese límite de confianza.\n\n## Tres superficies típicas de este fallo\n\n| Superficie | Riesgo |\n|---|---|\n| Actualizaciones de software/firmware | Se instalan sin verificar que vienen realmente del fabricante |\n| Paquetes de dependencias | Se instalan desde una fuente no oficial "porque no encontré la versión en el registro habitual" |\n| Datos serializados de un cliente | Se deserializan asumiendo que el cliente no los manipuló |\n\n## Por qué esto no se resuelve "revisando el código una vez"\n\nUn fallo de integridad no vive en una función específica que se pueda auditar de una vez. Vive en la ausencia de un mecanismo estructural (firma, checksum, validación de origen) que debería existir en cada punto donde el sistema decide confiar en algo externo.\n\n---\nCompleta el quiz para ganar **180 puntos**.',
-  1, 7, 180, TRUE
+  E'## Un nivel más específico que la cadena de suministro\n\nEsta categoría es cercana a A03 (Fallos en la Cadena de Suministro), pero opera en un nivel más concreto: mientras A03 se enfoca en todo el proceso de construir y distribuir software, A08 se enfoca en el momento exacto en que **una pieza de código o de datos se trata como confiable sin haberlo verificado**.\n\n## La pregunta central\n\n¿Tu sistema verifica que lo que está a punto de ejecutar, cargar o procesar es realmente lo que dice ser, y no algo que fue alterado en el camino?\n\nSi la respuesta es "no lo verifica, simplemente confía", existe un fallo de integridad, sin importar qué tan buena sea la intención original del diseño.\n\n## Ejemplo real: dominios de soporte externos\n\nUna empresa usa un proveedor externo de soporte técnico y configura un registro DNS como `soporte.miempresa.com` apuntando al proveedor. El problema: todas las cookies del dominio `miempresa.com`, incluidas las de sesión autenticada, viajan también hacia ese subdominio externo. Cualquiera con acceso a la infraestructura del proveedor de soporte puede robar esas cookies y secuestrar sesiones de usuarios reales.\n\nAquí no hubo ningún "hackeo" técnico: la empresa simplemente confió en la integridad de un tercero sin aislar ese límite de confianza.\n\n## Tres superficies típicas de este fallo\n\n| Superficie | Riesgo |\n|---|---|\n| Actualizaciones de software/firmware | Se instalan sin verificar que vienen realmente del fabricante |\n| Paquetes de dependencias | Se instalan desde una fuente no oficial "porque no encontré la versión en el registro habitual" |\n| Datos serializados de un cliente | Se deserializan asumiendo que el cliente no los manipuló |\n\n## Por qué esto no se resuelve "revisando el código una vez"\n\nUn fallo de integridad no vive en una función específica que se pueda auditar de una vez. Vive en la ausencia de un mecanismo estructural (firma, checksum, validación de origen) que debería existir en cada punto donde el sistema decide confiar en algo externo.\n\n---\nCompleta el quiz para ganar **180 puntos**.\n\n## 🧪 Pruébalo tú: ¿es el archivo que dicen que es?\n\nLa forma más básica de verificar integridad es comparar el hash de lo que descargaste con el que publicó el autor. En la pregunta 6 lo vas a hacer con un instalador de Campus RutSeg, una plataforma ficticia.',
+  1, 10, 180, TRUE
 FROM course_modules cm WHERE cm.slug = 'verificacion-de-integridad'
 ON CONFLICT (module_id, slug) DO UPDATE SET
   title = EXCLUDED.title, content_markdown = EXCLUDED.content_markdown,
@@ -606,6 +606,36 @@ INSERT INTO laboratory_question_options (question_id, option_order, option_text,
 SELECT q.id, 4, 'Documentar el código con más comentarios', FALSE FROM laboratory_questions q
 JOIN laboratories l ON q.laboratory_id = l.id WHERE l.slug = 'previniendo-la-deserializacion-insegura' AND q.question_order = 5
 ON CONFLICT (question_id, option_order) DO NOTHING;
+
+-- =============================================================================
+-- PRÁCTICA DEL LAB 1 (2026-11-26): pregunta 6 con actividad de terminal
+-- =============================================================================
+
+-- ── owasp-a08-integridad-software · Lab 1 · Pregunta 6 (actividad de terminal) ──
+INSERT INTO laboratory_questions (laboratory_id, question_order, question_type, question_text, explanation)
+SELECT l.id, 6, 'activity_response',
+  'Verifica la integridad del instalador que descargaste del mirror. Copia la respuesta generada.',
+  'Comparar el hash (o, mejor, verificar una firma digital) antes de ejecutar es la defensa básica de integridad. Un hash solo sirve si lo obtienes por un canal confiable, distinto del que te dio el archivo.'
+FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-un-fallo-de-integridad' AND cm.slug = 'verificacion-de-integridad'
+ON CONFLICT (laboratory_id, question_order) DO NOTHING;
+
+INSERT INTO question_activities (question_id, title, instructions_markdown, expected_action_key, success_feedback, is_published)
+SELECT q.id,
+  'El instalador del mirror',
+  E'## Escenario\n\nAsí se calcula el hash SHA-256 de cualquier archivo:\n\n```bash\nsha256sum otro-archivo.zip\n```\n\nLa página oficial de **Campus RutSeg** publica su instalador con este hash:\n\n- **instalador-rutseg.sh** → SHA-256 `3f2a9c…e81b`\n\nPero tú lo descargaste de un "mirror más rápido" que alguien recomendó en un foro, y ya está en tu carpeta como `instalador-rutseg.sh`.\n\n## Tu misión\n\nAntes de ejecutarlo, calcula el SHA-256 de `instalador-rutseg.sh` y compáralo con el publicado.\n\n> Usa el mismo formato del comando de ejemplo y cambia solo el nombre del archivo.',
+  'sha256sum instalador-rutseg.sh',
+  'El hash del archivo es 9b71d2…04c7, distinto del publicado (3f2a9c…e81b): el instalador fue modificado en el mirror. Si lo hubieras ejecutado, habrías corrido código de un desconocido con tus permisos. Descárgalo solo de la fuente oficial y verifica siempre el hash o la firma digital. Copia esta respuesta para el quiz.',
+  TRUE
+FROM laboratory_questions q JOIN laboratories l ON q.laboratory_id = l.id JOIN course_modules cm ON cm.id = l.module_id
+WHERE l.slug = 'que-es-un-fallo-de-integridad' AND cm.slug = 'verificacion-de-integridad' AND q.question_order = 6
+ON CONFLICT (question_id) DO NOTHING;
+
+UPDATE laboratories l SET
+  quiz_questions_required = LEAST(20, GREATEST(5, (SELECT COUNT(*) FROM laboratory_questions q WHERE q.laboratory_id = l.id))),
+  estimated_minutes = estimate_lab_minutes(l.id)
+FROM course_modules cm
+WHERE cm.id = l.module_id AND l.slug = 'que-es-un-fallo-de-integridad' AND cm.slug = 'verificacion-de-integridad';
 
 -- =============================================================================
 -- FIN DEL SEED
