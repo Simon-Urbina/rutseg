@@ -298,8 +298,14 @@ Base URL: `http://localhost:3000`
 |--------|------|------|-------------|
 | GET | `/api/leagues` | — | Catálogo de las 7 ligas (Chigüiro → Cóndor) |
 | GET | `/api/leagues/me` | Bearer | Mi liga, mi grupo de la semana con zonas de ascenso/descenso, historial e insignias |
+| GET | `/api/leagues/me/badges/unseen` | Bearer | Insignias ganadas que todavía no se han celebrado (cierra antes las semanas pendientes) |
+| POST | `/api/leagues/me/badges/seen` | Bearer | Marca insignias como celebradas (`{ "slugs": [...] }`) |
 
 Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas son, por pisos térmicos: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Superar cada liga da su insignia; terminar primero en el Nevado da *Cima del Nevado*. Página: `/ligas`.
+
+Los emblemas de las insignias son SVG en `frontend/public/insignias/<slug>.svg` (generadores en `design/emblemas/`).
+
+**Compartir en redes:** `/s/u/:username` y `/s/c/:username/:slug/:code` los atiende la función de Vercel `frontend/api/share.ts`, que devuelve las etiquetas Open Graph del perfil o del certificado (imagen por liga en `frontend/public/og/`) y redirige a la página real. Usa la variable de entorno `API_URL` (o `VITE_API_URL`) para leer el perfil público del backend.
 
 ### Foro (`/api/forum`)
 

@@ -245,10 +245,10 @@
   },
   {
     "q": "¿Qué insignias puedo ganar?",
-    "a": "Hay dos tipos. Las de La Ruta se ganan al subir de liga (Liga Chigüiro superada, Liga Cangrejo azul superada… hasta Cima del Nevado). Los logros se ganan por tu avance: Primer laboratorio, Meta cumplida, Racha de 7, 30 y 100 días, Primer curso completo y OWASP Top 10 completo (los 10 cursos). Las ves en la página Ligas y en tu perfil público."
+    "a": "Hay dos tipos, cada una con su emblema. Las de La Ruta se ganan al subir de liga: Liga Chigüiro superada, Liga Cangrejo azul superada, Liga Guacamaya superada, Liga Colibrí superada, Liga Oso de anteojos superada, Liga Frailejón superada y Cima del Nevado (terminar arriba en la Liga Cóndor). Los logros se ganan por tu avance: Primer tramo (tu primer lab aprobado), Jornada cumplida (tu primera meta diaria), Siete soles, Luna llena y Cien días de camino (rachas de 7, 30 y 100 días), Primera cumbre (tu primer curso completo) y Cordillera OWASP (los 10 cursos del OWASP Top 10:2025). Cuando ganas una, te aparece una celebración en pantalla; todas las ves en la página Ligas y en tu perfil público."
   },
   {
     "q": "¿Puedo poner mi perfil en privado o compartir mi certificado en LinkedIn?",
-    "a": "Sí. En el Dashboard, en Editar perfil, desmarca Perfil público y solo tú verás tu perfil (tu username sigue saliendo en el ranking y en las ligas). Tus certificados se pueden seguir verificando con su código. Para LinkedIn, entra a tu perfil público (/u/tu-usuario): en cada curso completado está el botón Añadir a LinkedIn, que abre el formulario de Licencias y certificaciones con el nombre, la fecha, el código y el enlace de verificación ya llenos."
+    "a": "Sí. En el Dashboard, en Editar perfil, desmarca Perfil público y solo tú verás tu perfil (tu username sigue saliendo en el ranking y en las ligas). Tus certificados se pueden seguir verificando con su código. Para LinkedIn, entra a tu perfil público (/u/tu-usuario): en cada curso completado está Añadir a LinkedIn (abre Licencias y certificaciones con el nombre, la fecha, el código y el enlace de verificación ya llenos) y Publicar, para compartirlo en una publicación con una tarjeta de RutSeg. Tu perfil también tiene Compartir en LinkedIn."
   }
 ]
