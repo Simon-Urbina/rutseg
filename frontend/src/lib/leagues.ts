@@ -10,6 +10,17 @@ export const LEAGUE_ACCENTS: Record<number, string> = {
   7: '#5B8DB8', // Nevado — azul hielo
 }
 
+/** Ícono provisional de cada logro (hasta que existan las ilustraciones). */
+export const ACHIEVEMENT_ICONS: Record<string, string> = {
+  'primer-laboratorio': '🧪',
+  'meta-cumplida': '🎯',
+  'racha-7': '🔥',
+  'racha-30': '🔥',
+  'racha-100': '🔥',
+  'primer-curso': '🎓',
+  'owasp-top10-completo': '🛡️',
+}
+
 export function leagueAccent(tier: number | undefined | null): string {
   return LEAGUE_ACCENTS[tier ?? 1] ?? LEAGUE_ACCENTS[1]
 }

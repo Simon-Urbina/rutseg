@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
-import { leagueAccent, OUTCOME_LABELS } from '../lib/leagues'
+import { leagueAccent, OUTCOME_LABELS, ACHIEVEMENT_ICONS } from '../lib/leagues'
 import Footer from '../components/Footer'
 
 interface League { tier: number; slug: string; name: string; habitat: string; description: string }
 interface Standing { position: number; username: string; weeklyXp: number; isMe: boolean; zone: 'up' | 'down' | null }
-interface Badge { slug: string; name: string; description: string; leagueTier: number | null; earnedAt: string | null }
+interface Badge { slug: string; name: string; description: string; leagueTier: number | null; category: 'liga' | 'logro'; earnedAt: string | null }
 interface HistoryRow { weekStart: string; tier: number; weeklyXp: number | null; finalPosition: number | null; outcome: string | null }
 interface MyLeague {
   week: { weekStart: string; closesAt: string }
@@ -192,7 +192,7 @@ export default function LeaguePage() {
             <section>
               <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// insignias de La Ruta</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {data.badges.map(b => {
+                {data.badges.filter(b => b.category !== 'logro').map(b => {
                   const color = leagueAccent(b.leagueTier)
                   return (
                     <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start" style={{ opacity: b.earnedAt ? 1 : 0.6 }}>
@@ -214,6 +214,31 @@ export default function LeaguePage() {
                     </div>
                   )
                 })}
+              </div>
+            </section>
+
+            {/* Logros */}
+            <section>
+              <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// logros</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {data.badges.filter(b => b.category === 'logro').map(b => (
+                  <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start" style={{ opacity: b.earnedAt ? 1 : 0.6 }}>
+                    <span
+                      className="w-12 h-12 rounded-xl flex items-center justify-center text-[22px] shrink-0"
+                      style={{ border: `2px ${b.earnedAt ? 'solid' : 'dashed'} ${muted}`, filter: b.earnedAt ? undefined : 'grayscale(1)' }}
+                      aria-hidden="true"
+                    >
+                      {ACHIEVEMENT_ICONS[b.slug] ?? '★'}
+                    </span>
+                    <div>
+                      <p className="text-[14px] font-semibold" style={{ color: text }}>{b.name}</p>
+                      <p className="text-[12px]" style={{ color: muted }}>{b.description}</p>
+                      <p className="text-[11px] mt-1 font-mono" style={{ color: kicker }}>
+                        {b.earnedAt ? `Ganada el ${new Date(b.earnedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Bloqueada'}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
 

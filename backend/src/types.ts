@@ -16,6 +16,8 @@ export interface User {
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
+  /** Perfil visible en /u/:username (columna profile_public). */
+  profilePublic?: boolean
 }
 
 export type OAuthProviderName = 'google' | 'microsoft'

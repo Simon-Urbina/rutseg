@@ -46,13 +46,14 @@ export class UserDAO {
 
   static async update(
     id: string,
-    data: { username?: string; email?: string; bio?: string | null; role?: 'user' | 'admin' },
+    data: { username?: string; email?: string; bio?: string | null; role?: 'user' | 'admin'; profilePublic?: boolean },
   ): Promise<User | null> {
-    const updates: Record<string, string | null> = {}
+    const updates: Record<string, string | boolean | null> = {}
     if (data.username !== undefined) updates.username = data.username
     if (data.email !== undefined) updates.email = data.email
     if (data.bio !== undefined) updates.bio = data.bio
     if (data.role !== undefined) updates.role = data.role
+    if (data.profilePublic !== undefined) updates.profile_public = data.profilePublic
 
     if (Object.keys(updates).length === 0) return UserDAO.findById(id)
 

@@ -17,6 +17,7 @@ interface FullProfile {
   createdAt: string
   hasPassword: boolean
   linkedProviders: string[]
+  profilePublic?: boolean
 }
 
 function Field({
@@ -151,6 +152,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
   const [username, setUsername] = useState(initialProfile.username)
   const [email, setEmail] = useState(initialProfile.email)
   const [bio, setBio] = useState(initialProfile.bio ?? '')
+  const [profilePublic, setProfilePublic] = useState(initialProfile.profilePublic !== false)
   const [profileError, setProfileError] = useState('')
   const [profileSuccess, setProfileSuccess] = useState('')
   const [profileLoading, setProfileLoading] = useState(false)
@@ -174,6 +176,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
       setUsername(initialProfile.username)
       setEmail(initialProfile.email)
       setBio(initialProfile.bio ?? '')
+      setProfilePublic(initialProfile.profilePublic !== false)
       setCurrentPassword('')
       setNewPassword('')
       setConfirmPassword('')
@@ -242,7 +245,8 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
   const profileChanged =
     username.trim() !== initialProfile.username ||
     email.trim() !== initialProfile.email ||
-    (bio.trim() || null) !== (initialProfile.bio ?? null)
+    (bio.trim() || null) !== (initialProfile.bio ?? null) ||
+    profilePublic !== (initialProfile.profilePublic !== false)
 
   const submitProfile = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -253,10 +257,11 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
     }
     setProfileLoading(true)
     try {
-      const patch: Record<string, string | null> = {}
+      const patch: Record<string, string | boolean | null> = {}
       if (username.trim() !== initialProfile.username) patch.username = username.trim()
       if (email.trim() !== initialProfile.email) patch.email = email.trim()
       if ((bio.trim() || null) !== (initialProfile.bio ?? null)) patch.bio = bio.trim() || null
+      if (profilePublic !== (initialProfile.profilePublic !== false)) patch.profilePublic = profilePublic
 
       const next = await api.put<FullProfile>('/api/users/me', patch)
       updateUser({ username: next.username, email: next.email })
@@ -440,6 +445,25 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
               isDark={isDark}
               hint={`${bio.length}/500 caracteres`}
             />
+
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={profilePublic}
+                onChange={e => setProfilePublic(e.target.checked)}
+                className="mt-1 w-4 h-4 accent-[#2596be]"
+              />
+              <span>
+                <span className="block text-[14px] font-medium" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                  Perfil público
+                </span>
+                <span className="block text-[12px] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                  {profilePublic
+                    ? 'Cualquiera con el enlace ve tu racha, liga, insignias y certificados. Tu correo nunca se muestra.'
+                    : 'Solo tú ves tu perfil. Tus certificados se pueden seguir verificando con su código.'}
+                </span>
+              </span>
+            </label>
 
             {profileError && <ErrorBox isDark={isDark} message={profileError} />}
             {profileSuccess && <SuccessBox isDark={isDark} message={profileSuccess} />}

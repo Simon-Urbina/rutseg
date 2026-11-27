@@ -3,6 +3,8 @@ import { CourseEnrollmentDAO } from '../daos/CourseEnrollmentDAO.js'
 import { UserOAuthDAO } from '../daos/UserOAuthDAO.js'
 import { DailyActivityDAO, DAILY_GOALS, DAILY_XP, type DailyGoal } from '../daos/DailyActivityDAO.js'
 import { LeagueDAO } from '../daos/LeagueDAO.js'
+import { CertificateDAO } from '../daos/CertificateDAO.js'
+import { generateCertificateCode } from '../utils/certificate.js'
 import { verifyGoogleIdToken } from '../utils/oauthProviders.js'
 import { NotFoundError, ConflictError, UnauthorizedError, BadRequestError, ValidationError } from '../utils/errors.js'
 
@@ -11,10 +13,16 @@ const ALLOWED_MIMETYPES = ['image/jpeg', 'image/jpg']
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export class UserService {
-  static async getPublicProfile(username: string) {
+  /** Perfil público. Si el dueño lo puso privado, los demás solo ven que existe
+   * (el dueño sí lo ve completo, para saber cómo se ve). */
+  static async getPublicProfile(username: string, viewerId?: string) {
     const user = await UserDAO.findByUsername(username)
     if (!user) throw new NotFoundError('Usuario no encontrado.')
-    const [completedLabs, rank, enrolledCourses, streak, tier, leagues, badges] = await Promise.all([
+    const isOwner = viewerId === user.id
+    if (user.profilePublic === false && !isOwner) {
+      return { username: user.username, isPrivate: true as const }
+    }
+    const [completedLabs, rank, enrolledCourses, streak, tier, leagues, badges, certificates] = await Promise.all([
       UserDAO.countCompletedLabs(user.id),
       UserDAO.getRank(user.id),
       CourseEnrollmentDAO.findCourseSummariesByUserId(user.id),
@@ -22,9 +30,13 @@ export class UserService {
       LeagueDAO.getUserTier(user.id),
       LeagueDAO.getCatalog(),
       LeagueDAO.getBadges(user.id),
+      CertificateDAO.listByUser(user.id),
     ])
     const league = leagues.find(l => l.tier === tier)
     return {
+      isPrivate: false as const,
+      isOwner,
+      profilePublic: user.profilePublic !== false,
       id: user.id,
       username: user.username,
       bio: user.bio,
@@ -38,7 +50,15 @@ export class UserService {
       league: league ? { tier: league.tier, name: league.name, habitat: league.habitat } : null,
       badges: badges
         .filter(b => b.earnedAt)
-        .map(b => ({ slug: b.slug, name: b.name, description: b.description, earnedAt: b.earnedAt })),
+        .map(b => ({ slug: b.slug, name: b.name, description: b.description, category: b.category, earnedAt: b.earnedAt })),
+      // Cursos completados con su enlace de verificación (el código es el mismo del PDF)
+      certificates: certificates.map(ct => ({
+        courseTitle: ct.courseTitle,
+        courseSlug: ct.courseSlug,
+        standardReference: ct.standardReference,
+        issuedAt: ct.issuedAt,
+        verifyPath: `/verify/${user.username}/${ct.courseSlug}/${generateCertificateCode(user.id, ct.courseId)}`,
+      })),
     }
   }
 
@@ -62,6 +82,10 @@ export class UserService {
         current: streak.currentStreak,
         longest: streak.longestStreak,
         activeToday: streak.activeToday,
+        freezes: streak.freezes,
+        freezesPending: streak.freezesPending,
+        freezeEvery: 7,
+        maxFreezes: 2,
       },
       days: days.map(d => ({ ...d, goalMet: d.xp >= goal })),
       league: league ? { tier: league.tier, name: league.name, habitat: league.habitat } : null,
@@ -96,15 +120,16 @@ export class UserService {
       rank,
       hasPassword: user.passwordHash !== null,
       linkedProviders,
+      profilePublic: user.profilePublic !== false,
     }
   }
 
   static async updateProfile(
     userId: string,
-    data: { username?: string; email?: string; bio?: string | null },
+    data: { username?: string; email?: string; bio?: string | null; profilePublic?: unknown },
   ) {
     const errors: string[] = []
-    const patch: { username?: string; email?: string; bio?: string | null } = {}
+    const patch: { username?: string; email?: string; bio?: string | null; profilePublic?: boolean } = {}
 
     if (data.username !== undefined) {
       const u = data.username.trim()
@@ -125,6 +150,11 @@ export class UserService {
       if (b !== null && b.length > 500)
         errors.push('La biografía no puede superar los 500 caracteres.')
       else patch.bio = b === '' ? null : b
+    }
+
+    if (data.profilePublic !== undefined) {
+      if (typeof data.profilePublic !== 'boolean') errors.push('profilePublic debe ser true o false.')
+      else patch.profilePublic = data.profilePublic
     }
 
     if (errors.length) throw new ValidationError(errors)

@@ -11,10 +11,11 @@ export class UserController {
   static async updateProfile(c: Context) {
     const user = c.get('user') as TokenPayload
     const body = await c.req.json()
-    const patch: { username?: string; email?: string; bio?: string | null } = {}
+    const patch: { username?: string; email?: string; bio?: string | null; profilePublic?: unknown } = {}
     if (body.username !== undefined) patch.username = body.username
     if (body.email !== undefined) patch.email = body.email
     if (body.bio !== undefined) patch.bio = body.bio
+    if (body.profilePublic !== undefined) patch.profilePublic = body.profilePublic
     return c.json(await UserService.updateProfile(user.id, patch))
   }
 
@@ -55,7 +56,8 @@ export class UserController {
 
   static async getPublicProfile(c: Context) {
     const { username } = c.req.param()
-    return c.json(await UserService.getPublicProfile(username))
+    const viewer = c.get('user') as TokenPayload | undefined
+    return c.json(await UserService.getPublicProfile(username, viewer?.id))
   }
 
   static async getRanking(c: Context) {

@@ -12,18 +12,24 @@ export interface DailyDay {
   quizzes: number
   activities: number
   labsCompleted: number
+  /** Día sin práctica cubierto por un protector de racha. */
+  protected: boolean
 }
 
 export interface StreakRow {
   currentStreak: number
   longestStreak: number
   activeToday: boolean
+  /** Protectores de racha guardados (0–2). */
+  freezes: number
+  /** Días perdidos que los protectores van a cubrir cuando vuelva a practicar. */
+  freezesPending: number
 }
 
 export class DailyActivityDAO {
   static async getStreak(userId: string): Promise<StreakRow> {
     const [row] = await sql<StreakRow[]>`SELECT * FROM user_streak(${userId})`
-    return row ?? { currentStreak: 0, longestStreak: 0, activeToday: false }
+    return row ?? { currentStreak: 0, longestStreak: 0, activeToday: false, freezes: 0, freezesPending: 0 }
   }
 
   /** Últimos `days` días (incluido hoy), con ceros donde no hubo actividad. */
@@ -34,7 +40,8 @@ export class DailyActivityDAO {
         COALESCE(a.xp, 0)::int                  AS xp,
         COALESCE(a.quizzes, 0)::int             AS quizzes,
         COALESCE(a.activities, 0)::int          AS activities,
-        COALESCE(a.labs_completed, 0)::int      AS labs_completed
+        COALESCE(a.labs_completed, 0)::int      AS labs_completed,
+        COALESCE(a.protected, FALSE)            AS protected
       FROM generate_series(rutseg_day(now()) - ${days - 1}::int, rutseg_day(now()), interval '1 day') AS g(day)
       LEFT JOIN user_daily_activity a ON a.user_id = ${userId} AND a.day = g.day::date
       ORDER BY g.day

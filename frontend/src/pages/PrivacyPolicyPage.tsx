@@ -95,7 +95,7 @@ const SECTIONS = [
             ['Autenticación y seguridad', 'Verificar tu identidad al iniciar sesión, proteger tu cuenta mediante verificación de correo electrónico y restablecer contraseñas de forma segura.'],
             ['Funcionamiento de la plataforma', 'Registrar tu progreso en labs y cursos, calcular puntos, mostrar tu posición en el ranking y personalizar tu experiencia.'],
             ['Comunicaciones transaccionales', 'Enviar correos de verificación de cuenta y restablecimiento de contraseña. No enviamos publicidad ni newsletters sin tu consentimiento explícito.'],
-            ['Perfil público', 'Mostrar tu username, bio y puntos en el ranking global y en tu perfil público (/u/:username), accesible sin necesidad de iniciar sesión.'],
+            ['Perfil público', 'Mostrar tu username y puntos en el ranking global y en las ligas semanales, y en tu perfil público (/u/:username) tu bio, racha, liga, insignias y cursos completados con su enlace de verificación. Puedes ponerlo en privado cuando quieras desde "Editar perfil"; el ranking y las ligas siguen mostrando tu username.'],
             ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
           ].map(([title, body]) => (
             <div key={title as string} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.12)' }}>
@@ -412,7 +412,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="flex flex-wrap gap-6 animate-fade-up-4">
             {[
-              { label: 'Última actualización', value: '26 de noviembre de 2026' },
+              { label: 'Última actualización', value: '27 de noviembre de 2026' },
               { label: 'Versión', value: '1.1' },
               { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
             ].map(({ label, value }) => (

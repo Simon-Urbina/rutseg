@@ -28,6 +28,8 @@ export interface BadgeRow {
   name: string
   description: string
   leagueTier: number | null
+  /** 'liga' = insignias de La Ruta; 'logro' = rachas, primer lab, cursos… */
+  category: 'liga' | 'logro'
   earnedAt: Date | null
 }
 
@@ -89,7 +91,7 @@ export class LeagueDAO {
   /** Todas las insignias, marcando cuáles ganó el usuario. */
   static async getBadges(userId: string): Promise<BadgeRow[]> {
     return sql<BadgeRow[]>`
-      SELECT b.slug, b.name, b.description, b.league_tier, ub.earned_at
+      SELECT b.slug, b.name, b.description, b.league_tier, b.category, ub.earned_at
       FROM badges b
       LEFT JOIN user_badges ub ON ub.badge_slug = b.slug AND ub.user_id = ${userId}
       ORDER BY b.sort_order

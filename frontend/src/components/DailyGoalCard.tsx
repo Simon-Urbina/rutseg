@@ -10,6 +10,7 @@ interface DailyDay {
   activities: number
   labsCompleted: number
   goalMet: boolean
+  protected: boolean
 }
 
 interface DailyProgress {
@@ -17,7 +18,15 @@ interface DailyProgress {
   goalOptions: number[]
   xpRules: { quiz: number; activity: number; labCompleted: number }
   today: DailyDay
-  streak: { current: number; longest: number; activeToday: boolean }
+  streak: {
+    current: number
+    longest: number
+    activeToday: boolean
+    freezes: number
+    freezesPending: number
+    freezeEvery: number
+    maxFreezes: number
+  }
   days: DailyDay[]
   league: { tier: number; name: string; habitat: string } | null
 }
@@ -27,6 +36,14 @@ const GOAL_LABELS: Record<number, string> = { 20: 'Relajada', 50: 'Normal', 100:
 function formatDay(day: string) {
   // Mediodía para que la zona horaria del navegador no corra la fecha un día.
   return new Date(`${day}T12:00:00`).toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' })
+}
+
+function ShieldIcon({ color, filled }: { color: string; filled: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill={filled ? color : 'none'} stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+    </svg>
+  )
 }
 
 function FlameIcon({ color }: { color: string }) {
@@ -65,6 +82,8 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
   const cian = '#2596be'
   const emptyCell = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.08)'
   const practicedCell = isDark ? 'rgba(37,150,190,0.45)' : 'rgba(37,150,190,0.35)'
+  const shield = isDark ? '#8FB3FF' : '#1A3F96'
+  const protectedCell = isDark ? 'rgba(143,179,255,0.28)' : 'rgba(26,63,150,0.22)'
 
   if (error && !data) {
     return <p className="text-[13px]" style={{ color: muted }}>No se pudo cargar tu racha: {error}</p>
@@ -79,9 +98,11 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
     ? ''
     : streak.activeToday
       ? 'Hoy ya sumaste: tu racha está a salvo.'
-      : streak.current > 0
-        ? 'Practica hoy para no perderla.'
-        : 'Empieza hoy tu racha.'
+      : streak.freezesPending > 0
+        ? `Te perdiste ${streak.freezesPending === 1 ? 'un día' : `${streak.freezesPending} días`}: practica hoy y ${streak.freezesPending === 1 ? 'un protector lo cubre' : 'tus protectores los cubren'}.`
+        : streak.current > 0
+          ? 'Practica hoy para no perderla.'
+          : 'Empieza hoy tu racha.'
 
   return (
     <section className="hud-panel p-7 animate-fade-up-2" aria-label="Racha y meta diaria">
@@ -105,6 +126,21 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
             <p className="font-mono text-[11px] mt-1" style={{ color: kicker }}>
               Récord: {streak.longest} {streak.longest === 1 ? 'día' : 'días'}
             </p>
+          )}
+          {streak && (
+            <div
+              className="flex items-center gap-1.5 mt-3"
+              title={`Cada ${streak.freezeEvery} días de racha ganas un protector (máximo ${streak.maxFreezes}). Si un día no practicas, cubre ese día y la racha sigue.`}
+            >
+              {Array.from({ length: streak.maxFreezes }, (_, i) => (
+                <ShieldIcon key={i} color={shield} filled={i < streak.freezes} />
+              ))}
+              <span className="text-[12px] ml-1" style={{ color: muted }}>
+                {streak.freezes === 0
+                  ? `Protector de racha: gana uno cada ${streak.freezeEvery} días seguidos`
+                  : `${streak.freezes} ${streak.freezes === 1 ? 'protector guardado' : 'protectores guardados'}`}
+              </span>
+            </div>
           )}
           {data?.league && (
             <Link
@@ -175,8 +211,10 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
           </p>
           <div className="grid grid-cols-7 gap-1.5 max-w-[240px]">
             {(data?.days ?? Array.from({ length: 28 }, () => null)).map((d, i) => {
-              const bg = !d ? emptyCell : d.goalMet ? cian : d.xp > 0 ? practicedCell : emptyCell
-              const label = d ? `${formatDay(d.day)}: ${d.xp} XP${d.goalMet ? ' (meta cumplida)' : ''}` : ''
+              const bg = !d ? emptyCell : d.goalMet ? cian : d.xp > 0 ? practicedCell : d.protected ? protectedCell : emptyCell
+              const label = !d ? '' : d.protected && d.xp === 0
+                ? `${formatDay(d.day)}: cubierto por un protector de racha`
+                : `${formatDay(d.day)}: ${d.xp} XP${d.goalMet ? ' (meta cumplida)' : ''}`
               const isToday = d && today && d.day === today.day
               return (
                 <div
@@ -190,10 +228,13 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
               )
             })}
           </div>
-          <div className="flex items-center gap-3 mt-3 text-[11px]" style={{ color: muted }}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[11px]" style={{ color: muted }}>
             <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: emptyCell }} />Sin actividad</span>
             <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: practicedCell }} />Practicaste</span>
             <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: cian }} />Meta</span>
+            {data?.days.some(d => d.protected && d.xp === 0) && (
+              <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: protectedCell }} />Protegido</span>
+            )}
           </div>
         </div>
       </div>

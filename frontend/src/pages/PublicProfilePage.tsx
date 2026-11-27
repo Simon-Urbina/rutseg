@@ -4,7 +4,8 @@ import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { leagueAccent } from '../lib/leagues'
+import { leagueAccent, ACHIEVEMENT_ICONS } from '../lib/leagues'
+import { linkedInAddCertificationUrl, linkedInShareUrl } from '../lib/linkedin'
 
 interface PublicProfile {
   id: string
@@ -18,8 +19,13 @@ interface PublicProfile {
   enrolledCourses: { id: string; title: string; slug: string }[]
   streak?: { current: number; longest: number }
   league?: { tier: number; name: string; habitat: string } | null
-  badges?: { slug: string; name: string; description: string; earnedAt: string }[]
+  badges?: { slug: string; name: string; description: string; category?: 'liga' | 'logro'; earnedAt: string }[]
+  certificates?: { courseTitle: string; courseSlug: string; standardReference: string | null; issuedAt: string; verifyPath: string }[]
+  isOwner?: boolean
+  profilePublic?: boolean
 }
+
+type ProfileResponse = PublicProfile | { username: string; isPrivate: true }
 
 // `color` tints backgrounds/borders/glows at low alpha, where any hue reads
 // fine. `textColor` is a darker shade used for solid text in light mode,
@@ -65,13 +71,19 @@ export default function PublicProfilePage() {
   const [profile, setProfile] = useState<PublicProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  const [isPrivate, setIsPrivate] = useState(false)
 
   useEffect(() => {
     if (!username) return
     setLoading(true)
     setNotFound(false)
-    api.get<PublicProfile>(`/api/users/${username}`)
-      .then(setProfile)
+    setIsPrivate(false)
+    setProfile(null)
+    api.get<ProfileResponse>(`/api/users/${username}`)
+      .then(p => {
+        if ('isPrivate' in p && p.isPrivate) setIsPrivate(true)
+        else setProfile(p as PublicProfile)
+      })
       .catch(err => {
         if (err.message?.includes('404') || err.status === 404) setNotFound(true)
       })
@@ -131,9 +143,43 @@ export default function PublicProfilePage() {
           </div>
         )}
 
+        {/* Perfil privado */}
+        {!loading && isPrivate && (
+          <div className="text-center py-24 space-y-3">
+            <p className="text-4xl" aria-hidden="true">🔒</p>
+            <p className="font-mono text-[13px]" style={{ color: textMuted }}>
+              <span style={{ color: '#2596be' }}>@{username}</span> tiene su perfil en privado.
+            </p>
+          </div>
+        )}
+
         {/* Profile */}
         {!loading && profile && (
           <>
+            {profile.isOwner && (
+              <div
+                className="hud-panel hud-static px-5 py-4 flex flex-wrap items-center justify-between gap-3"
+                style={{ background: cardBg, '--hud-border': cardBorder, '--hud-border-hover': cardBorder } as React.CSSProperties}
+              >
+                <p className="text-[13px]" style={{ color: textSub }}>
+                  {profile.profilePublic
+                    ? 'Así ven tu perfil los demás.'
+                    : '🔒 Tu perfil está en privado: solo tú lo ves. Cámbialo desde "Editar perfil" en el Dashboard.'}
+                </p>
+                {profile.profilePublic && (
+                  <a
+                    href={linkedInShareUrl(`${window.location.origin}/u/${profile.username}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[12px] tracking-wide px-4 py-2 rounded-full"
+                    style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
+                  >
+                    Compartir en LinkedIn ↗
+                  </a>
+                )}
+              </div>
+            )}
+
             {/* Header card */}
             <div
               className="hud-panel hud-static p-8 relative"
@@ -248,7 +294,7 @@ export default function PublicProfilePage() {
                 } as React.CSSProperties}
               >
                 <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
-                  // insignias de la ruta
+                  // insignias
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {profile.badges.map(b => (
@@ -258,10 +304,63 @@ export default function PublicProfilePage() {
                       className="px-4 py-2 rounded-full font-mono text-[12px] tracking-wide"
                       style={{ border: `1px solid ${cardBorder}`, color: textSub }}
                     >
-                      🏅 {b.name}
+                      <span aria-hidden="true" className="mr-1.5">{b.category === 'logro' ? (ACHIEVEMENT_ICONS[b.slug] ?? '★') : '🏔️'}</span>{b.name}
                     </span>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {/* Certificados */}
+            {profile.certificates && profile.certificates.length > 0 && (
+              <div
+                className="hud-panel hud-static p-6 space-y-4"
+                style={{
+                  background: cardBg,
+                  '--hud-border': cardBorder,
+                  '--hud-border-hover': cardBorder,
+                } as React.CSSProperties}
+              >
+                <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+                  // cursos completados
+                </p>
+                <ul className="space-y-3">
+                  {profile.certificates.map(ct => {
+                    const certUrl = `${window.location.origin}${ct.verifyPath}`
+                    const certId = ct.verifyPath.split('/').pop() ?? ''
+                    return (
+                      <li key={ct.courseSlug} className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[14px] font-medium" style={{ color: textMain }}>🎓 {ct.courseTitle}</p>
+                          <p className="font-mono text-[11px]" style={{ color: textMuted }}>
+                            {ct.standardReference ? `${ct.standardReference} · ` : ''}
+                            {new Date(ct.issuedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}
+                          </p>
+                        </div>
+                        <div className="flex gap-2">
+                          <Link
+                            to={ct.verifyPath}
+                            className="font-mono text-[11px] px-3 py-1.5 rounded-full"
+                            style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
+                          >
+                            Verificar ✓
+                          </Link>
+                          {profile.isOwner && (
+                            <a
+                              href={linkedInAddCertificationUrl({ name: ct.courseTitle, issuedAt: ct.issuedAt, certUrl, certId })}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-mono text-[11px] px-3 py-1.5 rounded-full"
+                              style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
+                            >
+                              Añadir a LinkedIn ↗
+                            </a>
+                          )}
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
               </div>
             )}
 

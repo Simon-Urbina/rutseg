@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
@@ -84,7 +84,7 @@ export default function CoursePage() {
   const navigate   = useNavigate()
   const { theme }  = useTheme()
   const isDark     = theme === 'dark'
-  const { token }  = useAuth()
+  const { token, user }  = useAuth()
   const { addToast } = useToast()
 
   const [course,  setCourse]  = useState<CourseDetail | null>(null)
@@ -289,6 +289,15 @@ export default function CoursePage() {
               <p className="mt-2.5 text-[12px] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                 Pon tu nombre completo real en tu perfil para un certificado más profesional.
               </p>
+              {user && (
+                <p className="mt-1 text-[12px] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  ¿Lo quieres en LinkedIn?{' '}
+                  <Link to={`/u/${user.username}`} className="underline hover:no-underline">
+                    Añádelo desde tu perfil público
+                  </Link>{' '}
+                  con su código de verificación.
+                </p>
+              )}
             </div>
           )}
         </div>
