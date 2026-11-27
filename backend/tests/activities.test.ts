@@ -53,6 +53,13 @@ test('http: responde la ruta simulada y marca el éxito', () => {
   assert.equal(checkInteractive('http', hdr, { method: 'GET', path: '/', headers: { 'x-forwarded-for': '127.0.0.1' } }).isCorrect, true)
 })
 
+test('http: bodyRegex con el cuerpo codificado como formulario', () => {
+  const sol = { routes: [{ when: { method: 'POST', path: '/login', bodyRegex: "'\\s*(or\\s|--|#)" }, response: { status: 200, body: 'Bienvenido' }, success: true }], fallback: { status: 401, body: 'No' } }
+  assert.equal(checkInteractive('http', sol, { method: 'POST', path: '/login', body: "usuario=admin'--&clave=x" }).isCorrect, true)
+  assert.equal(checkInteractive('http', sol, { method: 'POST', path: '/login', body: 'usuario=admin%27+OR+1%3D1&clave=x' }).isCorrect, true)
+  assert.equal(checkInteractive('http', sol, { method: 'POST', path: '/login', body: 'usuario=admin&clave=1234' }).isCorrect, false)
+})
+
 test('log: número y texto sin importar mayúsculas', () => {
   assert.equal(checkInteractive('log', { answer: '14', mode: 'number' }, { answer: ' 14 ' }).isCorrect, true)
   assert.equal(checkInteractive('log', { answer: '203.0.113.7', accept: [] }, { answer: '203.0.113.7' }).isCorrect, true)

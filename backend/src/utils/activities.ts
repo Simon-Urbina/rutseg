@@ -7,6 +7,8 @@
  *
  * Formas por tipo (el editor del admin y las migraciones deben respetarlas):
  *
+ *   terminal     config   { output? }   salida simulada que se muestra al acertar
+ *                (se valida con expected_action_key y accepted_action_keys)
  *   code_review  config   { language, code, fixes: [{ id, text }] }
  *                solution { line, fix, lineFeedback? }
  *   classify     config   { buckets: [{ id, label }], items: [{ id, text }] }
@@ -15,7 +17,7 @@
  *                solution { order: [stepId, ...] }
  *   http         config   { host, request: { method, path, headers, body }, methods? }
  *                solution { routes: [{ when, response, success?, feedback? }], fallback }
- *                  when = { method?, path?, pathRegex?, header?: { name, equals?, regex? }, bodyIncludes? }
+ *                  when = { method?, path?, pathRegex?, header?: { name, equals?, regex? }, bodyIncludes?, bodyRegex? }
  *   log          config   { columns: [..], rows: [[..]], answerLabel }
  *                solution { answer, accept?: [..], mode?: 'exact' | 'ci' | 'number' }
  */
@@ -81,8 +83,10 @@ export function validateActivityDefinition(type: string, config: unknown, soluti
     if (!routes.some(r => r.success === true)) errors.push('Al menos una ruta debe marcar success: true.')
     if (!isObj(solution.fallback)) errors.push('Falta la respuesta por defecto (solution.fallback).')
     for (const r of routes) {
-      const re = isObj(r.when) ? str(r.when.pathRegex) : ''
-      if (re) { try { new RegExp(re) } catch { errors.push(`pathRegex inválida: ${re}`) } }
+      for (const key of ['pathRegex', 'bodyRegex'] as const) {
+        const re = isObj(r.when) ? str(r.when[key]) : ''
+        if (re) { try { new RegExp(re) } catch { errors.push(`${key} inválida: ${re}`) } }
+      }
     }
   }
 
@@ -185,6 +189,13 @@ function routeMatches(when: Json, req: HttpReq): boolean {
     if (when.header.regex && !new RegExp(str(when.header.regex), 'i').test(value)) return false
   }
   if (when.bodyIncludes && !req.body.includes(str(when.bodyIncludes))) return false
+  // El cuerpo se compara también decodificado (un formulario manda %27 en vez de ')
+  if (when.bodyRegex) {
+    let decoded = req.body
+    try { decoded = decodeURIComponent(req.body.replace(/\+/g, ' ')) } catch { /* se usa tal cual */ }
+    const re = new RegExp(str(when.bodyRegex), 'i')
+    if (!re.test(req.body) && !re.test(decoded)) return false
+  }
   return true
 }
 

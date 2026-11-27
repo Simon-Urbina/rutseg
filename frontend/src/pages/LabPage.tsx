@@ -91,6 +91,8 @@ function TerminalPanel({
   onClose: () => void
   onComplete: (questionId: string, generatedResponse: string) => void
 }) {
+  // Salida simulada del comando (config.output). Si no hay, se muestra el código de la actividad.
+  const simOutput: string | null = typeof activity.config?.output === 'string' && activity.config.output.trim() ? activity.config.output : null
   const [history, setHistory] = useState<HLine[]>(() => {
     const init: HLine[] = [
       { type: 'heading', text: 'RutSeg — Terminal Simulado' },
@@ -98,7 +100,10 @@ function TerminalPanel({
       ...mdToTerminalLines(activity.instructionsMarkdown),
       { type: 'blank', text: '' },
     ]
-    if (activity.isCompleted && activity.generatedResponse) {
+    if (activity.isCompleted && simOutput) {
+      init.push({ type: 'success', text: '// Actividad ya completada — esto respondió el comando:' })
+      for (const l of simOutput.split('\n')) init.push({ type: 'output', text: l })
+    } else if (activity.isCompleted && activity.generatedResponse) {
       init.push({ type: 'success', text: '// Actividad ya completada — respuesta registrada:' })
       for (const l of activity.generatedResponse.split('\n')) init.push({ type: 'output', text: l })
     }
@@ -141,10 +146,12 @@ function TerminalPanel({
         `/api/activities/${activity.id}/attempt`, { action: cmd },
       )
       if (res.isCorrect && res.generatedResponse) {
-        const outLines: HLine[] = res.generatedResponse.split('\n').map(t => ({ type: 'output' as const, text: t }))
-        setHistory(h => [...h, { type: 'blank', text: '' }, ...outLines, { type: 'blank', text: '' }, { type: 'success', text: `✓  ${res.feedback}` }])
+        const outLines: HLine[] = (simOutput ?? res.generatedResponse).split('\n').map(t => ({ type: 'output' as const, text: t }))
+        setHistory(h => [...h, { type: 'blank', text: '' }, ...outLines, { type: 'blank', text: '' }, { type: 'success', text: `✓  ${res.feedback}` },
+          ...(simOutput ? [{ type: 'text' as const, text: 'Lee la salida con calma y cierra la terminal para seguir con el quiz.' }] : [])])
         setDone(true)
-        setJustCompleted(true)
+        // Con salida simulada la terminal se queda abierta para poder leerla
+        setJustCompleted(!simOutput)
         onComplete(questionId, res.generatedResponse)
         notifyProgress()
       } else {
@@ -259,7 +266,8 @@ function TerminalPanel({
             style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
           >
             {history.map((line, i) => (
-              <p key={i} style={{ color: lineColor[line.type], fontWeight: line.type === 'heading' ? 600 : 400 }}>
+              <p key={i} className={line.type === 'output' ? 'whitespace-pre overflow-x-auto' : undefined}
+                style={{ color: lineColor[line.type], fontWeight: line.type === 'heading' ? 600 : 400 }}>
                 {line.text || ' '}
               </p>
             ))}

@@ -376,6 +376,7 @@ function ActivityEditor({
   const [hint, setHint] = useState(activity?.hint ?? '')
   const [configText, setConfigText] = useState(pretty(activity?.config))
   const [solutionText, setSolutionText] = useState(pretty(activity?.solution))
+  const [terminalOutput, setTerminalOutput] = useState(typeof activity?.config?.output === 'string' ? activity.config.output : '')
   const [successFeedback, setSuccessFeedback] = useState(activity?.successFeedback ?? '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -392,7 +393,7 @@ function ActivityEditor({
     setSaving(true)
     setError('')
     try {
-      let config: Record<string, unknown> = {}
+      let config: Record<string, unknown> = isTerminal && terminalOutput.trim() ? { output: terminalOutput.replace(/\s+$/, '') } : {}
       let solution: Record<string, unknown> = {}
       if (!isTerminal) {
         try { config = JSON.parse(configText); solution = JSON.parse(solutionText) }
@@ -446,6 +447,15 @@ function ActivityEditor({
             onChange={setAccepted}
             isDark={isDark}
             rows={3}
+            mono
+          />
+          <AdminTextarea
+            label="Salida simulada del comando (opcional)"
+            hint="Lo que la terminal muestra cuando el comando es correcto, por ejemplo el resultado de nmap. Si queda vacío, solo se muestra el mensaje de éxito."
+            value={terminalOutput}
+            onChange={setTerminalOutput}
+            isDark={isDark}
+            rows={6}
             mono
           />
         </>
