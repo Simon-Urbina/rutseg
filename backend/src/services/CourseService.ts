@@ -117,6 +117,8 @@ export class CourseService {
 
     const questions = await LaboratoryQuestionDAO.findByLaboratoryId(lab.id)
 
+    // La explicación NO se envía aquí: suele revelar la respuesta correcta. El estudiante
+    // la recibe solo después de responder (POST /api/labs/:id/check y el envío del quiz).
     const questionsWithDetails = await Promise.all(
       questions.map(async (q) => {
         if (q.questionType === 'multiple_choice') {
@@ -126,7 +128,6 @@ export class CourseService {
             questionOrder: q.questionOrder,
             questionType: q.questionType,
             questionText: q.questionText,
-            explanation: q.explanation,
             options: shuffle(options).map((o) => ({
               id: o.id,
               optionOrder: o.optionOrder,
@@ -146,7 +147,6 @@ export class CourseService {
           questionOrder: q.questionOrder,
           questionType: q.questionType,
           questionText: q.questionText,
-          explanation: q.explanation,
           options: [],
           activity: activity
             ? {

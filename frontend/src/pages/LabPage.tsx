@@ -4,6 +4,7 @@ import risingPercent from '../sounds/rising-percent.wav'
 import labFail from '../sounds/lab-fail.wav'
 import labSuccess from '../sounds/success.wav'
 import { useNavigate, useParams } from 'react-router-dom'
+import { setLabChatContext } from '../lib/labChatContext'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import Header from '../components/Header'
@@ -25,7 +26,7 @@ interface LabData {
 interface Question {
   id: string; questionOrder: number
   questionType: 'multiple_choice' | 'activity_response'
-  questionText: string; explanation: string
+  questionText: string
   options: { id: string; optionOrder: number; optionText: string }[]
   activity: Activity | null
 }
@@ -836,6 +837,21 @@ export default function LabPage() {
     api.get<LabData>(`/api/courses/${slug}/modules/${moduleSlug}/labs/${labSlug}`)
       .then(d => {
         setData(d)
+        setLabChatContext({
+          courseSlug: slug,
+          moduleSlug,
+          labSlug,
+          labTitle: d.lab.title,
+          lessonMarkdown: d.lab.contentMarkdown,
+          questions: d.questions.map(q => ({
+            order: q.questionOrder,
+            type: q.questionType,
+            text: q.questionText,
+            options: q.options.map(o => o.optionText),
+            activityTitle: q.activity?.title,
+            activityInstructions: q.activity?.instructionsMarkdown,
+          })),
+        })
         // Pre-fill already-completed activities
         const init: Record<string, QuestionState> = {}
         for (const q of d.questions) {
@@ -848,6 +864,9 @@ export default function LabPage() {
       .catch(err => setError(err.message))
       .finally(() => setLoading(false))
   }, [slug, moduleSlug, labSlug])
+
+  // Al salir del lab, Uchi deja de tener su contexto
+  useEffect(() => () => setLabChatContext(null), [])
 
   // Fetch course navigation for next-lab computation
   useEffect(() => {

@@ -12,7 +12,8 @@ import logging
 import time
 
 from config import client, MODEL
-from prompts import build_system_prompt
+from prompts import build_system_prompt, sanitize_context
+from tutor_guard import guard_stream
 from retriever import retriever
 from catalog import start_refresh_loop, get_refresh_status
 
@@ -74,13 +75,13 @@ class ChatRequest(BaseModel):
     context: dict = {}
 
 
-async def stream_response(messages: list[dict]):
+async def _model_chunks(messages: list[dict], temperature: float):
     t0 = time.time()
     logger.info(f"[Uchi] Solicitando a {MODEL}...")
     stream = await client.chat.completions.create(
         model=MODEL,
         messages=messages,
-        temperature=0.7,
+        temperature=temperature,
         stream=True,
     )
     first = True
@@ -90,8 +91,17 @@ async def stream_response(messages: list[dict]):
             if first:
                 logger.info(f"[Uchi] Primer token en {time.time() - t0:.1f}s")
                 first = False
-            yield f"data: {json.dumps({'chunk': delta})}\n\n"
+            yield delta
     logger.info(f"[Uchi] Stream completo en {time.time() - t0:.1f}s total")
+
+
+async def stream_response(messages: list[dict], tutor_mode: bool = False):
+    # En un lab (modo tutor): menos creatividad y la red de seguridad anti-respuestas.
+    chunks = _model_chunks(messages, temperature=0.4 if tutor_mode else 0.7)
+    if tutor_mode:
+        chunks = guard_stream(chunks)
+    async for text in chunks:
+        yield f"data: {json.dumps({'chunk': text})}\n\n"
     yield "data: [DONE]\n\n"
 
 
@@ -106,12 +116,13 @@ async def chat_stream(request: Request, req: ChatRequest):
     if relevant_faqs:
         logger.info(f"[RAG] {len(relevant_faqs)} FAQ(s) recuperadas para: '{last_user_msg[:50]}'")
 
-    system_prompt = build_system_prompt(req.context, relevant_faqs)
+    context = sanitize_context(req.context)
+    system_prompt = build_system_prompt(context, relevant_faqs)
     messages = [{"role": "system", "content": system_prompt}]
     messages += [{"role": m.role, "content": m.content} for m in history]
 
     return StreamingResponse(
-        stream_response(messages),
+        stream_response(messages, tutor_mode=context["page"] == "lab"),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

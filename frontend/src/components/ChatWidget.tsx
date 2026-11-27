@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
+import { getLabChatContext } from '../lib/labChatContext'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -54,8 +55,18 @@ function renderMessageContent(content: string, onNavigate: (path: string) => voi
 
 function buildContext(pathname: string, username?: string) {
   if (pathname.match(/^\/courses\/[^/]+\/[^/]+\/[^/]+/)) {
-    const parts = pathname.split('/')
-    return { page: 'lab', labTitle: decodeURIComponent(parts[4] ?? ''), username }
+    const parts = pathname.split('/').map(p => decodeURIComponent(p))
+    const lab = getLabChatContext(parts[2], parts[3], parts[4])
+    if (lab) {
+      return {
+        page: 'lab',
+        username,
+        labTitle: lab.labTitle,
+        lessonMarkdown: lab.lessonMarkdown,
+        questions: lab.questions,
+      }
+    }
+    return { page: 'lab', labTitle: parts[4] ?? '', username }
   }
   if (pathname.match(/^\/courses\//)) {
     return { page: 'course', courseTitle: decodeURIComponent(pathname.split('/')[2] ?? ''), username }
