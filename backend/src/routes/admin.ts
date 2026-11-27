@@ -179,6 +179,14 @@ router.put('/labs/:id', async (c) => {
   return c.json(lab)
 })
 
+// Sugerencia de tiempo estimado (no guarda nada: el admin decide si la usa).
+router.get('/labs/:id/estimated-minutes', async (c) => {
+  const existing = await LaboratoryDAO.findById(c.req.param('id'))
+  if (!existing) throw new NotFoundError('Laboratorio no encontrado.')
+  const minutes = await LaboratoryDAO.estimateMinutes(existing.id)
+  return c.json({ estimatedMinutes: minutes ?? existing.estimatedMinutes })
+})
+
 router.delete('/labs/:id', async (c) => {
   const deleted = await LaboratoryDAO.delete(c.req.param('id'))
   if (!deleted) throw new NotFoundError('Laboratorio no encontrado.')

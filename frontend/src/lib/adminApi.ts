@@ -206,6 +206,7 @@ export const adminApi = {
 
   // Laboratorio
   getLabDetail: (id: string) => api.get<AdminLabDetail>(`/api/admin/labs/${id}`),
+  getLabEstimatedMinutes: (id: string) => api.get<{ estimatedMinutes: number }>(`/api/admin/labs/${id}/estimated-minutes`),
   createLab: (moduleId: string, data: { slug: string; title: string; contentMarkdown: string; position: number; estimatedMinutes: number; points: number }) =>
     api.post<AdminLabMeta>(`/api/admin/modules/${moduleId}/labs`, data),
   updateLab: (id: string, data: Partial<{ slug: string; title: string; contentMarkdown: string; position: number; estimatedMinutes: number; points: number; isPublished: boolean }>) =>

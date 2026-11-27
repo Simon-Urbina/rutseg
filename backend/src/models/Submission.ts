@@ -5,6 +5,9 @@ type RawAnswer = {
 }
 
 export class Submission {
+  /** Nota mínima para completar un lab. Debe coincidir con el trigger
+   * trg_sync_user_laboratory_progress_from_submission (schema.sql). */
+  static readonly PASSING_SCORE = 60
   static readonly MIN_ANSWERS = 5
   static readonly MAX_ANSWERS = 20
 

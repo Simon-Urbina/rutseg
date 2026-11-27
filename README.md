@@ -418,7 +418,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `certificates` | Certificados emitidos: se guardan al llegar al 100 % y se conservan aunque el curso crezca después |
 | `user_laboratory_views` | Quién abrió cada laboratorio y cuándo (analíticas de abandono) |
 | `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
-| `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio |
+| `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
 | `course_enrollments` | Inscripciones usuario-curso |
 | `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel) |
 
@@ -426,7 +426,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 
 1. `activity_action_logs` INSERT → upserta `user_activity_progress`
 2. `submissions` INSERT → upserta `user_laboratory_progress`
-3. `user_laboratory_progress` cambia a `completed` (primera vez) → suma `laboratories.points` a `users.points`
+3. `user_laboratory_progress` cambia a `completed` (primera vez, con nota ≥ 60 %) → suma `laboratories.points` a `users.points`
 
 ---
 

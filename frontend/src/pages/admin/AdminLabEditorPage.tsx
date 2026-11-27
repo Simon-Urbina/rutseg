@@ -192,6 +192,7 @@ function EditLabForm({
   const [position, setPosition] = useState(String(lab.position))
   const [estimatedMinutes, setEstimatedMinutes] = useState(String(lab.estimatedMinutes))
   const [points, setPoints] = useState(String(lab.points))
+  const [estimating, setEstimating] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
@@ -250,6 +251,30 @@ function EditLabForm({
         <AdminInput label="Posición" type="number" value={position} onChange={setPosition} isDark={isDark} />
         <AdminInput label="Minutos" type="number" value={estimatedMinutes} onChange={setEstimatedMinutes} isDark={isDark} />
         <AdminInput label="Puntos" type="number" value={points} onChange={setPoints} isDark={isDark} />
+      </div>
+      <div className="flex items-center gap-3 flex-wrap -mt-2">
+        <button
+          type="button"
+          disabled={estimating}
+          onClick={async () => {
+            setEstimating(true)
+            setError('')
+            try {
+              const { estimatedMinutes: suggested } = await adminApi.getLabEstimatedMinutes(lab.id)
+              setEstimatedMinutes(String(suggested))
+            } catch (err: any) {
+              setError(err.message)
+            } finally {
+              setEstimating(false)
+            }
+          }}
+          className="btn-ghost-light px-4 py-2 rounded-lg text-[13px] disabled:opacity-50"
+        >
+          {estimating ? 'Calculando…' : 'Calcular tiempo'}
+        </button>
+        <p className="text-[12px]" style={{ color: '#4A70CC' }}>
+          Usa el contenido guardado y las preguntas actuales (lectura + 0,75 min por pregunta + 3 min por actividad). Luego guarda.
+        </p>
       </div>
 
       {error && <ErrorBanner message={error} isDark={isDark} />}

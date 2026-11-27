@@ -9,6 +9,7 @@ import { CourseEnrollmentDAO } from '../daos/CourseEnrollmentDAO.js'
 import { CourseModuleDAO } from '../daos/CourseModuleDAO.js'
 import { NotFoundError, ForbiddenError, BadRequestError } from '../utils/errors.js'
 import { Laboratory } from '../models/Laboratory.js'
+import { Submission } from '../models/Submission.js'
 import type { SubmissionAnswer } from '../types.js'
 
 export class SubmissionService {
@@ -89,7 +90,7 @@ export class SubmissionService {
       scorePercent,
     })
 
-    const passed = scorePercent >= 60
+    const passed = scorePercent >= Submission.PASSING_SCORE
     const pointsEarned = passed && !wasAlreadyCompleted ? lab.points : 0
 
     return {

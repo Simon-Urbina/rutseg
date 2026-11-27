@@ -104,6 +104,13 @@ export class LaboratoryDAO {
     `
   }
 
+  /** Tiempo estimado según la función SQL estimate_lab_minutes (contenido guardado,
+   * preguntas y actividades actuales). null si el lab no existe. */
+  static async estimateMinutes(id: string): Promise<number | null> {
+    const [row] = await sql<{ minutes: number | null }[]>`SELECT estimate_lab_minutes(${id}) AS minutes`
+    return row?.minutes ?? null
+  }
+
   static async delete(id: string): Promise<boolean> {
     const rows = await sql`DELETE FROM laboratories WHERE id = ${id} RETURNING id`
     return rows.length > 0
