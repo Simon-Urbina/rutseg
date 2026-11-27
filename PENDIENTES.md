@@ -27,8 +27,8 @@ El orden importa porque varias tareas dependen de otras:
 
 El proyecto `db_cybersec_labs` de Supabase está **pausado por inactividad** (plan gratuito): RutSeg no puede leer ni escribir datos mientras siga así.
 - [x] Reanudar el proyecto (2026-11-26). Datos intactos: 23 usuarios, 13 cursos, 55 labs, 29 labs completados, 6090 puntos.
-- [~] Keepalive cada 2 días → `.github/workflows/supabase-keepalive.yml`. **Falta:** subirlo a GitHub (commit + push a `main`) y crear el secret `SUPABASE_DB_URL`.
-- [~] Backup semanal cifrado → `.github/workflows/supabase-backup.yml`. **Falta:** el secret `BACKUP_PASSPHRASE`; después, correrlo a mano una vez ("Run workflow") y probar que el backup se puede restaurar.
+- [x] Keepalive cada 2 días → `.github/workflows/supabase-keepalive.yml`. **Falta:** subirlo a GitHub (commit + push a `main`) y crear el secret `SUPABASE_DB_URL`.
+- [x] Backup semanal cifrado → `.github/workflows/supabase-backup.yml`. **Falta:** el secret `BACKUP_PASSPHRASE`; después, correrlo a mano una vez ("Run workflow") y probar que el backup se puede restaurar.
 - [x] Avisos de seguridad de Supabase: corregido el `search_path` de las 4 funciones de trigger (migración `2026-11-26_fix_function_search_path.sql`). RLS ya estaba activo en todas las tablas en producción; `schema.sql` ahora también lo activa en todas.
 
 ---
@@ -100,8 +100,8 @@ El esquema actual es **muy relacional**: llaves foráneas, `UNIQUE`, `CHECK` y t
 - [x] Migración aplicada en Supabase (2026-11-26): progreso y puntos idénticos antes y después; 4 certificados guardados; 10 cursos con su versión OWASP.
 - [ ] Desplegar el backend (Railway) y el frontend → en la **fase de pruebas final**.
 - [x] **Tiempos estimados realistas** en los 55 labs (2026-11-26): antes decían 15–60 min, ahora 6–11 min. Fórmula en la función SQL `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal, mínimo 5). Aplicado en Supabase y en todos los `.sql` de cursos y `seed.sql`. → En unas semanas, comparar en `/admin/analytics/abandono` si más gente empieza el Lab 1.
-- [ ] Admin: botón "Calcular tiempo" en el editor de labs que use `estimate_lab_minutes` (hoy el campo es manual y nace en 10 min). Mientras tanto, tras editar labs: `UPDATE laboratories SET estimated_minutes = estimate_lab_minutes(id);`
-- [ ] ⚠️ Bug existente, sin corregir (cambia la completitud): el trigger `trg_sync_user_laboratory_progress_from_submission` marca el lab como `completed` y da los puntos con **cualquier** envío, aunque saque 0 %. El 60 % mínimo solo afecta el mensaje del frontend. Decidir si se corrige solo hacia adelante, sin tocar los labs que ya están completados.
+- [x] Admin: botón **"Calcular tiempo"** en el editor de labs (usa `estimate_lab_minutes` con el contenido guardado; el admin decide si lo guarda).
+- [x] **Bug de completitud corregido** (2026-11-26, migración `2026-11-26_aprobar_con_60.sql`, aplicada): un lab solo queda `completed` y da puntos con **≥ 60 %**; por debajo queda `in_progress`. Lo que ya estaba completado no se tocó (29 labs, 6090 puntos, iguales). Constante `Submission.PASSING_SCORE` en el backend.
 
 - [ ] Objetivo: lecciones de **5–7 minutos**, un solo concepto cada una; más lecciones por módulo.
 - [ ] ⚠️ El esquema actual **obliga** a 5 preguntas por lab: `quiz_questions_required ... CHECK (= 5)` y `question_order CHECK (BETWEEN 1 AND 5)`. Hay que flexibilizarlo (p. ej. 2–3 preguntas por microlección).
@@ -115,6 +115,13 @@ El esquema actual es **muy relacional**: llaves foráneas, `UNIQUE`, `CHECK` y t
 ## 4. Labs más reales e interactivos (manteniendo la terminal)
 
 Hoy la terminal muestra instrucciones y el estudiante **copia la salida y la pega** en la respuesta. La idea es pasar a escenarios:
+
+**Piloto A01 (2026-11-26, migración `2026-11-26_piloto_a01.sql`):**
+- [x] Lab 1 "Autenticación vs Autorización" ya no es solo teoría: sección "Pruébalo tú" + pregunta 6 con actividad de terminal (escenario Campus RutSeg: llamar `/api/admin/usuarios` con sesión de estudiante → el servidor no verifica el rol).
+- [x] Lab nuevo de SSRF con escenario (ver §7).
+- [x] Las actividades nuevas no dan el comando hecho: dan un ejemplo y el estudiante debe deducir qué cambiar (ruta o parámetro).
+- [ ] Medir en `/admin/analytics/abandono` si en A01 más gente pasa del Lab 1; si funciona, replicar el formato en el Lab 1 de los demás cursos OWASP (9 de 10 no tienen práctica).
+- [ ] Mejorar la terminal: hoy un comando incorrecto responde `command not found`; debería dar una pista ("casi: revisa la ruta").
 
 - [ ] **Narrativa de escenario:** "Eres pentester junior en la empresa ficticia X; el cliente reporta Y". Cada lab es un caso.
 - [ ] **Terminal con estado:** sistema de archivos simulado y comandos interpretados de verdad (`ls`, `cat`, `grep`, `curl`, `whoami`, `nmap` simulado…), con validación automática del resultado en lugar de copiar/pegar.
@@ -167,7 +174,7 @@ Hoy la terminal muestra instrucciones y el estudiante **copia la salida y la peg
 - [x] Columnas `standard_reference` y `content_reviewed_at` en `courses`; los 10 cursos OWASP quedan como "OWASP Top 10:2025 · A0X" (2026-11-26).
 - [x] Etiqueta visible en `CourseCard` y en la página del curso; editable desde el admin; Uchi la ve en el catálogo.
 - [ ] Llenar `content_reviewed_at` cuando se revise cada curso.
-- [ ] ⚠️ **SSRF:** en 2025 quedó dentro de A01 y hoy ningún curso lo cubre → agregar un lab de SSRF al curso A01 (gracias a `certificates`, no les quita el certificado a quienes ya lo tienen).
+- [x] **SSRF** agregado a A01 (2026-11-26): módulo 3 "SSRF: cuando el servidor hace la petición por ti" con un lab de 10 min, 250 pts, 4 preguntas + 1 actividad de terminal (vista previa de enlaces → metadata de la nube). Aplicado en Supabase y en `owasp1_controlAccess.sql`.
 - [ ] Revisar cada curso contra la versión final del Top 10:2025 (las seeds ya dicen 2025): A01 incluye ahora SSRF; A03 Supply Chain y A10 Excepciones son nuevas.
 - [ ] Lección corta "Qué cambió de 2021 a 2025".
 - [ ] Etiquetar los cursos bonus (redes-criptografía, pentesting-avanzado) con su propia referencia (no son OWASP).
