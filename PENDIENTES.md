@@ -15,7 +15,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustraciones de las especies e insignias (diseño), heatmap anual en el perfil, ligas por universidad |
+| 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Insignias nuevas en WEBP (las está haciendo Simón; luego cambiar `badgeImage()`), heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | ⚠️ Decidir cómo se hacen microlecciones sin romper el mínimo de 5 preguntas |
 | 4 | Labs más reales (§4) | 🟡 Parcial | Pistas en la terminal cuando el comando está casi bien; luego escenarios y terminal con estado |
 | 5 | Uchi didáctico (§5) | 🟡 Casi | Ampliar el set de evaluación; embeddings (opcional) |
@@ -51,8 +51,28 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Mimikatz pasa a **Pentesting avanzado**, módulo nuevo "Active Directory y credenciales en Windows", con su progreso (2 registros).
 - [x] Crédito: los 2 estudiantes que completaron el lab de Gobuster recibieron completado el de curl, sin puntos extra. Verificado en producción: labs completados 29 → 31, puntos 6090 y certificados 4 sin cambios.
 
+### Tanda 3 — Redes y criptografía + Pentesting avanzado (2026-11-27, migración `2026-11-27_tanda3_redes_pentesting.sql`, aplicada)
+- [x] **2 tipos de actividad nuevos**:
+  - **Visor de paquetes** (`packets`): tabla de captura con filtro estilo Wireshark (`tcp`, `dns`, `ip.addr ==`, `tcp.port ==`, `eth.src ==`, `contains "…"`, `!`, `&&`, `||`), detalle por capas y payload al hacer clic, y una respuesta que el estudiante saca de la captura.
+  - **Visualizador de memoria** (`memory`): la pila (buffer, EBP guardado, dirección de retorno, argumentos) byte a byte; el estudiante mueve el relleno y ve qué pisa.
+  - Componentes `PacketsActivity.tsx` y `MemoryActivity.tsx`; validación y 2 pruebas nuevas en `backend/src/utils/activities.ts` / `backend/tests/activities.test.ts`; plantillas en el editor del admin; el `CHECK` de `question_activities` acepta los dos tipos.
+- [x] **Redes y criptografía**: 3 módulos, 8 labs (`content/redes*.py`).
+  - Módulo 1 (nuevo) — *Protocolos por dentro*: saludo TCP y escaneos, DNS por dentro (con un túnel DNS en la captura) y TLS con certificados.
+  - Módulo 2 — *Análisis de tráfico*: Wireshark/tcpdump (credenciales FTP en claro) y envenenamiento ARP.
+  - Módulo 3 — *Criptografía aplicada*: hashing, cifrado simétrico con openssl (ECB → GCM) y **cifrado asimétrico y firmas** (lab nuevo).
+- [x] **Pentesting avanzado**: 4 módulos, 11 labs (`content/pentest*.py`).
+  - Módulo 1 — *Escalada de privilegios en Linux*: SUID/sudo, PATH hijacking y **cron jobs inseguros** (lab nuevo, partido del de PATH).
+  - Módulo 2 — *Post-explotación*: reverse shell y **persistencia en Linux** (lab nuevo, partido del de reverse shell).
+  - Módulo 3 (nuevo) — *Memoria y desbordamientos*: buffer overflow (con el visualizador) y **protecciones de memoria** (canary, NX, ASLR, PIE; lab nuevo).
+  - Módulo 4 — *Active Directory*: **Kerberos** (nuevo), credenciales en memoria (LSASS), Pass-the-Hash y Kerberoasting, y **detección y defensa** (nuevo: tiering, LAPS, gMSA, eventos y respuesta con doble rotación de krbtgt).
+  - Buffer overflow y Active Directory son **conceptuales y defensivos**: se entiende cómo funciona la técnica, cómo se detecta y cómo se protege; no hay pasos de explotación.
+- [x] El validador también falla si la opción correcta cae en la misma posición en 4 o más preguntas de un lab (se reequilibraron las de AD).
+- [x] En toda la plataforma quedan **86 actividades**: 45 de terminal, 14 de clasificar, 8 de log, 6 de ordenar, 5 de revisión de código, 4 de paquetes, 3 HTTP y 1 de memoria.
+- [x] Crédito: quien completó PATH hijacking recibió completado *cron jobs inseguros* y quien completó reverse shell, *persistencia en Linux* (1 estudiante cada uno), sin puntos extra. Verificado en producción: labs 62 → 71, completados 31 → 33, puntos 6090 y certificados 4 sin cambios.
+- [ ] Opcional: ampliar el FAQ de Uchi (`knowledge.json`) con los labs nuevos de Redes y Pentesting.
+
 ### Siguientes tandas
-- [ ] Tanda 3 — Redes y criptografía, y Pentesting avanzado (módulos de buffer overflow y Active Directory).
+- [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [ ] Tandas 4 a 8 — cursos OWASP de dos en dos (A01–A02, A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
@@ -119,6 +139,11 @@ El esquema actual es **muy relacional**: llaves foráneas, `UNIQUE`, `CHECK` y t
   - [x] Insignias por liga superada ("Liga Chigüiro superada"… "Liga Frailejón superada") + "Cima del Nevado" por terminar primero en la liga 7.
   - [x] Página `/ligas` (ruta, grupo de la semana con zonas, cuenta regresiva, reglas, insignias, historial), enlace en el Header, línea en la tarjeta de meta diaria, liga e insignias en el perfil público. FAQ en Uchi.
   - [x] **Emblemas** (2026-11-27): las 7 especies en su hábitat en estilo emblema (hexágono con aro dorado, banda de color facetada y el animal saliéndose del marco), más 7 emblemas de logros con aro plateado. SVG en `frontend/public/insignias/` (el archivo se llama como el slug); generadores en `design/emblemas/`. Bloqueadas = en gris. Se usan en `/ligas`, en el perfil público y en la celebración.
+  - [~] **Insignias nuevas hechas por Simón** (con transparencia): en `frontend/public/insignias/` quedan dos carpetas, `original/` (PNG a 1024 px, la fuente) y `webp/` (lo que sirve la web: WEBP a 512 px, calidad ~85). Falta:
+    - [ ] Que Simón termine los diseños y diga cómo se reparten (qué imagen va con qué liga o logro).
+    - [ ] Cambiar `badgeImage()` en `frontend/src/lib/leagues.ts` para que apunte a `insignias/webp/<slug>.webp`, y revisar `/ligas`, el perfil público y la celebración.
+    - [ ] Las tarjetas para compartir (OG / LinkedIn) se quedan en PNG o JPG: no todas las redes leen WEBP.
+    - ⚠️ Los SVG viejos ya están borrados en la carpeta local pero no en el repo: no hacer commit de ese borrado hasta que estén los WEBP y el cambio de `badgeImage()`, o las insignias se verán rotas.
   - [ ] Si se quiere un acabado más ilustrado (sombreado, texturas), usar estos emblemas como boceto para un ilustrador o para un generador de imágenes y vectorizar el resultado.
   - [ ] Opcional: si se quiere el cierre exacto el domingo a medianoche aunque nadie entre, activar `pg_cron` y programar `SELECT close_pending_league_weeks();`.
   - [ ] Ligas por **universidad/semillero** (competencia entre grupos).
