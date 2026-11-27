@@ -1,0 +1,71 @@
+import { LeagueDAO, type League } from '../daos/LeagueDAO.js'
+
+/** Reglas de ascenso/descenso. Deben coincidir con close_pending_league_weeks() en la BD. */
+export const LEAGUE_RULES = {
+  groupSize: 20,
+  promotePercent: 25,
+  demotePercent: 20,
+  minXpToPromote: 50,
+} as const
+
+export function zoneCounts(groupSize: number, tier: number) {
+  return {
+    promote: Math.max(1, Math.ceil(groupSize * LEAGUE_RULES.promotePercent / 100)),
+    demote: tier > 1 ? Math.floor(groupSize * LEAGUE_RULES.demotePercent / 100) : 0,
+  }
+}
+
+export class LeagueService {
+  static async getCatalog() {
+    return { leagues: await LeagueDAO.getCatalog(), rules: LEAGUE_RULES }
+  }
+
+  static async getMyLeague(userId: string) {
+    await LeagueDAO.closePendingWeeks()
+    const [leagues, week, tier, groupId, history, badges] = await Promise.all([
+      LeagueDAO.getCatalog(),
+      LeagueDAO.getWeekInfo(),
+      LeagueDAO.getUserTier(userId),
+      LeagueDAO.getCurrentGroupId(userId),
+      LeagueDAO.getHistory(userId),
+      LeagueDAO.getBadges(userId),
+    ])
+    const league = leagues.find((l: League) => l.tier === tier) ?? leagues[0]
+
+    let standings: {
+      position: number
+      username: string
+      weeklyXp: number
+      isMe: boolean
+      zone: 'up' | 'down' | null
+    }[] = []
+    if (groupId) {
+      const rows = await LeagueDAO.getStandings(groupId)
+      const { promote, demote } = zoneCounts(rows.length, tier)
+      standings = rows.map(r => ({
+        position: r.position,
+        username: r.username,
+        weeklyXp: r.weeklyXp,
+        isMe: r.userId === userId,
+        zone:
+          r.position <= promote && r.weeklyXp >= LEAGUE_RULES.minXpToPromote
+            ? 'up'
+            : r.position > rows.length - demote
+              ? 'down'
+              : null,
+      }))
+    }
+
+    return {
+      week,
+      league,
+      leagues,
+      rules: LEAGUE_RULES,
+      joined: groupId !== null,
+      standings,
+      myPosition: standings.find(s => s.isMe)?.position ?? null,
+      history,
+      badges,
+    }
+  }
+}

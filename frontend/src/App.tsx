@@ -33,6 +33,7 @@ import AdminUsersPage from './pages/admin/AdminUsersPage'
 import AdminUserDetailPage from './pages/admin/AdminUserDetailPage'
 import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage'
 import AdminFunnelPage from './pages/admin/AdminFunnelPage'
+import LeaguePage from './pages/LeaguePage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -79,6 +80,16 @@ function AppShell() {
             <>
               <Header />
               <DashboardPage />
+            </>
+          </PrivateRoute>
+        } />
+
+        {/* Ligas semanales (La Ruta) */}
+        <Route path="/ligas" element={
+          <PrivateRoute>
+            <>
+              <Header />
+              <LeaguePage />
             </>
           </PrivateRoute>
         } />

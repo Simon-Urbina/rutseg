@@ -67,6 +67,16 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-7">
+          {user && (
+            <Link
+              to="/ligas"
+              className={`nav-link text-[14px] tracking-wide font-medium transition-colors ${
+                isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
+              }`}
+            >
+              Ligas
+            </Link>
+          )}
           <Link
             to="/forum"
             className={`nav-link text-[14px] tracking-wide font-medium transition-colors ${
@@ -198,6 +208,15 @@ export default function Header() {
               >
                 <AvatarCircle avatarImage={avatarImage} isDark={isDark} />
                 {user.username}
+              </Link>
+              <Link
+                to="/ligas"
+                onClick={() => setMenuOpen(false)}
+                className={`block w-full text-center px-4 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                  isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
+                }`}
+              >
+                Ligas
               </Link>
               <Link
                 to="/forum"

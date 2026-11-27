@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import { leagueAccent } from '../lib/leagues'
 
 interface PublicProfile {
   id: string
@@ -16,6 +17,8 @@ interface PublicProfile {
   rank: number | null
   enrolledCourses: { id: string; title: string; slug: string }[]
   streak?: { current: number; longest: number }
+  league?: { tier: number; name: string; habitat: string } | null
+  badges?: { slug: string; name: string; description: string; earnedAt: string }[]
 }
 
 // `color` tints backgrounds/borders/glows at low alpha, where any hue reads
@@ -175,6 +178,16 @@ export default function PublicProfilePage() {
                         {rankStyle.label}
                       </span>
                     )}
+                    {profile.league && (
+                      <span
+                        className="font-mono text-[10px] tracking-[0.2em] uppercase px-2 py-1 rounded inline-flex items-center gap-1.5"
+                        style={{ color: textSub, border: `1px solid ${leagueAccent(profile.league.tier)}55`, background: `${leagueAccent(profile.league.tier)}14` }}
+                        title={`Liga ${profile.league.name} · ${profile.league.habitat}`}
+                      >
+                        <span className="w-2 h-2 rounded-full" style={{ background: leagueAccent(profile.league.tier) }} aria-hidden="true" />
+                        Liga {profile.league.name}
+                      </span>
+                    )}
                   </div>
 
                   {profile.bio && (
@@ -223,6 +236,34 @@ export default function PublicProfilePage() {
                 </div>
               ))}
             </div>
+
+            {/* Insignias de La Ruta */}
+            {profile.badges && profile.badges.length > 0 && (
+              <div
+                className="hud-panel hud-static p-6 space-y-4"
+                style={{
+                  background: cardBg,
+                  '--hud-border': cardBorder,
+                  '--hud-border-hover': cardBorder,
+                } as React.CSSProperties}
+              >
+                <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+                  // insignias de la ruta
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {profile.badges.map(b => (
+                    <span
+                      key={b.slug}
+                      title={b.description}
+                      className="px-4 py-2 rounded-full font-mono text-[12px] tracking-wide"
+                      style={{ border: `1px solid ${cardBorder}`, color: textSub }}
+                    >
+                      🏅 {b.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Enrolled courses */}
             <div

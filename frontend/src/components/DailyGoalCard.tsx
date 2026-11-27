@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
+import { leagueAccent } from '../lib/leagues'
 
 interface DailyDay {
   day: string
@@ -17,6 +19,7 @@ interface DailyProgress {
   today: DailyDay
   streak: { current: number; longest: number; activeToday: boolean }
   days: DailyDay[]
+  league: { tier: number; name: string; habitat: string } | null
 }
 
 const GOAL_LABELS: Record<number, string> = { 20: 'Relajada', 50: 'Normal', 100: 'Intensa' }
@@ -102,6 +105,16 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
             <p className="font-mono text-[11px] mt-1" style={{ color: kicker }}>
               Récord: {streak.longest} {streak.longest === 1 ? 'día' : 'días'}
             </p>
+          )}
+          {data?.league && (
+            <Link
+              to="/ligas"
+              className="inline-flex items-center gap-2 mt-4 text-[13px] font-medium hover:underline"
+              style={{ color: text }}
+            >
+              <span className="w-2.5 h-2.5 rounded-full" style={{ background: leagueAccent(data.league.tier) }} aria-hidden="true" />
+              Liga {data.league.name} · {data.league.habitat} →
+            </Link>
           )}
         </div>
 

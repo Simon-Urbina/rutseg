@@ -2,6 +2,7 @@ import { UserDAO } from '../daos/UserDAO.js'
 import { CourseEnrollmentDAO } from '../daos/CourseEnrollmentDAO.js'
 import { UserOAuthDAO } from '../daos/UserOAuthDAO.js'
 import { DailyActivityDAO, DAILY_GOALS, DAILY_XP, type DailyGoal } from '../daos/DailyActivityDAO.js'
+import { LeagueDAO } from '../daos/LeagueDAO.js'
 import { verifyGoogleIdToken } from '../utils/oauthProviders.js'
 import { NotFoundError, ConflictError, UnauthorizedError, BadRequestError, ValidationError } from '../utils/errors.js'
 
@@ -13,12 +14,16 @@ export class UserService {
   static async getPublicProfile(username: string) {
     const user = await UserDAO.findByUsername(username)
     if (!user) throw new NotFoundError('Usuario no encontrado.')
-    const [completedLabs, rank, enrolledCourses, streak] = await Promise.all([
+    const [completedLabs, rank, enrolledCourses, streak, tier, leagues, badges] = await Promise.all([
       UserDAO.countCompletedLabs(user.id),
       UserDAO.getRank(user.id),
       CourseEnrollmentDAO.findCourseSummariesByUserId(user.id),
       DailyActivityDAO.getStreak(user.id),
+      LeagueDAO.getUserTier(user.id),
+      LeagueDAO.getCatalog(),
+      LeagueDAO.getBadges(user.id),
     ])
+    const league = leagues.find(l => l.tier === tier)
     return {
       id: user.id,
       username: user.username,
@@ -30,16 +35,23 @@ export class UserService {
       rank,
       enrolledCourses,
       streak: { current: streak.currentStreak, longest: streak.longestStreak },
+      league: league ? { tier: league.tier, name: league.name, habitat: league.habitat } : null,
+      badges: badges
+        .filter(b => b.earnedAt)
+        .map(b => ({ slug: b.slug, name: b.name, description: b.description, earnedAt: b.earnedAt })),
     }
   }
 
   /** Racha, meta de hoy y los últimos 28 días (todo en hora de Colombia). */
   static async getDailyProgress(userId: string) {
-    const [goal, streak, days] = await Promise.all([
+    const [goal, streak, days, tier, leagues] = await Promise.all([
       DailyActivityDAO.getGoal(userId),
       DailyActivityDAO.getStreak(userId),
       DailyActivityDAO.getRecentDays(userId, 28),
+      LeagueDAO.getUserTier(userId),
+      LeagueDAO.getCatalog(),
     ])
+    const league = leagues.find(l => l.tier === tier)
     const today = days[days.length - 1]
     return {
       goal,
@@ -52,6 +64,7 @@ export class UserService {
         activeToday: streak.activeToday,
       },
       days: days.map(d => ({ ...d, goalMet: d.xp >= goal })),
+      league: league ? { tier: league.tier, name: league.name, habitat: league.habitat } : null,
     }
   }
 
