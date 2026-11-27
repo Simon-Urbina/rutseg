@@ -351,6 +351,29 @@ const ACTIVITY_TEMPLATES: Record<string, { config: unknown; solution: unknown }>
     config: { columns: ['hora', 'ip', 'evento'], rows: [['10:00:01', '203.0.113.7', 'LOGIN_FAILED'], ['10:00:02', '203.0.113.7', 'LOGIN_FAILED'], ['10:00:05', '198.51.100.4', 'LOGIN_OK']], answerLabel: '¿Qué IP está haciendo fuerza bruta?' },
     solution: { answer: '203.0.113.7', mode: 'ci' },
   },
+  packets: {
+    config: {
+      answerLabel: '¿Qué contraseña viaja en claro?',
+      packets: [
+        { no: 1, time: '0.000', src: '10.10.10.5', dst: '10.10.10.1', proto: 'TCP', len: 74, sport: 51544, dport: 21, info: '51544 → 21 [SYN]' },
+        { no: 2, time: '0.120', src: '10.10.10.5', dst: '10.10.10.1', proto: 'FTP', len: 80, sport: 51544, dport: 21, info: 'Request: PASS clave123',
+          layers: [{ title: 'File Transfer Protocol (FTP)', fields: [['Comando', 'PASS'], ['Argumento', 'clave123']] }], payload: 'PASS clave123\\r\\n' },
+      ],
+    },
+    solution: { answer: 'clave123', mode: 'exact' },
+  },
+  memory: {
+    config: {
+      arch: 'x86 (32 bits)', fill: 'A', marker: 'BBBB', max: 96, start: 16, baseAddress: 'bffff680',
+      regions: [
+        { id: 'buffer', label: 'buffer[64]', size: 64 },
+        { id: 'ebp', label: 'EBP guardado', size: 4, original: 'bffff6e8' },
+        { id: 'ret', label: 'Dirección de retorno (EIP)', size: 4, original: '08049196', target: true },
+        { id: 'args', label: 'Argumentos', size: 8 },
+      ],
+    },
+    solution: { offset: 68 },
+  },
 }
 
 const TYPE_OPTIONS = [
@@ -360,6 +383,8 @@ const TYPE_OPTIONS = [
   { value: 'order', label: 'Ordenar pasos' },
   { value: 'http', label: 'Editor de peticiones HTTP' },
   { value: 'log', label: 'Análisis de logs' },
+  { value: 'packets', label: 'Visor de paquetes' },
+  { value: 'memory', label: 'Visualizador de memoria (pila)' },
 ]
 
 const pretty = (v: unknown) => JSON.stringify(v ?? {}, null, 2)

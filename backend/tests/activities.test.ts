@@ -75,4 +75,21 @@ test('definición: detecta errores y baraja lo público', () => {
   assert.equal(pub.steps.length, 2)
 })
 
+test('packets: responde con lo que se encontró en la captura', () => {
+  const sol = { answer: 'S3cr3t0!', mode: 'exact' }
+  assert.equal(checkInteractive('packets', sol, { answer: ' S3cr3t0! ' }).isCorrect, true)
+  assert.equal(checkInteractive('packets', sol, { answer: 's3cr3t0!' }).isCorrect, false)
+  assert.equal(validateActivityDefinition('packets', { packets: [{ proto: 'TCP', src: 'a', dst: 'b' }] }, {}).length, 2)
+})
+
+test('memory: acierta solo con el relleno exacto', () => {
+  const config = { regions: [{ id: 'buf', size: 64 }, { id: 'ebp', size: 4 }, { id: 'eip', size: 4 }], max: 80, marker: 'BBBB' }
+  const sol = { offset: 68 }
+  assert.deepEqual(validateActivityDefinition('memory', config, sol), [])
+  assert.equal(validateActivityDefinition('memory', config, { offset: 70 }).length, 1)
+  assert.equal(checkInteractive('memory', sol, { padding: 68 }).isCorrect, true)
+  assert.equal(checkInteractive('memory', sol, { padding: 64 }).details?.direction, 'short')
+  assert.equal(checkInteractive('memory', sol, { padding: 72 }).details?.direction, 'long')
+})
+
 console.log(`${passed} pruebas pasaron`)

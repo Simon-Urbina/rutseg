@@ -1,4 +1,4 @@
-export type ActivityType = 'terminal' | 'code_review' | 'classify' | 'order' | 'http' | 'log'
+export type ActivityType = 'terminal' | 'code_review' | 'classify' | 'order' | 'http' | 'log' | 'packets' | 'memory'
 
 export interface AttemptResponse {
   isCorrect: boolean

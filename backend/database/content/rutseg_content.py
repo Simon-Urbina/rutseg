@@ -95,6 +95,9 @@ def validate(course: Course) -> list[str]:
             seen.add(lab.slug)
             if not 5 <= len(lab.questions) <= 20:
                 errors.append(f'{where}: debe tener entre 5 y 20 preguntas')
+            pos = [[ok for _, ok in q.options].index(True) for q in lab.questions if q.activity is None and any(ok for _, ok in q.options)]
+            if len(pos) >= 4 and max(pos.count(x) for x in set(pos)) >= 4:
+                errors.append(f'{where}: la opción correcta queda casi siempre en la misma posición {pos}')
             for i, q in enumerate(lab.questions, 1):
                 if q.activity is None:
                     if len(q.options) < 3:

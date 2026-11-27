@@ -8,6 +8,8 @@ import ClassifyActivity from './ClassifyActivity'
 import OrderActivity from './OrderActivity'
 import HttpActivity from './HttpActivity'
 import LogActivity from './LogActivity'
+import PacketsActivity from './PacketsActivity'
+import MemoryActivity from './MemoryActivity'
 
 export interface InteractiveActivity {
   id: string
@@ -26,6 +28,8 @@ export const ACTIVITY_LABELS: Record<ActivityType, string> = {
   order: 'Ordenar pasos',
   http: 'Editor de peticiones',
   log: 'Análisis de logs',
+  packets: 'Visor de paquetes',
+  memory: 'Visualizador de memoria',
 }
 
 const BODIES = {
@@ -34,6 +38,8 @@ const BODIES = {
   order: OrderActivity,
   http: HttpActivity,
   log: LogActivity,
+  packets: PacketsActivity,
+  memory: MemoryActivity,
 } as const
 
 /** Panel lateral para las actividades interactivas (todo lo que no es terminal). */

@@ -1,5 +1,5 @@
 /**
- * Actividades prácticas: además de la terminal, cinco tipos interactivos.
+ * Actividades prácticas: además de la terminal, siete tipos interactivos.
  *
  * Cada actividad guarda:
  *   - config   → lo que ve el estudiante (se envía al navegador).
@@ -20,9 +20,13 @@
  *                  when = { method?, path?, pathRegex?, header?: { name, equals?, regex? }, bodyIncludes?, bodyRegex? }
  *   log          config   { columns: [..], rows: [[..]], answerLabel }
  *                solution { answer, accept?: [..], mode?: 'exact' | 'ci' | 'number' }
+ *   packets      config   { packets: [{ no, time, src, dst, proto, len, info, layers?: [{ title, fields: [[k, v]] }], payload? }], answerLabel }
+ *                solution { answer, accept?: [..], mode? }        (igual que log)
+ *   memory       config   { arch?, regions: [{ id, label, size, original? }], max, fill?, marker?, goal? }
+ *                solution { offset }   relleno exacto para que el marcador caiga justo en la región objetivo
  */
 
-export const ACTIVITY_TYPES = ['terminal', 'code_review', 'classify', 'order', 'http', 'log'] as const
+export const ACTIVITY_TYPES = ['terminal', 'code_review', 'classify', 'order', 'http', 'log', 'packets', 'memory'] as const
 export type ActivityType = (typeof ACTIVITY_TYPES)[number]
 
 type Json = Record<string, unknown>
@@ -93,6 +97,24 @@ export function validateActivityDefinition(type: string, config: unknown, soluti
   if (type === 'log') {
     if (list(config.columns).length === 0 || list(config.rows).length === 0) errors.push('Faltan las columnas o las filas del log.')
     if (!str(solution.answer)) errors.push('Falta la respuesta correcta (solution.answer).')
+  }
+
+  if (type === 'packets') {
+    const packets = list(config.packets).filter(isObj)
+    if (packets.length < 2) errors.push('Pon al menos 2 paquetes (config.packets).')
+    if (packets.some(p => !str(p.proto) || !str(p.src) || !str(p.dst))) errors.push('Cada paquete necesita proto, src y dst.')
+    if (!str(solution.answer)) errors.push('Falta la respuesta correcta (solution.answer).')
+  }
+
+  if (type === 'memory') {
+    const regions = list(config.regions).filter(isObj)
+    const total = regions.reduce((n, r) => n + (Number(r.size) || 0), 0)
+    const max = Number(config.max)
+    const offset = Number(solution.offset)
+    if (regions.length < 2 || regions.some(r => !str(r.id) || !(Number(r.size) > 0))) errors.push('Pon al menos 2 regiones con id y tamaño (config.regions).')
+    if (!Number.isInteger(max) || max < 1 || max > 512) errors.push('config.max debe ser un entero entre 1 y 512.')
+    if (!Number.isInteger(offset) || offset < 0 || offset > max) errors.push('solution.offset debe ser un entero entre 0 y config.max.')
+    if (total > 0 && offset + markerLength(config) > total) errors.push('Con ese offset el marcador cae fuera de las regiones definidas.')
   }
   return errors
 }
@@ -222,6 +244,26 @@ function checkLog(solution: Json, payload: Json): CheckResult {
   return { isCorrect: false, feedback: 'Esa no es la respuesta. Usa los filtros y la agrupación para revisar el log otra vez.' }
 }
 
+const markerLength = (config: Json) => Math.max(1, str(config.marker, 16).length || 4)
+
+/**
+ * Visualizador de memoria: el estudiante elige cuántos bytes de relleno escribe
+ * antes del marcador. Acierta si el marcador cae justo sobre la región objetivo.
+ */
+function checkMemory(solution: Json, payload: Json): CheckResult {
+  const offset = Number(solution.offset)
+  const given = Number(payload.padding)
+  if (!Number.isInteger(given) || given < 0) return { isCorrect: false, feedback: 'Mueve el deslizador para elegir cuántos bytes de relleno envías.' }
+  if (given === offset) return { isCorrect: true, feedback: '', details: { padding: given } }
+  return {
+    isCorrect: false,
+    feedback: given < offset
+      ? 'El marcador todavía no llega completo a la dirección de retorno: falta relleno.'
+      : 'Te pasaste: parte del relleno ya pisó la dirección de retorno antes que el marcador.',
+    details: { padding: given, direction: given < offset ? 'short' : 'long' },
+  }
+}
+
 export function checkInteractive(type: ActivityType, solution: unknown, payload: Json): CheckResult {
   const sol = isObj(solution) ? solution : {}
   switch (type) {
@@ -230,6 +272,11 @@ export function checkInteractive(type: ActivityType, solution: unknown, payload:
     case 'order': return checkOrder(sol, payload)
     case 'http': return checkHttp(sol, payload)
     case 'log': return checkLog(sol, payload)
+    case 'packets': {
+      const r = checkLog(sol, payload)
+      return r.isCorrect ? r : { ...r, feedback: 'Esa no es la respuesta. Filtra la captura (por ejemplo, http o arp) y abre los paquetes para ver su detalle.' }
+    }
+    case 'memory': return checkMemory(sol, payload)
     default: return { isCorrect: false, feedback: 'Tipo de actividad no soportado.' }
   }
 }

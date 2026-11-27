@@ -1322,7 +1322,7 @@ CREATE INDEX IF NOT EXISTS idx_user_badges_unseen ON user_badges(user_id) WHERE 
 ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS activity_type VARCHAR(20) NOT NULL DEFAULT 'terminal';
 ALTER TABLE question_activities DROP CONSTRAINT IF EXISTS question_activities_type_chk;
 ALTER TABLE question_activities ADD CONSTRAINT question_activities_type_chk
-  CHECK (activity_type IN ('terminal', 'code_review', 'classify', 'order', 'http', 'log'));
+  CHECK (activity_type IN ('terminal', 'code_review', 'classify', 'order', 'http', 'log', 'packets', 'memory'));
 ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS config JSONB NOT NULL DEFAULT '{}'::jsonb;
 ALTER TABLE question_activities ADD COLUMN IF NOT EXISTS solution JSONB NOT NULL DEFAULT '{}'::jsonb;
 
