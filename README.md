@@ -133,7 +133,7 @@ VITE_CHATBOT_URL=http://localhost:8002
 
 ### 3. Inicializar la base de datos
 
-Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualquier cliente PostgreSQL). El script es idempotente: puede ejecutarse varias veces sin errores.
+Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualquier cliente PostgreSQL). El script es idempotente: puede ejecutarse varias veces sin errores. Después corre los seeds de `backend/database/cursos/` y, mientras dure la remodelación de los cursos, las migraciones de contenido de `backend/database/migrations/` con fecha 2026-11-27 en adelante.
 
 ### 4. Correr en desarrollo
 
@@ -145,6 +145,13 @@ bun dev          # → http://localhost:3000
 # Frontend (en otra terminal)
 cd frontend
 bun dev          # → http://localhost:5173
+```
+
+Pruebas de las actividades (validación de terminal, revisión de código, clasificar, ordenar, HTTP y logs, sin base de datos):
+
+```bash
+cd backend
+bun run test
 ```
 
 **Chatbot (opcional, solo si vas a trabajar en Uchi):** usa un entorno virtual propio de Python,
@@ -431,10 +438,10 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `users` | Usuarios con soft-delete (`deleted_at`) |
 | `courses` | Cursos con slug único y dificultad (`principiante`, `intermedio`, `avanzado`) |
 | `course_modules` | Módulos ordenados por posición dentro de un curso |
-| `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20). `estimated_minutes` se calcula con la función `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal) |
+| `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20). Los puntos siguen `recommended_lab_points` (100 / 150 / 200 según la dificultad del curso + 50 por actividad). `ethics_notice` muestra el aviso de uso ético y legal (Ley 1273 de 2009). `estimated_minutes` se calcula con la función `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal) |
 | `laboratory_questions` | Preguntas tipo `multiple_choice` o `activity_response` |
 | `laboratory_question_options` | Opciones para preguntas de opción múltiple |
-| `question_activities` | Actividad práctica vinculada 1:1 a una pregunta |
+| `question_activities` | Actividad práctica vinculada 1:1 a una pregunta. `activity_type`: `terminal`, `code_review`, `classify`, `order`, `http` o `log`. `config` lo ve el estudiante; `solution` es privado y lo valida el backend (`backend/src/utils/activities.ts`). En la terminal, `accepted_action_keys` guarda otros comandos válidos y `hint` es la pista que aparece tras dos intentos fallidos |
 | `user_activity_progress` | Progreso del usuario por actividad |
 | `activity_action_logs` | Registro de cada intento en una actividad |
 | `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |

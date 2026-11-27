@@ -28,6 +28,24 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 
 ---
 
+## Remodelación de los cursos (desde 2026-11-27)
+
+Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6VCL7hJns). Se hace por tandas; cada tanda se revisa antes de seguir. Al partir o mover labs, quien ya los completó conserva el crédito, los puntos y los certificados.
+
+### Tanda 1 — base común (2026-11-27, migración `2026-11-27_tanda1_actividades_interactivas.sql`, aplicada)
+- [x] Bloques de código que ya no se rompen con líneas en blanco (estaba mal en 14 labs); tablas con `\|` dentro de las celdas; `# ` como título.
+- [x] **5 actividades interactivas nuevas** además de la terminal: revisión de código, clasificar, ordenar pasos, editor de peticiones HTTP y análisis de logs. La solución vive en el servidor (`solution`) y nunca llega al navegador. Componentes en `frontend/src/components/activities/`; validación y pruebas en `backend/src/utils/activities.ts` y `backend/tests/activities.test.ts`.
+- [x] Terminal más justa: varias respuestas válidas por actividad, pista de "vas bien, revisa la ruta / las opciones" cuando la herramienta es la correcta, y una pista propia tras dos intentos fallidos.
+- [x] Se quitaron las instrucciones viejas de "copia la respuesta generada" (la respuesta se registra sola).
+- [x] Aviso de uso ético y legal (Ley 1273 de 2009, arts. 269A y 269C) en 26 labs con técnicas ofensivas.
+- [x] Regla de puntos: 100 / 150 / 200 según la dificultad + 50 por actividad (`recommended_lab_points`). Se quitó la línea "Completa el quiz para ganar N puntos" del contenido; la página la muestra con el valor real. Los puntos ya ganados no cambiaron (6090).
+- [x] Editor del admin: tipo de actividad, configuración y solución en JSON con plantillas, comandos alternativos, pista y aviso cuando la opción correcta es la más larga.
+
+### Siguientes tandas
+- [ ] **Tanda 2 — Fundamentos** como curso modelo: Lab 0 de ética, HTTP, Linux y redes básicas; Mimikatz pasa a Pentesting; SQLi y XSS como introducción; actividades interactivas y preguntas de escenario.
+- [ ] Tanda 3 — Redes y criptografía, y Pentesting avanzado (módulos de buffer overflow y Active Directory).
+- [ ] Tandas 4 a 8 — cursos OWASP de dos en dos (A01–A02, A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
+
 ## 0. Urgente — base de datos pausada (2026-11-26)
 
 El proyecto `db_cybersec_labs` de Supabase está **pausado por inactividad** (plan gratuito): RutSeg no puede leer ni escribir datos mientras siga así.
