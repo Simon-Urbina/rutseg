@@ -87,6 +87,37 @@ def _clip(value, limit: int) -> str:
     return str(value)[:limit] if value is not None else ""
 
 
+def _int(value, lo: int, hi: int) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return max(lo, min(hi, int(value)))
+
+
+def _sanitize_progress(raw) -> dict | None:
+    """Racha y meta de hoy que manda el navegador. Solo números acotados y un
+    nombre de liga corto: nada de texto libre que pueda traer instrucciones."""
+    if not isinstance(raw, dict):
+        return None
+    streak = _int(raw.get("streak"), 0, 10000)
+    if streak is None:
+        return None
+    goal = _int(raw.get("goal"), 0, 1000)
+    league = raw.get("league")
+    return {
+        "streak": streak,
+        "activeToday": raw.get("activeToday") is True,
+        "freezes": _int(raw.get("freezes"), 0, 2) or 0,
+        "freezesPending": _int(raw.get("freezesPending"), 0, 2) or 0,
+        "nextFreezeIn": _int(raw.get("nextFreezeIn"), 0, 7) or 0,
+        "todayXp": _int(raw.get("todayXp"), 0, 100000) or 0,
+        "goal": goal if goal in (20, 50, 100) else 50,
+        "league": league if league in _LEAGUES else None,
+    }
+
+
+_LEAGUES = {"Chigüiro", "Cangrejo azul", "Guacamaya", "Colibrí", "Oso de anteojos", "Frailejón", "Cóndor"}
+
+
 def sanitize_context(context: dict) -> dict:
     """Limita tamaño y forma del contexto que manda el navegador (no es confiable:
     cualquiera puede llamar al endpoint con lo que quiera)."""
@@ -97,6 +128,7 @@ def sanitize_context(context: dict) -> dict:
         "username": _clip(ctx.get("username"), 50),
         "labTitle": _clip(ctx.get("labTitle"), 200),
         "courseTitle": _clip(ctx.get("courseTitle"), 200),
+        "progress": _sanitize_progress(ctx.get("progress")),
     }
     if page == "lab":
         clean["lessonMarkdown"] = _clip(ctx.get("lessonMarkdown"), 8000)
@@ -160,6 +192,29 @@ def build_system_prompt(context: dict, relevant_faqs: list[dict] | None = None) 
 
     if username and page not in ("lab", "course", "dashboard"):
         parts.append(f"\n=== CONTEXTO ACTUAL ===\nUsuario en sesión: {username}.")
+
+    progress = context.get("progress")
+    if progress:
+        today = "ya practicó hoy" if progress["activeToday"] else "todavía no ha practicado hoy"
+        line = (
+            f"\n=== PROGRESO DEL ESTUDIANTE (datos reales de la plataforma) ===\n"
+            f"Racha: {progress['streak']} días seguidos; {today}. "
+            f"XP de hoy: {progress['todayXp']} de una meta de {progress['goal']}. "
+            f"Protectores de racha guardados: {progress['freezes']} de 2."
+        )
+        if progress["freezesPending"]:
+            line += f" Se perdió {progress['freezesPending']} día(s): si practica hoy, el protector salva la racha."
+        if progress["nextFreezeIn"]:
+            line += f" Gana su próximo protector en {progress['nextFreezeIn']} día(s) de práctica."
+        if progress["league"]:
+            line += f" Compite esta semana en la Liga {progress['league']}."
+        parts.append(line)
+        parts.append(
+            "Puedes mencionar la racha en UNA frase corta y alentadora cuando el estudiante salude, pregunte por su "
+            "avance o esté por despedirse (por ejemplo: «Vas 6 días; mañana ganas un protector»). No la repitas en "
+            "cada respuesta, no lo presiones ni lo hagas sentir mal si la perdió, y no cambies las cifras. "
+            "En modo tutor, la prioridad sigue siendo el lab."
+        )
 
     # FAQs recuperadas por similitud semántica
     if relevant_faqs:

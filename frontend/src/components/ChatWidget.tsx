@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { getLabChatContext } from '../lib/labChatContext'
+import { api } from '../lib/api'
+import { toChatProgress, streakGreeting, type ChatProgress } from '../lib/streakTalk'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -53,7 +55,12 @@ function renderMessageContent(content: string, onNavigate: (path: string) => voi
   return nodes
 }
 
-function buildContext(pathname: string, username?: string) {
+function buildContext(pathname: string, username?: string, progress?: ChatProgress | null) {
+  const base = buildPageContext(pathname, username)
+  return progress ? { ...base, progress } : base
+}
+
+function buildPageContext(pathname: string, username?: string) {
   if (pathname.match(/^\/courses\/[^/]+\/[^/]+\/[^/]+/)) {
     const parts = pathname.split('/').map(p => decodeURIComponent(p))
     const lab = getLabChatContext(parts[2], parts[3], parts[4])
@@ -93,6 +100,17 @@ export default function ChatWidget() {
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const [progress, setProgress] = useState<ChatProgress | null>(null)
+  const progressAt = useRef(0)
+
+  // Racha y meta de hoy, para que Uchi te salude con tu progreso (se refresca cada minuto como máximo)
+  useEffect(() => {
+    if (!open || !user || Date.now() - progressAt.current < 60_000) return
+    progressAt.current = Date.now()
+    api.get<Parameters<typeof toChatProgress>[0]>('/api/users/me/daily')
+      .then(d => setProgress(toChatProgress(d)))
+      .catch(() => setProgress(null))
+  }, [open, user])
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 520)
@@ -146,7 +164,7 @@ export default function ChatWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: history,
-          context: buildContext(pathname, user?.username),
+          context: buildContext(pathname, user?.username, progress),
         }),
         signal: abortRef.current.signal,
       })
@@ -342,6 +360,11 @@ export default function ChatWidget() {
                 <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: textSecondary, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                   // Uchi listo
                 </p>
+                {user && progress && (
+                  <p style={{ fontSize: '14px', color: textPrimary, lineHeight: 1.5, marginBottom: '0.5rem' }}>
+                    {streakGreeting(progress)}
+                  </p>
+                )}
                 <p style={{ fontSize: '13px', color: textSecondary, lineHeight: 1.5 }}>
                   Pregúntame sobre tus labs, conceptos de ciberseguridad o cómo usar la plataforma.
                 </p>
