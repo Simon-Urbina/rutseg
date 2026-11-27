@@ -250,5 +250,9 @@
   {
     "q": "¿Puedo poner mi perfil en privado o compartir mi certificado en LinkedIn?",
     "a": "Sí. En el Dashboard, en Editar perfil, desmarca Perfil público y solo tú verás tu perfil (tu username sigue saliendo en el ranking y en las ligas). Tus certificados se pueden seguir verificando con su código. Para LinkedIn, entra a tu perfil público (/u/tu-usuario): en cada curso completado está Añadir a LinkedIn (abre Licencias y certificaciones con el nombre, la fecha, el código y el enlace de verificación ya llenos) y Publicar, para compartirlo en una publicación con una tarjeta de RutSeg. Tu perfil también tiene Compartir en LinkedIn."
+  },
+  {
+    "q": "¿Qué aprendo en el curso Fundamentos de Ciberseguridad?",
+    "a": "Es el punto de partida, para principiantes. Tiene 3 módulos y 11 labs cortos. Primero, 'Antes de empezar': qué es el hacking ético y qué dice la Ley 1273 de 2009, cómo funciona HTTP, redes (IP, puertos y DNS) y permisos en Linux. Luego, 'Reconocimiento y escaneo': Nmap, Gobuster, curl y Nikto contra el servidor simulado del Campus RutSeg. Por último, 'Primer contacto con vulnerabilidades web': inyección SQL y XSS entendidos desde el código, y cómo reportar una falla de forma responsable. Cada lab tiene un quiz de 5 preguntas y actividades prácticas: terminal, editor de peticiones HTTP, análisis de logs, revisión de código, clasificar y ordenar. Los labs de Mimikatz ahora están en Pentesting Avanzado, en el módulo de Active Directory."
   }
 ]

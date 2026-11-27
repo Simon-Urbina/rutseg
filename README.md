@@ -25,7 +25,10 @@ Plataforma de aprendizaje en ciberseguridad donde los usuarios se inscriben en c
 cybersec-labs/
 ├── backend/
 │   ├── database/
-│   │   └── schema.sql          # Esquema idempotente (seguro re-ejecutar)
+│   │   ├── schema.sql          # Esquema idempotente (seguro re-ejecutar)
+│   │   ├── content/            # Cursos escritos como código (Python) → build.py genera su SQL
+│   │   ├── cursos/             # Seeds de cursos
+│   │   └── migrations/         # Migraciones fechadas
 │   └── src/
 │       ├── index.ts             # Entrada Hono + CORS
 │       ├── db/index.ts          # Conexión postgres
@@ -134,6 +137,18 @@ VITE_CHATBOT_URL=http://localhost:8002
 ### 3. Inicializar la base de datos
 
 Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualquier cliente PostgreSQL). El script es idempotente: puede ejecutarse varias veces sin errores. Después corre los seeds de `backend/database/cursos/` y, mientras dure la remodelación de los cursos, las migraciones de contenido de `backend/database/migrations/` con fecha 2026-11-27 en adelante.
+
+#### Cursos como código
+
+Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Para cambiar un curso se edita su definición y se regenera el SQL:
+
+```bash
+cd backend/database/content
+python3 build.py --check   # solo valida
+python3 build.py           # escribe cursos/<curso>.sql y la migración de la tanda
+```
+
+La validación exige entre 5 y 20 preguntas por lab, una sola opción correcta y que la correcta no sea mucho más larga que las demás, y revisa que cada actividad tenga lo que necesita. El SQL generado llama a `sync_course_content(jsonb)`, que actualiza el curso en su lugar sin perder el progreso: los labs se identifican por su slug y las preguntas por su número. No borra labs; si en la base hay un lab que la definición no tiene, falla para que se decida qué hacer con él.
 
 ### 4. Correr en desarrollo
 
@@ -441,7 +456,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20). Los puntos siguen `recommended_lab_points` (100 / 150 / 200 según la dificultad del curso + 50 por actividad). `ethics_notice` muestra el aviso de uso ético y legal (Ley 1273 de 2009). `estimated_minutes` se calcula con la función `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal) |
 | `laboratory_questions` | Preguntas tipo `multiple_choice` o `activity_response` |
 | `laboratory_question_options` | Opciones para preguntas de opción múltiple |
-| `question_activities` | Actividad práctica vinculada 1:1 a una pregunta. `activity_type`: `terminal`, `code_review`, `classify`, `order`, `http` o `log`. `config` lo ve el estudiante; `solution` es privado y lo valida el backend (`backend/src/utils/activities.ts`). En la terminal, `accepted_action_keys` guarda otros comandos válidos y `hint` es la pista que aparece tras dos intentos fallidos |
+| `question_activities` | Actividad práctica vinculada 1:1 a una pregunta. `activity_type`: `terminal`, `code_review`, `classify`, `order`, `http` o `log`. `config` lo ve el estudiante; `solution` es privado y lo valida el backend (`backend/src/utils/activities.ts`). En la terminal, `accepted_action_keys` guarda otros comandos válidos, `hint` es la pista que aparece tras dos intentos fallidos y `config.output` (opcional) es la salida simulada que se muestra al acertar |
 | `user_activity_progress` | Progreso del usuario por actividad |
 | `activity_action_logs` | Registro de cada intento en una actividad |
 | `submissions` | Envíos de quiz (una respuesta por cada pregunta del lab, mínimo 5) |

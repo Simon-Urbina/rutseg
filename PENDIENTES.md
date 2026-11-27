@@ -41,8 +41,17 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Regla de puntos: 100 / 150 / 200 según la dificultad + 50 por actividad (`recommended_lab_points`). Se quitó la línea "Completa el quiz para ganar N puntos" del contenido; la página la muestra con el valor real. Los puntos ya ganados no cambiaron (6090).
 - [x] Editor del admin: tipo de actividad, configuración y solución en JSON con plantillas, comandos alternativos, pista y aviso cuando la opción correcta es la más larga.
 
+### Tanda 2 — Fundamentos como curso modelo (2026-11-27, migración `2026-11-27_tanda2_fundamentos.sql`, aplicada)
+- [x] **Cursos como código**: `backend/database/content/` (definición en Python + `build.py`) genera el SQL; la función `sync_course_content(jsonb)` actualiza el curso en su lugar sin perder progreso. Valida 5–20 preguntas, una sola correcta y que la correcta no sea la más larga por mucho.
+- [x] Fundamentos queda en **3 módulos y 11 labs** de unos 10–14 min, todos con el mismo esquema: objetivo, escenario en el Campus RutSeg (`10.10.10.1` / `campus.rutseg.lab`), concepto, ejemplo, práctica, errores comunes o defensa e idea clave.
+  - Módulo 1 (nuevo) — *Antes de empezar*: ética y Ley 1273, HTTP, redes (IP, puertos, DNS) y permisos en Linux.
+  - Módulo 2 — *Reconocimiento y escaneo*: Nmap, Gobuster, **curl** (lab nuevo, separado del de Gobuster) y Nikto.
+  - Módulo 3 — *Primer contacto con vulnerabilidades web*: SQLi y XSS desde el código, y **reporte y divulgación responsable** (lab nuevo, con ColCERT y security.txt).
+- [x] 72 preguntas (5 de opción múltiple por lab, varias de escenario) y **17 actividades**: 4 de terminal, 3 de log, 3 HTTP, 3 de clasificar, 2 de ordenar y 2 de revisión de código. La terminal muestra la salida simulada del comando al acertar (`config.output`) y se queda abierta para leerla; el editor del admin tiene el campo.
+- [x] Mimikatz pasa a **Pentesting avanzado**, módulo nuevo "Active Directory y credenciales en Windows", con su progreso (2 registros).
+- [x] Crédito: los 2 estudiantes que completaron el lab de Gobuster recibieron completado el de curl, sin puntos extra. Verificado en producción: labs completados 29 → 31, puntos 6090 y certificados 4 sin cambios.
+
 ### Siguientes tandas
-- [ ] **Tanda 2 — Fundamentos** como curso modelo: Lab 0 de ética, HTTP, Linux y redes básicas; Mimikatz pasa a Pentesting; SQLi y XSS como introducción; actividades interactivas y preguntas de escenario.
 - [ ] Tanda 3 — Redes y criptografía, y Pentesting avanzado (módulos de buffer overflow y Active Directory).
 - [ ] Tandas 4 a 8 — cursos OWASP de dos en dos (A01–A02, A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
