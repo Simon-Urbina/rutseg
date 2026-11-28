@@ -77,8 +77,9 @@ export class LeagueService {
     const rows = await LeagueDAO.getUnseenBadges(userId)
     const leagues = await LeagueDAO.getCatalog()
     return rows.map(b => {
-      const next = b.category === 'liga' && b.leagueTier && b.leagueTier < 7
-        ? leagues.find(l => l.tier === b.leagueTier! + 1)
+      // La siguiente liga, si existe (la insignia de la última es la de la cima)
+      const next = b.category === 'liga' && b.leagueTier
+        ? leagues.find(l => l.tier === b.leagueTier! + 1) ?? null
         : null
       return {
         slug: b.slug,

@@ -237,7 +237,7 @@
   },
   {
     "q": "¿Cómo funcionan las ligas semanales de La Ruta?",
-    "a": "Las ligas son una ruta que sube por los pisos térmicos de Colombia: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Cada semana, de lunes a domingo en hora de Colombia, entras a un grupo de hasta 20 personas de tu liga en cuanto ganas XP. El domingo a medianoche se cierra: sube el 25 % de arriba (si tiene al menos 50 XP en la semana) y baja el 20 % de abajo; en el Chigüiro nadie baja. Cada liga que superas te da su insignia, y quien termina primero en el Nevado gana la insignia Cima del Nevado. Míralo en la página Ligas."
+    "a": "Las ligas son una ruta por los ambientes naturales de Colombia, del mar a la cima de los Andes: Ballena jorobada (Mar), Cangrejo azul (Manglar), Delfín rosado (Río), Cardenal guajiro (Desierto), Tití cabeciblanco (Bosque seco), Chigüiro (Llanura), Jaguar (Amazonía), Oso de anteojos (Bosque andino) y Cóndor (Nevado). Cada semana, de lunes a domingo en hora de Colombia, entras a un grupo de hasta 20 personas de tu liga en cuanto ganas XP. El domingo a medianoche se cierra: sube el 25 % de arriba (si tiene al menos 50 XP en la semana) y baja el 20 % de abajo; en la primera liga, la de la Ballena jorobada, nadie baja. Cada liga que superas te da su insignia, y quien termina arriba en la Liga Cóndor gana la insignia Cima del Nevado. Míralo en la página Ligas."
   },
   {
     "q": "¿Qué es el protector de racha?",
@@ -245,7 +245,7 @@
   },
   {
     "q": "¿Qué insignias puedo ganar?",
-    "a": "Hay dos tipos, cada una con su emblema. Las de La Ruta se ganan al subir de liga: Liga Chigüiro superada, Liga Cangrejo azul superada, Liga Guacamaya superada, Liga Colibrí superada, Liga Oso de anteojos superada, Liga Frailejón superada y Cima del Nevado (terminar arriba en la Liga Cóndor). Los logros se ganan por tu avance: Primer tramo (tu primer lab aprobado), Jornada cumplida (tu primera meta diaria), Siete soles, Luna llena y Cien días de camino (rachas de 7, 30 y 100 días), Primera cumbre (tu primer curso completo) y Cordillera OWASP (los 10 cursos del OWASP Top 10:2025). Cuando ganas una, te aparece una celebración en pantalla; todas las ves en la página Ligas y en tu perfil público."
+    "a": "Hay dos tipos, cada una con su ilustración. Las de La Ruta se ganan al superar cada liga: de la Liga Ballena jorobada superada hasta la Liga Oso de anteojos superada, y Cima del Nevado (terminar arriba en la Liga Cóndor). Los logros se ganan por tu avance: Primeros pasos (tu primera actividad: un lab aprobado o una actividad interactiva lograda), Colibrí veloz (5 actividades), Destello dorado (100 % en el quiz de 5 labs), Constancia (racha de 7 días), Explorador (probar 3 cursos diferentes), Resistente (superar una actividad después de varios intentos), Adaptable (actividades de 5 tipos diferentes, como terminal, logs o clasificar), Guardián (10 insignias) y Logro especial (completar un curso al 100 %). Cuando ganas una, te aparece una celebración en pantalla; todas las ves en la página Ligas y en tu perfil público."
   },
   {
     "q": "¿Puedo poner mi perfil en privado o compartir mi certificado en LinkedIn?",

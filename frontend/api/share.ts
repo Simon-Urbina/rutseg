@@ -16,8 +16,8 @@
 export const config = { runtime: 'edge' }
 
 const LEAGUE_NAMES: Record<number, string> = {
-  1: 'Chigüiro', 2: 'Cangrejo azul', 3: 'Guacamaya', 4: 'Colibrí',
-  5: 'Oso de anteojos', 6: 'Frailejón', 7: 'Cóndor',
+  1: 'Ballena jorobada', 2: 'Cangrejo azul', 3: 'Delfín rosado', 4: 'Cardenal guajiro', 5: 'Tití cabeciblanco',
+  6: 'Chigüiro', 7: 'Jaguar', 8: 'Oso de anteojos', 9: 'Cóndor',
 }
 
 const SAFE_SEGMENT = /^[^/?#<>"'\\]{1,80}$/
@@ -81,7 +81,7 @@ export default async function handler(req: Request): Promise<Response> {
     const p = api ? await getJson<PublicProfile>(`${api}/api/users/${encodeURIComponent(username)}`) : null
     if (p && !p.isPrivate) {
       const tier = p.league?.tier ?? 1
-      const league = LEAGUE_NAMES[tier] ?? 'Chigüiro'
+      const league = LEAGUE_NAMES[tier] ?? 'Ballena jorobada'
       const days = p.streak?.current ?? 0
       const labs = p.completedLabs ?? 0
       const courses = p.certificates?.length ?? 0

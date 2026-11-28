@@ -1,29 +1,36 @@
-// Ligas de "La Ruta": colores de acento por piso térmico (solo para marcadores;
+// Ligas de "La Ruta": colores de acento por ambiente (solo para marcadores;
 // los textos siguen usando los tonos de texto del tema).
 export const LEAGUE_ACCENTS: Record<number, string> = {
-  1: '#E0782F', // Llanura — atardecer del llano
-  2: '#1F8AA8', // Manglar — agua
-  3: '#2E8B57', // Selva — verde selva
-  4: '#B5532E', // Cafetal — tierra cafetera
-  5: '#5B6CC4', // Bosque de niebla — azul niebla
-  6: '#7E5BA8', // Páramo — lila del páramo
-  7: '#3D7DD8', // Nevado — azul hielo
+  1: '#1D6FB8', // Mar — azul océano
+  2: '#1F9A9A', // Manglar — agua salobre
+  3: '#D4608A', // Río — delfín rosado
+  4: '#D9822B', // Desierto — arena de La Guajira
+  5: '#A8743A', // Bosque seco — hojarasca
+  6: '#E0782F', // Llanura — atardecer del llano
+  7: '#2E8B57', // Amazonía — verde selva
+  8: '#5B6CC4', // Bosque andino — azul niebla
+  9: '#4F8FD8', // Nevado — azul hielo
 }
 
-/** Emblema (SVG en /public/insignias) de la insignia de cada liga. */
+/** Insignia de cada liga (la que se gana al superarla; en la 9, la de la cima). */
 export const LEAGUE_EMBLEMS: Record<number, string> = {
-  1: 'liga-chiguiro-superada',
+  1: 'liga-ballena-jorobada-superada',
   2: 'liga-cangrejo-azul-superada',
-  3: 'liga-guacamaya-superada',
-  4: 'liga-colibri-superada',
-  5: 'liga-oso-de-anteojos-superada',
-  6: 'liga-frailejon-superada',
-  7: 'cima-del-nevado',
+  3: 'liga-delfin-rosado-superada',
+  4: 'liga-cardenal-guajiro-superada',
+  5: 'liga-titi-cabeciblanco-superada',
+  6: 'liga-chiguiro-superada',
+  7: 'liga-jaguar-superada',
+  8: 'liga-oso-de-anteojos-superada',
+  9: 'cima-del-nevado',
 }
 
-/** Ruta del emblema de una insignia (el archivo se llama como su slug). */
+/** Logros que todavía no tienen ilustración: muestran el marcador "en camino". */
+const BADGES_WITHOUT_ART = new Set(['explorador', 'resistente', 'adaptable', 'guardian'])
+
+/** Ruta de la ilustración de una insignia (WEBP en /public/insignias/webp, con el nombre del slug). */
 export function badgeImage(slug: string): string {
-  return `/insignias/${slug}.svg`
+  return BADGES_WITHOUT_ART.has(slug) ? '/insignias/pendiente.svg' : `/insignias/webp/${slug}.webp`
 }
 
 /** Estilo de un emblema que todavía no se ha ganado. */

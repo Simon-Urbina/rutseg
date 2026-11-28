@@ -71,7 +71,7 @@ export default function LeaguePage() {
           <h1 className="font-display mb-3" style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: text }}>La Ruta</h1>
           <p className="text-[15px] max-w-2xl" style={{ color: muted, lineHeight: 1.6 }}>
             Cada semana compites con hasta {data?.rules.groupSize ?? 20} personas de tu liga usando el XP diario.
-            Los mejores suben al siguiente piso de la cordillera, de la Llanura hasta el Nevado.
+            Los mejores suben al siguiente tramo de la Ruta: del Mar, pasando por ríos, desierto, llanos y selva, hasta la cima del Nevado.
           </p>
         </header>
 
@@ -80,9 +80,9 @@ export default function LeaguePage() {
 
         {data && current && (
           <>
-            {/* La Ruta: los 7 pisos */}
-            <section aria-label="Las 7 ligas de La Ruta">
-              <ol className="grid grid-cols-1 sm:grid-cols-7 gap-3">
+            {/* La Ruta: las ligas, del mar a la cima */}
+            <section aria-label={`Las ${data.leagues.length} ligas de La Ruta`}>
+              <ol className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-9 gap-3">
                 {data.leagues.map(l => {
                   const isCurrent = l.tier === current.tier
                   const passed = l.tier < current.tier || earned.has(l.tier)
@@ -117,7 +117,7 @@ export default function LeaguePage() {
               <div className="flex flex-wrap items-start justify-between gap-6">
                 <div className="max-w-xl">
                   <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: kicker }}>
-                    {current.habitat} · Liga {current.tier} de 7
+                    {current.habitat} · Liga {current.tier} de {data.leagues.length}
                   </p>
                   <h2 className="font-display text-3xl mb-2" style={{ color: text }}>Liga {current.name}</h2>
                   <p className="text-[14px]" style={{ color: muted, lineHeight: 1.6 }}>{current.description}</p>
@@ -190,7 +190,7 @@ export default function LeaguePage() {
             {/* Insignias */}
             <section>
               <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// insignias de La Ruta</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {data.badges.filter(b => b.category !== 'logro').map(b => {
                   const color = leagueAccent(b.leagueTier)
                   return (
@@ -212,7 +212,7 @@ export default function LeaguePage() {
             {/* Logros */}
             <section>
               <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// logros</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {data.badges.filter(b => b.category === 'logro').map(b => (
                   <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start">
                     <img src={badgeImage(b.slug)} alt="" className="w-16 h-auto shrink-0" style={b.earnedAt ? undefined : LOCKED_EMBLEM_STYLE} />

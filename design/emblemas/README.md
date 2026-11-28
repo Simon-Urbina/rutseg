@@ -1,5 +1,7 @@
 # Emblemas de RutSeg
 
+> **Primera versión, ya no se usa.** Desde el 2026-11-27 las insignias son las ilustraciones de `design/insignias/original/` (WEBP en `frontend/public/insignias/webp/`). Esta carpeta queda como referencia.
+
 Generadores de los SVG de `frontend/public/insignias/` (estilo emblema: hexágono con aro dorado o plateado, banda de color facetada, escena de fondo y el personaje saliéndose del marco por arriba).
 
 - `frame.py`: el marco común (`emblem(...)`). `cut` es la altura hasta donde el personaje puede salirse del marco.

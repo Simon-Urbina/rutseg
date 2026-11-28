@@ -13,11 +13,11 @@ from prompts import build_system_prompt, sanitize_context  # noqa: E402
 def test_progreso_valido_llega_al_prompt():
     ctx = sanitize_context({"page": "dashboard", "username": "ana", "progress": {
         "streak": 6, "activeToday": True, "freezes": 0, "freezesPending": 0,
-        "nextFreezeIn": 1, "todayXp": 30, "goal": 50, "league": "Guacamaya"}})
+        "nextFreezeIn": 1, "todayXp": 30, "goal": 50, "league": "Jaguar"}})
     prompt = build_system_prompt(ctx)
     assert "Racha: 6 días seguidos; ya practicó hoy" in prompt
     assert "próximo protector en 1 día" in prompt
-    assert "Liga Guacamaya" in prompt
+    assert "Liga Jaguar" in prompt
 
 
 def test_progreso_raro_se_limpia():

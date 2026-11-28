@@ -115,7 +115,10 @@ def _sanitize_progress(raw) -> dict | None:
     }
 
 
-_LEAGUES = {"Chigüiro", "Cangrejo azul", "Guacamaya", "Colibrí", "Oso de anteojos", "Frailejón", "Cóndor"}
+_LEAGUES = {
+    "Ballena jorobada", "Cangrejo azul", "Delfín rosado", "Cardenal guajiro", "Tití cabeciblanco",
+    "Chigüiro", "Jaguar", "Oso de anteojos", "Cóndor",
+}
 
 
 def sanitize_context(context: dict) -> dict:
