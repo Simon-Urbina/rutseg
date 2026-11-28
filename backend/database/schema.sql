@@ -1393,8 +1393,10 @@ BEGIN
     lpos := 0;
     FOR l IN SELECT * FROM jsonb_array_elements(m->'labs') LOOP
       lpos := lpos + 1;
-      -- Si el lab ya existe en otro módulo del curso, se mueve (conserva su progreso)
-      UPDATE laboratories SET module_id = v_mod WHERE id = (
+      -- Si el lab ya existe en otro módulo del curso, se mueve (conserva su progreso).
+      -- Llega con una posición temporal propia (3000 + destino) para no chocar con
+      -- las posiciones temporales (1000 + n) de los labs que siguen en ese módulo.
+      UPDATE laboratories SET module_id = v_mod, position = 3000 + lpos WHERE id = (
         SELECT lb.id FROM laboratories lb JOIN course_modules cm ON cm.id = lb.module_id
         WHERE cm.course_id = v_course AND lb.slug = l->>'slug' AND lb.module_id <> v_mod LIMIT 1);
       INSERT INTO laboratories (module_id, slug, title, content_markdown, position, estimated_minutes,
