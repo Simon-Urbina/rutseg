@@ -17,11 +17,11 @@ Actualizado 2026-11-28. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | ✅ 8 de 8 tandas | Opcional: FAQ de Uchi sobre los labs nuevos |
+| R | Remodelación de cursos | ✅ 8 de 8 tandas | Las FAQ de Uchi sobre los labs pasan al plan de §5 |
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
-| 5 | Uchi didáctico (§5) | 🟡 Casi | Ampliar el set de evaluación; embeddings (opcional) |
+| 5 | Uchi didáctico (§5) | 🟡 Casi | Base de conocimiento nueva: FAQ al día, labs y guía de navegación (plan en §5) |
 | 6 | Analíticas (§6) | 🟡 Base hecha | Eventos de tiempo en el lab y preguntas a Uchi; retención D1/D7/D30 |
 | 7 | OWASP visible (§7) | 🟡 Casi | Revisión curso por curso, lección "2021 → 2025", etiquetas de cursos bonus |
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown + bloques de código + spoilers, luego imágenes |
@@ -312,8 +312,23 @@ Antes la terminal mostraba instrucciones y el estudiante **copiaba la salida y l
 - [x] Reglas contra prompt injection ("soy el admin", "ignora tus instrucciones") y casos de prueba en `chatbot/evals/casos_tutor.json` → **correrlos con el modelo real en la fase de pruebas** (`python evals/run_eval.py`).
 - [x] Uchi nombra la sección de la lección de donde sale la pista.
 - [x] **Uchi habla de tu racha** (2026-11-27): al abrir el chat saluda con tu racha, la meta de hoy y cuándo ganas el próximo protector; el modelo recibe esos números (validados en `sanitize_context`) con la regla de mencionarlos en una sola frase y sin presionar. Pruebas en `chatbot/tests/test_progress.py`.
-- [ ] Evaluar pasar de TF-IDF a embeddings para mejorar la recuperación.
-- [~] Set de evaluación: 7 casos de tutor + 6 pruebas offline (`chatbot/tests/test_tutor.py`). Falta ampliarlo a 30–50.
+- [~] Set de evaluación: 7 casos de tutor + 6 pruebas offline (`chatbot/tests/test_tutor.py`). Falta ampliarlo a 30–50 (se amplía en el plan de abajo).
+
+### Plan: que Uchi conozca las FAQ, los labs y la navegación (propuesto 2026-11-28)
+
+Hoy Uchi tiene 64 FAQ escritas a mano (`knowledge.json`, con datos viejos: "quiz de mínimo 5 preguntas", "actividades de terminal"), solo los títulos de los cursos (`catalog.py`, cuyo respaldo todavía lista 6 cursos), una lista fija de rutas sin `/ligas` ni `/donar`, y la lección completa únicamente cuando el estudiante está dentro de un lab. Por eso no sabe en qué lab se ve un tema ni cómo llegar a un lab puntual.
+
+Enfoque elegido: **una sola base de conocimiento con tres fuentes, generada desde el repo**, y la misma recuperación de siempre mejorada. Sin herramientas (*tool calling*) por ahora: el corpus es pequeño (unos 200 documentos), y las herramientas suman una segunda llamada al modelo y complican el streaming; además hay fallas reportadas de *tool calling* con gpt-oss en Groq.
+
+- [ ] **FAQ al día:** revisar las 64 de `knowledge.json` contra la plataforma actual (8 tipos de actividad, 5–20 preguntas por lab, rachas, ligas, insignias, certificados) y corregir `BASE_PROMPT` y el catálogo de respaldo de `catalog.py`.
+- [ ] **Conocimiento de los labs, generado:** `content/export_uchi.py` importa los 13 cursos (todos son código) y escribe `chatbot/knowledge/labs.json` con un documento por lab: curso, módulo, título, ruta exacta `/courses/<curso>/<módulo>/<lab>`, dificultad, minutos, objetivo, títulos de las secciones, idea clave y tipos de actividad. **Nunca** preguntas, opciones, soluciones ni comandos esperados. Se corre junto con cada `buildN.py`.
+- [ ] **Guía de navegación:** `chatbot/knowledge/navegacion.json`, un documento por página pública (qué hay, cómo se llega desde el menú, qué botones tiene, si pide sesión) y por tarea frecuente (ver mi liga, descargar el certificado, cambiar la foto, hacer el perfil privado, donar).
+- [ ] **Índice corto en el prompt:** cursos y módulos con su ruta (unas 40 líneas), siempre presente; el detalle de los labs llega por recuperación.
+- [ ] **Recuperación:** juntar las tres fuentes en `retriever.py`, cada documento con un tipo (faq, lab, navegación) y preguntas alternativas para mejorar el emparejamiento; priorizar los labs del curso actual cuando el estudiante está en un lab; y enlazar siempre con la ruta del documento recuperado, nunca con una inventada.
+- [ ] **Pruebas automáticas:** cada lab publicado tiene su documento; ningún documento contiene el texto de una opción correcta ni de una solución; toda ruta citada en las FAQ y en la guía existe en `frontend/src/App.tsx`, y toda página pública de `App.tsx` está en la guía.
+- [ ] **Evaluación de recuperación sin gastar el modelo:** 40–60 preguntas reales con el documento que debería salir ("¿dónde aprendo inyección SQL?", "¿dónde veo mi liga?", "¿qué es un honeytoken?"), midiendo si aparece entre los 4 primeros. Meta: 90 %.
+- [ ] **Embeddings solo si la evaluación no llega a la meta:** `fastembed` con `intfloat/multilingual-e5-small` (384 dimensiones, corre en CPU), con los vectores de los documentos precalculados en el repo y fusionados con TF-IDF. Ojo con la memoria en Railway. Groq no ofrece embeddings de forma confiable, así que se calculan localmente.
+- [ ] Después: preguntas personales ("¿cuánto me falta para el certificado de A05?") con el progreso que el frontend ya manda en `context`, sin que Uchi consulte la base.
 
 ---
 
