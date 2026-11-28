@@ -17,7 +17,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 7 de 8 tandas | Tanda 8 en curso: OWASP A09–A10 |
+| R | Remodelación de cursos | 🟡 7 de 8 tandas | Tanda 8 lista, falta aplicarla: OWASP A09–A10 |
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
@@ -139,13 +139,28 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Aplicada en producción (2026-11-28), con el JSON de cada curso subido por partes y verificado por MD5, y una comprobación que exigía exactamente 3 créditos. Verificado: labs 86 → 91, preguntas 565 → 614, actividades 141 → 163, completados 33 → 36 (andressalamanca queda con A07 en 7 de 7; Anakleto conserva su lab); puntos 6090 y certificados 4 sin cambios; todas las de opción múltiple con una sola correcta.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A07 y A08.
 
+### Tanda 8 — OWASP A09 + A10 (2026-11-28, migración `2026-11-28_tanda8_owasp_a09_a10.sql`, ⚠️ sin aplicar en producción)
+- [x] **Cursos como código**: `content/a09*.py`, `content/a10*.py` y `build8.py`, que regenera `cursos/owasp9_logging.sql`, `cursos/owasp10_excepciones.sql` y la migración. Con esto los 13 cursos quedan como código.
+- [x] **A09 Fallos de registro y alertas** (principiante): 3 módulos, 6 labs (antes 4), 42 preguntas y 12 actividades. Sin avance de estudiantes, así que no hay créditos.
+  - Módulo 1 — *Por qué importa el logging*: qué registrar (quién cambió la nota) y **datos sensibles y formato de los registros** (nuevo: claves en el log, JSON estructurado, UTC).
+  - Módulo 2 — *Detectar ataques en los registros* (nuevo): leer el `access.log` con `grep` y encontrar la IP del ataque; e **inyección en logs** (CRLF en el usuario que fabrica una línea falsa, ya en el Campus simulado y no en httpbin.org).
+  - Módulo 3 — *Alertas, integridad y respuesta*: alertas útiles y honeytokens; y **centralizar, conservar y responder** (nuevo: reloj sincronizado, retención, cadena de custodia).
+- [x] **A10 Manejo inadecuado de condiciones excepcionales** (intermedio): 3 módulos, 6 labs (antes 4), 42 preguntas y 12 actividades. No repite lo de A06 (fail-open y carreras se ven desde el manejo de errores).
+  - Módulo 1 — *Fail-open vs. fail-closed y errores*: qué es un manejo inadecuado de excepciones; y mensajes de error que filtran información (traceback por una cantidad "diez").
+  - Módulo 2 — *Recursos, carreras y estados a medias*: agotamiento de recursos (límite sin tope en el reporte, `requests` sin timeout) y condiciones de carrera; y **transacciones y estados a medias** (nuevo: cobrado pero no inscrito).
+  - Módulo 3 — *Manejo centralizado y pruebas* (nuevo): manejo centralizado de errores con un caso real (pool de conexiones agotado); y **probar condiciones excepcionales** (nuevo: fuzzing, inyección de fallos).
+- [x] 60 preguntas de opción múltiple revisadas una por una, 24 actividades validadas con el validador del backend (y 15 variantes más en HTTP y registros; una corrigió la regla de la inyección en logs, que aceptaba un salto de línea sin texto detrás) y la línea vulnerable de cada revisión de código comprobada.
+- [x] Probada en una base local con los seeds viejos: idempotente, 0 créditos, labs de 13–14 min, todas las de opción múltiple con una sola correcta y sin httpbin.org.
+- [ ] Aplicar en producción (esperado: labs 91 → 95, preguntas 614 → 656, actividades 163 → 181; completados, puntos y certificados sin cambios).
+- [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A09 y A10.
+
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
 - [x] Tanda 5 — OWASP A03 y A04 (2026-11-27).
 - [x] Tanda 6 — OWASP A05 y A06 (2026-11-27).
 - [x] Tanda 7 — OWASP A07 y A08 (2026-11-28).
-- [~] Tanda 8 — OWASP A09 (registro y alertas) y A10 (condiciones excepcionales), en curso desde 2026-11-28. Sin avance de estudiantes en esos cursos: no hay créditos.
+- [~] Tanda 8 — OWASP A09 (registro y alertas) y A10 (condiciones excepcionales): contenido listo, falta aplicarla en producción. Sin avance de estudiantes en esos cursos: no hay créditos.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
 
