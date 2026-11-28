@@ -26,7 +26,7 @@
 
 ## Qué ofrece
 
-- **13 cursos, 76 laboratorios y 105 actividades interactivas**: Fundamentos de ciberseguridad, los 10 cursos del OWASP Top 10:2025, Redes y criptografía, y Pentesting avanzado.
+- **13 cursos, 81 laboratorios y 122 actividades interactivas**: Fundamentos de ciberseguridad, los 10 cursos del OWASP Top 10:2025, Redes y criptografía, y Pentesting avanzado.
 - **8 tipos de actividad**, todas validadas en el servidor (la solución nunca llega al navegador): terminal simulada, revisión de código, clasificar, ordenar pasos, editor de peticiones HTTP, análisis de logs, visor de paquetes estilo Wireshark y visualizador de memoria.
 - **Uchi**, el asistente de la plataforma (RAG sobre la base de conocimiento). Dentro de un laboratorio trabaja en modo tutor: da pistas por escalones a partir de la lección y nunca entrega la respuesta del quiz.
 - **Progreso y constancia**: XP y meta diaria, rachas con protector, ligas semanales *La Ruta* (9 ligas por los ambientes naturales de Colombia, del Mar a la cima del Nevado) e insignias de logros ilustradas.
@@ -189,7 +189,7 @@ Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualqui
 
 #### Cursos como código
 
-Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Hoy están así Fundamentos (`fundamentos*.py`, lo genera `build.py`), Redes y criptografía (`redes*.py`) y Pentesting avanzado (`pentest*.py`), estos dos con `build3.py`, y OWASP A01 y A02 (`a01*.py`, `a02*.py`) con `build4.py`. Los otros 8 cursos OWASP siguen en sus seeds SQL hasta que les llegue su tanda de remodelación (ver [PENDIENTES](PENDIENTES.md)). Para cambiar un curso se edita su definición y se regenera el SQL:
+Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Hoy están así Fundamentos (`fundamentos*.py`, lo genera `build.py`), Redes y criptografía (`redes*.py`) y Pentesting avanzado (`pentest*.py`), estos dos con `build3.py`, OWASP A01 y A02 (`a01*.py`, `a02*.py`) con `build4.py`, y OWASP A03 y A04 (`a03*.py`, `a04*.py`) con `build5.py`. Los otros 6 cursos OWASP siguen en sus seeds SQL hasta que les llegue su tanda de remodelación (ver [PENDIENTES](PENDIENTES.md)). Para cambiar un curso se edita su definición y se regenera el SQL:
 
 ```bash
 cd backend/database/content
@@ -199,6 +199,8 @@ python3 build3.py --check  # lo mismo para Redes y Pentesting
 python3 build3.py
 python3 build4.py --check  # y para OWASP A01 y A02
 python3 build4.py
+python3 build5.py --check  # y para OWASP A03 y A04
+python3 build5.py
 ```
 
 La validación exige entre 5 y 20 preguntas por lab, una sola opción correcta, que la correcta no sea mucho más larga que las demás ni caiga en la misma posición en 4 o más preguntas del lab, y revisa que cada actividad tenga lo que necesita. El SQL generado llama a `sync_course_content(jsonb)`, que actualiza el curso en su lugar sin perder el progreso: los labs se identifican por su slug y las preguntas por su número. No borra labs; si en la base hay un lab que la definición no tiene, falla para que se decida qué hacer con él.

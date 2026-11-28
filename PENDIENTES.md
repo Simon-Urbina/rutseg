@@ -5,7 +5,7 @@ Registro de los cambios planeados para RutSeg. Se marca `[x]` cuando algo queda 
 **Creado:** 2026-11-26
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⚠️ riesgo / decisión abierta
 
-**Estado en producción al 2026-11-27:** 23 usuarios, 13 cursos, 76 labs, 467 preguntas, 105 actividades interactivas, 33 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias.
+**Estado en producción al 2026-11-27:** 23 usuarios, 13 cursos, 81 labs, 515 preguntas, 122 actividades interactivas, 33 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias.
 
 ---
 
@@ -17,7 +17,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 4 de 8 tandas | Tanda 5 en curso: OWASP A03–A04 |
+| R | Remodelación de cursos | 🟡 5 de 8 tandas | Tanda 6: OWASP A05–A06 |
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
@@ -35,7 +35,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 
 Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6VCL7hJns). Se hace por tandas; cada tanda se revisa antes de seguir. Al partir o mover labs, quien ya los completó conserva el crédito, los puntos y los certificados.
 
-**Avance (2026-11-27):** 4 de 8 tandas. Remodelados: Fundamentos, Redes y criptografía, Pentesting avanzado, OWASP A01 y OWASP A02 (44 de los 76 labs). Faltan 8 cursos OWASP (A03–A10).
+**Avance (2026-11-27):** 5 de 8 tandas. Remodelados: Fundamentos, Redes y criptografía, Pentesting avanzado y OWASP A01 a A04 (57 de los 81 labs). Faltan 6 cursos OWASP (A05–A10).
 
 ### Tanda 1 — base común (2026-11-27, migración `2026-11-27_tanda1_actividades_interactivas.sql`, aplicada)
 - [x] Bloques de código que ya no se rompen con líneas en blanco (estaba mal en 14 labs); tablas con `\|` dentro de las celdas; `# ` como título.
@@ -93,7 +93,7 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Revisión de respuestas: en 29 preguntas la opción marcada como correcta era otra (las opciones se escribieron en el orden de pantalla, pero `mc()` espera la correcta de primera). Corregido antes de aplicar; el validador no lo detecta porque solo revisa la forma. Al escribir preguntas nuevas: **la correcta siempre es el primer texto** después de la explicación.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A01 y A02.
 
-### Tanda 5 — OWASP A03 + A04 (2026-11-27, migración `2026-11-27_tanda5_owasp_a03_a04.sql`, ⚠️ sin aplicar en producción)
+### Tanda 5 — OWASP A03 + A04 (2026-11-27, migración `2026-11-27_tanda5_owasp_a03_a04.sql`, aplicada)
 - [x] **Cursos como código**: `content/a03*.py`, `content/a04*.py` y `build5.py`, que regenera `cursos/owasp3_cadenaSuministros.sql`, `cursos/owasp4_criptografia.sql` y la migración.
 - [x] **A03 Cadena de suministro** (avanzado): 3 módulos, 7 labs (antes 4), 13 actividades.
   - Módulo 1 — *Dependencias*: qué es la cadena (SolarWinds, Log4Shell, xz utils, gusanos de npm 2025), SBOM con syft y priorización con CVSS, EPSS y KEV, y **paquetes maliciosos** (nuevo: typosquatting, confusión de dependencias, scripts postinstall).
@@ -104,12 +104,13 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
   - Módulo 2: TLS (versiones, `openssl s_client -tls1_1`, `verify=False`), aleatoriedad criptográfica (token con `Math.random`) y **gestión de claves y secretos** (nuevo, partido del de aleatoriedad: gestor de secretos, KMS, gitleaks, rotación).
 - [x] 65 preguntas de opción múltiple revisadas una por una (la correcta es el primer texto de cada `mc()`), 25 actividades validadas con el validador del backend y la línea vulnerable de cada revisión de código comprobada.
 - [x] Probada en una base local con los seeds viejos: idempotente, 1 crédito por el lab partido, puntos sin cambios.
-- [ ] **Aplicar en producción.** En producción no hay créditos: nadie había completado labs de A03 ni de A04.
+- [x] Aplicada en producción (2026-11-27), con el JSON de cada curso subido por partes y verificado por MD5. Sin créditos (nadie había completado labs de A03 ni de A04). Verificado: labs 76 → 81, preguntas 467 → 515, actividades 105 → 122; A03 con 48 preguntas y A04 con 42, todas las de opción múltiple con una sola correcta; completados 33, puntos 6090 y certificados 4 sin cambios.
+- [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A03 y A04.
 
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
-- [~] Tanda 5 — OWASP A03 y A04: contenido listo (2026-11-27), falta aplicarla en producción.
+- [x] Tanda 5 — OWASP A03 y A04 (2026-11-27).
 - [ ] Tandas 6 a 8 — cursos OWASP de dos en dos (A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
