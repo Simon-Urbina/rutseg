@@ -17,7 +17,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 7 de 8 tandas | Tanda 8: OWASP A09–A10 |
+| R | Remodelación de cursos | 🟡 7 de 8 tandas | Tanda 8 en curso: OWASP A09–A10 |
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
@@ -145,7 +145,7 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Tanda 5 — OWASP A03 y A04 (2026-11-27).
 - [x] Tanda 6 — OWASP A05 y A06 (2026-11-27).
 - [x] Tanda 7 — OWASP A07 y A08 (2026-11-28).
-- [ ] Tanda 8 — OWASP A09 y A10: partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
+- [~] Tanda 8 — OWASP A09 (registro y alertas) y A10 (condiciones excepcionales), en curso desde 2026-11-28. Sin avance de estudiantes en esos cursos: no hay créditos.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
 
