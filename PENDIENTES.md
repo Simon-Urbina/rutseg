@@ -93,10 +93,23 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Revisión de respuestas: en 29 preguntas la opción marcada como correcta era otra (las opciones se escribieron en el orden de pantalla, pero `mc()` espera la correcta de primera). Corregido antes de aplicar; el validador no lo detecta porque solo revisa la forma. Al escribir preguntas nuevas: **la correcta siempre es el primer texto** después de la explicación.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A01 y A02.
 
+### Tanda 5 — OWASP A03 + A04 (2026-11-27, migración `2026-11-27_tanda5_owasp_a03_a04.sql`, ⚠️ sin aplicar en producción)
+- [x] **Cursos como código**: `content/a03*.py`, `content/a04*.py` y `build5.py`, que regenera `cursos/owasp3_cadenaSuministros.sql`, `cursos/owasp4_criptografia.sql` y la migración.
+- [x] **A03 Cadena de suministro** (avanzado): 3 módulos, 7 labs (antes 4), 13 actividades.
+  - Módulo 1 — *Dependencias*: qué es la cadena (SolarWinds, Log4Shell, xz utils, gusanos de npm 2025), SBOM con syft y priorización con CVSS, EPSS y KEV, y **paquetes maliciosos** (nuevo: typosquatting, confusión de dependencias, scripts postinstall).
+  - Módulo 2 — *Pipeline e integridad*: endurecer GitHub Actions (permisos, actions fijadas por SHA, `pull_request_target`, OIDC) y verificar artefactos (sha256sum, firmas, SLSA) con despliegue por etapas.
+  - Módulo 3 (nuevo) — *Responder y gobernar*: **responder a una dependencia comprometida** y **política de dependencias** (OpenSSF Scorecard, Dependabot/Renovate).
+- [x] **A04 Fallos criptográficos** (intermedio): 2 módulos, 6 labs (antes 4), 12 actividades.
+  - Módulo 1: codificar/cifrar/hashear, contraseñas con sal y Argon2id (respaldo filtrado con MD5 repetidos) y **datos en reposo y modos de cifrado** (nuevo: qué no guardar, ECB vs. AES-GCM, nonce).
+  - Módulo 2: TLS (versiones, `openssl s_client -tls1_1`, `verify=False`), aleatoriedad criptográfica (token con `Math.random`) y **gestión de claves y secretos** (nuevo, partido del de aleatoriedad: gestor de secretos, KMS, gitleaks, rotación).
+- [x] 65 preguntas de opción múltiple revisadas una por una (la correcta es el primer texto de cada `mc()`), 25 actividades validadas con el validador del backend y la línea vulnerable de cada revisión de código comprobada.
+- [x] Probada en una base local con los seeds viejos: idempotente, 1 crédito por el lab partido, puntos sin cambios.
+- [ ] **Aplicar en producción.** En producción no hay créditos: nadie había completado labs de A03 ni de A04.
+
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
-- [~] Tanda 5 — OWASP A03 (cadena de suministro) y A04 (fallas criptográficas), en curso desde 2026-11-27.
+- [~] Tanda 5 — OWASP A03 y A04: contenido listo (2026-11-27), falta aplicarla en producción.
 - [ ] Tandas 6 a 8 — cursos OWASP de dos en dos (A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
