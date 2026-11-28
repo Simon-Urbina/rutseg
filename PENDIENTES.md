@@ -5,6 +5,8 @@ Registro de los cambios planeados para RutSeg. Se marca `[x]` cuando algo queda 
 **Creado:** 2026-11-26
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⚠️ riesgo / decisión abierta
 
+**En curso (2026-11-28):** reorganización de la documentación: README solo de presentación, detalles técnicos en `docs/TECNICO.md` y este archivo puesto al día.
+
 **Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 95 labs, 656 preguntas, 181 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias.
 
 ---
