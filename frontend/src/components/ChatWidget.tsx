@@ -56,7 +56,9 @@ function renderMessageContent(content: string, onNavigate: (path: string) => voi
 }
 
 function buildContext(pathname: string, username?: string, progress?: ChatProgress | null) {
-  const base = buildPageContext(pathname, username)
+  // La ruta le dice a Uchi en qué página está el estudiante (el servidor la valida
+  // contra las páginas conocidas y la reduce a una plantilla, sin el usuario ni el código).
+  const base = { ...buildPageContext(pathname, username), path: pathname }
   return progress ? { ...base, progress } : base
 }
 

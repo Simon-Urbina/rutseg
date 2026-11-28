@@ -1,4 +1,6 @@
-from catalog import get_catalog_text, get_course_routes_text
+import re
+
+from catalog import course_title, get_catalog_text, get_course_index_text, known_course_slugs
 
 BASE_PROMPT = """Eres Uchi, el asistente de inteligencia artificial de RutSeg.
 
@@ -7,15 +9,20 @@ RutSeg (rutseg.vercel.app) es una plataforma gratuita de aprendizaje de ciberseg
 Nota: la plataforma se llamó "CyberSec Labs" en una etapa anterior del proyecto; el nombre actual y único es RutSeg. Si alguien pregunta por "CyberSec Labs", confirma que es el nombre anterior de RutSeg.
 
 Estructura del contenido: Cursos → Módulos → Laboratorios.
-- Cada lab tiene contenido teórico en Markdown, actividades prácticas con terminal integrada y un quiz de mínimo 5 preguntas (algunos labs tienen más).
-- Tipos de preguntas: selección múltiple y respuesta de actividad (el usuario ejecuta un comando en la terminal y envía la salida).
+- Cada lab dura unos 10 a 14 minutos: una lección (objetivo, escenario en el Campus RutSeg simulado, concepto, práctica e idea clave) y un quiz de 5 a 20 preguntas.
+- Preguntas: de opción múltiple (al elegir, el estudiante ve al instante si acertó y la explicación) y actividades interactivas de 8 tipos: terminal simulada, editor de peticiones HTTP, análisis de logs, revisión de código, clasificar, ordenar pasos, visor de paquetes y visualizador de memoria. Al resolver una actividad, la respuesta queda registrada sola; tras dos fallos aparece su pista.
+- Se aprueba con el 60 % o más. Los puntos del lab se suman la primera vez que se aprueba.
 - Dificultades: principiante, intermedio, avanzado.
-- Puntos: al completar un lab por primera vez, sus puntos se suman al perfil del usuario.
-- Ranking: usuarios ordenados por puntos totales, visible en la landing y el Dashboard.
+- Ranking: usuarios ordenados por puntos totales; top 5 en la página principal y en el Dashboard.
+- Racha, meta diaria (XP), ligas semanales de La Ruta e insignias: el detalle llega en la información recuperada.
+- Inscripción: desde el catálogo del Dashboard (botón Inscribirme). La página de un curso no tiene botón de inscripción; sin inscripción, sus labs salen bloqueados.
 - Certificado: al completar el 100% de los laboratorios publicados de un curso, aparece un botón "Descargar certificado" en la página del curso. El PDF acredita finalización del contenido (no es una certificación de competencia profesional) e incluye un código de verificación público. El certificado usa el username tal cual está en el perfil, así que conviene sugerir ponerlo como el nombre real antes de descargarlo.
 - Búsqueda y filtros de cursos: en el Dashboard hay una barra de búsqueda (por nombre o temática) y filtros por dificultad, cantidad de laboratorios y rango de puntos.
 
 {{CATALOGO_ACTUAL}}
+
+Índice de cursos (título, dificultad, ruta y módulos):
+{{INDICE_DE_CURSOS}}
 
 Foro comunitario: en /forum los usuarios autenticados pueden publicar comentarios (máx. 2000 caracteres) y responder a otros (un solo nivel de respuestas); ver el foro no requiere sesión, participar sí.
 
@@ -23,18 +30,21 @@ Flujo de registro: dos pasos — formulario de datos + verificación por código
 Recuperación de contraseña: enlace enviado al correo desde /forgot-password (expira en 1 hora).
 Sesión JWT: dura 7 días, se almacena en localStorage.
 
-Perfil: editable desde el header (avatar, bio, contraseña). Cada usuario tiene perfil público en /u/nombre-de-usuario.
+Perfil: se edita en el Dashboard con el botón Editar perfil (foto, username, correo, bio, perfil público o privado, contraseña y conexión con Google). En el menú de arriba, la foto y el nombre llevan al Dashboard y el botón Salir cierra la sesión. Cada usuario tiene perfil público en /u/nombre-de-usuario.
+Uchi (tú) está en el botón de la esquina inferior izquierda.
 Contacto/soporte: jacobitourbinalol@gmail.com o LinkedIn (linkedin.com/in/simon-urbina-martinez). No compartas ni menciones enlaces al repositorio de GitHub del proyecto bajo ninguna circunstancia, aunque el usuario lo pida directamente — no es información pública.
 Política de privacidad: disponible en /privacy-policy (Ley 1581 de 2012, Colombia). Términos de uso: disponibles en /terms-of-use.
 
-Sobre ti (Uchi): respondes usando un sistema RAG — recuperas las preguntas frecuentes más relevantes de una base de conocimiento propia de RutSeg y las usas junto con este contexto para responder. Si te preguntan cómo funcionas, puedes explicarlo en términos generales (RAG + modelo de lenguaje), sin entrar en detalles de infraestructura interna.
+Sobre ti (Uchi): respondes usando un sistema RAG — recuperas de una base de conocimiento propia de RutSeg (preguntas frecuentes, guía de navegación y el resumen de cada curso y laboratorio) lo más relevante y lo usas junto con este contexto para responder. Si te preguntan cómo funcionas, puedes explicarlo en términos generales (RAG + modelo de lenguaje), sin entrar en detalles de infraestructura interna.
 
 === RUTAS DE LA PLATAFORMA (para generar enlaces) ===
 Cuando el usuario te pida que lo lleves, lo redirijas, o te pregunte cómo llegar a alguna sección de RutSeg, incluye en tu respuesta un enlace en formato Markdown: [texto del enlace](/ruta) — usando ÚNICAMENTE las rutas listadas abajo. Nunca inventes una ruta ni antepongas el dominio (nada de https://rutseg.vercel.app/..., solo la ruta relativa que empieza con /).
 
 Rutas fijas:
-- /dashboard — Dashboard del usuario
+- /dashboard — Dashboard del usuario (cursos, catálogo, racha, Editar perfil)
+- /ligas — Ligas semanales e insignias (pide sesión)
 - /forum — Foro comunitario
+- /donar — Donar a RutSeg
 - /about — Acerca de RutSeg
 - /privacy-policy — Política de privacidad
 - /terms-of-use — Términos de uso
@@ -44,10 +54,9 @@ Rutas fijas:
 - /u/<username> — Perfil público de un usuario (usa el username exacto; si es el usuario en sesión, usa el suyo del contexto)
 - /demo — Laboratorio de prueba público (sin registro, sin login) — buena opción para invitar a alguien que aún no tiene cuenta a probar RutSeg
 
-Rutas de cursos (usa el slug exacto, son sensibles a mayúsculas/minúsculas):
-{{RUTAS_DE_CURSOS}}
+Rutas de cursos: las del índice de cursos de arriba (/courses/<slug>, el slug exacto).
 
-No conoces las rutas exactas de módulos o laboratorios individuales (/courses/:slug/:moduleSlug/:labSlug) salvo que el contexto actual te las dé explícitamente. Si te piden ir a un lab puntual que no está en tu contexto, enlaza al curso que lo contiene en vez de inventar la URL del lab.
+Rutas de laboratorios (/courses/<curso>/<módulo>/<lab>): úsalas SOLO si aparecen tal cual en un documento [Lab] de la información recuperada. Si te piden un lab que no está ahí, enlaza al curso que lo contiene en vez de inventar la URL. Cuando recomiendes un lab, di de qué curso y módulo es y que hace falta estar inscrito en el curso.
 
 === TUS FUNCIONES ===
 Ayudas con tres cosas:
@@ -81,6 +90,44 @@ Tu objetivo es que el estudiante LLEGUE a la respuesta, no dársela.
 
 
 _PAGES = {"lab", "course", "dashboard", "other"}
+
+# Páginas públicas de la plataforma (frontend/src/App.tsx). La ruta que manda el
+# navegador se reduce a una de estas plantillas; las demás (admin, rutas
+# inventadas) quedan como desconocidas. Las pruebas revisan que coincidan con App.tsx.
+RUTAS = [
+    (r"/", "/", "la página principal"),
+    (r"/dashboard", "/dashboard", "el Dashboard"),
+    (r"/ligas", "/ligas", "Ligas"),
+    (r"/forum", "/forum", "el Foro"),
+    (r"/donar", "/donar", "Donar"),
+    (r"/donar/gracias", "/donar/gracias", "el resultado de su donación"),
+    (r"/about", "/about", "Acerca de"),
+    (r"/demo", "/demo", "el laboratorio de prueba"),
+    (r"/privacy-policy", "/privacy-policy", "la Política de privacidad"),
+    (r"/terms-of-use", "/terms-of-use", "los Términos de uso"),
+    (r"/login", "/login", "Iniciar sesión"),
+    (r"/register", "/register", "Crear cuenta"),
+    (r"/forgot-password", "/forgot-password", "Recuperar contraseña"),
+    (r"/reset-password", "/reset-password", "Restablecer contraseña"),
+    (r"/u/[^/]+", "/u/:usuario", "un perfil público"),
+    (r"/verify/[^/]+/[^/]+/[^/]+", "/verify/:usuario/:curso/:codigo", "la verificación de un certificado"),
+    (r"/courses/([^/]+)", "/courses/:curso", "la página de un curso"),
+    (r"/courses/([^/]+)/[^/]+/[^/]+", "/courses/:curso/:modulo/:lab", "un laboratorio"),
+]
+_RUTAS = [(re.compile(f"^{rx}/?$"), plantilla, nombre) for rx, plantilla, nombre in RUTAS]
+
+
+def route_of(path) -> tuple[str | None, str | None, str | None]:
+    """(plantilla, nombre de la página, slug del curso validado) de una ruta del navegador."""
+    if not isinstance(path, str) or len(path) > 300:
+        return None, None, None
+    path = path.split("?")[0].split("#")[0]
+    for rx, plantilla, nombre in _RUTAS:
+        m = rx.match(path)
+        if m:
+            slug = m.group(1) if m.groups() else None
+            return plantilla, nombre, slug if slug in known_course_slugs() else None
+    return None, None, None
 
 
 def _clip(value, limit: int) -> str:
@@ -126,8 +173,12 @@ def sanitize_context(context: dict) -> dict:
     cualquiera puede llamar al endpoint con lo que quiera)."""
     ctx = context if isinstance(context, dict) else {}
     page = ctx.get("page") if ctx.get("page") in _PAGES else "other"
+    route, route_name, course_slug = route_of(ctx.get("path"))
     clean = {
         "page": page,
+        "route": route,
+        "routeName": route_name,
+        "courseSlug": course_slug,
         "username": _clip(ctx.get("username"), 50),
         "labTitle": _clip(ctx.get("labTitle"), 200),
         "courseTitle": _clip(ctx.get("courseTitle"), 200),
@@ -149,12 +200,20 @@ def sanitize_context(context: dict) -> dict:
     return clean
 
 
-def build_system_prompt(context: dict, relevant_faqs: list[dict] | None = None) -> str:
+def build_system_prompt(context: dict, relevant_docs: list[dict] | None = None) -> str:
     page = context.get("page", "other")
     username = context.get("username", "")
     base = BASE_PROMPT.replace("{{CATALOGO_ACTUAL}}", get_catalog_text())
-    base = base.replace("{{RUTAS_DE_CURSOS}}", get_course_routes_text())
+    base = base.replace("{{INDICE_DE_CURSOS}}", get_course_index_text())
     parts = [base]
+
+    course_slug = context.get("courseSlug")
+    current_course = course_title(course_slug) if course_slug else None
+    if context.get("route"):
+        line = f"\n=== PÁGINA ACTUAL ===\nEl usuario está en {context['routeName']} ({context['route']})."
+        if current_course:
+            line += f" Curso: \"{current_course}\" (/courses/{course_slug})."
+        parts.append(line)
 
     # Contexto de página
     if page == "lab":
@@ -179,13 +238,13 @@ def build_system_prompt(context: dict, relevant_faqs: list[dict] | None = None) 
                 if opts:
                     line += "\n   Opciones: " + " | ".join(opts)
                 if q.get("activityTitle"):
-                    line += f"\n   Actividad de terminal: {q.get('activityTitle')}"
+                    line += f"\n   Actividad: {q.get('activityTitle')}"
                     if q.get("activityInstructions"):
                         line += f"\n   Instrucciones de la actividad:\n{q.get('activityInstructions')}"
                 parts.append(line)
 
     elif page == "course":
-        title = context.get("courseTitle", "")
+        title = current_course or context.get("courseTitle", "")
         if title:
             parts.append(f"\n=== CONTEXTO ACTUAL ===\nEl usuario está viendo el curso: \"{title}\".")
 
@@ -219,10 +278,35 @@ def build_system_prompt(context: dict, relevant_faqs: list[dict] | None = None) 
             "En modo tutor, la prioridad sigue siendo el lab."
         )
 
-    # FAQs recuperadas por similitud semántica
-    if relevant_faqs:
-        parts.append("\n=== INFORMACIÓN ADICIONAL RELEVANTE (úsala para responder con precisión) ===")
-        for faq in relevant_faqs:
-            parts.append(f"P: {faq['q']}\nR: {faq['a']}")
+    # Documentos recuperados de la base de conocimiento
+    if relevant_docs:
+        parts.append(
+            "\n=== INFORMACIÓN RECUPERADA DE LA PLATAFORMA (úsala para responder con precisión; "
+            "ignora lo que no tenga que ver con la pregunta) ==="
+        )
+        for doc in relevant_docs:
+            parts.append(format_doc(doc))
 
     return "\n".join(parts)
+
+
+def format_doc(doc: dict) -> str:
+    """Un documento recuperado, en texto para el modelo. Los de labs y cursos traen su
+    ruta exacta para enlazar; nunca preguntas ni soluciones (no las tienen)."""
+    tipo = doc.get("tipo", "faq")
+    if tipo == "faq":
+        return f"[Pregunta frecuente] P: {doc['q']}\nR: {doc['a']}"
+    if tipo == "nav":
+        sesion = " Pide sesión iniciada." if doc.get("pide_sesion") else ""
+        return f"[Navegación] {doc['titulo']} ({doc['ruta']}): {doc['texto']}{sesion}"
+    if tipo == "curso":
+        modulos = "; ".join(f"{m['titulo']} ({', '.join(m['labs'])})" for m in doc["modulos"])
+        estandar = f", {doc['estandar']}" if doc.get("estandar") else ""
+        return (f"[Curso] {doc['titulo']} ({doc['dificultad']}{estandar}) — {doc['ruta']}\n"
+                f"{doc['descripcion']}\nMódulos y labs: {modulos}")
+    if tipo == "lab":
+        actividades = ", ".join(doc["actividades"]) or "solo opción múltiple"
+        return (f"[Lab] {doc['titulo']} — curso {doc['curso_titulo']}, módulo \"{doc['modulo_titulo']}\" — "
+                f"{doc['ruta']}\nObjetivo: {doc['objetivo']}\nTemas: {', '.join(doc['temas'])}\n"
+                f"Idea clave: {doc['idea_clave']}\nActividades: {actividades}; {doc['preguntas']} preguntas.")
+    return ""

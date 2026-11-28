@@ -28,7 +28,7 @@
 
 - **13 cursos, 95 laboratorios y 181 actividades interactivas**: Fundamentos de ciberseguridad, los 10 cursos del OWASP Top 10:2025, Redes y criptografía, y Pentesting avanzado.
 - **8 tipos de actividad**, todas validadas en el servidor (la solución nunca llega al navegador): terminal simulada, revisión de código, clasificar, ordenar pasos, editor de peticiones HTTP, análisis de logs, visor de paquetes estilo Wireshark y visualizador de memoria.
-- **Uchi**, el asistente de la plataforma (RAG sobre la base de conocimiento). Dentro de un laboratorio trabaja en modo tutor: da pistas por escalones a partir de la lección y nunca entrega la respuesta del quiz.
+- **Uchi**, el asistente de la plataforma (RAG sobre preguntas frecuentes, una guía de navegación y el resumen de cada curso y laboratorio). Dice en qué lab se ve un tema, con su enlace, y orienta por la plataforma según la página en la que estás. Dentro de un laboratorio trabaja en modo tutor: da pistas por escalones a partir de la lección y nunca entrega la respuesta del quiz.
 - **Progreso y constancia**: XP y meta diaria, rachas con protector, ligas semanales *La Ruta* (9 ligas por los ambientes naturales de Colombia, del Mar a la cima del Nevado) e insignias de logros ilustradas.
 - **Certificados en PDF** verificables públicamente, perfil público con privacidad configurable y botón *Añadir a LinkedIn*.
 - **Panel de administración**: editor de cursos, laboratorios, preguntas y actividades; gestión de usuarios; estadísticas y embudo de abandono por laboratorio.
@@ -85,10 +85,12 @@ cybersec-labs/
 │   ├── config.py                # Cliente Groq (openai-compatible)
 │   ├── prompts.py               # System prompt con contexto de página (incluye la lección del lab abierto) y modo tutor
 │   ├── tutor_guard.py           # Corta la respuesta si Uchi empieza a regalar la respuesta del quiz
-│   ├── tests/                   # Pruebas offline del modo tutor y del saludo con la racha
-│   ├── evals/                   # Casos para probar a Uchi con el modelo real (python evals/run_eval.py)
-│   ├── retriever.py             # RAG con TF-IDF sobre knowledge.json
-│   ├── knowledge.json           # Base de conocimiento de la plataforma
+│   ├── tests/                   # Pruebas offline: modo tutor, saludo con la racha y base de conocimiento
+│   ├── evals/                   # Casos de recuperación (sin modelo) y del modo tutor con el modelo real
+│   ├── retriever.py             # RAG con TF-IDF (palabras + fragmentos) sobre las tres fuentes de abajo
+│   ├── knowledge.json           # Preguntas frecuentes (escritas a mano)
+│   ├── knowledge/navegacion.json  # Guía de navegación por página y por tarea (escrita a mano)
+│   ├── knowledge/labs.json      # Resumen de cada curso y lab (generado por export_uchi.py, no editar)
 │   ├── requirements.txt         # Dependencias Python
 │   └── railway.json             # Configuración de despliegue en Railway
 ├── design/
@@ -211,6 +213,13 @@ python3 build8.py
 
 La validación exige entre 5 y 20 preguntas por lab, una sola opción correcta, que la correcta no sea mucho más larga que las demás ni caiga en la misma posición en 4 o más preguntas del lab, y revisa que cada actividad tenga lo que necesita. El SQL generado llama a `sync_course_content(jsonb)`, que actualiza el curso en su lugar sin perder el progreso: los labs se identifican por su slug y las preguntas por su número. No borra labs; si en la base hay un lab que la definición no tiene, falla para que se decida qué hacer con él.
 
+Después de cambiar cualquier curso, regenera también lo que Uchi sabe de los labs (objetivo, temas, idea clave y ruta de cada uno, nunca preguntas ni soluciones):
+
+```bash
+python3 export_uchi.py          # escribe chatbot/knowledge/labs.json
+python3 export_uchi.py --check  # falla si no está al día (también lo revisa tests/test_knowledge.py)
+```
+
 ### 4. Correr en desarrollo
 
 ```bash
@@ -245,8 +254,10 @@ source .venv/bin/activate   # macOS/Linux
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8002   # → http://localhost:8002
 
-# Pruebas del modo tutor (sin llamar al modelo)
-python tests/test_tutor.py
+# Pruebas sin llamar al modelo: modo tutor, racha y base de conocimiento
+python -m pytest tests -q          # o: python tests/test_tutor.py y python tests/test_knowledge.py
+# Recuperación: qué documentos le llegarían a Uchi en 88 preguntas reales (meta: 90 %)
+python evals/eval_recuperacion.py   # -v para ver lo recuperado en cada caso
 # Con Uchi corriendo: casos contra el modelo real (revisa que no filtre respuestas)
 python evals/run_eval.py http://localhost:8002
 ```

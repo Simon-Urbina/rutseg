@@ -14,7 +14,7 @@ import time
 from config import client, MODEL
 from prompts import build_system_prompt, sanitize_context
 from tutor_guard import guard_stream
-from retriever import retriever
+from retriever import build_query, retriever
 from catalog import start_refresh_loop, get_refresh_status
 
 logging.basicConfig(level=logging.INFO)
@@ -42,7 +42,7 @@ limiter = Limiter(key_func=get_client_ip)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # El catálogo de cursos se refresca en background (ver catalog.py) para que Uchi
-    # no dependa de editar knowledge.json/prompts.py a mano cada vez que se publica
+    # no dependa de editar prompts.py a mano cada vez que se publica
     # un curso nuevo. El primer fetch ocurre aquí mismo al arrancar; si falla, el
     # servidor sigue arrancando igual con el catálogo de respaldo.
     task = asyncio.create_task(start_refresh_loop())
@@ -110,14 +110,16 @@ async def stream_response(messages: list[dict], tutor_mode: bool = False):
 async def chat_stream(request: Request, req: ChatRequest):
     history = req.messages[-MAX_HISTORY:]
 
-    # Recuperar FAQs relevantes usando la última pregunta del usuario
-    last_user_msg = next((m.content for m in reversed(history) if m.role == "user"), "")
-    relevant_faqs = retriever.retrieve(last_user_msg) if last_user_msg else []
-    if relevant_faqs:
-        logger.info(f"[RAG] {len(relevant_faqs)} FAQ(s) recuperadas para: '{last_user_msg[:50]}'")
-
     context = sanitize_context(req.context)
-    system_prompt = build_system_prompt(context, relevant_faqs)
+
+    # Recuperar de la base de conocimiento con la última pregunta (y la anterior, si es muy corta).
+    # En el registro solo quedan los ids de lo recuperado, nunca el texto del estudiante.
+    query = build_query([m.content[:1000] for m in history if m.role == "user"])
+    relevant_docs = retriever.retrieve(query, course_slug=context.get("courseSlug"))
+    if relevant_docs:
+        logger.info(f"[RAG] {len(relevant_docs)} documento(s): {', '.join(d['id'] for d in relevant_docs)}")
+
+    system_prompt = build_system_prompt(context, relevant_docs)
     messages = [{"role": "system", "content": system_prompt}]
     messages += [{"role": m.role, "content": m.content} for m in history]
 

@@ -1,0 +1,2727 @@
+{
+ "generado_por": "backend/database/content/export_uchi.py (no editar a mano)",
+ "cursos": [
+  {
+   "id": "curso:fundamentos-ciberseguridad",
+   "curso": "fundamentos-ciberseguridad",
+   "titulo": "Fundamentos de Ciberseguridad",
+   "ruta": "/courses/fundamentos-ciberseguridad",
+   "dificultad": "principiante",
+   "estandar": "",
+   "descripcion": "El punto de partida de RutSeg. Empiezas por las reglas: qué es el hacking ético y qué dice la ley colombiana. Luego entiendes cómo hablan la web y la red, reconoces un servidor con Nmap, Gobuster, curl y Nikto, tienes tu primer contacto con la inyección SQL y el XSS desde el código, y terminas escribiendo un reporte responsable. Todo con actividades prácticas en un entorno simulado.",
+   "modulos": [
+    {
+     "titulo": "Antes de empezar: ética, la web y la red",
+     "descripcion": "Las reglas del hacking ético y la ley colombiana, cómo funcionan HTTP, las redes y los permisos en Linux. La base que usan todos los demás cursos.",
+     "labs": [
+      "Hacking ético: qué se puede hacer y qué no",
+      "Cómo habla la web: HTTP",
+      "Redes en 10 minutos: IP, puertos y DNS",
+      "Linux para seguridad: permisos y procesos"
+     ]
+    },
+    {
+     "titulo": "Reconocimiento y escaneo",
+     "descripcion": "Con autorización, averiguar qué expone un servidor: puertos y servicios con Nmap, rutas con Gobuster, cabeceras con curl y revisión automática con Nikto.",
+     "labs": [
+      "Nmap: qué puertos y servicios expone un equipo",
+      "Gobuster: descubrir rutas ocultas",
+      "curl: lo que el servidor cuenta de sí mismo",
+      "Nikto: revisión automática de un servidor web"
+     ]
+    },
+    {
+     "titulo": "Primer contacto con vulnerabilidades web",
+     "descripcion": "Las dos inyecciones más conocidas, SQL y XSS, entendidas desde el código, y cómo convertir un hallazgo en un reporte responsable.",
+     "labs": [
+      "SQL Injection: cuando el dato se vuelve código",
+      "XSS: cuando el dato se vuelve script",
+      "Del hallazgo al reporte: divulgación responsable"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:redes-criptografia",
+   "curso": "redes-criptografia",
+   "titulo": "Seguridad en Redes y Criptografía",
+   "ruta": "/courses/redes-criptografia",
+   "dificultad": "intermedio",
+   "estandar": "",
+   "descripcion": "Cómo funcionan por dentro los protocolos que usas todos los días y cómo se protegen. Lees banderas de TCP y escaneos, registros y túneles DNS y el saludo de TLS; capturas tráfico con tcpdump y Wireshark y detectas un ataque de envenenamiento ARP; y aplicas hashing, cifrado simétrico con AES y criptografía asimétrica con firmas. Con un visor de paquetes y actividades prácticas en un entorno simulado.",
+   "modulos": [
+    {
+     "titulo": "Protocolos por dentro",
+     "descripcion": "TCP, DNS y TLS más allá de lo básico: banderas y escaneos, registros y túneles DNS, el saludo de TLS y la cadena de confianza.",
+     "labs": [
+      "TCP por dentro: el saludo de tres pasos y los escaneos",
+      "DNS por dentro: registros, resolución y ataques",
+      "TLS: el saludo y los certificados"
+     ]
+    },
+    {
+     "titulo": "Análisis de tráfico",
+     "descripcion": "Capturar y leer tráfico con tcpdump y Wireshark, y detectar un ataque de envenenamiento ARP en la red local.",
+     "labs": [
+      "Capturar y leer tráfico: tcpdump y Wireshark",
+      "ARP spoofing: el atacante en medio de la red local"
+     ]
+    },
+    {
+     "titulo": "Criptografía aplicada",
+     "descripcion": "Hashing e integridad, cifrado simétrico con AES y sus modos, y criptografía asimétrica con firmas y certificados.",
+     "labs": [
+      "Hashing: la huella digital de los datos",
+      "Cifrado simétrico: AES y sus modos",
+      "Criptografía asimétrica: llaves públicas y firmas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:pentesting-avanzado",
+   "curso": "pentesting-avanzado",
+   "titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "ruta": "/courses/pentesting-avanzado",
+   "dificultad": "avanzado",
+   "estandar": "",
+   "descripcion": "Qué pasa después de entrar a un sistema, siempre con autorización. Escalas privilegios en Linux (SUID y sudo, PATH hijacking, tareas cron), entiendes la post-explotación (shells reversas y persistencia) desde el ataque y la defensa, ves cómo funciona la memoria y qué protege contra los desbordamientos, y recorres un dominio de Active Directory —Kerberos, robo de credenciales, Pass-the-Hash y Kerberoasting— con su detección y defensa. Con un visualizador de memoria y actividades en un entorno simulado.",
+   "modulos": [
+    {
+     "titulo": "Escalada de privilegios en Linux",
+     "descripcion": "De usuario sin privilegios a root por configuraciones que dan de más: SUID y sudo, PATH hijacking y tareas cron inseguras.",
+     "labs": [
+      "SUID y sudo: programas con más permisos de los que deben",
+      "PATH hijacking: cuando el sistema ejecuta el programa equivocado",
+      "Tareas cron inseguras"
+     ]
+    },
+    {
+     "titulo": "Post-explotación",
+     "descripcion": "Qué pasa después de entrar: shells reversas y persistencia en Linux, vistas desde el atacante y, sobre todo, desde quien las detecta.",
+     "labs": [
+      "Reverse shells: por qué la víctima llama al atacante",
+      "Persistencia: cómo un intruso se queda y cómo se encuentra"
+     ]
+    },
+    {
+     "titulo": "Memoria y desbordamientos",
+     "descripcion": "Cómo funciona la pila de una función, por qué un desbordamiento corrompe el programa y qué protecciones (canary, NX, ASLR, PIE) lo dificultan hoy.",
+     "labs": [
+      "La pila: cómo una función guarda sus datos",
+      "Por qué hoy un desbordamiento no basta: canary, NX, ASLR y PIE"
+     ]
+    },
+    {
+     "titulo": "Active Directory y credenciales en Windows",
+     "descripcion": "Cómo funciona un dominio con Kerberos, cómo se roban y reutilizan las credenciales (Mimikatz, Pass-the-Hash, Kerberoasting) y cómo se detecta y se defiende.",
+     "labs": [
+      "Active Directory y Kerberos: cómo inicia sesión una empresa",
+      "Credenciales en memoria: qué lee una herramienta como Mimikatz",
+      "Pass-the-Hash y Kerberoasting: moverse por el dominio",
+      "Defender el dominio: niveles, vigilancia y respuesta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a01-control-acceso",
+   "curso": "owasp-a01-control-acceso",
+   "titulo": "OWASP A01: Control de Acceso Roto",
+   "ruta": "/courses/owasp-a01-control-acceso",
+   "dificultad": "intermedio",
+   "estandar": "OWASP Top 10:2025 · A01",
+   "descripcion": "La vulnerabilidad #1 del OWASP Top 10:2025. Distingues autenticación de autorización y diseñas una política de permisos que niega por defecto; encuentras y corriges IDOR, escalada vertical por asignación masiva y tokens, y bypass por método, ruta y cabeceras; y entiendes SSRF, que en 2025 pasó a esta categoría, con su defensa en capas. Con peticiones HTTP, revisión de código, registros y terminal en el Campus RutSeg simulado.",
+   "modulos": [
+    {
+     "titulo": "Fundamentos del control de acceso",
+     "descripcion": "Qué es autorizar, por qué la decisión se toma en el servidor y cómo se organiza una política de permisos que niega por defecto.",
+     "labs": [
+      "Autenticación vs. autorización: la diferencia crítica",
+      "Modelos de acceso: roles, atributos y denegar por defecto"
+     ]
+    },
+    {
+     "titulo": "Fallas de control de acceso y cómo prevenirlas",
+     "descripcion": "IDOR, escalada vertical por asignación masiva y tokens, bypass por método, ruta y cabeceras, y el diseño y las pruebas que los evitan.",
+     "labs": [
+      "IDOR: cambiar un número y ver lo de otro",
+      "Escalada vertical: de estudiante a administrador",
+      "Bypass de controles: métodos, rutas y cabeceras",
+      "Prevenir el control de acceso roto: diseño y pruebas"
+     ]
+    },
+    {
+     "titulo": "SSRF: cuando el servidor hace la petición por ti",
+     "descripcion": "Cómo un atacante usa la red y los permisos del servidor (incluida la metadata de la nube) y cómo se arma una defensa en capas.",
+     "labs": [
+      "SSRF: cuando el servidor hace la petición por ti",
+      "Defenderse de SSRF: listas blancas, IPs privadas y la nube"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a02-configuracion",
+   "curso": "owasp-a02-configuracion",
+   "titulo": "OWASP A02: Configuración de Seguridad",
+   "ruta": "/courses/owasp-a02-configuracion",
+   "dificultad": "principiante",
+   "estandar": "OWASP Top 10:2025 · A02",
+   "descripcion": "La vulnerabilidad #2 del OWASP Top 10:2025 (subió desde el puesto 5). Encuentras lo que una instalación descuidada deja a la vista: archivos .env, .git y copias .bak, listados de carpetas, errores detallados, cuentas de fábrica y paneles expuestos; revisas cabeceras de seguridad y permisos de buckets en la nube; y aprendes a volver la configuración segura algo repetible con endurecimiento y configuración como código.",
+   "modulos": [
+    {
+     "titulo": "Fundamentos de la configuración segura",
+     "descripcion": "Qué es una configuración insegura y los casos más comunes: archivos publicados por error, cuentas de fábrica, paneles a la vista y errores detallados.",
+     "labs": [
+      "Qué es una configuración insegura",
+      "Cuentas por defecto y paneles expuestos",
+      "Archivos olvidados, listado de carpetas y errores detallados"
+     ]
+    },
+    {
+     "titulo": "Cabeceras, nube y endurecimiento",
+     "descripcion": "Las cabeceras que protegen al navegador, los permisos del almacenamiento en la nube y cómo volver la configuración segura algo repetible y verificable.",
+     "labs": [
+      "Cabeceras de seguridad HTTP",
+      "Buckets y permisos en la nube",
+      "Endurecimiento repetible: entornos iguales y configuración como código"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a03-cadena-suministro",
+   "curso": "owasp-a03-cadena-suministro",
+   "titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "ruta": "/courses/owasp-a03-cadena-suministro",
+   "dificultad": "avanzado",
+   "estandar": "OWASP Top 10:2025 · A03",
+   "descripcion": "La categoría que la comunidad votó como la más urgente del OWASP Top 10:2025. Inventarías tus dependencias con un SBOM y priorizas lo vulnerable con CVSS, EPSS y KEV; reconoces paquetes maliciosos (typosquatting, confusión de dependencias, scripts de instalación); endureces el pipeline de CI/CD y verificas lo que despliegas; y respondes a una dependencia comprometida, con casos como SolarWinds, Log4Shell, xz utils y los gusanos de npm de 2025.",
+   "modulos": [
+    {
+     "titulo": "Dependencias: lo que tu código no escribió",
+     "descripcion": "Qué es la cadena de suministro, cómo se inventaría con un SBOM y se prioriza lo vulnerable, y cómo llegan los paquetes maliciosos.",
+     "labs": [
+      "Qué es una falla de la cadena de suministro",
+      "Inventario de dependencias: SBOM y vulnerabilidades conocidas",
+      "Paquetes maliciosos: typosquatting, confusión de dependencias y scripts de instalación"
+     ]
+    },
+    {
+     "titulo": "El pipeline y la integridad de lo que se publica",
+     "descripcion": "Cómo se protege el CI/CD (permisos, actions fijadas, secretos, forks) y cómo se verifica y despliega lo que sale de él.",
+     "labs": [
+      "Asegurar el pipeline de CI/CD",
+      "Verificar lo que se instala y desplegar por etapas"
+     ]
+    },
+    {
+     "titulo": "Responder y gobernar la cadena de suministro",
+     "descripcion": "Qué hacer cuando una dependencia se compromete y qué reglas evitan llegar ahí: criterios para aceptar dependencias y mantenerlas al día.",
+     "labs": [
+      "Responder cuando una dependencia se compromete",
+      "Gobernar las dependencias: cuáles entran y cómo se mantienen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a04-fallos-criptograficos",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "titulo": "OWASP A04: Fallos Criptográficos",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos",
+   "dificultad": "intermedio",
+   "estandar": "OWASP Top 10:2025 · A04",
+   "descripcion": "La vulnerabilidad #4 del OWASP Top 10:2025. Distingues codificar, cifrar y hashear; guardas contraseñas con sal y Argon2id; decides qué datos cifrar y con qué modo (AES-GCM, no ECB); configuras TLS sin versiones obsoletas y validando certificados; generas tokens con aleatoriedad criptográfica; y gestionas, detectas y rotas claves y secretos.",
+   "modulos": [
+    {
+     "titulo": "Cifrado, hashing y datos guardados",
+     "descripcion": "Codificar, cifrar y hashear; cómo guardar contraseñas con sal y Argon2id; y qué datos cifrar, con qué modo y cuáles no guardar.",
+     "labs": [
+      "Codificar, cifrar y hashear: tres cosas distintas",
+      "Guardar contraseñas: sal, lentitud y Argon2id",
+      "Datos guardados: qué cifrar y con qué modo"
+     ]
+    },
+    {
+     "titulo": "TLS, aleatoriedad y gestión de claves",
+     "descripcion": "Versiones y validación de TLS, tokens que no se pueden adivinar, y dónde guardar, cómo detectar y cómo rotar claves y secretos.",
+     "labs": [
+      "TLS: versiones, certificados y ataques de degradación",
+      "Aleatoriedad criptográfica: tokens que no se puedan adivinar",
+      "Gestionar claves y secretos: dónde viven y cómo se rotan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a05-inyeccion",
+   "curso": "owasp-a05-inyeccion",
+   "titulo": "OWASP A05: Inyección",
+   "ruta": "/courses/owasp-a05-inyeccion",
+   "dificultad": "intermedio",
+   "estandar": "OWASP Top 10:2025 · A05",
+   "descripcion": "La vulnerabilidad #5 del OWASP Top 10:2025. Entiendes la idea que une a todas las inyecciones; saltas un login y extraes datos con SQL injection, también a ciegas y con sqlmap; ejecutas comandos en un servidor desde un ping; reconoces inyecciones en LDAP, MongoDB y plantillas; pruebas y corriges un XSS; y armas una defensa por capas: consultas parametrizadas, argumentos sin shell, codificación de salida y lista blanca.",
+   "modulos": [
+    {
+     "titulo": "Inyección SQL",
+     "descripcion": "La idea que une a todas las inyecciones y la más conocida de ellas: saltar un login, extraer datos con UNION y a ciegas, y corregirlo con consultas parametrizadas.",
+     "labs": [
+      "Qué es una inyección: cuando un dato se vuelve código",
+      "SQL injection: del login saltado a la extracción con UNION",
+      "SQL injection ciega: sacar datos sin verlos, y sqlmap"
+     ]
+    },
+    {
+     "titulo": "Comandos del sistema y otros intérpretes",
+     "descripcion": "Inyección de comandos en la shell del servidor, y las inyecciones en LDAP, MongoDB y motores de plantillas: mismo error, distinta sintaxis.",
+     "labs": [
+      "Inyección de comandos: del ping a la shell del servidor",
+      "LDAP, NoSQL y plantillas: otras inyecciones"
+     ]
+    },
+    {
+     "titulo": "XSS y defensa contra inyecciones",
+     "descripcion": "Cross-Site Scripting reflejado, almacenado y en el DOM, y una estrategia completa: defensa principal por intérprete, lista blanca y capas que limitan el daño.",
+     "labs": [
+      "XSS: cuando el navegador ejecuta lo que escribió otro",
+      "Defensa contra inyecciones: una estrategia por capas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a06-diseno-inseguro",
+   "curso": "owasp-a06-diseno-inseguro",
+   "titulo": "OWASP A06: Diseño Inseguro",
+   "ruta": "/courses/owasp-a06-diseno-inseguro",
+   "dificultad": "avanzado",
+   "estandar": "OWASP Top 10:2025 · A06",
+   "descripcion": "La vulnerabilidad #6 del OWASP Top 10:2025: fallos que ninguna implementación perfecta corrige porque la protección nunca se pensó. Distingues diseño de implementación; modelas amenazas con STRIDE; rompes reglas de negocio que solo vivían en la interfaz; detectas pasos saltados, acciones sin límite y condiciones de carrera; y aplicas fallar cerrado, defensa en profundidad, casos de mal uso, camino pavimentado, ASVS y SAMM.",
+   "modulos": [
+    {
+     "titulo": "Diseño inseguro y modelado de amenazas",
+     "descripcion": "Qué distingue un fallo de diseño de uno de implementación, y cómo encontrarlos antes de programar con el modelado de amenazas y STRIDE.",
+     "labs": [
+      "Diseño inseguro: cuando el plano ya venía mal",
+      "Modelado de amenazas con STRIDE"
+     ]
+    },
+    {
+     "titulo": "Lógica de negocio y abuso de flujos",
+     "descripcion": "Reglas del negocio que solo vivían en la interfaz, pasos que se saltan, acciones sin límite y condiciones de carrera: los fallos que ningún escáner encuentra.",
+     "labs": [
+      "Lógica de negocio rota: reglas que nadie escribió",
+      "Límites, flujos y condiciones de carrera"
+     ]
+    },
+    {
+     "titulo": "Principios y ciclo de vida del diseño seguro",
+     "descripcion": "Fallar cerrado, defensa en profundidad y separación de inquilinos; y cómo entra la seguridad en cada fase con casos de mal uso, camino pavimentado, ASVS y SAMM.",
+     "labs": [
+      "Fallar de forma segura y defensa en profundidad",
+      "Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a07-fallos-autenticacion",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "titulo": "OWASP A07: Fallos de Autenticación",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion",
+   "dificultad": "intermedio",
+   "estandar": "OWASP Top 10:2025 · A07",
+   "descripcion": "La vulnerabilidad #7 del OWASP Top 10:2025. Distingues autenticación de autorización; aplicas la política de contraseñas de NIST y reconoces fuerza bruta, spraying y relleno de credenciales; cierras la enumeración de usuarios y diseñas una recuperación segura; proteges sesiones y tokens (fixation, cookies, JWT, \"recordarme\"); eliges un MFA que resista el phishing y detectas y respondes a una toma de cuenta.",
+   "modulos": [
+    {
+     "titulo": "Fundamentos y contraseñas",
+     "descripcion": "Autenticación frente a autorización, los pasos de un login seguro, la política de contraseñas de NIST, los ataques de fuerza bruta, spraying y relleno de credenciales, y la enumeración de usuarios.",
+     "labs": [
+      "Fallos de autenticación: quién eres y cómo lo pruebas",
+      "Contraseñas: política, fuerza bruta y relleno de credenciales",
+      "Enumeración de usuarios y recuperación de cuenta"
+     ]
+    },
+    {
+     "titulo": "Sesiones y tokens",
+     "descripcion": "El identificador de sesión como credencial: fixation, atributos de cookie y cierre real; y los tokens JWT, la renovación rotada y el \"recordarme\" bien hecho.",
+     "labs": [
+      "Sesiones: identificador, fixation, cookies y cierre de sesión",
+      "Tokens, \"recordarme\" y expiración"
+     ]
+    },
+    {
+     "titulo": "MFA, monitoreo y respuesta",
+     "descripcion": "Factores que resisten el phishing y ataques que saltan el MFA; y cómo detectar una toma de cuenta y responder en orden.",
+     "labs": [
+      "MFA: factores, fatiga, bypass y códigos de recuperación",
+      "Detectar y responder a una toma de cuenta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a08-integridad-software",
+   "curso": "owasp-a08-integridad-software",
+   "titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "ruta": "/courses/owasp-a08-integridad-software",
+   "dificultad": "avanzado",
+   "estandar": "OWASP Top 10:2025 · A08",
+   "descripcion": "La vulnerabilidad #8 del OWASP Top 10:2025: usar código o datos sin comprobar que no fueron alterados. Proteges scripts de CDN con SRI; verificas actualizaciones firmadas y evitas el rollback; dejas de confiar en cookies y campos que el cliente puede cambiar; verificas la firma de los webhooks de pago; y reconoces y reemplazas la deserialización insegura de pickle, Java, PHP y YAML.",
+   "modulos": [
+    {
+     "titulo": "Código que llega de afuera",
+     "descripcion": "Qué es un fallo de integridad y en qué se diferencia de la cadena de suministro; scripts de CDN con SRI y actualizaciones firmadas que resisten el rollback.",
+     "labs": [
+      "Fallos de integridad: confiar en código y datos sin verificarlos",
+      "Actualizaciones firmadas: que solo se instale lo legítimo"
+     ]
+    },
+    {
+     "titulo": "Datos que no deben cambiar en el camino",
+     "descripcion": "Cookies, campos ocultos y tokens que el cliente puede modificar; codificar, firmar y cifrar; y webhooks de pago que solo se creen con una firma válida.",
+     "labs": [
+      "Datos en manos del cliente: cookies, campos ocultos y firmas",
+      "Webhooks firmados: el pago que nadie hizo"
+     ]
+    },
+    {
+     "titulo": "Deserialización insegura",
+     "descripcion": "Por qué leer un formato nativo (pickle, Java, PHP, YAML) puede ejecutar código, cómo reconocerlo por sus bytes y cómo reemplazarlo por datos validados.",
+     "labs": [
+      "Deserialización insegura: cuando leer un dato ejecuta código",
+      "Prevenir la deserialización insegura"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a09-logging-alertas",
+   "curso": "owasp-a09-logging-alertas",
+   "titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "ruta": "/courses/owasp-a09-logging-alertas",
+   "dificultad": "principiante",
+   "estandar": "OWASP Top 10:2025 · A09",
+   "descripcion": "La vulnerabilidad #9 del OWASP Top 10:2025: ataques que nadie ve porque no se registran o porque nadie se entera. Decides qué eventos registrar y con qué datos; sigues un identificador de correlación; dejas fuera contraseñas y tokens; encuentras inyecciones y escáneres en los registros de acceso; falsificas una línea con CRLF y entiendes Log4Shell; y diseñas alertas útiles, honeytokens, registros centralizados y alertas probadas.",
+   "modulos": [
+    {
+     "titulo": "Qué registrar y cómo",
+     "descripcion": "Los eventos que cuentan la historia de un incidente, los datos que lleva cada registro y el identificador de correlación; y lo que nunca debe quedar en un registro.",
+     "labs": [
+      "Qué registrar: eventos que cuentan la historia",
+      "Datos sensibles y formato de los registros"
+     ]
+    },
+    {
+     "titulo": "Detectar ataques en los registros",
+     "descripcion": "Leer registros de acceso y reconocer inyecciones, escáneres y fuerza bruta; y proteger los registros de líneas falsas, de Log4Shell y de quien quiera borrarlos.",
+     "labs": [
+      "Detectar ataques leyendo los registros de acceso",
+      "Inyección en registros y registros que se pueden borrar"
+     ]
+    },
+    {
+     "titulo": "Alertas y respuesta",
+     "descripcion": "Alertas útiles en vez de ruido, honeytokens que delatan intrusos, y registros centralizados, sincronizados y probados para el día del incidente.",
+     "labs": [
+      "Alertas que alguien atiende, y trampas que nadie debería tocar",
+      "Centralizar, conservar y responder: que el registro sirva el día del incidente"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curso:owasp-a10-condiciones-excepcionales",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales",
+   "dificultad": "intermedio",
+   "estandar": "OWASP Top 10:2025 · A10",
+   "descripcion": "La vulnerabilidad #10 del OWASP Top 10:2025, nueva en esta edición: lo que hace el sistema cuando algo sale mal. Corriges errores tragados que regalan cursos; cierras los mensajes de error que cuentan demasiado; pones límites y tiempos de espera para que una petición no agote los recursos de todos; evitas cobros sin inscripción con transacciones e idempotencia; centralizas el manejo de errores con un caso real; y pruebas lo inesperado con pruebas negativas, fuzzing e inyección de fallas.",
+   "modulos": [
+    {
+     "titulo": "Excepciones y mensajes de error",
+     "descripcion": "Qué agrupa A10, las formas de manejar mal un error (no manejarlo, tragárselo, fallar abierto, contar de más) y cómo separar lo que ve el usuario de lo que va al registro.",
+     "labs": [
+      "Condiciones excepcionales: cuando lo inesperado decide por ti",
+      "Mensajes de error que cuentan demasiado"
+     ]
+    },
+    {
+     "titulo": "Recursos y estados a medias",
+     "descripcion": "Límites y tiempos de espera para que una petición no agote los recursos de todos; y transacciones, idempotencia y compensaciones para que un fallo no deje cobros sin servicio.",
+     "labs": [
+      "Agotamiento de recursos: límites y tiempos de espera",
+      "Transacciones y estados a medias"
+     ]
+    },
+    {
+     "titulo": "Manejo centralizado y pruebas",
+     "descripcion": "Un manejador central que registra, responde genérico y legible y alerta; el caso real del error que parecía CORS; y cómo probar lo inesperado con pruebas negativas, fuzzing e inyección de fallas.",
+     "labs": [
+      "Manejo centralizado de errores, y el error que parecía CORS",
+      "Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas"
+     ]
+    }
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "lab:fundamentos-ciberseguridad/etica-y-ley",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "bases-etica-web-redes",
+   "modulo_titulo": "Antes de empezar: ética, la web y la red",
+   "titulo": "Hacking ético: qué se puede hacer y qué no",
+   "ruta": "/courses/fundamentos-ciberseguridad/bases-etica-web-redes/etica-y-ley",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás cuándo una prueba de seguridad es legal, qué exige un trabajo profesional y qué dice la ley colombiana.",
+   "temas": [
+    "Un caso para empezar",
+    "Las tres reglas del hacking ético",
+    "Lo que dice la ley en Colombia",
+    "Dónde sí puedes practicar"
+   ],
+   "idea_clave": "La técnica es la misma para quien protege y para quien ataca. Lo que te hace profesional es el permiso, el alcance y el reporte.",
+   "actividades": [
+    "Clasificar"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/http-en-10-minutos",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "bases-etica-web-redes",
+   "modulo_titulo": "Antes de empezar: ética, la web y la red",
+   "titulo": "Cómo habla la web: HTTP",
+   "ruta": "/courses/fundamentos-ciberseguridad/bases-etica-web-redes/http-en-10-minutos",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar podrás leer una petición y una respuesta HTTP, y entenderás por qué las cookies son la llave de una sesión.",
+   "temas": [
+    "Todo es una conversación",
+    "La petición",
+    "La respuesta",
+    "HTTP no tiene memoria"
+   ],
+   "idea_clave": "Una petición tiene método, ruta, cabeceras y cuerpo, y la respuesta trae un código de estado. Quien controla la petición puede cambiar cualquiera de esas partes: el servidor nunca debe confiar en lo que llega.",
+   "actividades": [
+    "Editor de peticiones"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/redes-ip-puertos-dns",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "bases-etica-web-redes",
+   "modulo_titulo": "Antes de empezar: ética, la web y la red",
+   "titulo": "Redes en 10 minutos: IP, puertos y DNS",
+   "ruta": "/courses/fundamentos-ciberseguridad/bases-etica-web-redes/redes-ip-puertos-dns",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué es una dirección IP, qué es un puerto, qué hace el DNS y qué pasa en la red cuando abres una página.",
+   "temas": [
+    "Direcciones: la IP",
+    "Puertas: los puertos",
+    "Nombres: el DNS",
+    "Lo que pasa al abrir una página"
+   ],
+   "idea_clave": "IP para encontrar el equipo, puerto para encontrar el servicio, DNS para traducir nombres. Reconocer un sistema es averiguar qué IP, qué puertos y qué servicios tiene: eso harás con Nmap en el siguiente módulo.",
+   "actividades": [
+    "Ordenar pasos"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/linux-permisos-procesos",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "bases-etica-web-redes",
+   "modulo_titulo": "Antes de empezar: ética, la web y la red",
+   "titulo": "Linux para seguridad: permisos y procesos",
+   "ruta": "/courses/fundamentos-ciberseguridad/bases-etica-web-redes/linux-permisos-procesos",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás leer los permisos de un archivo en Linux, corregir uno demasiado abierto y entender por qué un proceso no debe correr como root.",
+   "temas": [
+    "Por qué Linux",
+    "Leer los permisos",
+    "Los números de chmod",
+    "Usuarios y procesos",
+    "Errores comunes"
+   ],
+   "idea_clave": "Permisos de dueño, grupo y otros, y procesos con el mínimo privilegio posible. Un archivo con secretos debería quedar en 600.",
+   "actividades": [
+    "Terminal"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/introduccion-nmap",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "reconocimiento-escaneo",
+   "modulo_titulo": "Reconocimiento y escaneo",
+   "titulo": "Nmap: qué puertos y servicios expone un equipo",
+   "ruta": "/courses/fundamentos-ciberseguridad/reconocimiento-escaneo/introduccion-nmap",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás escanear un equipo con Nmap, leer su salida y decidir cuáles de los servicios expuestos son un riesgo.",
+   "temas": [
+    "Qué hace Nmap",
+    "Los comandos que más usarás",
+    "Cómo se lee la salida",
+    "Errores comunes"
+   ],
+   "idea_clave": "Nmap responde qué está abierto y qué corre ahí. El trabajo del auditor empieza después: decidir qué de eso sobra.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/reconocimiento-web",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "reconocimiento-escaneo",
+   "modulo_titulo": "Reconocimiento y escaneo",
+   "titulo": "Gobuster: descubrir rutas ocultas",
+   "ruta": "/courses/fundamentos-ciberseguridad/reconocimiento-escaneo/reconocimiento-web",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás descubrir rutas que un sitio no enlaza, leer los códigos de respuesta de Gobuster y decidir qué rutas merecen atención.",
+   "temas": [
+    "Cómo funciona Gobuster",
+    "Cómo se lee el resultado",
+    "Defensa"
+   ],
+   "idea_clave": "Que una ruta no esté enlazada no significa que esté escondida. Gobuster encuentra lo que el sitio no muestra, y un 403 también es información.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/cabeceras-con-curl",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "reconocimiento-escaneo",
+   "modulo_titulo": "Reconocimiento y escaneo",
+   "titulo": "curl: lo que el servidor cuenta de sí mismo",
+   "ruta": "/courses/fundamentos-ciberseguridad/reconocimiento-escaneo/cabeceras-con-curl",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás pedirle a un servidor solo sus cabeceras con curl, reconocer las que revelan tecnología y versión, y cuáles faltan por seguridad.",
+   "temas": [
+    "curl en una línea",
+    "Cabeceras que hablan de más",
+    "Cabeceras que deberían estar",
+    "Defensa"
+   ],
+   "idea_clave": "Antes de atacar, se escucha. curl -I muestra lo que el servidor cuenta de sí mismo y lo que no hace para proteger a sus usuarios.",
+   "actividades": [
+    "Editor de peticiones"
+   ],
+   "preguntas": 6,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/nikto-web-scanner",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "reconocimiento-escaneo",
+   "modulo_titulo": "Reconocimiento y escaneo",
+   "titulo": "Nikto: revisión automática de un servidor web",
+   "ruta": "/courses/fundamentos-ciberseguridad/reconocimiento-escaneo/nikto-web-scanner",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás lanzar Nikto contra un servidor web, leer su reporte y separar los hallazgos graves de los informativos.",
+   "temas": [
+    "Qué revisa Nikto",
+    "Nikto hace ruido",
+    "Cómo priorizar el reporte"
+   ],
+   "idea_clave": "Nikto es rápido y ruidoso, y su reporte es un punto de partida, no la conclusión: se prioriza y se confirma antes de entregarlo.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/sql-injection-basico",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "vulnerabilidades-web",
+   "modulo_titulo": "Primer contacto con vulnerabilidades web",
+   "titulo": "SQL Injection: cuando el dato se vuelve código",
+   "ruta": "/courses/fundamentos-ciberseguridad/vulnerabilidades-web/sql-injection-basico",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar entenderás por qué una consulta armada pegando texto es vulnerable, podrás demostrarlo en un inicio de sesión simulado y sabrás la forma correcta de escribirla.",
+   "temas": [
+    "El problema: la comilla",
+    "La primera señal: un error",
+    "La defensa correcta: consultas parametrizadas",
+    "Herramientas"
+   ],
+   "idea_clave": "Una inyección ocurre cuando un dato se mezcla con el código. La solución es no mezclarlos: consultas parametrizadas, siempre.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/xss-basico",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "vulnerabilidades-web",
+   "modulo_titulo": "Primer contacto con vulnerabilidades web",
+   "titulo": "XSS: cuando el dato se vuelve script",
+   "ruta": "/courses/fundamentos-ciberseguridad/vulnerabilidades-web/xss-basico",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué es un Cross-Site Scripting (XSS), reconocerás sus tres tipos y sabrás cómo mostrar datos en una página sin que se ejecuten.",
+   "temas": [
+    "Qué puede hacer un atacante",
+    "Los tres tipos",
+    "La defensa"
+   ],
+   "idea_clave": "XSS es una inyección en el navegador: un dato se inserta como HTML. La regla es la misma que con SQL: los datos van como datos.",
+   "actividades": [
+    "Revisión de código",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:fundamentos-ciberseguridad/reportar-hallazgos",
+   "curso": "fundamentos-ciberseguridad",
+   "curso_titulo": "Fundamentos de Ciberseguridad",
+   "modulo": "vulnerabilidades-web",
+   "modulo_titulo": "Primer contacto con vulnerabilidades web",
+   "titulo": "Del hallazgo al reporte: divulgación responsable",
+   "ruta": "/courses/fundamentos-ciberseguridad/vulnerabilidades-web/reportar-hallazgos",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué hacer cuando encuentras una vulnerabilidad, cómo escribir un reporte útil y cómo asignar una prioridad a cada hallazgo.",
+   "temas": [
+    "Encontrar es la mitad del trabajo",
+    "Qué hacer cuando encuentras algo",
+    "Un buen reporte",
+    "Cómo priorizar"
+   ],
+   "idea_clave": "El valor de un hallazgo está en el reporte. Evidencia mínima, canal oficial, reporte claro y paciencia: así se trabaja con permiso y se mantiene la confianza.",
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:redes-criptografia/tcp-saludo-y-escaneo",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "protocolos-por-dentro",
+   "modulo_titulo": "Protocolos por dentro",
+   "titulo": "TCP por dentro: el saludo de tres pasos y los escaneos",
+   "ruta": "/courses/redes-criptografia/protocolos-por-dentro/tcp-saludo-y-escaneo",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás leer las banderas de TCP, explicar el saludo de tres pasos y deducir, con solo mirar los paquetes, si un puerto está abierto, cerrado o filtrado.",
+   "temas": [
+    "El encabezado que importa",
+    "El saludo de tres pasos",
+    "Por qué esto sirve para escanear",
+    "Qué ve el defensor"
+   ],
+   "idea_clave": "Las banderas cuentan la historia: SYN, ACK es abierto, RST es cerrado y el silencio es filtrado. Eso es todo lo que hace Nmap por debajo.",
+   "actividades": [
+    "Visor de paquetes"
+   ],
+   "preguntas": 6,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:redes-criptografia/dns-por-dentro",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "protocolos-por-dentro",
+   "modulo_titulo": "Protocolos por dentro",
+   "titulo": "DNS por dentro: registros, resolución y ataques",
+   "ruta": "/courses/redes-criptografia/protocolos-por-dentro/dns-por-dentro",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué registros guarda el DNS, cómo se resuelve un nombre paso a paso, cómo se ataca y cómo un analista detecta que alguien lo usa para sacar datos.",
+   "temas": [
+    "Los registros más comunes",
+    "Cómo se resuelve un nombre",
+    "Cómo se ataca",
+    "Cómo se defiende"
+   ],
+   "idea_clave": "El DNS es la guía telefónica de la red y casi nadie lo vigila. Por eso se envenena, se suplanta y se usa como túnel: conocer sus registros es el primer paso para leerlo con ojo de analista.",
+   "actividades": [
+    "Terminal",
+    "Visor de paquetes"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:redes-criptografia/tls-saludo-certificados",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "protocolos-por-dentro",
+   "modulo_titulo": "Protocolos por dentro",
+   "titulo": "TLS: el saludo y los certificados",
+   "ruta": "/courses/redes-criptografia/protocolos-por-dentro/tls-saludo-certificados",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué ocurre en el saludo de TLS 1.3, cómo el navegador decide si confía en un certificado y qué protege TLS y qué no.",
+   "temas": [
+    "Lo que TLS promete",
+    "El saludo de TLS 1.3",
+    "La cadena de confianza",
+    "Lo que TLS no oculta"
+   ],
+   "idea_clave": "TLS cifra, protege la integridad y autentica al servidor con su certificado. La advertencia del navegador es la última defensa contra un atacante en medio: no se salta.",
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:redes-criptografia/wireshark-tcpdump",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "analisis-trafico-red",
+   "modulo_titulo": "Análisis de tráfico",
+   "titulo": "Capturar y leer tráfico: tcpdump y Wireshark",
+   "ruta": "/courses/redes-criptografia/analisis-trafico-red/wireshark-tcpdump",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás capturar tráfico con tcpdump, distinguir filtros de captura de filtros de visualización y encontrar en una captura lo que nunca debió viajar sin cifrar.",
+   "temas": [
+    "Para qué se captura tráfico",
+    "Cada paquete es un sobre dentro de otro",
+    "tcpdump: capturar desde la terminal",
+    "Dos tipos de filtro"
+   ],
+   "idea_clave": "Lo que viaja sin TLS lo puede leer cualquiera en el camino. Capturar enseña rápido por qué todo login debe ir por HTTPS.",
+   "actividades": [
+    "Terminal",
+    "Visor de paquetes"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:redes-criptografia/envenenamiento-arp",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "analisis-trafico-red",
+   "modulo_titulo": "Análisis de tráfico",
+   "titulo": "ARP spoofing: el atacante en medio de la red local",
+   "ruta": "/courses/redes-criptografia/analisis-trafico-red/envenenamiento-arp",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás por qué ARP se puede engañar, cómo un atacante se pone en medio de dos equipos, cómo se detecta en una captura y qué defensas sirven.",
+   "temas": [
+    "Qué hace ARP",
+    "La falla: nadie verifica",
+    "Cómo se detecta",
+    "Cómo se defiende"
+   ],
+   "idea_clave": "ARP confía en todo el que responda. En una red local, cualquiera puede ponerse en medio: por eso se vigila con DAI y alertas, y por eso todo debe ir cifrado.",
+   "actividades": [
+    "Visor de paquetes",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:redes-criptografia/fundamentos-hashing",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "criptografia-aplicada",
+   "modulo_titulo": "Criptografía aplicada",
+   "titulo": "Hashing: la huella digital de los datos",
+   "ruta": "/courses/redes-criptografia/criptografia-aplicada/fundamentos-hashing",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué propiedades tiene un hash criptográfico, verás el efecto avalancha, reconocerás un hash por su forma y sabrás para qué sirve cada algoritmo.",
+   "temas": [
+    "Qué es un hash",
+    "El efecto avalancha, en vivo",
+    "Reconocer un hash por su forma",
+    "Para qué se usa"
+   ],
+   "idea_clave": "Un hash es una huella que cambia por completo con el menor cambio. Sirve para comprobar integridad; para contraseñas se usan funciones lentas y con sal.",
+   "actividades": [
+    "Terminal",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:redes-criptografia/cifrado-simetrico-openssl",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "criptografia-aplicada",
+   "modulo_titulo": "Criptografía aplicada",
+   "titulo": "Cifrado simétrico: AES y sus modos",
+   "ruta": "/courses/redes-criptografia/criptografia-aplicada/cifrado-simetrico-openssl",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué es AES, para qué sirven la clave y el IV, por qué el modo ECB filtra información y por qué hoy se prefiere un modo autenticado como GCM.",
+   "temas": [
+    "Una sola clave",
+    "Los modos que vas a encontrar",
+    "El problema de ECB",
+    "IV y nonce: nunca repetirlos",
+    "Con OpenSSL"
+   ],
+   "idea_clave": "AES es seguro; el modo es lo que se equivoca. ECB filtra patrones, el IV o nonce nunca se repite y lo moderno es un modo autenticado como GCM.",
+   "actividades": [
+    "Terminal",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:redes-criptografia/cifrado-asimetrico-firmas",
+   "curso": "redes-criptografia",
+   "curso_titulo": "Seguridad en Redes y Criptografía",
+   "modulo": "criptografia-aplicada",
+   "modulo_titulo": "Criptografía aplicada",
+   "titulo": "Criptografía asimétrica: llaves públicas y firmas",
+   "ruta": "/courses/redes-criptografia/criptografia-aplicada/cifrado-asimetrico-firmas",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué llave se usa para cifrar, descifrar, firmar y verificar, por qué en la práctica se combina con el cifrado simétrico y qué hace un certificado.",
+   "temas": [
+    "Un par de llaves",
+    "Las dos operaciones",
+    "Cifrado híbrido",
+    "Certificados",
+    "Firmar y verificar con OpenSSL",
+    "Lo que viene"
+   ],
+   "idea_clave": "Se cifra con la pública del destinatario y se firma con la privada propia. La llave privada nunca se comparte, y un certificado es lo que une una llave pública con un nombre.",
+   "actividades": [
+    "Clasificar",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:pentesting-avanzado/suid-sudo-misconfig",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "escalada-privilegios-linux",
+   "modulo_titulo": "Escalada de privilegios en Linux",
+   "titulo": "SUID y sudo: programas con más permisos de los que deben",
+   "ruta": "/courses/pentesting-avanzado/escalada-privilegios-linux/suid-sudo-misconfig",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué es el bit SUID, cómo leer lo que sudo -l te permite, por qué un programa común puede convertirse en una puerta a root y cómo se corrige.",
+   "temas": [
+    "El bit SUID",
+    "sudo -l",
+    "GTFOBins",
+    "Defensa"
+   ],
+   "idea_clave": "Escalar privilegios casi nunca es un exploit sofisticado: es una configuración que da de más. SUID raros y reglas de sudo amplias son lo primero que se revisa.",
+   "actividades": [
+    "Terminal",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/path-hijacking-cronjobs",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "escalada-privilegios-linux",
+   "modulo_titulo": "Escalada de privilegios en Linux",
+   "titulo": "PATH hijacking: cuando el sistema ejecuta el programa equivocado",
+   "ruta": "/courses/pentesting-avanzado/escalada-privilegios-linux/path-hijacking-cronjobs",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás cómo usa Linux la variable PATH para encontrar programas, cómo un atacante la aprovecha cuando un programa privilegiado llama a otro por su nombre corto y cómo se evita.",
+   "temas": [
+    "Cómo encuentra Linux un programa",
+    "La falla",
+    "Cómo se detecta",
+    "Defensa"
+   ],
+   "idea_clave": "Un programa privilegiado que llama a otro por su nombre corto confía en un PATH que controla otra persona. Rutas absolutas y un PATH fijo cierran esa puerta.",
+   "actividades": [
+    "Revisión de código"
+   ],
+   "preguntas": 6,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/cron-jobs-inseguros",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "escalada-privilegios-linux",
+   "modulo_titulo": "Escalada de privilegios en Linux",
+   "titulo": "Tareas cron inseguras",
+   "ruta": "/courses/pentesting-avanzado/escalada-privilegios-linux/cron-jobs-inseguros",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás leer el crontab del sistema, reconocer una tarea programada que corre como root pero que otros pueden modificar, y cómo se corrige.",
+   "temas": [
+    "Qué es cron",
+    "La falla",
+    "Cómo se busca",
+    "Defensa"
+   ],
+   "idea_clave": "Una tarea de root es tan segura como el archivo que ejecuta. Si otro puede escribirlo, ese otro es root cada cinco minutos.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/reverse-shell-persistencia",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "post-explotacion",
+   "modulo_titulo": "Post-explotación",
+   "titulo": "Reverse shells: por qué la víctima llama al atacante",
+   "ruta": "/courses/pentesting-avanzado/post-explotacion/reverse-shell-persistencia",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás la diferencia entre una shell directa y una reversa, por qué los atacantes prefieren la segunda, cómo se recibe en un laboratorio y, sobre todo, cómo se detecta.",
+   "temas": [
+    "Shell directa contra shell reversa",
+    "Cómo se ve en el laboratorio",
+    "Cómo se detecta",
+    "Cómo se frena"
+   ],
+   "idea_clave": "La shell reversa funciona porque la salida casi nunca se vigila. Filtrar el tráfico saliente y alertar cuando un servicio lanza una consola la deja sin efecto.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/persistencia-linux",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "post-explotacion",
+   "modulo_titulo": "Post-explotación",
+   "titulo": "Persistencia: cómo un intruso se queda y cómo se encuentra",
+   "ruta": "/courses/pentesting-avanzado/post-explotacion/persistencia-linux",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar conocerás los lugares donde un intruso deja una forma de volver a un servidor Linux, y sabrás revisarlos uno por uno como lo haría un equipo de respuesta a incidentes.",
+   "temas": [
+    "Qué es la persistencia",
+    "Dónde se esconde",
+    "Un usuario con UID 0",
+    "Cómo se detecta",
+    "Responder"
+   ],
+   "idea_clave": "La persistencia vive en pocos lugares conocidos: cron, servicios, llaves SSH, usuarios y archivos de inicio. Revisarlos contra una línea base es la diferencia entre limpiar un incidente y creer que se limpió.",
+   "actividades": [
+    "Clasificar",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/buffer-overflow-basico",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "memoria-desbordamientos",
+   "modulo_titulo": "Memoria y desbordamientos",
+   "titulo": "La pila: cómo una función guarda sus datos",
+   "ruta": "/courses/pentesting-avanzado/memoria-desbordamientos/buffer-overflow-basico",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás cómo se organiza la pila cuando se llama una función, dónde queda la dirección de retorno y por qué copiar datos sin medir su tamaño puede corromper el programa.",
+   "temas": [
+    "Un programa pequeño",
+    "Qué hay después del buffer: la pila",
+    "Por qué importa la dirección de retorno",
+    "Las funciones culpables"
+   ],
+   "idea_clave": "Un desbordamiento es escribir más allá del espacio reservado. En la pila, justo después del buffer, está la dirección a la que volverá la función: por eso un desbordamiento no controlado corrompe el programa.",
+   "actividades": [
+    "Visualizador de memoria",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/protecciones-memoria",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "memoria-desbordamientos",
+   "modulo_titulo": "Memoria y desbordamientos",
+   "titulo": "Por qué hoy un desbordamiento no basta: canary, NX, ASLR y PIE",
+   "ruta": "/courses/pentesting-avanzado/memoria-desbordamientos/protecciones-memoria",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar conocerás las cuatro protecciones que traen los sistemas modernos contra los desbordamientos de pila, qué frena cada una y por qué, combinadas, convierten un error en algo mucho más difícil de aprovechar.",
+   "temas": [
+    "Del error al problema… y a la defensa",
+    "Las cuatro protecciones",
+    "Por qué el lab anterior las desactiva",
+    "Cómo saber qué protecciones tiene un binario",
+    "Qué no arreglan"
+   ],
+   "idea_clave": "Canary, NX, ASLR y PIE son capas que encarecen aprovechar un desbordamiento, no lo eliminan. Se reportan cuando faltan, y la corrección real sigue siendo evitar el desbordamiento.",
+   "actividades": [
+    "Clasificar",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/active-directory-kerberos",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "active-directory",
+   "modulo_titulo": "Active Directory y credenciales en Windows",
+   "titulo": "Active Directory y Kerberos: cómo inicia sesión una empresa",
+   "ruta": "/courses/pentesting-avanzado/active-directory/active-directory-kerberos",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué es Active Directory, qué papel cumple el controlador de dominio y cómo funciona el inicio de sesión con Kerberos, que es la base para entender por qué se ataca.",
+   "temas": [
+    "Qué es Active Directory",
+    "Kerberos en una frase",
+    "El inicio de sesión, paso a paso",
+    "Por qué se ataca tanto"
+   ],
+   "idea_clave": "AD centraliza identidad y permisos, y Kerberos los hace funcionar con tiquetes. Entender el TGT, el TGS y el papel de krbtgt es lo que permite, después, reconocer cómo se roban y cómo se defienden.",
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/mimikatz-intro",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "active-directory",
+   "modulo_titulo": "Active Directory y credenciales en Windows",
+   "titulo": "Credenciales en memoria: qué lee una herramienta como Mimikatz",
+   "ruta": "/courses/pentesting-avanzado/active-directory/mimikatz-intro",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar entenderás por qué Windows guarda credenciales en la memoria de un proceso llamado LSASS, qué tipo de herramienta (como Mimikatz) las lee cuando ya se tiene control del equipo, cómo se detecta y, sobre todo, cómo se protege.",
+   "temas": [
+    "Por qué hay credenciales en memoria",
+    "Qué hace Mimikatz (y por qué importa entenderlo)",
+    "Cómo se detecta",
+    "Cómo se protege"
+   ],
+   "idea_clave": "Las credenciales viven en la memoria de LSASS, y quien es administrador de un equipo puede leerlas. La defensa es que no lleguen ahí (tiering), aislarlas (Credential Guard) y detectar quién toca LSASS.",
+   "actividades": [
+    "Clasificar",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/mimikatz-avanzado",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "active-directory",
+   "modulo_titulo": "Active Directory y credenciales en Windows",
+   "titulo": "Pass-the-Hash y Kerberoasting: moverse por el dominio",
+   "ruta": "/courses/pentesting-avanzado/active-directory/mimikatz-avanzado",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar entenderás dos técnicas con las que un atacante se mueve dentro de un dominio una vez tiene credenciales —Pass-the-Hash y Kerberoasting—, por qué funcionan y cómo se defienden. El enfoque es conceptual: reconocerlas y frenarlas.",
+   "temas": [
+    "Pass-the-Hash: el hash vale como la contraseña",
+    "Kerberoasting: pedir tiquetes y descifrarlos aparte",
+    "Lo que las une"
+   ],
+   "idea_clave": "Pass-the-Hash reutiliza un hash robado; Kerberoasting descifra tiquetes de cuentas de servicio con contraseña débil. Las frenan Credential Guard, el tiering, gMSA y contraseñas fuertes, más la vigilancia de las peticiones de tiquetes.",
+   "actividades": [
+    "Clasificar",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:pentesting-avanzado/ad-deteccion-defensa",
+   "curso": "pentesting-avanzado",
+   "curso_titulo": "Pentesting Avanzado y Escalada de Privilegios",
+   "modulo": "active-directory",
+   "modulo_titulo": "Active Directory y credenciales en Windows",
+   "titulo": "Defender el dominio: niveles, vigilancia y respuesta",
+   "ruta": "/courses/pentesting-avanzado/active-directory/ad-deteccion-defensa",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás las medidas que sostienen la seguridad de un Active Directory —el modelo de niveles, LAPS, la vigilancia de eventos y la respuesta ante un compromiso— y cómo encajan con los ataques de este módulo.",
+   "temas": [
+    "El modelo de niveles (tiering)",
+    "Otras medidas clave",
+    "Vigilar los eventos correctos",
+    "Responder a un compromiso del dominio"
+   ],
+   "idea_clave": "Defender AD es separar credenciales por niveles, dar a cada equipo secretos únicos (LAPS, gMSA), vigilar los eventos correctos y saber responder —incluida la doble rotación de krbtgt— cuando el nivel 0 cae.",
+   "actividades": [
+    "Clasificar",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/autenticacion-vs-autorizacion",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "fundamentos-control-acceso",
+   "modulo_titulo": "Fundamentos del control de acceso",
+   "titulo": "Autenticación vs. autorización: la diferencia crítica",
+   "ruta": "/courses/owasp-a01-control-acceso/fundamentos-control-acceso/autenticacion-vs-autorizacion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar distinguirás autenticación de autorización, sabrás por qué el control de acceso tiene que vivir en el servidor y comprobarás en un caso simulado qué pasa cuando solo se esconde un botón.",
+   "temas": [
+    "Dos preguntas distintas",
+    "Dónde se toma la decisión",
+    "Errores comunes"
+   ],
+   "idea_clave": "Autenticar dice quién eres; autorizar decide qué puedes hacer. La segunda decisión se toma en el servidor, en cada petición, nunca en la interfaz.",
+   "actividades": [
+    "Clasificar",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/modelos-y-politicas-de-acceso",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "fundamentos-control-acceso",
+   "modulo_titulo": "Fundamentos del control de acceso",
+   "titulo": "Modelos de acceso: roles, atributos y denegar por defecto",
+   "ruta": "/courses/owasp-a01-control-acceso/fundamentos-control-acceso/modelos-y-politicas-de-acceso",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar conocerás los modelos de control de acceso más usados, sabrás leer una matriz de permisos y aplicarás dos principios que evitan la mayoría de errores: denegar por defecto y mínimo privilegio.",
+   "temas": [
+    "Los modelos",
+    "La matriz de permisos del Campus",
+    "Dos principios que no se negocian",
+    "Dónde vive la política"
+   ],
+   "idea_clave": "Un modelo claro (roles + propiedad), aplicado en un único lugar, que niega todo lo que no está permitido.",
+   "actividades": [
+    "Clasificar"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/idor-referencias-directas",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "escalada-privilegios-bypass",
+   "modulo_titulo": "Fallas de control de acceso y cómo prevenirlas",
+   "titulo": "IDOR: cambiar un número y ver lo de otro",
+   "ruta": "/courses/owasp-a01-control-acceso/escalada-privilegios-bypass/idor-referencias-directas",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás reconocer un IDOR (Insecure Direct Object Reference), lo comprobarás en una API simulada y sabrás corregirlo en el código.",
+   "temas": [
+    "Qué es un IDOR",
+    "Dónde aparece",
+    "Escalada horizontal",
+    "La corrección"
+   ],
+   "idea_clave": "Cada vez que el servidor busca algo por un ID que manda el cliente, debe preguntar también: ¿esto es de quien lo pide?",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/escalada-horizontal-vertical",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "escalada-privilegios-bypass",
+   "modulo_titulo": "Fallas de control de acceso y cómo prevenirlas",
+   "titulo": "Escalada vertical: de estudiante a administrador",
+   "ruta": "/courses/owasp-a01-control-acceso/escalada-privilegios-bypass/escalada-horizontal-vertical",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar distinguirás la escalada horizontal de la vertical, reconocerás la asignación masiva (mass assignment) y sabrás por qué un token JWT no se puede confiar si no se verifica su firma.",
+   "temas": [
+    "Horizontal y vertical",
+    "Asignación masiva",
+    "Tokens JWT: legibles, no secretos"
+   ],
+   "idea_clave": "El cliente propone, el servidor decide: qué campos se pueden cambiar y qué rol tienes lo define el servidor, no el JSON ni el token sin verificar.",
+   "actividades": [
+    "Terminal",
+    "Editor de peticiones"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/bypass-controles-prevencion",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "escalada-privilegios-bypass",
+   "modulo_titulo": "Fallas de control de acceso y cómo prevenirlas",
+   "titulo": "Bypass de controles: métodos, rutas y cabeceras",
+   "ruta": "/courses/owasp-a01-control-acceso/escalada-privilegios-bypass/bypass-controles-prevencion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar reconocerás las formas más comunes de saltarse un control de acceso mal ubicado (por método, por ruta y por cabeceras), las identificarás en un registro y sabrás por qué todas tienen la misma causa.",
+   "temas": [
+    "Tres familias de bypass",
+    "La causa común"
+   ],
+   "idea_clave": "Si la regla de acceso se puede saltar cambiando el método, la forma de la ruta o una cabecera, la regla está en el lugar equivocado. Va en la aplicación, con datos que el cliente no controla.",
+   "actividades": [
+    "Editor de peticiones",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/prevenir-control-acceso-roto",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "escalada-privilegios-bypass",
+   "modulo_titulo": "Fallas de control de acceso y cómo prevenirlas",
+   "titulo": "Prevenir el control de acceso roto: diseño y pruebas",
+   "ruta": "/courses/owasp-a01-control-acceso/escalada-privilegios-bypass/prevenir-control-acceso-roto",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás cómo se construye un control de acceso que no dependa de la memoria de nadie: centralizado, que niega por defecto, que revisa la propiedad y que se prueba igual que cualquier otra función.",
+   "temas": [
+    "Las medidas, en orden de impacto",
+    "Probar la autorización"
+   ],
+   "idea_clave": "El control de acceso no es un if que alguien recuerda poner: es un diseño (centralizado, cerrado por defecto) más una red de pruebas que avisa cuando algo se sale de la regla.",
+   "actividades": [
+    "Ordenar pasos",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/ssrf-server-side-request-forgery",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "ssrf-peticiones-del-servidor",
+   "modulo_titulo": "SSRF: cuando el servidor hace la petición por ti",
+   "titulo": "SSRF: cuando el servidor hace la petición por ti",
+   "ruta": "/courses/owasp-a01-control-acceso/ssrf-peticiones-del-servidor/ssrf-server-side-request-forgery",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué es un SSRF (Server-Side Request Forgery), por qué el OWASP Top 10:2025 lo incluye dentro de A01, a qué destinos apunta un atacante y por qué los filtros por texto no lo detienen.",
+   "temas": [
+    "Qué es SSRF",
+    "¿Por qué está en A01?",
+    "¿A dónde apunta un atacante?",
+    "Por qué los filtros por texto fallan"
+   ],
+   "idea_clave": "En un SSRF, el atacante toma prestados la red y los permisos del servidor. Ningún filtro sobre el texto de la URL lo detiene: hay que controlar a dónde se conecta de verdad.",
+   "actividades": [
+    "Terminal",
+    "Editor de peticiones"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/ssrf-defensa",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "ssrf-peticiones-del-servidor",
+   "modulo_titulo": "SSRF: cuando el servidor hace la petición por ti",
+   "titulo": "Defenderse de SSRF: listas blancas, IPs privadas y la nube",
+   "ruta": "/courses/owasp-a01-control-acceso/ssrf-peticiones-del-servidor/ssrf-defensa",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás armar una defensa contra SSRF en capas: qué URL aceptar, cómo validar la IP real a la que se conecta el servidor, qué hacer con las redirecciones y qué protege la red y la nube aunque el código falle.",
+   "temas": [
+    "Capa 1: decidir qué se acepta",
+    "Capa 2: validar a dónde se conecta de verdad",
+    "Capa 3: redirecciones",
+    "Capa 4: la red y la nube",
+    "Capa 5: la respuesta"
+   ],
+   "idea_clave": "Contra SSRF no hay un solo filtro mágico: lista blanca exacta, IP final validada, sin redirecciones a ciegas y una red que, por si acaso, no deja salir hacia adentro.",
+   "actividades": [
+    "Clasificar",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a02-configuracion/que-es-configuracion-insegura",
+   "curso": "owasp-a02-configuracion",
+   "curso_titulo": "OWASP A02: Configuración de Seguridad",
+   "modulo": "fundamentos-configuracion-segura",
+   "modulo_titulo": "Fundamentos de la configuración segura",
+   "titulo": "Qué es una configuración insegura",
+   "ruta": "/courses/owasp-a02-configuracion/fundamentos-configuracion-segura/que-es-configuracion-insegura",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué es una configuración de seguridad insegura, por qué subió al puesto 2 del OWASP Top 10:2025 y cómo distinguirla de un error de código.",
+   "temas": [
+    "Qué es",
+    "Los síntomas más comunes",
+    "¿Código o configuración?",
+    "Por qué se repite"
+   ],
+   "idea_clave": "Una aplicación con código impecable puede caer por cómo se instaló. A02 trata de todo lo que rodea al código.",
+   "actividades": [
+    "Clasificar",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a02-configuracion/cuentas-por-defecto-y-exposicion",
+   "curso": "owasp-a02-configuracion",
+   "curso_titulo": "OWASP A02: Configuración de Seguridad",
+   "modulo": "fundamentos-configuracion-segura",
+   "modulo_titulo": "Fundamentos de la configuración segura",
+   "titulo": "Cuentas por defecto y paneles expuestos",
+   "ruta": "/courses/owasp-a02-configuracion/fundamentos-configuracion-segura/cuentas-por-defecto-y-exposicion",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás por qué las cuentas por defecto y los paneles de administración expuestos son tan peligrosos, cómo un servidor revela su software y versión, y qué se cambia antes de publicar cualquier servicio.",
+   "temas": [
+    "Cuentas que nadie cambió",
+    "Paneles a la vista",
+    "El servidor se presenta solo",
+    "Antes de publicar un servicio"
+   ],
+   "idea_clave": "La cuenta por defecto es la contraseña más fácil del mundo: la publicó el fabricante. Se cambia antes de encender el servicio, no después.",
+   "actividades": [
+    "Terminal",
+    "Editor de peticiones"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a02-configuracion/archivos-y-errores-expuestos",
+   "curso": "owasp-a02-configuracion",
+   "curso_titulo": "OWASP A02: Configuración de Seguridad",
+   "modulo": "fundamentos-configuracion-segura",
+   "modulo_titulo": "Fundamentos de la configuración segura",
+   "titulo": "Archivos olvidados, listado de carpetas y errores detallados",
+   "ruta": "/courses/owasp-a02-configuracion/fundamentos-configuracion-segura/archivos-y-errores-expuestos",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué archivos y funciones del desarrollo no deben llegar a producción, por qué el listado de carpetas y los errores detallados son un regalo para un atacante, y cómo se ve en un registro un escaneo que los busca.",
+   "temas": [
+    "Archivos que se quedan atrás",
+    "Listado de carpetas",
+    "Errores demasiado detallados",
+    "Así se ve un escaneo",
+    "Prevención"
+   ],
+   "idea_clave": "Lo que se publica es todo lo que está en la carpeta pública. Si el proceso de despliegue no deja afuera lo del desarrollo, alguien lo va a encontrar.",
+   "actividades": [
+    "Editor de peticiones",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a02-configuracion/cabeceras-de-seguridad-http",
+   "curso": "owasp-a02-configuracion",
+   "curso_titulo": "OWASP A02: Configuración de Seguridad",
+   "modulo": "cabeceras-nube-endurecimiento",
+   "modulo_titulo": "Cabeceras, nube y endurecimiento",
+   "titulo": "Cabeceras de seguridad HTTP",
+   "ruta": "/courses/owasp-a02-configuracion/cabeceras-nube-endurecimiento/cabeceras-de-seguridad-http",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué son las cabeceras de seguridad, qué protege cada una, cómo revisar cuáles envía un sitio y por qué su ausencia es un problema de configuración.",
+   "temas": [
+    "Instrucciones para el navegador",
+    "Revisarlas",
+    "Por qué es configuración"
+   ],
+   "idea_clave": "Unas pocas líneas de configuración del servidor convierten al navegador en aliado. Si faltan, el navegador no se entera de que debe protegerse.",
+   "actividades": [
+    "Terminal",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a02-configuracion/nube-y-endurecimiento-del-sistema",
+   "curso": "owasp-a02-configuracion",
+   "curso_titulo": "OWASP A02: Configuración de Seguridad",
+   "modulo": "cabeceras-nube-endurecimiento",
+   "modulo_titulo": "Cabeceras, nube y endurecimiento",
+   "titulo": "Buckets y permisos en la nube",
+   "ruta": "/courses/owasp-a02-configuracion/cabeceras-nube-endurecimiento/nube-y-endurecimiento-del-sistema",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás por qué el almacenamiento en la nube mal configurado es una de las fuentes de filtraciones más comunes, cómo se lee una política de permisos y qué controles evitan que un bucket quede abierto a internet.",
+   "temas": [
+    "Qué es un bucket",
+    "Cómo se abre sin querer",
+    "Los controles"
+   ],
+   "idea_clave": "En la nube, \"público\" es un clic. Lo seguro es que todo nazca privado y se abra solo lo que tiene que verse, archivo por archivo.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a02-configuracion/endurecimiento-y-automatizacion",
+   "curso": "owasp-a02-configuracion",
+   "curso_titulo": "OWASP A02: Configuración de Seguridad",
+   "modulo": "cabeceras-nube-endurecimiento",
+   "modulo_titulo": "Cabeceras, nube y endurecimiento",
+   "titulo": "Endurecimiento repetible: entornos iguales y configuración como código",
+   "ruta": "/courses/owasp-a02-configuracion/cabeceras-nube-endurecimiento/endurecimiento-y-automatizacion",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué es el endurecimiento (hardening), por qué la configuración segura tiene que ser repetible y qué herramientas y prácticas la convierten en algo que no depende de la memoria de nadie.",
+   "temas": [
+    "Qué es endurecer",
+    "Entornos iguales",
+    "Configuración como código",
+    "Verificar siempre, no una vez al año",
+    "Segmentar"
+   ],
+   "idea_clave": "Una configuración segura que se hace a mano se rompe en la siguiente instalación. La que está en código, revisada y verificada automáticamente, se repite igual cada vez.",
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/que-es-una-falla-de-cadena-de-suministro",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "gestion-de-dependencias",
+   "modulo_titulo": "Dependencias: lo que tu código no escribió",
+   "titulo": "Qué es una falla de la cadena de suministro",
+   "ruta": "/courses/owasp-a03-cadena-suministro/gestion-de-dependencias/que-es-una-falla-de-cadena-de-suministro",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué es la cadena de suministro de software, por qué el OWASP Top 10:2025 la amplió a una categoría propia (A03) y cuáles son sus eslabones, con casos reales.",
+   "temas": [
+    "Qué es la cadena de suministro",
+    "Por qué A03 en 2025",
+    "Casos que lo explican",
+    "Cómo llega el ataque"
+   ],
+   "idea_clave": "Tu aplicación es tu código más todo en lo que confías para construirlo y ejecutarlo. A03 pide saber qué es eso y verificarlo.",
+   "actividades": [
+    "Clasificar",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/auditoria-de-dependencias-y-sbom",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "gestion-de-dependencias",
+   "modulo_titulo": "Dependencias: lo que tu código no escribió",
+   "titulo": "Inventario de dependencias: SBOM y vulnerabilidades conocidas",
+   "ruta": "/courses/owasp-a03-cadena-suministro/gestion-de-dependencias/auditoria-de-dependencias-y-sbom",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué es un SBOM, cómo se genera, cómo se leen los identificadores de una vulnerabilidad (CVE, CVSS, EPSS) y cómo decidir qué actualizar primero.",
+   "temas": [
+    "SBOM: la lista de ingredientes",
+    "Lockfiles: versiones exactas",
+    "Leer una vulnerabilidad",
+    "Herramientas de análisis (SCA)"
+   ],
+   "idea_clave": "No puedes proteger lo que no sabes que tienes. SBOM + lockfile + análisis automático convierten \"¿lo usamos?\" en una consulta.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/paquetes-maliciosos-y-typosquatting",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "gestion-de-dependencias",
+   "modulo_titulo": "Dependencias: lo que tu código no escribió",
+   "titulo": "Paquetes maliciosos: typosquatting, confusión de dependencias y scripts de instalación",
+   "ruta": "/courses/owasp-a03-cadena-suministro/gestion-de-dependencias/paquetes-maliciosos-y-typosquatting",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar reconocerás las formas en que un paquete malicioso llega a un proyecto (nombres parecidos, confusión de dependencias, cuentas secuestradas) y cómo se ejecuta sin que nadie lo llame: los scripts de instalación.",
+   "temas": [
+    "Cómo llega un paquete malicioso",
+    "El momento del ataque: la instalación",
+    "Defensas"
+   ],
+   "idea_clave": "Instalar un paquete es ejecutar código de un desconocido. Se revisa antes de agregarlo y se instala donde no haya secretos que robar.",
+   "actividades": [
+    "Clasificar",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/asegurando-el-pipeline-cicd",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "endurecimiento-del-pipeline",
+   "modulo_titulo": "El pipeline y la integridad de lo que se publica",
+   "titulo": "Asegurar el pipeline de CI/CD",
+   "ruta": "/courses/owasp-a03-cadena-suministro/endurecimiento-del-pipeline/asegurando-el-pipeline-cicd",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás por qué el pipeline de CI/CD es parte de la cadena de suministro, qué configuraciones lo exponen (permisos de más, actions sin fijar, código de terceros con secretos) y cómo endurecerlo.",
+   "temas": [
+    "Por qué el pipeline es un blanco",
+    "Lo que hay que proteger",
+    "La trampa de `pull_request_target`",
+    "Firmar y revisar"
+   ],
+   "idea_clave": "El pipeline merece la misma o más seguridad que lo que despliega: permisos mínimos, dependencias fijadas, secretos donde hacen falta y nada de código ajeno con llaves de la casa.",
+   "actividades": [
+    "Revisión de código",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/verificacion-de-integridad-y-despliegues-escalonados",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "endurecimiento-del-pipeline",
+   "modulo_titulo": "El pipeline y la integridad de lo que se publica",
+   "titulo": "Verificar lo que se instala y desplegar por etapas",
+   "ruta": "/courses/owasp-a03-cadena-suministro/endurecimiento-del-pipeline/verificacion-de-integridad-y-despliegues-escalonados",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás verificar que un artefacto es el que se publicó (checksums y firmas), qué es la procedencia de un build (SLSA) y por qué desplegar por etapas limita el daño cuando algo sale mal.",
+   "temas": [
+    "Checksum: la huella del archivo",
+    "Checksum o firma",
+    "Procedencia: ¿de dónde salió este binario?",
+    "Desplegar por etapas"
+   ],
+   "idea_clave": "Antes de ejecutar, verifica (hash, firma, procedencia). Al desplegar, avanza por etapas para que un error no le llegue a todos a la vez.",
+   "actividades": [
+    "Terminal",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/responder-a-una-dependencia-comprometida",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "respuesta-y-gobierno",
+   "modulo_titulo": "Responder y gobernar la cadena de suministro",
+   "titulo": "Responder cuando una dependencia se compromete",
+   "ruta": "/courses/owasp-a03-cadena-suministro/respuesta-y-gobierno/responder-a-una-dependencia-comprometida",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué hacer, y en qué orden, cuando se anuncia que una dependencia que usas fue comprometida: saber si te afecta, contener, limpiar y aprender.",
+   "temas": [
+    "Las preguntas, en orden",
+    "Contener y limpiar",
+    "Por qué `npm ci` ayuda",
+    "Aprender"
+   ],
+   "idea_clave": "Con SBOM, lockfile y registros del CI, \"¿nos afecta?\" se responde en minutos. Y si te afectó: rota los secretos aunque no veas el robo.",
+   "actividades": [
+    "Análisis de logs",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a03-cadena-suministro/politicas-de-dependencias",
+   "curso": "owasp-a03-cadena-suministro",
+   "curso_titulo": "OWASP A03: Fallos en la Cadena de Suministro de Software",
+   "modulo": "respuesta-y-gobierno",
+   "modulo_titulo": "Responder y gobernar la cadena de suministro",
+   "titulo": "Gobernar las dependencias: cuáles entran y cómo se mantienen",
+   "ruta": "/courses/owasp-a03-cadena-suministro/respuesta-y-gobierno/politicas-de-dependencias",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué revisar antes de aceptar una dependencia nueva, cómo mantener las que ya tienes al día sin romper nada y qué señales indican que un proyecto es de confianza.",
+   "temas": [
+    "Antes de agregar: ¿la necesitamos?",
+    "Señales de un proyecto confiable",
+    "Mantener al día sin romper",
+    "La política, escrita"
+   ],
+   "idea_clave": "Cada dependencia es una relación de confianza a largo plazo. Se elige con criterio, se mantiene con automatización y se retira cuando sobra.",
+   "actividades": [
+    "Clasificar"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a04-fallos-criptograficos/cifrado-simetrico-asimetrico-y-hashing",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "curso_titulo": "OWASP A04: Fallos Criptográficos",
+   "modulo": "fundamentos-cifrado-hashing",
+   "modulo_titulo": "Cifrado, hashing y datos guardados",
+   "titulo": "Codificar, cifrar y hashear: tres cosas distintas",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos/fundamentos-cifrado-hashing/cifrado-simetrico-asimetrico-y-hashing",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar distinguirás codificación, cifrado simétrico, cifrado asimétrico y hashing, sabrás cuál usar en cada caso y por qué confundirlos es la raíz de muchas fallas criptográficas (A04 del OWASP Top 10:2025).",
+   "temas": [
+    "Cuatro operaciones",
+    "¿Qué usar?",
+    "El hash de una contraseña débil",
+    "Qué es una falla criptográfica"
+   ],
+   "idea_clave": "Codificar no es proteger. Cifra lo que debes volver a leer, hashea (bien) lo que solo debes comprobar.",
+   "actividades": [
+    "Clasificar",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a04-fallos-criptograficos/almacenamiento-seguro-de-contrasenas",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "curso_titulo": "OWASP A04: Fallos Criptográficos",
+   "modulo": "fundamentos-cifrado-hashing",
+   "modulo_titulo": "Cifrado, hashing y datos guardados",
+   "titulo": "Guardar contraseñas: sal, lentitud y Argon2id",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos/fundamentos-cifrado-hashing/almacenamiento-seguro-de-contrasenas",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás por qué MD5 o SHA-256 no sirven para contraseñas, qué hacen la sal y un algoritmo lento, qué usar hoy (Argon2id, bcrypt, scrypt) y cómo migrar contraseñas viejas sin pedirle a todos que las cambien.",
+   "temas": [
+    "Por qué un hash rápido no sirve",
+    "La sal",
+    "La lentitud",
+    "Migrar sin molestar"
+   ],
+   "idea_clave": "Para contraseñas: sal única + algoritmo lento (Argon2id). Nunca MD5 ni SHA \"a secas\".",
+   "actividades": [
+    "Análisis de logs",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a04-fallos-criptograficos/datos-en-reposo-y-modos-de-cifrado",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "curso_titulo": "OWASP A04: Fallos Criptográficos",
+   "modulo": "fundamentos-cifrado-hashing",
+   "modulo_titulo": "Cifrado, hashing y datos guardados",
+   "titulo": "Datos guardados: qué cifrar y con qué modo",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos/fundamentos-cifrado-hashing/datos-en-reposo-y-modos-de-cifrado",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás decidir qué datos cifrar, cuáles no guardar, por qué el modo ECB filtra patrones, qué aporta un modo autenticado como AES-GCM y por qué no se reutiliza un nonce.",
+   "temas": [
+    "Primero: ¿hace falta guardarlo?",
+    "Cifrado en reposo: capas",
+    "Modos de cifrado",
+    "No inventar criptografía"
+   ],
+   "idea_clave": "Primero no guardes lo que no necesitas. Lo sensible que sí guardes, cífralo por campo con un modo autenticado (AES-GCM) y un nonce nuevo cada vez.",
+   "actividades": [
+    "Clasificar",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a04-fallos-criptograficos/tls-certificados-y-downgrade",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "curso_titulo": "OWASP A04: Fallos Criptográficos",
+   "modulo": "tls-aleatoriedad-gestion-claves",
+   "modulo_titulo": "TLS, aleatoriedad y gestión de claves",
+   "titulo": "TLS: versiones, certificados y ataques de degradación",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos/tls-aleatoriedad-gestion-claves/tls-certificados-y-downgrade",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué protege TLS, qué versiones se deben aceptar hoy, por qué validar el certificado no es opcional y cómo un atacante intenta degradar una conexión.",
+   "temas": [
+    "Qué protege TLS",
+    "Versiones",
+    "El certificado se valida, siempre",
+    "Configuración recomendada"
+   ],
+   "idea_clave": "TLS solo protege si la versión es actual y el certificado se valida. Una conexión cifrada con el servidor equivocado no es segura.",
+   "actividades": [
+    "Terminal",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a04-fallos-criptograficos/aleatoriedad-criptografica-y-gestion-de-claves",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "curso_titulo": "OWASP A04: Fallos Criptográficos",
+   "modulo": "tls-aleatoriedad-gestion-claves",
+   "modulo_titulo": "TLS, aleatoriedad y gestión de claves",
+   "titulo": "Aleatoriedad criptográfica: tokens que no se puedan adivinar",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos/tls-aleatoriedad-gestion-claves/aleatoriedad-criptografica-y-gestion-de-claves",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás por qué Math.random() no sirve para seguridad, qué generador usar en cada lenguaje y qué características debe tener un token de seguridad.",
+   "temas": [
+    "Dos tipos de aleatoriedad",
+    "Qué hace bueno a un token de seguridad",
+    "Errores que se ven en la práctica"
+   ],
+   "idea_clave": "Si el valor protege algo (una sesión, una cuenta, una clave), sale de un CSPRNG, es largo, vence pronto y se usa una vez.",
+   "actividades": [
+    "Clasificar",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a04-fallos-criptograficos/gestion-de-claves-y-secretos",
+   "curso": "owasp-a04-fallos-criptograficos",
+   "curso_titulo": "OWASP A04: Fallos Criptográficos",
+   "modulo": "tls-aleatoriedad-gestion-claves",
+   "modulo_titulo": "TLS, aleatoriedad y gestión de claves",
+   "titulo": "Gestionar claves y secretos: dónde viven y cómo se rotan",
+   "ruta": "/courses/owasp-a04-fallos-criptograficos/tls-aleatoriedad-gestion-claves/gestion-de-claves-y-secretos",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás dónde guardar claves y secretos, por qué un secreto subido a Git se considera filtrado para siempre, cómo detectarlos y qué hacer, en orden, cuando uno se filtra.",
+   "temas": [
+    "Dónde **no** van los secretos",
+    "Dónde sí",
+    "Git no olvida",
+    "Detectar antes de que llegue",
+    "Rotar"
+   ],
+   "idea_clave": "Los secretos viven en un gestor, distintos por entorno, y se rotan. Uno que tocó Git ya está filtrado: se rota, no solo se borra.",
+   "actividades": [
+    "Análisis de logs",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/que-es-una-inyeccion",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "inyeccion-sql",
+   "modulo_titulo": "Inyección SQL",
+   "titulo": "Qué es una inyección: cuando un dato se vuelve código",
+   "ruta": "/courses/owasp-a05-inyeccion/inyeccion-sql/que-es-una-inyeccion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar entenderás la idea que une a todas las inyecciones (SQL, comandos, XSS, LDAP, NoSQL, plantillas), sabrás reconocer dónde un dato del usuario llega a un intérprete y cómo se detecta un punto de inyección con una prueba mínima.",
+   "temas": [
+    "La idea de fondo",
+    "Intérpretes y sus inyecciones",
+    "Cómo se detecta",
+    "Por qué sigue en el Top 10"
+   ],
+   "idea_clave": "Toda inyección es lo mismo: un dato que el intérprete termina leyendo como instrucción. La defensa también es la misma: mantener el dato separado del código.",
+   "actividades": [
+    "Clasificar",
+    "Editor de peticiones"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/sql-injection-basico",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "inyeccion-sql",
+   "modulo_titulo": "Inyección SQL",
+   "titulo": "SQL injection: del login saltado a la extracción con UNION",
+   "ruta": "/courses/owasp-a05-inyeccion/inyeccion-sql/sql-injection-basico",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás cómo una comilla y un comentario saltan un inicio de sesión, cómo UNION SELECT saca datos de otras tablas y por qué la consulta parametrizada corrige las dos cosas de raíz.",
+   "temas": [
+    "Saltar el login",
+    "Sacar datos con UNION",
+    "Tipos de SQL injection",
+    "La corrección"
+   ],
+   "idea_clave": "La comilla del usuario no debe poder cerrar nada. Con parámetros, el dato nunca forma parte de la estructura de la consulta.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/sqli-ciega-y-sqlmap",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "inyeccion-sql",
+   "modulo_titulo": "Inyección SQL",
+   "titulo": "SQL injection ciega: sacar datos sin verlos, y sqlmap",
+   "ruta": "/courses/owasp-a05-inyeccion/inyeccion-sql/sqli-ciega-y-sqlmap",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás cómo se extraen datos cuando la aplicación no muestra el resultado de la consulta (inyección ciega por respuesta y por tiempo), cómo automatiza eso sqlmap y por qué ocultar los errores no corrige nada.",
+   "temas": [
+    "Ciega por respuesta (boolean-based)",
+    "Ciega por tiempo (time-based)",
+    "sqlmap",
+    "Lo que no es una corrección"
+   ],
+   "idea_clave": "Que no veas el error no significa que no haya inyección. Si el dato cambia la consulta, se puede sacar información: con la respuesta o con el reloj.",
+   "actividades": [
+    "Análisis de logs",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/command-injection",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "comandos-y-otros-interpretes",
+   "modulo_titulo": "Comandos del sistema y otros intérpretes",
+   "titulo": "Inyección de comandos: del ping a la shell del servidor",
+   "ruta": "/courses/owasp-a05-inyeccion/comandos-y-otros-interpretes/command-injection",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás cómo una función que llama a un comando del sistema se convierte en ejecución remota de código, qué operadores de la shell lo permiten, cómo se detecta cuando no hay salida visible y cómo se corrige sin pasar por la shell.",
+   "temas": [
+    "Por qué es grave",
+    "Los operadores de la shell",
+    "Cuando no se ve la salida",
+    "La corrección"
+   ],
+   "idea_clave": "Si tu dato llega a una shell, la shell lo interpreta. Pasa los argumentos en lista, valida con lista blanca y evita la shell siempre que puedas.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/ldap-injection-defensa",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "comandos-y-otros-interpretes",
+   "modulo_titulo": "Comandos del sistema y otros intérpretes",
+   "titulo": "LDAP, NoSQL y plantillas: otras inyecciones",
+   "ruta": "/courses/owasp-a05-inyeccion/comandos-y-otros-interpretes/ldap-injection-defensa",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar reconocerás tres inyecciones menos conocidas pero frecuentes: en filtros LDAP, en consultas NoSQL (MongoDB) y en motores de plantillas (SSTI), y sabrás qué tienen en común con la SQL injection.",
+   "temas": [
+    "LDAP injection",
+    "NoSQL injection",
+    "Inyección en plantillas (SSTI)",
+    "Lo que se repite"
+   ],
+   "idea_clave": "Cambia el intérprete, no el error: el dato del usuario termina dentro de la instrucción. Y la corrección siempre lo deja afuera, como valor.",
+   "actividades": [
+    "Editor de peticiones",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/xss-cross-site-scripting",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "xss-y-defensa",
+   "modulo_titulo": "XSS y defensa contra inyecciones",
+   "titulo": "XSS: cuando el navegador ejecuta lo que escribió otro",
+   "ruta": "/courses/owasp-a05-inyeccion/xss-y-defensa/xss-cross-site-scripting",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar distinguirás XSS reflejado, almacenado y basado en el DOM, entenderás por qué XSS ataca a los usuarios y no al servidor, y sabrás cómo se corrige con codificación de salida, textContent y cabeceras como CSP.",
+   "temas": [
+    "Qué es XSS",
+    "Tres tipos",
+    "Cargas típicas",
+    "La corrección"
+   ],
+   "idea_clave": "Lo que el usuario escribe se muestra como texto, nunca como código. Codifica la salida, usa textContent y deja a CSP como red de seguridad.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a05-inyeccion/defensa-contra-inyecciones",
+   "curso": "owasp-a05-inyeccion",
+   "curso_titulo": "OWASP A05: Inyección",
+   "modulo": "xss-y-defensa",
+   "modulo_titulo": "XSS y defensa contra inyecciones",
+   "titulo": "Defensa contra inyecciones: una estrategia por capas",
+   "ruta": "/courses/owasp-a05-inyeccion/xss-y-defensa/defensa-contra-inyecciones",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás elegir la defensa principal para cada tipo de inyección, qué hacer en los casos donde no se puede parametrizar (nombres de columnas, ORDER BY), y qué capas extra (mínimo privilegio, CSP, WAF) limitan el daño cuando algo falla.",
+   "temas": [
+    "La defensa principal, por intérprete",
+    "Cuando no se puede parametrizar",
+    "Validar la entrada (sí, pero no basta)",
+    "Capas que limitan el daño"
+   ],
+   "idea_clave": "Una defensa principal por intérprete (parámetros, lista de argumentos, codificación de salida), lista blanca donde no se puede parametrizar, y capas que limiten el daño si algo se escapa.",
+   "actividades": [
+    "Clasificar",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a06-diseno-inseguro/diseno-inseguro-vs-implementacion-insegura",
+   "curso": "owasp-a06-diseno-inseguro",
+   "curso_titulo": "OWASP A06: Diseño Inseguro",
+   "modulo": "amenazas-de-diseno-y-modelado",
+   "modulo_titulo": "Diseño inseguro y modelado de amenazas",
+   "titulo": "Diseño inseguro: cuando el plano ya venía mal",
+   "ruta": "/courses/owasp-a06-diseno-inseguro/amenazas-de-diseno-y-modelado/diseno-inseguro-vs-implementacion-insegura",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar distinguirás un fallo de diseño de un fallo de implementación, entenderás por qué un diseño inseguro no se arregla programando mejor y reconocerás ejemplos típicos, empezando por las preguntas de seguridad.",
+   "temas": [
+    "Dos tipos de fallo",
+    "Las preguntas de seguridad",
+    "Otros diseños inseguros frecuentes",
+    "Por qué A06"
+   ],
+   "idea_clave": "Si el problema desaparece corrigiendo una línea, era de implementación. Si hay que cambiar cómo funciona la funcionalidad, era de diseño.",
+   "actividades": [
+    "Editor de peticiones",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a06-diseno-inseguro/modelado-de-amenazas-stride",
+   "curso": "owasp-a06-diseno-inseguro",
+   "curso_titulo": "OWASP A06: Diseño Inseguro",
+   "modulo": "amenazas-de-diseno-y-modelado",
+   "modulo_titulo": "Diseño inseguro y modelado de amenazas",
+   "titulo": "Modelado de amenazas con STRIDE",
+   "ruta": "/courses/owasp-a06-diseno-inseguro/amenazas-de-diseno-y-modelado/modelado-de-amenazas-stride",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás hacer un modelado de amenazas sencillo: dibujar el flujo de datos, marcar los límites de confianza, buscar amenazas con STRIDE y decidir qué hacer con cada una.",
+   "temas": [
+    "Las cuatro preguntas",
+    "Límites de confianza",
+    "STRIDE",
+    "De amenaza a requisito"
+   ],
+   "idea_clave": "Una hora de modelado antes de programar encuentra los fallos de diseño que ningún escáner verá después. STRIDE es la lista de chequeo para no olvidar ninguno.",
+   "actividades": [
+    "Clasificar",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a06-diseno-inseguro/logica-de-negocio-rota",
+   "curso": "owasp-a06-diseno-inseguro",
+   "curso_titulo": "OWASP A06: Diseño Inseguro",
+   "modulo": "logica-de-negocio",
+   "modulo_titulo": "Lógica de negocio y abuso de flujos",
+   "titulo": "Lógica de negocio rota: reglas que nadie escribió",
+   "ruta": "/courses/owasp-a06-diseno-inseguro/logica-de-negocio/logica-de-negocio-rota",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar reconocerás los fallos de lógica de negocio: peticiones técnicamente válidas que rompen una regla del negocio que nadie programó, y sabrás cómo se prueban y cómo se corrigen en el servidor.",
+   "temas": [
+    "Qué es un fallo de lógica",
+    "Cómo se prueban",
+    "La corrección"
+   ],
+   "idea_clave": "Si una regla del negocio solo está en la interfaz, no está. El servidor decide cantidades, precios y pasos.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a06-diseno-inseguro/limites-flujos-y-condiciones-de-carrera",
+   "curso": "owasp-a06-diseno-inseguro",
+   "curso_titulo": "OWASP A06: Diseño Inseguro",
+   "modulo": "logica-de-negocio",
+   "modulo_titulo": "Lógica de negocio y abuso de flujos",
+   "titulo": "Límites, flujos y condiciones de carrera",
+   "ruta": "/courses/owasp-a06-diseno-inseguro/logica-de-negocio/limites-flujos-y-condiciones-de-carrera",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás detectar tres abusos de diseño que no se ven en una sola petición: saltarse pasos de un flujo, abusar de acciones sin límite (bots, reventa, enumeración) y explotar condiciones de carrera enviando peticiones al mismo tiempo.",
+   "temas": [
+    "Flujos de varios pasos",
+    "Acciones sin límite",
+    "Condiciones de carrera"
+   ],
+   "idea_clave": "Una petición a la vez puede verse bien; el abuso aparece con muchas o al mismo tiempo. Cada paso valida el estado, cada acción valiosa tiene límite y cada cambio crítico es atómico.",
+   "actividades": [
+    "Análisis de logs",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a06-diseno-inseguro/fail-secure-y-defensa-en-profundidad",
+   "curso": "owasp-a06-diseno-inseguro",
+   "curso_titulo": "OWASP A06: Diseño Inseguro",
+   "modulo": "principios-de-diseno-seguro",
+   "modulo_titulo": "Principios y ciclo de vida del diseño seguro",
+   "titulo": "Fallar de forma segura y defensa en profundidad",
+   "ruta": "/courses/owasp-a06-diseno-inseguro/principios-de-diseno-seguro/fail-secure-y-defensa-en-profundidad",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué significa que un control falle cerrado (fail closed), por qué un control que falla abierto es un fallo de diseño, cómo se construye la defensa en profundidad y cómo se separan los datos de varias organizaciones (inquilinos).",
+   "temas": [
+    "Fallar abierto o fallar cerrado",
+    "Defensa en profundidad",
+    "Separar inquilinos"
+   ],
+   "idea_clave": "Cuando un control falla, la respuesta segura es no. Y ningún control trabaja solo: varias capas independientes hacen que un error no lo abra todo.",
+   "actividades": [
+    "Revisión de código",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a06-diseno-inseguro/patrones-de-diseno-seguro-y-sdl",
+   "curso": "owasp-a06-diseno-inseguro",
+   "curso_titulo": "OWASP A06: Diseño Inseguro",
+   "modulo": "principios-de-diseno-seguro",
+   "modulo_titulo": "Principios y ciclo de vida del diseño seguro",
+   "titulo": "Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM",
+   "ruta": "/courses/owasp-a06-diseno-inseguro/principios-de-diseno-seguro/patrones-de-diseno-seguro-y-sdl",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás dónde entra la seguridad en cada fase del desarrollo, qué son los casos de mal uso, por qué un camino pavimentado de componentes seguros evita fallos de diseño repetidos y para qué sirven ASVS y SAMM.",
+   "temas": [
+    "Seguridad en cada fase",
+    "Casos de uso y casos de mal uso",
+    "Camino pavimentado (*paved road*)",
+    "Patrones de diseño seguro",
+    "Medir la madurez: OWASP SAMM"
+   ],
+   "idea_clave": "El diseño inseguro se previene con proceso: requisitos y casos de mal uso, modelado de amenazas, componentes seguros por defecto y una forma de medir si el equipo mejora.",
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/que-son-fallos-autenticacion",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "fundamentos-autenticacion-segura",
+   "modulo_titulo": "Fundamentos y contraseñas",
+   "titulo": "Fallos de autenticación: quién eres y cómo lo pruebas",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/fundamentos-autenticacion-segura/que-son-fallos-autenticacion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar distinguirás autenticación de autorización, conocerás las fallas que agrupa A07 del OWASP Top 10:2025 y sabrás cuáles son los pasos de un inicio de sesión seguro, en orden.",
+   "temas": [
+    "Autenticación y autorización",
+    "Qué agrupa A07",
+    "Un inicio de sesión seguro, paso a paso"
+   ],
+   "idea_clave": "La autenticación es la puerta de todo lo demás. Si el sistema se equivoca sobre quién eres, ningún permiso bien configurado te protege.",
+   "actividades": [
+    "Clasificar",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/contrasenas-enumeracion-y-recuperacion",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "fundamentos-autenticacion-segura",
+   "modulo_titulo": "Fundamentos y contraseñas",
+   "titulo": "Contraseñas: política, fuerza bruta y relleno de credenciales",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/fundamentos-autenticacion-segura/contrasenas-enumeracion-y-recuperacion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué política de contraseñas recomienda hoy NIST (y por qué contradice a la de muchos sitios), y distinguirás tres ataques: fuerza bruta, relleno de credenciales y password spraying, con sus defensas.",
+   "temas": [
+    "La política que recomienda NIST",
+    "Tres ataques distintos",
+    "Defensas"
+   ],
+   "idea_clave": "Contraseñas largas, sin reglas raras y comparadas contra filtraciones; límites por cuenta y por IP; y MFA para que una clave robada no alcance.",
+   "actividades": [
+    "Clasificar",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/enumeracion-y-recuperacion-de-cuenta",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "fundamentos-autenticacion-segura",
+   "modulo_titulo": "Fundamentos y contraseñas",
+   "titulo": "Enumeración de usuarios y recuperación de cuenta",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/fundamentos-autenticacion-segura/enumeracion-y-recuperacion-de-cuenta",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás por dónde se filtra qué cuentas existen (login, registro, recuperación, tiempos de respuesta), por qué eso importa y cómo se diseña una recuperación de cuenta que no se pueda usar para entrar a cuentas ajenas.",
+   "temas": [
+    "Qué es la enumeración",
+    "Por dónde se filtra",
+    "Cómo evitarla",
+    "Una recuperación de cuenta segura"
+   ],
+   "idea_clave": "Desde afuera, una cuenta que existe y una que no deben verse idénticas. Y recuperar una cuenta debe ser tan seguro como entrar a ella.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/sesiones-fixation-y-cookie",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "sesiones-y-tokens",
+   "modulo_titulo": "Sesiones y tokens",
+   "titulo": "Sesiones: identificador, fixation, cookies y cierre de sesión",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/sesiones-y-tokens/sesiones-fixation-y-cookie",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué hace a un identificador de sesión seguro, qué es session fixation y cómo se evita, qué atributos debe llevar la cookie de sesión y por qué cerrar sesión debe invalidarla en el servidor.",
+   "temas": [
+    "La sesión es la identidad",
+    "Session fixation",
+    "La cookie de sesión",
+    "Cerrar sesión de verdad"
+   ],
+   "idea_clave": "El identificador de sesión vale lo mismo que la contraseña. Que sea aleatorio, nuevo en cada login, con cookie HttpOnly, Secure y SameSite, y que muera en el servidor al cerrar sesión.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "sesiones-y-tokens",
+   "modulo_titulo": "Sesiones y tokens",
+   "titulo": "Tokens, \"recordarme\" y expiración",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/sesiones-y-tokens/tokens-recordarme-y-expiracion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué cambia cuando la sesión es un token (JWT) en vez de un identificador en el servidor, dónde guardarlo, por qué necesita vencer pronto, cómo funcionan los tokens de renovación y cómo se hace bien la opción \"recordarme\".",
+   "temas": [
+    "Sesión en el servidor vs. token",
+    "Vencimiento y renovación",
+    "Dónde guardarlo",
+    "\"Recordarme\""
+   ],
+   "idea_clave": "Un token que no vence no se puede quitar. Accesos cortos, renovaciones revocables y rotadas, y nada de secretos de sesión en localStorage.",
+   "actividades": [
+    "Terminal",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/mfa-recuperacion-y-monitoreo",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "sesiones-mfa-y-prevencion",
+   "modulo_titulo": "MFA, monitoreo y respuesta",
+   "titulo": "MFA: factores, fatiga, bypass y códigos de recuperación",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/sesiones-mfa-y-prevencion/mfa-recuperacion-y-monitoreo",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar distinguirás los tipos de segundo factor y cuáles resisten el phishing, entenderás los ataques que saltan el MFA (fatiga, SIM swapping, proxy en tiempo real, pasos que no se verifican) y sabrás cómo se diseñan los códigos de recuperación.",
+   "temas": [
+    "Los factores",
+    "Cómo se salta un MFA",
+    "Códigos de recuperación"
+   ],
+   "idea_clave": "MFA no es todo igual: las passkeys resisten el phishing, los códigos no. Y un MFA solo protege si cada endpoint comprueba que se completó.",
+   "actividades": [
+    "Clasificar",
+    "Editor de peticiones"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a07-fallos-autenticacion/monitoreo-y-respuesta-a-ataques-de-cuenta",
+   "curso": "owasp-a07-fallos-autenticacion",
+   "curso_titulo": "OWASP A07: Fallos de Autenticación",
+   "modulo": "sesiones-mfa-y-prevencion",
+   "modulo_titulo": "MFA, monitoreo y respuesta",
+   "titulo": "Detectar y responder a una toma de cuenta",
+   "ruta": "/courses/owasp-a07-fallos-autenticacion/sesiones-mfa-y-prevencion/monitoreo-y-respuesta-a-ataques-de-cuenta",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué señales indican que una cuenta fue tomada (account takeover), qué eventos de autenticación conviene registrar y qué hacer, en orden, cuando una cuenta está comprometida.",
+   "temas": [
+    "Qué registrar",
+    "Señales de una toma de cuenta",
+    "Avisar al usuario",
+    "Responder"
+   ],
+   "idea_clave": "Registra cada evento de autenticación, avisa al usuario de los cambios importantes y, si una cuenta cae, contén primero: revoca sesiones antes de investigar.",
+   "actividades": [
+    "Análisis de logs",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a08-integridad-software/que-es-un-fallo-de-integridad",
+   "curso": "owasp-a08-integridad-software",
+   "curso_titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "modulo": "verificacion-de-integridad",
+   "modulo_titulo": "Código que llega de afuera",
+   "titulo": "Fallos de integridad: confiar en código y datos sin verificarlos",
+   "ruta": "/courses/owasp-a08-integridad-software/verificacion-de-integridad/que-es-un-fallo-de-integridad",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué es un fallo de integridad de software y datos (A08 del OWASP Top 10:2025), en qué se diferencia de la cadena de suministro (A03) y cómo se protege un script cargado desde otro dominio con Subresource Integrity (SRI).",
+   "temas": [
+    "La pregunta de fondo",
+    "A08 frente a A03",
+    "Scripts de otros dominios: SRI",
+    "Otras superficies de A08"
+   ],
+   "idea_clave": "Todo lo que viene de afuera se verifica antes de usarlo: un script con SRI, una actualización con firma, un dato con firma o validación.",
+   "actividades": [
+    "Revisión de código",
+    "Terminal"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a08-integridad-software/actualizaciones-sin-firmar-y-cicd",
+   "curso": "owasp-a08-integridad-software",
+   "curso_titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "modulo": "verificacion-de-integridad",
+   "modulo_titulo": "Código que llega de afuera",
+   "titulo": "Actualizaciones firmadas: que solo se instale lo legítimo",
+   "ruta": "/courses/owasp-a08-integridad-software/verificacion-de-integridad/actualizaciones-sin-firmar-y-cicd",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás por qué una actualización automática sin firma es una puerta para ejecutar código en miles de equipos a la vez, cómo se verifica una firma con GPG, por qué la clave de firma no debe vivir en el servidor de descargas y qué es un ataque de rollback.",
+   "temas": [
+    "Por qué es grave",
+    "Firmar y verificar",
+    "Rollback y congelamiento"
+   ],
+   "idea_clave": "Una actualización automática es ejecución de código remoto con permiso. Se firma con una clave que no vive en el servidor de descargas, se verifica antes de instalar y nunca se acepta una versión anterior.",
+   "actividades": [
+    "Terminal",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a08-integridad-software/datos-firmados-en-cookies",
+   "curso": "owasp-a08-integridad-software",
+   "curso_titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "modulo": "datos-firmados",
+   "modulo_titulo": "Datos que no deben cambiar en el camino",
+   "titulo": "Datos en manos del cliente: cookies, campos ocultos y firmas",
+   "ruta": "/courses/owasp-a08-integridad-software/datos-firmados/datos-firmados-en-cookies",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás por qué cualquier dato que pasa por el navegador puede ser modificado, qué diferencia hay entre codificar, firmar y cifrar un dato, y cuándo conviene firmar y cuándo es mejor no mandarle el dato al cliente.",
+   "temas": [
+    "Todo lo del cliente se puede cambiar",
+    "Codificar, firmar, cifrar",
+    "La mejor opción: no mandarlo"
+   ],
+   "idea_clave": "Si el cliente lo envía, el cliente lo pudo cambiar. Las decisiones se toman con datos del servidor; lo que tenga que viajar, viaja firmado.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a08-integridad-software/webhooks-firmados",
+   "curso": "owasp-a08-integridad-software",
+   "curso_titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "modulo": "datos-firmados",
+   "modulo_titulo": "Datos que no deben cambiar en el camino",
+   "titulo": "Webhooks firmados: el pago que nadie hizo",
+   "ruta": "/courses/owasp-a08-integridad-software/datos-firmados/webhooks-firmados",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué es un webhook, por qué un endpoint que lo recibe sin verificar permite marcar pagos como aprobados, cómo se verifica una firma HMAC correctamente y cómo se evitan las repeticiones (replay).",
+   "temas": [
+    "El problema",
+    "La firma del webhook",
+    "Repeticiones e idempotencia",
+    "Y una regla más: consultar"
+   ],
+   "idea_clave": "Un webhook es una petición de un desconocido hasta que su firma demuestre lo contrario. Sin firma válida, no hay pago.",
+   "actividades": [
+    "Análisis de logs",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a08-integridad-software/que-es-la-deserializacion-insegura",
+   "curso": "owasp-a08-integridad-software",
+   "curso_titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "modulo": "deserializacion-insegura",
+   "modulo_titulo": "Deserialización insegura",
+   "titulo": "Deserialización insegura: cuando leer un dato ejecuta código",
+   "ruta": "/courses/owasp-a08-integridad-software/deserializacion-insegura/que-es-la-deserializacion-insegura",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás qué son la serialización y la deserialización, por qué los formatos nativos (pickle de Python, la serialización de Java, unserialize de PHP) pueden ejecutar código al leer un dato, qué es una cadena de gadgets y cómo reconocer estos formatos por sus primeros bytes.",
+   "temas": [
+    "Serializar y deserializar",
+    "Por qué ejecuta código",
+    "Reconocer el formato"
+   ],
+   "idea_clave": "Deserializar un formato nativo es ejecutar instrucciones del que creó los bytes. Si esos bytes vienen del usuario, el usuario decide qué se ejecuta.",
+   "actividades": [
+    "Terminal",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a08-integridad-software/previniendo-la-deserializacion-insegura",
+   "curso": "owasp-a08-integridad-software",
+   "curso_titulo": "OWASP A08: Fallos de Integridad de Software y Datos",
+   "modulo": "deserializacion-insegura",
+   "modulo_titulo": "Deserialización insegura",
+   "titulo": "Prevenir la deserialización insegura",
+   "ruta": "/courses/owasp-a08-integridad-software/deserializacion-insegura/previniendo-la-deserializacion-insegura",
+   "dificultad": "avanzado",
+   "objetivo": "Al terminar sabrás la defensa principal contra la deserialización insegura (no deserializar formatos nativos de fuentes no confiables), qué alternativas seguras existen en cada lenguaje y qué capas extra aplicar cuando no se puede evitar.",
+   "temas": [
+    "La defensa principal",
+    "Cuando no se puede evitar",
+    "En la revisión de código"
+   ],
+   "idea_clave": "Con datos de afuera, solo formatos de datos (JSON) y validación con esquema. Los formatos nativos se quedan dentro de la frontera de confianza, o firmados y filtrados.",
+   "actividades": [
+    "Clasificar",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a09-logging-alertas/que-se-debe-registrar",
+   "curso": "owasp-a09-logging-alertas",
+   "curso_titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "modulo": "por-que-importa-el-logging",
+   "modulo_titulo": "Qué registrar y cómo",
+   "titulo": "Qué registrar: eventos que cuentan la historia",
+   "ruta": "/courses/owasp-a09-logging-alertas/por-que-importa-el-logging/que-se-debe-registrar",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué eventos de seguridad debe registrar una aplicación, qué datos lleva cada registro para que sirva en una investigación y para qué sirve un identificador de correlación. Es la base de A09 del OWASP Top 10:2025: fallos de registro y alertas.",
+   "temas": [
+    "Por qué importa",
+    "Qué eventos registrar",
+    "Qué lleva cada registro",
+    "El identificador de correlación"
+   ],
+   "idea_clave": "Un buen registro responde quién, qué, cuándo, desde dónde y con qué resultado, y se puede unir con los demás por un identificador común.",
+   "actividades": [
+    "Clasificar",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a09-logging-alertas/datos-sensibles-y-formato-de-logs",
+   "curso": "owasp-a09-logging-alertas",
+   "curso_titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "modulo": "por-que-importa-el-logging",
+   "modulo_titulo": "Qué registrar y cómo",
+   "titulo": "Datos sensibles y formato de los registros",
+   "ruta": "/courses/owasp-a09-logging-alertas/por-que-importa-el-logging/datos-sensibles-y-formato-de-logs",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué datos nunca deben ir en un registro, cómo enmascarar los que sí hacen falta, por qué los registros estructurados (JSON) son mejores que el texto libre y cuánto tiempo conservarlos.",
+   "temas": [
+    "Los registros también se filtran",
+    "Lo que nunca va en un registro",
+    "Enmascarar lo necesario",
+    "Registros estructurados",
+    "Niveles y retención"
+   ],
+   "idea_clave": "Un registro útil no necesita secretos. Nada de contraseñas ni tokens, lo personal enmascarado, todo en campos estructurados y con fecha de borrado.",
+   "actividades": [
+    "Revisión de código",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a09-logging-alertas/detectando-ataques-leyendo-logs",
+   "curso": "owasp-a09-logging-alertas",
+   "curso_titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "modulo": "detectar-ataques-en-los-registros",
+   "modulo_titulo": "Detectar ataques en los registros",
+   "titulo": "Detectar ataques leyendo los registros de acceso",
+   "ruta": "/courses/owasp-a09-logging-alertas/detectar-ataques-en-los-registros/detectando-ataques-leyendo-logs",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás leer un registro de acceso de un servidor web, reconocer las huellas de los ataques más comunes (inyección, recorrido de rutas, escáneres, fuerza bruta) y buscarlas con grep en vez de leer línea por línea.",
+   "temas": [
+    "Cómo se lee una línea",
+    "Huellas de ataque",
+    "Buscar, contar, agrupar"
+   ],
+   "idea_clave": "Los ataques dejan huella en los registros: cargas raras, ráfagas de errores y agentes de herramientas. Búscalas con filtros, no leyendo línea por línea.",
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a09-logging-alertas/inyeccion-en-logs-y-manipulacion",
+   "curso": "owasp-a09-logging-alertas",
+   "curso_titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "modulo": "detectar-ataques-en-los-registros",
+   "modulo_titulo": "Detectar ataques en los registros",
+   "titulo": "Inyección en registros y registros que se pueden borrar",
+   "ruta": "/courses/owasp-a09-logging-alertas/detectar-ataques-en-los-registros/inyeccion-en-logs-y-manipulacion",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás cómo un atacante puede falsificar líneas en un registro con saltos de línea, por qué un registro también puede ser un vector de ataque (el caso Log4Shell) y cómo proteger los registros para que nadie los altere ni los borre.",
+   "temas": [
+    "Falsificar líneas (CRLF injection)",
+    "Cuando el registro ejecuta: Log4Shell",
+    "Defensas",
+    "Que nadie borre la evidencia"
+   ],
+   "idea_clave": "El dato del usuario no debe poder crear líneas, ni ejecutarse, dentro del registro. Y el registro vive donde el atacante no lo pueda borrar.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a09-logging-alertas/alertas-efectivas-y-honeytokens",
+   "curso": "owasp-a09-logging-alertas",
+   "curso_titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "modulo": "alertas-integridad-e-inyeccion-en-logs",
+   "modulo_titulo": "Alertas y respuesta",
+   "titulo": "Alertas que alguien atiende, y trampas que nadie debería tocar",
+   "ruta": "/courses/owasp-a09-logging-alertas/alertas-integridad-e-inyeccion-en-logs/alertas-efectivas-y-honeytokens",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás por qué tener registros no basta si nadie se entera, qué hace útil a una alerta, cómo se evita la fatiga de alertas y cómo funcionan los honeytokens: trampas que solo un intruso activaría.",
+   "temas": [
+    "Registrar no es detectar",
+    "Qué hace útil a una alerta",
+    "Honeytokens"
+   ],
+   "idea_clave": "Pocas alertas, por comportamientos que importan, con el primer paso incluido y para quien puede actuar. Y unas cuantas trampas que solo un intruso pisaría.",
+   "actividades": [
+    "Clasificar",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a09-logging-alertas/centralizar-conservar-y-responder",
+   "curso": "owasp-a09-logging-alertas",
+   "curso_titulo": "OWASP A09: Fallos de Registro y Alertas de Seguridad",
+   "modulo": "alertas-integridad-e-inyeccion-en-logs",
+   "modulo_titulo": "Alertas y respuesta",
+   "titulo": "Centralizar, conservar y responder: que el registro sirva el día del incidente",
+   "ruta": "/courses/owasp-a09-logging-alertas/alertas-integridad-e-inyeccion-en-logs/centralizar-conservar-y-responder",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás por qué los registros se juntan en un sistema central, por qué los relojes de los servidores deben estar sincronizados, cuánto tiempo conservar los registros y cómo se prueba que una alerta de verdad funciona.",
+   "temas": [
+    "Todo en un solo lugar",
+    "Relojes sincronizados",
+    "Cuánto conservar",
+    "Probar las alertas"
+   ],
+   "idea_clave": "Registros centralizados, relojes sincronizados, una retención definida y alertas probadas antes de necesitarlas: así el registro sirve el día que importa.",
+   "actividades": [
+    "Terminal",
+    "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a10-condiciones-excepcionales/que-es-un-manejo-inadecuado-de-excepciones",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "curso_titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "modulo": "fail-open-vs-fail-closed-y-errores",
+   "modulo_titulo": "Excepciones y mensajes de error",
+   "titulo": "Condiciones excepcionales: cuando lo inesperado decide por ti",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales/fail-open-vs-fail-closed-y-errores/que-es-un-manejo-inadecuado-de-excepciones",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué agrupa A10 del OWASP Top 10:2025 (manejo inadecuado de condiciones excepcionales), reconocerás las formas típicas de manejar mal un error y sabrás qué principios aplicar para que lo inesperado no termine en un agujero de seguridad.",
+   "temas": [
+    "Una categoría nueva",
+    "Cuatro formas de manejarlo mal",
+    "Principios"
+   ],
+   "idea_clave": "Lo inesperado va a pasar. Lo que importa es que, cuando pase, el sistema no permita de más, no se caiga y no cuente de más.",
+   "actividades": [
+    "Revisión de código",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a10-condiciones-excepcionales/mensajes-de-error-que-filtran-informacion",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "curso_titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "modulo": "fail-open-vs-fail-closed-y-errores",
+   "modulo_titulo": "Excepciones y mensajes de error",
+   "titulo": "Mensajes de error que cuentan demasiado",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales/fail-open-vs-fail-closed-y-errores/mensajes-de-error-que-filtran-informacion",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué información interna filtra un mensaje de error detallado, por qué le sirve a un atacante, y cómo separar lo que ve el usuario (genérico, con un identificador) de lo que va al registro (todo el detalle).",
+   "temas": [
+    "Lo que cuenta una traza",
+    "Separar los dos mundos"
+   ],
+   "idea_clave": "Al usuario, un mensaje genérico con un código para soporte. Al registro, todo el detalle. Nunca al revés.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a10-condiciones-excepcionales/agotamiento-de-recursos-y-condiciones-de-carrera",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "curso_titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "modulo": "recursos-condiciones-de-carrera-y-un-caso-real",
+   "modulo_titulo": "Recursos y estados a medias",
+   "titulo": "Agotamiento de recursos: límites y tiempos de espera",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales/recursos-condiciones-de-carrera-y-un-caso-real/agotamiento-de-recursos-y-condiciones-de-carrera",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás qué recursos de un servidor se pueden agotar (memoria, CPU, conexiones, disco), cómo una sola petición sin límites puede tumbar el servicio para todos, y qué límites y tiempos de espera ponerle a cada cosa.",
+   "temas": [
+    "Lo que se puede agotar",
+    "Límites para todo lo que entra",
+    "Tiempos de espera para todo lo que sale"
+   ],
+   "idea_clave": "Todo lo que entra tiene un máximo y todo lo que sale tiene un tiempo de espera. Si no, una sola petición decide la disponibilidad de todos.",
+   "actividades": [
+    "Editor de peticiones",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  },
+  {
+   "id": "lab:owasp-a10-condiciones-excepcionales/transacciones-y-estados-a-medias",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "curso_titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "modulo": "recursos-condiciones-de-carrera-y-un-caso-real",
+   "modulo_titulo": "Recursos y estados a medias",
+   "titulo": "Transacciones y estados a medias",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales/recursos-condiciones-de-carrera-y-un-caso-real/transacciones-y-estados-a-medias",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás por qué una operación de varios pasos que falla en la mitad puede dejar el sistema en un estado inconsistente (cobrado pero sin inscribir, puntos que desaparecen), y cómo evitarlo con transacciones, idempotencia, compensaciones y limpieza de recursos.",
+   "temas": [
+    "El problema de la mitad",
+    "Dentro de la base: transacciones",
+    "Con servicios externos: diseñar el orden",
+    "Limpiar siempre"
+   ],
+   "idea_clave": "Una operación de varios pasos debe poder fallar en cualquier punto y dejar un estado conocido: transacción si todo es local, orden e idempotencia si hay terceros, y limpieza siempre.",
+   "actividades": [
+    "Análisis de logs",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "curso_titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "modulo": "manejo-centralizado-y-pruebas",
+   "modulo_titulo": "Manejo centralizado y pruebas",
+   "titulo": "Manejo centralizado de errores, y el error que parecía CORS",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales/manejo-centralizado-y-pruebas/manejo-centralizado-de-errores-leccion-de-un-caso-real",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás por qué conviene un manejador central de errores, qué tipos de error distinguir, cómo debe responder ante lo inesperado y qué enseña un caso real en el que el mensaje de error apuntaba a la causa equivocada.",
+   "temas": [
+    "Un solo lugar para lo inesperado",
+    "Tipos de error",
+    "El caso real",
+    "La lección"
+   ],
+   "idea_clave": "Toda excepción imprevista pasa por un mismo lugar que la registra, responde genérico y legible, y avisa si se repite. Y antes de arreglar un error, se verifica su causa.",
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales",
+   "curso": "owasp-a10-condiciones-excepcionales",
+   "curso_titulo": "OWASP A10: Manejo Inadecuado de Condiciones Excepcionales",
+   "modulo": "manejo-centralizado-y-pruebas",
+   "modulo_titulo": "Manejo centralizado y pruebas",
+   "titulo": "Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas",
+   "ruta": "/courses/owasp-a10-condiciones-excepcionales/manejo-centralizado-y-pruebas/probar-condiciones-excepcionales",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás cómo se prueba que una aplicación maneja bien lo inesperado: con pruebas negativas, con fuzzing (miles de entradas generadas automáticamente) y con inyección de fallas (romper a propósito las dependencias en un entorno de pruebas).",
+   "temas": [
+    "Las pruebas de siempre no bastan",
+    "Pruebas negativas",
+    "Fuzzing",
+    "Inyección de fallas",
+    "Siempre en entornos propios"
+   ],
+   "idea_clave": "Lo inesperado se puede ensayar. Pruebas negativas para lo conocido, fuzzing para lo que nadie imaginó, y fallas inyectadas para saber cómo se comporta el sistema cuando algo de lo que depende se cae.",
+   "actividades": [
+    "Análisis de logs",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": true
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "nav:menu",
+    "titulo": "El menú de arriba",
+    "ruta": "/",
+    "pide_sesion": false,
+    "texto": "Arriba de cada página está el menú. A la izquierda, el logo de RutSeg lleva a la página principal. Luego vienen Ligas (solo con sesión iniciada), Foro, Donar y el botón de tema claro u oscuro. Con sesión, a la derecha está tu foto y tu nombre, que llevan al Dashboard, y el botón Salir; sin sesión, Iniciar sesión y Registrarse. En el celular, todo eso está en el botón de las tres líneas (Menú). El pie de página tiene Cursos, Dashboard, Foro, Política de privacidad, Términos de uso, Acerca de y Donar.",
+    "preguntas": ["¿dónde está el menú?", "no encuentro las opciones", "¿cómo vuelvo al inicio?", "menú en el celular", "¿qué hay en el pie de página?"]
+  },
+  {
+    "id": "nav:inicio",
+    "titulo": "Página principal",
+    "ruta": "/",
+    "pide_sesion": false,
+    "texto": "La página principal presenta RutSeg, explica los cuatro pasos (crear la cuenta, elegir un curso, trabajar los labs y subir en el ranking) y muestra los 5 mejores del ranking. Tiene los botones Empezar gratis y Ya tengo cuenta (o Ir al dashboard si ya iniciaste sesión) y el enlace Probar un laboratorio gratis, sin registro, que lleva a /demo.",
+    "preguntas": ["página de inicio", "home", "landing"]
+  },
+  {
+    "id": "nav:dashboard",
+    "titulo": "Dashboard",
+    "ruta": "/dashboard",
+    "pide_sesion": true,
+    "texto": "El Dashboard es tu página principal con sesión iniciada; llegas tocando tu foto o tu nombre en el menú de arriba, o con Cursos y Dashboard en el pie de página. De arriba abajo: tu saludo con el botón Editar perfil; tus cifras (labs completados, puntos totales y posición en el ranking); la tarjeta de racha y meta diaria; el buscador y los filtros de cursos; Mis cursos, con el progreso de cada uno y los botones Continuar curso y Abandonar; el catálogo con el botón Inscribirme, y el top 5 del ranking con tu posición.",
+    "preguntas": ["¿dónde están mis cursos?", "¿dónde veo mis puntos?", "¿dónde está el catálogo?", "panel principal", "¿dónde veo mi posición en el ranking?"]
+  },
+  {
+    "id": "nav:editar-perfil",
+    "titulo": "Editar perfil",
+    "ruta": "/dashboard",
+    "pide_sesion": true,
+    "texto": "El perfil se edita desde el Dashboard, con el botón Editar perfil (junto a tu saludo, arriba). Se abre una ventana con: la foto (haz clic sobre ella; JPG o JPEG de máximo 5 MB), Username, Email, Bio (máximo 500 caracteres) y la casilla Perfil público, que se guardan con Guardar cambios; luego la sección de contraseña (actual, nueva de mínimo 8 caracteres y confirmación, con Cambiar contraseña, o Establecer contraseña si entraste con Google), y al final Cuentas vinculadas, para conectar Google.",
+    "preguntas": ["¿cómo cambio mi foto?", "¿cómo cambio mi nombre de usuario?", "¿dónde cambio mi correo?", "¿cómo pongo mi perfil privado?", "¿dónde cambio la contraseña?", "¿dónde edito mi bio?", "configuración de la cuenta", "ajustes"]
+  },
+  {
+    "id": "nav:racha",
+    "titulo": "Dónde ver la racha y la meta diaria",
+    "ruta": "/dashboard",
+    "pide_sesion": true,
+    "texto": "La racha y la meta diaria están en el Dashboard, en la tarjeta Racha y meta diaria, debajo de tus cifras. Ahí ves tu racha, el XP de hoy frente a tu meta, los protectores guardados, un calendario de las últimas 4 semanas (días practicados, meta cumplida y días protegidos) y los botones para elegir la meta: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP).",
+    "preguntas": ["¿dónde veo mi racha?", "¿cómo cambio mi meta diaria?", "¿dónde está el calendario?", "¿cuánto XP llevo hoy?", "¿cuántos protectores tengo?"]
+  },
+  {
+    "id": "nav:inscribirse",
+    "titulo": "Inscribirse o abandonar un curso",
+    "ruta": "/dashboard",
+    "pide_sesion": true,
+    "texto": "Para inscribirte: en el Dashboard, baja al catálogo, busca el curso (puedes usar el buscador y los filtros) y pulsa Inscribirme; confirma en la ventana. El curso pasa a Mis cursos. Para entrar a él, pulsa Continuar curso. Para abandonarlo, pulsa Abandonar en su tarjeta de Mis cursos: pierdes el acceso a sus labs, pero tu progreso y tus puntos se conservan y vuelven al reinscribirte. La página de un curso no tiene botón de inscripción: si no estás inscrito, sus labs salen como Bloqueado.",
+    "preguntas": ["¿cómo me inscribo?", "¿cómo empiezo un curso?", "¿cómo salgo de un curso?", "los labs dicen bloqueado", "no puedo entrar a un lab"]
+  },
+  {
+    "id": "nav:curso",
+    "titulo": "Página de un curso",
+    "ruta": "/courses/:curso",
+    "pide_sesion": true,
+    "texto": "Llegas desde el Dashboard con Continuar curso (o desde un enlace). Arriba están el botón Dashboard (con una flecha, para volver), el título, la dificultad, la versión del estándar en que se basa (en los cursos OWASP) y las cifras: módulos, laboratorios y puntos. Si estás inscrito, ves tu barra de progreso y, cuando completas todos los labs, el botón Descargar certificado. Debajo está el camino de módulos, cada uno con sus labs en orden: cada lab muestra sus puntos, sus minutos estimados y su estado (completado, en progreso, disponible o bloqueado). Haz clic en un lab para abrirlo.",
+    "preguntas": ["¿cómo veo los módulos de un curso?", "¿dónde están los labs del curso?", "¿cuánto me falta para terminar el curso?", "¿cuánto dura un lab?"]
+  },
+  {
+    "id": "nav:lab",
+    "titulo": "Página de un laboratorio",
+    "ruta": "/courses/:curso/:modulo/:lab",
+    "pide_sesion": true,
+    "texto": "Arriba está Volver al curso. Luego la lección (objetivo, escenario, concepto, práctica e idea clave) y, en algunos labs, un aviso de uso ético. Encima de las preguntas dice cuántos puntos da aprobar (60 % o más) y, si ya lo intentaste, la lista Intentos anteriores. Cada pregunta se abre al hacer clic: en las de opción múltiple, al elegir una opción ves al instante si es correcta y su explicación; en las actividades pulsas Abrir terminal o Abrir actividad. Al final están la barra Progreso del quiz y el botón Enviar respuestas, que se activa cuando respondiste todas. El resultado muestra tu nota y los botones Siguiente lab, Volver al dashboard e Intentar de nuevo.",
+    "preguntas": ["¿cómo hago un lab?", "¿dónde envío el quiz?", "no se activa el botón de enviar", "¿cómo paso al siguiente lab?", "¿cómo vuelvo al curso?", "¿dónde están mis intentos?"]
+  },
+  {
+    "id": "nav:actividades",
+    "titulo": "Cómo resolver una actividad",
+    "ruta": "/courses/:curso/:modulo/:lab",
+    "pide_sesion": true,
+    "texto": "Las actividades son preguntas del quiz que se resuelven haciendo algo. Pulsa Abrir terminal (o Abrir actividad) y se abre un panel a la derecha. En la terminal escribes el comando y pulsas Enter; el botón de autocompletar pone el comando de ejemplo de las instrucciones para que lo adaptes. En las demás (editor de peticiones, logs, revisión de código, clasificar, ordenar, paquetes, memoria) sigues las instrucciones del panel. Si aciertas, la actividad queda registrada sola y se cierra; si fallas, te dice qué revisar, y después de dos intentos fallidos aparece una pista. Para cerrar el panel sin terminar, usa la X o haz clic fuera de él.",
+    "preguntas": ["¿cómo abro la terminal?", "¿cómo uso la terminal?", "¿cómo copio la respuesta de la terminal?", "¿dónde pego la respuesta?", "no sé cómo resolver la actividad", "¿cómo cierro la terminal?"]
+  },
+  {
+    "id": "nav:ligas",
+    "titulo": "Ligas",
+    "ruta": "/ligas",
+    "pide_sesion": true,
+    "texto": "La página Ligas se abre con Ligas en el menú de arriba (solo aparece con sesión iniciada). Muestra las 9 ligas de La Ruta, en cuál estás, tu grupo de esta semana con el XP de cada persona y las zonas de subida y bajada, y tus insignias (las de La Ruta y los logros), con la fecha en que ganaste cada una. Si todavía no apareces en un grupo, gana tu primer XP de la semana: envía un quiz, resuelve una actividad o aprueba un lab.",
+    "preguntas": ["¿dónde veo mi liga?", "¿dónde están mis insignias?", "¿en qué grupo estoy?", "¿quién va primero en mi liga?", "no aparezco en la liga"]
+  },
+  {
+    "id": "nav:perfil-publico",
+    "titulo": "Perfil público",
+    "ruta": "/u/:usuario",
+    "pide_sesion": false,
+    "texto": "Cada usuario tiene su perfil público en /u/su-usuario; llegas pulsando su nombre en el ranking, y al tuyo, cambiando su nombre en esa dirección. Muestra la foto, la bio, los puntos, la posición, los labs completados, la racha, la liga, las insignias, los cursos completados (con Verificar, Añadir a LinkedIn y Publicar) y los cursos inscritos, más el botón Compartir en LinkedIn. Si el perfil está en privado, los demás solo ven un aviso; tú lo sigues viendo completo.",
+    "preguntas": ["¿cómo veo mi perfil público?", "¿cómo ven los demás mi perfil?", "¿cómo comparto mi perfil?", "ver el perfil de otro estudiante"]
+  },
+  {
+    "id": "nav:certificado",
+    "titulo": "Descargar, verificar y compartir un certificado",
+    "ruta": "/courses/:curso",
+    "pide_sesion": true,
+    "texto": "Cuando completas todos los labs de un curso, en la página del curso, debajo de la barra de progreso, aparece Descargar certificado (antes, cambia tu username por tu nombre real en el Dashboard, Editar perfil). El PDF trae un enlace de verificación (/verify/usuario/curso/código) que cualquiera puede abrir sin cuenta. Para LinkedIn, en tu perfil público cada curso completado tiene Añadir a LinkedIn y Publicar.",
+    "preguntas": ["¿dónde descargo mi certificado?", "no me aparece el certificado", "¿cómo pongo el certificado en LinkedIn?", "¿cómo compruebo que un certificado es real?"]
+  },
+  {
+    "id": "nav:verificar",
+    "titulo": "Verificación de certificados",
+    "ruta": "/verify/:usuario/:curso/:codigo",
+    "pide_sesion": false,
+    "texto": "Es la página que abre el enlace de verificación de un certificado. No pide sesión: dice si el certificado es válido, de quién es y qué curso acredita, o que no es válido. Tiene Volver a RutSeg.",
+    "preguntas": ["verificar un certificado", "página de verificación"]
+  },
+  {
+    "id": "nav:foro",
+    "titulo": "Foro",
+    "ruta": "/forum",
+    "pide_sesion": false,
+    "texto": "El foro se abre con Foro en el menú de arriba o en el pie de página. Cualquiera puede leerlo; para publicar necesitas iniciar sesión. Escribe en el cuadro de nuevo comentario (máximo 2000 caracteres) y publica; para responder a alguien, usa el cuadro de respuesta de su comentario (las respuestas van a un solo nivel, y se ocultan o muestran con su botón). Puedes eliminar tus comentarios y, al final, Cargar más comentarios trae los anteriores.",
+    "preguntas": ["¿cómo publico en el foro?", "¿cómo respondo un comentario?", "¿cómo borro mi comentario?", "comunidad", "¿dónde hago una pregunta a otros estudiantes?"]
+  },
+  {
+    "id": "nav:donar",
+    "titulo": "Donar",
+    "ruta": "/donar",
+    "pide_sesion": false,
+    "texto": "La página Donar se abre con Donar en el menú de arriba o en el pie de página. Explica paso a paso las dos opciones: la llave Bre-B (recomendada, sin comisión), con un botón Copiar llave para pegarla en la app de tu banco o billetera, y Donar con Wompi (tarjeta, PSE o Nequi), que al terminar te devuelve a /donar/gracias con el resultado del pago.",
+    "preguntas": ["¿cómo dono?", "¿cómo apoyo el proyecto?", "¿dónde está la llave?", "pagar con tarjeta", "¿se puede donar con Nequi?"]
+  },
+  {
+    "id": "nav:acerca",
+    "titulo": "Acerca de",
+    "ruta": "/about",
+    "pide_sesion": false,
+    "texto": "La página Acerca de, en el pie de página, cuenta quién creó RutSeg (Simón Urbina), por qué existe y con qué está construida, y tiene los canales de contacto: correo y LinkedIn.",
+    "preguntas": ["¿quién hizo esto?", "contacto", "¿cómo reporto un problema?"]
+  },
+  {
+    "id": "nav:demo",
+    "titulo": "Laboratorio de prueba",
+    "ruta": "/demo",
+    "pide_sesion": false,
+    "texto": "En /demo hay un laboratorio de prueba sin registro: 5 preguntas cortas sobre lo básico, cada una con Verificar y su explicación, y al final Crear cuenta gratis o Repetir la prueba. Se llega desde la página principal con Probar un laboratorio gratis, sin registro.",
+    "preguntas": ["probar sin cuenta", "lab gratis sin registro", "quiero ver cómo es antes de registrarme"]
+  },
+  {
+    "id": "nav:login",
+    "titulo": "Iniciar sesión",
+    "ruta": "/login",
+    "pide_sesion": false,
+    "texto": "Iniciar sesión, en el menú de arriba, abre /login: escribe tu correo y tu contraseña, o usa Continuar con Google. Debajo están ¿Olvidaste tu contraseña? y Crea tu cuenta.",
+    "preguntas": ["¿cómo entro a mi cuenta?", "no puedo iniciar sesión", "login"]
+  },
+  {
+    "id": "nav:registro",
+    "titulo": "Crear una cuenta",
+    "ruta": "/register",
+    "pide_sesion": false,
+    "texto": "Registrarse, en el menú de arriba, abre /register: Username, Email y Contraseña (mínimo 8 caracteres) y el botón Crear cuenta gratis, o Continuar con Google. Después escribes el código de 6 dígitos que llega a tu correo (expira en 15 minutos; puedes pedir Reenviar código) y pulsas Verificar y crear cuenta.",
+    "preguntas": ["¿cómo me registro?", "crear cuenta", "no me llegó el código"]
+  },
+  {
+    "id": "nav:recuperar",
+    "titulo": "Recuperar la contraseña",
+    "ruta": "/forgot-password",
+    "pide_sesion": false,
+    "texto": "En /login pulsa ¿Olvidaste tu contraseña? (o abre /forgot-password), escribe tu correo y te llegará un enlace que expira en 1 hora. El enlace abre /reset-password, donde creas la nueva contraseña.",
+    "preguntas": ["olvidé mi contraseña", "restablecer contraseña", "no recuerdo la clave"]
+  },
+  {
+    "id": "nav:cerrar-sesion",
+    "titulo": "Cerrar sesión",
+    "ruta": "/",
+    "pide_sesion": true,
+    "texto": "Para cerrar sesión, pulsa Salir en el menú de arriba, a la derecha junto a tu nombre. En el celular, abre el menú de las tres líneas y pulsa Salir.",
+    "preguntas": ["¿cómo salgo?", "cerrar sesión", "logout"]
+  },
+  {
+    "id": "nav:tema",
+    "titulo": "Modo claro y oscuro",
+    "ruta": "/",
+    "pide_sesion": false,
+    "texto": "El botón de tema está en el menú de arriba (en el celular, junto al botón de las tres líneas). Púlsalo para cambiar entre modo claro y oscuro; tu elección queda guardada en el navegador. El modo oscuro es el que viene por defecto.",
+    "preguntas": ["modo oscuro", "modo claro", "cambiar colores", "la pantalla es muy oscura"]
+  },
+  {
+    "id": "nav:uchi",
+    "titulo": "Dónde está Uchi",
+    "ruta": "/",
+    "pide_sesion": false,
+    "texto": "Uchi está en el botón de la esquina inferior izquierda de la pantalla. Al pulsarlo se abre el chat; escribe en el cuadro Pregunta algo... y envía. Dentro de un lab, Uchi conoce la lección que estás leyendo y te da pistas sin darte las respuestas. El chat se borra si recargas la página.",
+    "preguntas": ["¿dónde está el chat?", "¿cómo hablo con Uchi?", "asistente", "abrir el chat"]
+  },
+  {
+    "id": "nav:legal",
+    "titulo": "Política de privacidad y términos de uso",
+    "ruta": "/privacy-policy",
+    "pide_sesion": false,
+    "texto": "Están en el pie de cada página: Política de privacidad (/privacy-policy) y Términos de uso (/terms-of-use). El aviso de cookies, que aparece la primera vez, también enlaza a la política y tiene la opción Solo esenciales.",
+    "preguntas": ["privacidad", "términos y condiciones", "cookies", "tratamiento de datos"]
+  }
+]

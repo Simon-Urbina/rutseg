@@ -1,258 +1,347 @@
 [
   {
+    "id": "faq:que-es-rutseg",
     "q": "¿Qué es RutSeg?",
-    "a": "RutSeg es una plataforma de aprendizaje de ciberseguridad práctica, gratuita e independiente. Los estudiantes completan laboratorios interactivos con escenarios reales, ganan puntos y compiten en un ranking global."
+    "a": "RutSeg es una plataforma gratuita, en español e independiente para aprender ciberseguridad practicando. Los cursos se dividen en módulos y laboratorios cortos (de unos 10 a 14 minutos), cada uno con una lección, actividades interactivas en un entorno simulado (el Campus RutSeg) y un quiz. Al aprobar labs ganas puntos para el ranking, y con la práctica diaria sumas XP para tu racha y tu liga semanal."
   },
   {
+    "id": "faq:nombre-anterior",
     "q": "¿RutSeg se llamaba antes de otra forma?",
-    "a": "Sí. En una etapa anterior del proyecto se llamaba \"CyberSec Labs\". El nombre actual y único de la plataforma es RutSeg — si ves referencias antiguas a CyberSec Labs, son del mismo proyecto."
+    "a": "Sí. En una etapa anterior del proyecto se llamaba \"CyberSec Labs\". El nombre actual y único de la plataforma es RutSeg; si ves referencias antiguas a CyberSec Labs, son del mismo proyecto."
   },
   {
+    "id": "faq:que-la-hace-diferente",
     "q": "¿Qué hace diferente a RutSeg de otras plataformas?",
-    "a": "RutSeg es 100% hands-on: sin diapositivas, sin teoría plana. Cada actividad existe para enseñar algo concreto que se puede aplicar de inmediato. El enfoque es aprender rompiendo cosas en entornos controlados."
+    "a": "Es práctica y en español: cada lab parte de un escenario en el Campus RutSeg (un campus universitario simulado), explica el concepto con un ejemplo y te pone a hacerlo en actividades interactivas, sin diapositivas. También cubre la defensa y la corrección de cada falla, no solo el ataque, y los cursos OWASP siguen la edición 2025 del OWASP Top 10."
   },
   {
+    "id": "faq:registro",
     "q": "¿Cómo me registro o creo una cuenta?",
-    "a": "El registro tiene dos pasos: primero ingresas tu nombre de usuario, correo y contraseña en /register. Luego recibirás un código de 6 dígitos a tu correo que debes ingresar en la plataforma dentro de 15 minutos para verificar tu cuenta. Una vez verificado puedes iniciar sesión."
+    "a": "Entra a Registrarse (arriba a la derecha) o a /register. Escribe un nombre de usuario, tu correo y una contraseña de al menos 8 caracteres y pulsa Crear cuenta gratis. Te llega un código de 6 dígitos al correo: pégalo en la pantalla de verificación antes de 15 minutos y pulsa Verificar y crear cuenta. También puedes usar Continuar con Google."
   },
   {
+    "id": "faq:codigo-de-verificacion",
     "q": "¿Para qué sirve el código que llega al correo al registrarse?",
-    "a": "Al registrarte, RutSeg envía un código de verificación de 6 dígitos a tu correo. Debes ingresarlo en la pantalla de verificación dentro de 15 minutos para activar tu cuenta. Si no llega o expira, puedes pedir que se reenvíe desde esa misma pantalla."
+    "a": "Confirma que el correo es tuyo. Al registrarte, RutSeg te envía un código de 6 dígitos que debes escribir en la pantalla de verificación en los siguientes 15 minutos. Si no te llega o expiró, usa Reenviar código en esa misma pantalla (revisa también la carpeta de spam)."
   },
   {
+    "id": "faq:correo-ya-registrado",
     "q": "¿Qué pasa si el correo que uso para registrarme ya está registrado?",
-    "a": "El registro fallará indicando que ese correo ya está en uso. Si es tuya, inicia sesión normalmente o usa '¿Olvidaste tu contraseña?' si no la recuerdas."
+    "a": "El registro te avisa que ese correo ya está en uso. Si la cuenta es tuya, inicia sesión; si no recuerdas la contraseña, usa ¿Olvidaste tu contraseña? en la página de inicio de sesión."
   },
   {
+    "id": "faq:inscribirse",
     "q": "¿Cómo me inscribo en un curso?",
-    "a": "Ve al Dashboard, busca el curso que te interesa y haz clic en 'Inscribirme'. Aparecerá un modal de confirmación. Al aceptar, tendrás acceso inmediato a todos los módulos y laboratorios del curso."
+    "a": "En el Dashboard, baja hasta el catálogo de cursos, busca el que te interesa y pulsa Inscribirme; confirma en la ventana que aparece. La inscripción es gratis e inmediata, y el curso pasa a la sección Mis cursos del Dashboard con su botón Continuar curso."
   },
   {
+    "id": "faq:abandonar-curso",
+    "q": "¿Cómo abandono un curso? ¿Pierdo mi progreso?",
+    "a": "En el Dashboard, en Mis cursos, cada curso tiene el botón Abandonar. Al confirmar pierdes el acceso a sus laboratorios, pero tu progreso y los puntos que ya ganaste se conservan y los recuperas apenas te vuelvas a inscribir."
+  },
+  {
+    "id": "faq:puntos",
     "q": "¿Cómo funciona el sistema de puntos?",
-    "a": "Cada laboratorio tiene una cantidad de puntos asignada. Para ganar esos puntos debes completar el lab: trabajar en las actividades de terminal y aprobar el quiz (mínimo 5 preguntas). Los puntos se suman automáticamente a tu perfil la primera vez que completas el lab."
+    "a": "Cada laboratorio vale una cantidad de puntos, que ves en la página del curso junto a cada lab y dentro del lab. Los ganas la primera vez que lo apruebas, es decir, cuando sacas al menos el 60 % en su quiz; repetirlo no da puntos extra. Los puntos se suman a tu perfil y deciden tu posición en el ranking. Son distintos del XP diario, que cuenta para la racha y la liga."
   },
   {
+    "id": "faq:preguntas-del-quiz",
     "q": "¿Cuántas preguntas tiene el quiz de cada laboratorio?",
-    "a": "Cada laboratorio tiene un quiz de mínimo 5 preguntas (algunos tienen más). Debes responder todas las preguntas para enviar el intento. Puedes reintentar el quiz cuantas veces quieras; los puntos solo se otorgan la primera vez que lo completas exitosamente."
+    "a": "Depende del lab: entre 5 y 20, normalmente 6 o 7. Algunas son de opción múltiple y otras son actividades interactivas. Para enviar el quiz con Enviar respuestas tienes que responder todas; la barra Progreso del quiz te muestra cuántas llevas."
   },
   {
+    "id": "faq:intentos-del-quiz",
     "q": "¿Cuántas veces puedo intentar el quiz de un lab?",
-    "a": "Puedes intentar el quiz todas las veces que quieras. Solo cuenta la primera vez que lo completes exitosamente para ganar los puntos. Tu mejor porcentaje de acierto queda guardado en tu progreso."
+    "a": "Todas las que quieras. Después de enviar, Intentar de nuevo lo reinicia. Los puntos solo se suman la primera vez que lo apruebas, y tu mejor porcentaje queda guardado; en el lab ves la lista de Intentos anteriores con la nota de cada uno."
   },
   {
-    "q": "¿Qué tipos de preguntas hay en los laboratorios?",
-    "a": "Hay dos tipos: preguntas de selección múltiple (con opciones para elegir) y preguntas de respuesta de actividad (donde debes ejecutar comandos en la terminal y enviar la respuesta que obtienes)."
+    "id": "faq:tipos-de-preguntas",
+    "q": "¿Qué tipos de preguntas y actividades hay en los laboratorios?",
+    "a": "Hay preguntas de opción múltiple y actividades interactivas de 8 tipos: terminal (escribes un comando), editor de peticiones HTTP (modificas y envías una petición), análisis de logs (filtras registros para encontrar una respuesta), revisión de código (marcas la línea vulnerable y eliges la corrección), clasificar, ordenar pasos, visor de paquetes y visualizador de memoria. Todas corren en el entorno simulado del Campus RutSeg."
   },
   {
+    "id": "faq:terminal",
     "q": "¿Cómo funciona la terminal en los labs?",
-    "a": "Cada lab tiene una terminal interactiva integrada donde ejecutas comandos reales. Las actividades te piden realizar acciones específicas y la plataforma valida tu respuesta comparándola con la salida esperada del sistema."
+    "a": "Es una terminal simulada: se abre como un panel a la derecha cuando pulsas Abrir terminal en una actividad. Escribes el comando que pide la actividad y la plataforma lo compara con lo esperado (ignora espacios de más y acepta variantes válidas). Si aciertas, ves la salida y la actividad queda registrada sola; si fallas, te dice qué revisar, y después de dos intentos fallidos aparece una pista."
   },
   {
+    "id": "faq:como-es-un-lab",
     "q": "¿Cómo navego por un laboratorio?",
-    "a": "Dentro de un lab encontrarás: el contenido del laboratorio (explicación del tema en Markdown), las actividades prácticas de terminal y el quiz (mínimo 5 preguntas). Completa las actividades primero — las respuestas que obtienes en la terminal son las que necesitas para el quiz."
+    "a": "Arriba está Volver al curso. Luego viene la lección (objetivo, escenario, concepto, práctica e idea clave) y, en algunos labs, un aviso de uso ético. Debajo están las preguntas: en las de opción múltiple, al elegir una opción ves al instante si es correcta y su explicación; en las actividades pulsas Abrir terminal o Abrir actividad y, al resolverla, tu respuesta queda registrada sola. Cuando respondas todas, pulsa Enviar respuestas."
   },
   {
+    "id": "faq:labs-sin-inscripcion",
     "q": "¿Puedo acceder a los labs sin inscribirme en el curso?",
-    "a": "No. Debes inscribirte en el curso para acceder a sus laboratorios. La inscripción es gratuita e instantánea desde la página del curso o desde el Dashboard."
+    "a": "No. Sin inscripción, los labs aparecen como Bloqueado en la página del curso. Inscríbete desde el catálogo del Dashboard (botón Inscribirme): es gratis e inmediato. Si solo quieres probar RutSeg sin cuenta, está el laboratorio de prueba en /demo."
   },
   {
+    "id": "faq:progreso-guardado",
     "q": "¿El progreso en los labs se guarda automáticamente?",
-    "a": "Sí. Tu progreso en actividades y tu mejor puntaje en el quiz se guardan automáticamente. No necesitas hacer nada adicional para guardar tu avance."
+    "a": "Las actividades interactivas que resuelves quedan guardadas al instante: si sales y vuelves, siguen resueltas. Las respuestas de opción múltiple se guardan cuando envías el quiz con Enviar respuestas, así que si sales antes de enviar tendrás que volver a marcarlas. Cada envío queda en Intentos anteriores."
   },
   {
+    "id": "faq:dificultades",
     "q": "¿Cuáles son los niveles de dificultad?",
-    "a": "Los laboratorios tienen tres niveles: principiante (conceptos básicos y primeros pasos), intermedio (técnicas más avanzadas con mayor complejidad) y avanzado (escenarios complejos que requieren combinar múltiples habilidades)."
+    "a": "Cada curso tiene uno de tres niveles: principiante (conceptos básicos y primeros pasos), intermedio (técnicas con más complejidad) y avanzado (escenarios que combinan varias habilidades). Puedes filtrar el catálogo del Dashboard por dificultad."
   },
   {
+    "id": "faq:cursos-disponibles",
     "q": "¿Qué cursos hay disponibles en RutSeg?",
-    "a": "Actualmente hay 6 cursos publicados: 'Fundamentos de Ciberseguridad' (principiante), 'Seguridad en Redes y Criptografía' (intermedio), 'Pentesting Avanzado y Escalada de Privilegios' (avanzado), y tres cursos mapeados directamente a categorías del OWASP Top 10: 'OWASP A01: Control de Acceso Roto', 'OWASP A05: Inyección' y 'OWASP A07: Fallos de Autenticación' (los tres de dificultad intermedia)."
+    "a": "Hay 13 cursos: Fundamentos de Ciberseguridad (principiante, el punto de partida), Seguridad en Redes y Criptografía, Pentesting Avanzado y Escalada de Privilegios, y los 10 cursos del OWASP Top 10:2025, de A01 (Control de acceso roto) a A10 (Manejo inadecuado de condiciones excepcionales). Todos están en el catálogo del Dashboard."
   },
   {
+    "id": "faq:cursos-owasp",
     "q": "¿Qué son los cursos OWASP de RutSeg?",
-    "a": "Son tres cursos (A01, A05 y A07) diseñados sobre categorías específicas del OWASP Top 10, la lista de riesgos de seguridad web más críticos según la industria. A01 cubre control de acceso roto (IDOR, escalada de privilegios), A05 cubre inyección (SQL Injection, Command Injection, XSS, LDAP Injection) y A07 cubre fallos de autenticación (contraseñas débiles, sesiones vulnerables, MFA mal implementado)."
+    "a": "El OWASP Top 10 es la lista de los riesgos de seguridad más críticos en aplicaciones web. RutSeg tiene un curso por cada categoría de la edición 2025 (de A01 a A10), y cada uno muestra la versión del estándar en la que se basa. Cubren cómo se explota cada falla, cómo se detecta y cómo se corrige."
   },
   {
+    "id": "faq:por-donde-empezar",
+    "q": "¿Por dónde empiezo si soy principiante?",
+    "a": "Por Fundamentos de Ciberseguridad: empieza con ética y la Ley 1273 de 2009, cómo funciona la web (HTTP) y la red, y permisos en Linux, antes de pasar a reconocimiento y a las primeras vulnerabilidades web. Después puedes seguir con los cursos OWASP desde A01. Si aún no tienes cuenta, el laboratorio de prueba en /demo te muestra el estilo de RutSeg."
+  },
+  {
+    "id": "faq:ranking",
     "q": "¿Qué es el ranking?",
-    "a": "El ranking muestra a los usuarios ordenados por puntos totales acumulados. Se actualiza en tiempo real cuando alguien completa un lab. Puedes ver el top 5 en la página principal haciendo clic en cualquier usuario para ver su perfil público, y el ranking completo en el Dashboard."
+    "a": "Es la clasificación de todos los usuarios por puntos totales, que se actualiza cuando alguien aprueba un lab. En la página principal y en el Dashboard ves el top 5; en el Dashboard, si estás fuera del top 5, también aparece tu posición. Pulsa cualquier nombre para ver su perfil público."
   },
   {
+    "id": "faq:subir-en-el-ranking",
     "q": "¿Cómo subo en el ranking?",
-    "a": "Completando laboratorios. Cada lab completado suma sus puntos a tu total. Mientras más labs completes y más difíciles sean, más puntos acumulas. Los labs avanzados valen más puntos."
+    "a": "Aprobando laboratorios: cada lab aprobado por primera vez suma sus puntos a tu total, y los labs más largos o de cursos más difíciles suelen valer más. Repetir un lab ya aprobado no suma. El ranking es distinto de las ligas, que se basan en el XP de la semana."
   },
   {
+    "id": "faq:dashboard",
     "q": "¿Qué es el Dashboard?",
-    "a": "El Dashboard es tu página principal después de iniciar sesión. Muestra tu posición en el ranking, tus puntos totales, los cursos en los que estás inscrito con su progreso y el ranking global. Desde ahí accedes a todos los cursos y labs."
+    "a": "Es tu página principal después de iniciar sesión (también llegas tocando tu nombre arriba a la derecha). Tiene el botón Editar perfil; tus cifras (labs completados, puntos totales y posición en el ranking); la tarjeta de racha y meta diaria con tu calendario de las últimas 4 semanas; el buscador y los filtros de cursos; Mis cursos con su progreso; el catálogo para inscribirte, y el top 5 del ranking."
   },
   {
+    "id": "faq:editar-perfil",
     "q": "¿Cómo veo mi perfil o lo edito?",
-    "a": "Haz clic en tu avatar o nombre de usuario en el header (esquina superior derecha). Desde el modal de perfil puedes editar tu nombre de usuario, correo, bio (máx. 500 caracteres), foto de perfil y contraseña."
+    "a": "Para editarlo, ve al Dashboard y pulsa Editar perfil. Ahí cambias la foto, el username, el correo, la bio (máximo 500 caracteres) y si tu perfil es público, y guardas con Guardar cambios; más abajo están el cambio de contraseña y la conexión con Google. Para ver cómo lo ven los demás, abre tu perfil público en /u/tu-usuario."
   },
   {
+    "id": "faq:cambiar-correo-o-usuario",
     "q": "¿Puedo cambiar mi correo o mi nombre de usuario?",
-    "a": "Sí. Ambos son editables desde el modal de perfil (clic en tu avatar en el header), junto con la bio y la foto de perfil. Cambiar la contraseña se hace desde esa misma pantalla."
+    "a": "Sí. En el Dashboard pulsa Editar perfil, cambia Username o Email y pulsa Guardar cambios. Ten en cuenta que tu perfil público cambia de dirección (/u/nuevo-usuario) y que el certificado usa el username."
   },
   {
+    "id": "faq:foto-de-perfil",
     "q": "¿Cómo subo o cambio mi foto de perfil?",
-    "a": "Desde el modal de perfil (clic en tu avatar en el header), haz clic en el área de foto para seleccionar una imagen desde tu dispositivo. La foto se actualiza al guardar el perfil."
+    "a": "En el Dashboard pulsa Editar perfil y haz clic sobre la foto (o el ícono de persona) para elegir una imagen de tu dispositivo. Debe ser JPG o JPEG y pesar como máximo 5 MB."
   },
   {
+    "id": "faq:cambiar-contrasena",
+    "q": "¿Cómo cambio mi contraseña?",
+    "a": "En el Dashboard pulsa Editar perfil y baja a la sección de contraseña: escribe la actual, la nueva (mínimo 8 caracteres) y confírmala, y pulsa Cambiar contraseña. Si entraste con Google y nunca creaste una contraseña, verás Establecer contraseña para poder entrar también con correo y contraseña."
+  },
+  {
+    "id": "faq:perfil-de-otros",
     "q": "¿Puedo ver el perfil de otros usuarios?",
-    "a": "Sí. Cada usuario tiene un perfil público en /u/nombre-de-usuario con sus puntos, laboratorios completados, bio y posición en el ranking. También puedes llegar haciendo clic en cualquier nombre del ranking."
+    "a": "Sí, si lo tienen público. Cada usuario tiene su perfil en /u/nombre-de-usuario, y llegas pulsando su nombre en el ranking. Si alguien lo puso en privado, verás que tiene su perfil en privado."
   },
   {
+    "id": "faq:organizacion-del-contenido",
     "q": "¿Cómo está organizado el contenido?",
-    "a": "El contenido se organiza así: Cursos → Módulos → Laboratorios. Cada curso agrupa módulos temáticos, y cada módulo contiene varios laboratorios prácticos con actividades de terminal y quiz."
+    "a": "Cursos, módulos y laboratorios. Cada curso agrupa módulos temáticos, y cada módulo contiene varios labs cortos. En la página de un curso ves sus módulos en orden, con cada lab, sus puntos, sus minutos estimados y su estado (completado, en progreso, disponible o bloqueado)."
   },
   {
+    "id": "faq:fallar-el-quiz",
     "q": "¿Qué pasa si fallo el quiz de un lab?",
-    "a": "Puedes reintentar el quiz cuantas veces quieras. Los puntos solo se otorgan la primera vez que completas exitosamente el laboratorio. Tu mejor puntaje queda registrado en tu progreso."
+    "a": "Si sacas menos del 60 %, el lab queda en progreso y puedes pulsar Intentar de nuevo cuantas veces quieras. No pierdes nada: las actividades que ya resolviste siguen resueltas y tu mejor nota queda guardada. Los puntos se suman la primera vez que lo apruebes."
   },
   {
+    "id": "faq:recuperar-contrasena",
     "q": "¿Cómo recupero mi contraseña?",
-    "a": "En la página de login haz clic en '¿Olvidaste tu contraseña?'. Ingresa tu correo y recibirás un enlace para restablecerla. El enlace expira en 1 hora."
+    "a": "En la página de inicio de sesión pulsa ¿Olvidaste tu contraseña? (o entra a /forgot-password), escribe tu correo y te llegará un enlace para crear una nueva. El enlace expira en 1 hora."
   },
   {
+    "id": "faq:cerrar-sesion",
     "q": "¿Cómo cierro sesión?",
-    "a": "Haz clic en tu avatar o nombre en el header y busca la opción 'Cerrar sesión' en el menú desplegable del perfil."
+    "a": "Pulsa Salir, arriba a la derecha junto a tu nombre. En el celular, abre el menú (el botón de las tres líneas) y ahí está Salir."
   },
   {
+    "id": "faq:duracion-de-la-sesion",
     "q": "¿Cuánto tiempo dura mi sesión?",
-    "a": "Tu sesión en RutSeg dura 7 días. Después de ese tiempo deberás iniciar sesión nuevamente. Si cierras el navegador, la sesión se mantiene hasta que expire o cierres sesión manualmente."
+    "a": "Tu sesión dura 7 días. Si cierras el navegador sigues con la sesión iniciada hasta que pasen los 7 días o pulses Salir; después tendrás que iniciar sesión de nuevo."
   },
   {
+    "id": "faq:creador",
     "q": "¿Quién creó RutSeg?",
-    "a": "RutSeg fue creada por Simón Urbina, estudiante de Ingeniería de Sistemas, como un proyecto independiente desarrollado de forma autónoma. Más info en /about."
+    "a": "RutSeg la creó Simón Urbina, estudiante de Ingeniería de Sistemas en Colombia, como un proyecto independiente desarrollado de forma autónoma. Más información en /about."
   },
   {
+    "id": "faq:proyecto-institucional",
     "q": "¿De dónde nace RutSeg? ¿Es un proyecto institucional?",
-    "a": "No. RutSeg es un proyecto independiente de Simón Urbina, desarrollado de forma autónoma y sin afiliación institucional."
+    "a": "No es institucional. RutSeg es un proyecto independiente de Simón Urbina, sin afiliación institucional. Nació porque aprender ciberseguridad en Colombia es difícil: la mayoría de los recursos están en inglés, son costosos o son solo teoría."
   },
   {
+    "id": "faq:gratis",
     "q": "¿La plataforma es gratuita?",
-    "a": "Sí, RutSeg es completamente gratuita. Solo necesitas crear una cuenta para acceder a todos los cursos y laboratorios disponibles."
+    "a": "Sí, RutSeg es completamente gratuita y sin publicidad. Solo necesitas una cuenta para inscribirte en los cursos. Si quieres apoyar el proyecto, puedes hacer una donación voluntaria en /donar."
   },
   {
+    "id": "faq:enfoque",
     "q": "¿Qué es ciberseguridad según RutSeg?",
-    "a": "En RutSeg entendemos la ciberseguridad como la práctica de proteger sistemas, redes y datos aprendiendo a atacarlos en entornos controlados. El enfoque es ofensivo-defensivo: para defender bien, primero hay que saber cómo se rompe."
+    "a": "Es proteger sistemas, redes y datos. En RutSeg se aprende entendiendo cómo se rompe algo en un entorno controlado y, enseguida, cómo se detecta y cómo se corrige: para defender bien hay que saber cómo atacan."
   },
   {
+    "id": "faq:que-es-uchi",
     "q": "¿Qué es Uchi y para qué sirve?",
-    "a": "Uchi soy yo: el asistente de inteligencia artificial de RutSeg. Puedo ayudarte con dudas sobre los labs (sin darte la solución directa), explicar conceptos de ciberseguridad y orientarte dentro de la plataforma. Estoy disponible en el botón de la esquina inferior izquierda."
+    "a": "Uchi soy yo, el asistente de inteligencia artificial de RutSeg. Te ayudo con pistas en los labs (sin darte la solución), explico conceptos de ciberseguridad, te digo en qué lab se ve un tema y te oriento por la plataforma con enlaces. Estoy en el botón de la esquina inferior izquierda de la pantalla."
   },
   {
+    "id": "faq:que-preguntarle-a-uchi",
     "q": "¿Qué puedo preguntarle a Uchi?",
-    "a": "Puedes preguntarme sobre cómo funciona la plataforma, qué significa un concepto de ciberseguridad, qué comando usar en un lab (te daré una pista sin darte la respuesta completa), dónde encontrar algo en RutSeg, o cualquier duda general sobre los labs."
+    "a": "Cómo funciona la plataforma y dónde está cada cosa (por ejemplo, cómo cambiar la foto o dónde ver tu liga), qué significa un concepto de ciberseguridad, en qué curso o lab se aprende un tema, y pistas cuando te atascas en un lab. También te puedo llevar a una página con un enlace."
   },
   {
+    "id": "faq:como-funciona-uchi",
     "q": "¿Cómo funciona Uchi por dentro?",
-    "a": "Uchi usa un sistema RAG (generación aumentada por recuperación): cuando escribes algo, busco las preguntas frecuentes más relevantes en la base de conocimiento de RutSeg y las uso como contexto adicional para el modelo de lenguaje que genera la respuesta (Llama 3.3 70B vía Groq). Así respondo con información precisa de la plataforma en vez de inventar detalles."
+    "a": "Uchi usa recuperación de información (RAG): cuando escribes, busco en la base de conocimiento de RutSeg (preguntas frecuentes, guía de la plataforma y el resumen de cada curso y laboratorio) lo más relacionado con tu pregunta, y se lo paso a un modelo de lenguaje (gpt-oss-120b, servido por Groq) junto con la página en la que estás. Así respondo con datos de la plataforma en vez de inventar."
   },
   {
+    "id": "faq:historial-de-uchi",
     "q": "¿Uchi guarda el historial de mis conversaciones?",
-    "a": "No. El historial de chat vive solo en memoria mientras tienes la pestaña abierta — se pierde si recargas la página. El servidor no almacena tus mensajes; cada respuesta se genera con el historial que tu navegador envía en ese momento."
+    "a": "No. El chat vive solo en tu pestaña y se borra si recargas la página. RutSeg no guarda tus mensajes: en cada pregunta tu navegador envía la conversación reciente para generar la respuesta, y ese texto pasa por el proveedor del modelo de lenguaje (Groq) solo para responderte."
   },
   {
+    "id": "faq:despliegue",
     "q": "¿Dónde está desplegada la plataforma?",
-    "a": "RutSeg está disponible en rutseg.vercel.app. El frontend está en Vercel, el backend en Railway y la base de datos en Supabase."
+    "a": "RutSeg está en rutseg.vercel.app. La página web está en Vercel, el servidor y Uchi en Railway, y la base de datos en Supabase."
   },
   {
+    "id": "faq:contacto",
     "q": "¿Cómo contacto al creador o reporto un error?",
-    "a": "Puedes contactar a Simón Urbina por correo (jacobitourbinalol@gmail.com) o por LinkedIn (linkedin.com/in/simon-urbina-martinez). Más información en la página /about."
+    "a": "Puedes escribirle a Simón Urbina al correo jacobitourbinalol@gmail.com o por LinkedIn (linkedin.com/in/simon-urbina-martinez). Los canales también están en /about. Si reportas un error, cuenta en qué página estabas y qué pasó."
   },
   {
+    "id": "faq:politica-de-privacidad",
     "q": "¿Dónde está la política de privacidad?",
-    "a": "La política de privacidad está en /privacy-policy o desde el enlace en el footer de la página. Cubre el tratamiento de datos según la Ley 1581 de 2012 de Colombia."
+    "a": "En /privacy-policy, también enlazada al pie de cada página (Política de privacidad). Explica el tratamiento de tus datos según la Ley 1581 de 2012 de Colombia."
   },
   {
+    "id": "faq:terminos-de-uso",
     "q": "¿Dónde están los términos de uso?",
-    "a": "Los términos de uso están en /terms-of-use, también accesibles desde el enlace en el footer de la página."
+    "a": "En /terms-of-use, también enlazados al pie de cada página (Términos de uso)."
   },
   {
+    "id": "faq:datos-que-recopila",
     "q": "¿Qué datos recopila RutSeg sobre mí?",
-    "a": "RutSeg recopila: nombre de usuario, correo electrónico, contraseña (almacenada como hash seguro, nunca en texto plano), foto de perfil, bio y tu progreso en laboratorios. Consulta la política de privacidad en /privacy-policy para más detalles."
+    "a": "Los de tu cuenta (username, correo y contraseña guardada como hash, nunca en texto plano), tu perfil (foto, bio y si es público), tu progreso (inscripciones, actividades, intentos de quiz, puntos, XP, racha, liga e insignias), lo que publicas en el foro y datos de uso de la plataforma para mejorarla. Si entras con Google, recibimos tu nombre y tu correo verificado. El detalle está en /privacy-policy."
   },
   {
+    "id": "faq:tecnologias",
     "q": "¿Qué tecnologías usa RutSeg?",
-    "a": "RutSeg usa: React 19 con TypeScript en el frontend (Vercel), Hono + Bun en el backend (Railway), PostgreSQL en Supabase como base de datos, y un chatbot con FastAPI + Python + Groq usando el modelo openai/gpt-oss-120b."
+    "a": "React 19 con TypeScript y Vite en la página web (Vercel), Hono sobre Bun en el servidor (Railway), PostgreSQL en Supabase como base de datos, y Uchi con FastAPI y Python, usando el modelo gpt-oss-120b en Groq."
   },
   {
+    "id": "faq:cursos-sin-sesion",
     "q": "¿Puedo ver los cursos sin iniciar sesión?",
-    "a": "Puedes ver el catálogo de cursos disponibles sin iniciar sesión, pero necesitas una cuenta para inscribirte en un curso y acceder a los laboratorios."
+    "a": "Sin cuenta puedes ver la página principal, el foro, el laboratorio de prueba en /demo y los perfiles públicos. Para ver el catálogo en el Dashboard, abrir la página de un curso, inscribirte y hacer los laboratorios necesitas iniciar sesión; crear la cuenta es gratis."
   },
   {
+    "id": "faq:puntos-de-un-lab",
     "q": "¿Cómo sé cuántos puntos vale un laboratorio?",
-    "a": "Los puntos de cada laboratorio se muestran en la página del lab, antes de iniciarlo. Generalmente, los labs de mayor dificultad tienen más puntos."
+    "a": "En la página del curso, cada lab muestra sus puntos y sus minutos estimados. Dentro del lab, encima de las preguntas, aparece \"Aprueba con el 60 % o más para ganar N puntos\". El total del curso aparece arriba, en su página, y en la tarjeta del catálogo."
   },
   {
+    "id": "faq:perfil-publico",
     "q": "¿Qué información muestra el perfil público de un usuario?",
-    "a": "El perfil público (/u/nombre-de-usuario) muestra: nombre de usuario, foto de perfil, bio, puntos totales, posición en el ranking y laboratorios completados."
+    "a": "El perfil público (/u/nombre-de-usuario) muestra la foto, el username, la bio, los puntos, la posición en el ranking, los labs completados, la racha, la liga, las insignias, los cursos completados (cada uno con su verificación) y los cursos inscritos. El correo nunca se muestra."
   },
   {
+    "id": "faq:foro",
     "q": "¿Qué es el foro de RutSeg y cómo participo?",
-    "a": "En /forum los usuarios pueden discutir temas de la comunidad. Ver el foro no requiere sesión, pero para publicar un comentario o responder necesitas estar registrado. Cada comentario tiene un máximo de 2000 caracteres, y las respuestas van a un solo nivel (no hay respuestas anidadas dentro de respuestas)."
+    "a": "En /forum (Foro, en el menú de arriba) la comunidad comparte dudas, recursos y experiencias. Leerlo no requiere cuenta; para publicar o responder necesitas iniciar sesión. Cada comentario tiene un máximo de 2000 caracteres, las respuestas van a un solo nivel y puedes eliminar tus propios comentarios."
   },
   {
+    "id": "faq:certificado",
     "q": "¿Cómo obtengo o descargo el certificado de un curso?",
-    "a": "Cuando completas el 100% de los laboratorios publicados de un curso, aparece un botón 'Descargar certificado' en la página de ese curso (justo debajo de tu barra de progreso). Al hacer clic descargas un PDF con el logo y los colores de RutSeg, tu nombre de usuario, el curso completado y la fecha."
+    "a": "Cuando completas todos los laboratorios publicados de un curso, en la página de ese curso, debajo de tu barra de progreso, aparece el botón Descargar certificado. Descargas un PDF con tu username, el curso, la fecha y un código de verificación. Antes de descargarlo, conviene poner tu nombre real en el username (Dashboard, Editar perfil)."
   },
   {
+    "id": "faq:que-acredita-el-certificado",
     "q": "¿Qué acredita el certificado de RutSeg? ¿Es una certificación profesional?",
-    "a": "No. El certificado acredita que completaste el contenido del curso (todos sus laboratorios), no una evaluación de competencia ni una certificación profesional — el propio PDF lo aclara con un texto al pie. Es una constancia de finalización, similar a un certificado de curso online."
+    "a": "No es una certificación profesional. Acredita que completaste todo el contenido del curso, no una evaluación de competencia; el propio PDF lo aclara al pie. Es una constancia de finalización, como la de un curso en línea."
   },
   {
+    "id": "faq:verificar-certificado",
     "q": "¿Cómo se verifica si un certificado de RutSeg es válido?",
-    "a": "Cada certificado incluye un código de verificación único y un enlace en la parte inferior del PDF (rutseg.vercel.app/verify/usuario/curso/código). Cualquiera puede abrir ese enlace, sin necesidad de iniciar sesión, para confirmar que el certificado es auténtico y sigue siendo válido."
+    "a": "Cada certificado trae un código y un enlace de verificación al pie del PDF (rutseg.vercel.app/verify/usuario/curso/código). Cualquiera puede abrirlo sin iniciar sesión para confirmar que es auténtico. En tu perfil público, cada curso completado también tiene el enlace Verificar."
   },
   {
+    "id": "faq:nombre-en-el-certificado",
     "q": "¿Por qué mi certificado muestra mi nombre de usuario y no mi nombre completo?",
-    "a": "El certificado toma el username tal cual está en tu perfil, porque RutSeg no tiene un campo separado de 'nombre completo'. Si quieres un certificado con apariencia más profesional, edita tu perfil (clic en tu avatar en el header) y cambia tu username a tu nombre real antes de descargarlo."
+    "a": "Porque RutSeg no tiene un campo aparte de nombre completo: el certificado usa tu username tal como está en el perfil. Si quieres un certificado más profesional, en el Dashboard pulsa Editar perfil, cambia el username por tu nombre real, guarda y luego descarga el certificado."
   },
   {
+    "id": "faq:certificado-sin-terminar",
     "q": "¿Puedo descargar el certificado de un curso que aún no he terminado?",
-    "a": "No. El botón de descarga solo aparece cuando has completado el 100% de los laboratorios publicados del curso. Si intentas acceder al endpoint sin haber terminado, la plataforma lo rechaza."
+    "a": "No. El botón Descargar certificado solo aparece cuando completaste todos los laboratorios publicados del curso, y la plataforma rechaza la descarga si falta alguno."
   },
   {
+    "id": "faq:google",
     "q": "¿Puedo iniciar sesión o registrarme con Google?",
-    "a": "Sí. En /login y /register hay un botón 'Continuar con Google'. Sirve tanto para crear una cuenta nueva la primera vez como para iniciar sesión después — no necesitas hacer un registro por separado."
+    "a": "Sí. En /login y /register está el botón Continuar con Google: crea tu cuenta la primera vez y te deja entrar después, sin registro aparte. Si ya tienes una cuenta con correo y contraseña, puedes conectar Google desde el Dashboard, en Editar perfil, sección Cuentas vinculadas."
   },
   {
+    "id": "faq:buscar-cursos",
     "q": "¿Cómo busco o filtro cursos en el Dashboard?",
-    "a": "En el Dashboard hay una barra de búsqueda por nombre o temática del curso, y un botón de filtros junto a ella con tres categorías: dificultad (principiante, intermedio, avanzado), cantidad de laboratorios (1-3, 4-6, 7+) y rango de puntos totales del curso (hasta 300, 300-700, más de 700)."
+    "a": "En el Dashboard, encima de los cursos, hay un buscador por nombre o temática y, junto a él, el botón de filtros con tres grupos: dificultad (principiante, intermedio, avanzado), cantidad de laboratorios (1–3, 4–6, 7 o más) y puntos totales del curso (hasta 300, 300–700, más de 700)."
   },
   {
+    "id": "faq:demo",
     "q": "¿Hay algún laboratorio de prueba sin necesidad de registrarme?",
-    "a": "Sí. En /demo hay un mini-laboratorio público sobre conceptos básicos de ciberseguridad (phishing, contraseñas seguras, HTTPS, verificación en dos pasos) que no requiere cuenta ni inicio de sesión. Es una buena forma de probar el estilo de RutSeg antes de registrarte."
+    "a": "Sí. En /demo hay un laboratorio de prueba público con 5 preguntas cortas sobre lo básico (phishing, contraseñas seguras, HTTPS y verificación en dos pasos). No necesita cuenta; también se llega desde la página principal con Probar un laboratorio gratis, sin registro."
   },
   {
+    "id": "faq:racha-y-meta",
     "q": "¿Cómo funciona la racha y la meta diaria?",
-    "a": "En el Dashboard ves tu racha (días seguidos en los que practicaste) y tu meta de hoy. Cada día ganas XP: +10 por el primer envío del quiz de un lab en el día, +10 por cada actividad de terminal lograda y +30 por aprobar un lab (60 % o más). Basta con sumar algo de XP en el día para mantener la racha; la meta diaria la eliges tú: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP). Los días se cuentan en hora de Colombia. El XP diario es aparte de los puntos del ranking."
+    "a": "La racha cuenta los días seguidos en que practicaste. Cada día ganas XP: +10 por el primer envío del quiz de cada lab en el día, +10 por cada actividad interactiva que resuelvas (de cualquier tipo) y +30 por aprobar un lab (60 % o más). Con sumar algo de XP en el día mantienes la racha. La meta diaria la eliges tú: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP). Los días se cuentan en hora de Colombia, y el XP es aparte de los puntos del ranking. Todo esto está en la tarjeta de racha del Dashboard."
   },
   {
+    "id": "faq:respuestas-de-uchi",
     "q": "¿Uchi me puede dar las respuestas del quiz?",
-    "a": "No. En los laboratorios Uchi funciona como tutor: te da pistas por escalones basadas en la lección (primero una pregunta guía, luego algo más concreto y luego un ejemplo parecido), pero no te dice cuál opción es la correcta ni te escribe el comando exacto de una actividad. Así aprendes de verdad. Después de enviar el quiz sí puede explicarte en detalle por qué fallaste."
+    "a": "No. En los laboratorios Uchi funciona como tutor: te da pistas por escalones basadas en la lección (primero una pregunta guía, luego algo más concreto y luego un ejemplo parecido), pero no te dice cuál opción es la correcta ni te escribe el comando exacto de una actividad. Así aprendes de verdad. Después de responder, sí te puede explicar en detalle el concepto."
   },
   {
-    "q": "¿Con qué nota se aprueba un laboratorio?",
-    "a": "Necesitas al menos el 60 % de las preguntas del quiz correctas. Si sacas menos, el lab queda en progreso y puedes volver a intentarlo cuantas veces quieras; los puntos del lab se suman solo la primera vez que lo apruebas."
+    "id": "faq:nota-para-aprobar",
+    "q": "¿Con qué nota se aprueba (se pasa) un laboratorio?",
+    "a": "Con al menos el 60 % de las preguntas correctas. Si sacas menos, el lab queda en progreso y puedes intentarlo de nuevo cuantas veces quieras; los puntos del lab se suman la primera vez que lo apruebas. Al aprobar, el botón Siguiente lab te lleva al que sigue."
   },
   {
+    "id": "faq:ligas",
     "q": "¿Cómo funcionan las ligas semanales de La Ruta?",
-    "a": "Las ligas son una ruta por los ambientes naturales de Colombia, del mar a la cima de los Andes: Ballena jorobada (Mar), Cangrejo azul (Manglar), Delfín rosado (Río), Cardenal guajiro (Desierto), Tití cabeciblanco (Bosque seco), Chigüiro (Llanura), Jaguar (Amazonía), Oso de anteojos (Bosque andino) y Cóndor (Nevado). Cada semana, de lunes a domingo en hora de Colombia, entras a un grupo de hasta 20 personas de tu liga en cuanto ganas XP. El domingo a medianoche se cierra: sube el 25 % de arriba (si tiene al menos 50 XP en la semana) y baja el 20 % de abajo; en la primera liga, la de la Ballena jorobada, nadie baja. Cada liga que superas te da su insignia, y quien termina arriba en la Liga Cóndor gana la insignia Cima del Nevado. Míralo en la página Ligas."
+    "a": "Las ligas son una ruta por los ambientes naturales de Colombia, del mar a la cima de los Andes: Ballena jorobada (Mar), Cangrejo azul (Manglar), Delfín rosado (Río), Cardenal guajiro (Desierto), Tití cabeciblanco (Bosque seco), Chigüiro (Llanura), Jaguar (Amazonía), Oso de anteojos (Bosque andino) y Cóndor (Nevado). Cada semana, de lunes a domingo en hora de Colombia, entras a un grupo de hasta 20 personas de tu liga en cuanto ganas XP. El domingo a medianoche se cierra: sube el 25 % de arriba (si tiene al menos 50 XP en la semana) y baja el 20 % de abajo; en la primera liga, la de la Ballena jorobada, nadie baja. Cada liga que superas te da su insignia, y quien termina arriba en la Liga Cóndor gana la insignia Cima del Nevado. Míralo en Ligas, en el menú de arriba."
   },
   {
+    "id": "faq:protector-de-racha",
     "q": "¿Qué es el protector de racha?",
     "a": "Es un día de gracia para tu racha. Ganas un protector cada vez que llegas a 7 días seguidos (puedes guardar hasta 2). Si un día no practicas, al volver a sumar XP el protector cubre ese día y tu racha sigue; en el calendario del Dashboard ese día sale como Protegido. Si te faltan más días de los que tus protectores pueden cubrir, la racha vuelve a empezar."
   },
   {
+    "id": "faq:insignias",
     "q": "¿Qué insignias puedo ganar?",
-    "a": "Hay dos tipos, cada una con su ilustración. Las de La Ruta se ganan al superar cada liga: de la Liga Ballena jorobada superada hasta la Liga Oso de anteojos superada, y Cima del Nevado (terminar arriba en la Liga Cóndor). Los logros se ganan por tu avance: Primeros pasos (tu primera actividad: un lab aprobado o una actividad interactiva lograda), Colibrí veloz (5 actividades), Destello dorado (100 % en el quiz de 5 labs), Constancia (racha de 7 días), Explorador (probar 3 cursos diferentes), Resistente (superar una actividad después de varios intentos), Adaptable (actividades de 5 tipos diferentes, como terminal, logs o clasificar), Guardián (10 insignias) y Logro especial (completar un curso al 100 %). Cuando ganas una, te aparece una celebración en pantalla; todas las ves en la página Ligas y en tu perfil público."
+    "a": "Hay dos tipos, cada una con su ilustración. Las de La Ruta se ganan al superar cada liga: de la Liga Ballena jorobada superada hasta la Liga Oso de anteojos superada, y Cima del Nevado (terminar arriba en la Liga Cóndor). Los logros se ganan por tu avance: Primeros pasos (tu primera actividad: un lab aprobado o una actividad interactiva lograda), Colibrí veloz (5 actividades), Destello dorado (100 % en el quiz de 5 labs), Constancia (racha de 7 días), Explorador (probar 3 cursos diferentes), Resistente (superar una actividad después de varios intentos), Adaptable (actividades de 5 tipos diferentes, como terminal, logs o clasificar), Guardián (10 insignias) y Logro especial (completar un curso al 100 %). Cuando ganas una, aparece una celebración en pantalla; todas las ves en la página Ligas y en tu perfil público."
   },
   {
+    "id": "faq:perfil-privado-y-linkedin",
     "q": "¿Puedo poner mi perfil en privado o compartir mi certificado en LinkedIn?",
-    "a": "Sí. En el Dashboard, en Editar perfil, desmarca Perfil público y solo tú verás tu perfil (tu username sigue saliendo en el ranking y en las ligas). Tus certificados se pueden seguir verificando con su código. Para LinkedIn, entra a tu perfil público (/u/tu-usuario): en cada curso completado está Añadir a LinkedIn (abre Licencias y certificaciones con el nombre, la fecha, el código y el enlace de verificación ya llenos) y Publicar, para compartirlo en una publicación con una tarjeta de RutSeg. Tu perfil también tiene Compartir en LinkedIn."
+    "a": "Sí. En el Dashboard, en Editar perfil, desmarca Perfil público y guarda: solo tú verás tu perfil (tu username sigue saliendo en el ranking y en las ligas) y tus certificados se siguen pudiendo verificar con su código. Para LinkedIn, entra a tu perfil público (/u/tu-usuario): en cada curso completado está Añadir a LinkedIn, que abre Licencias y certificaciones con el nombre, la fecha, el código y el enlace de verificación ya llenos, y Publicar, para compartirlo en una publicación. Tu perfil también tiene Compartir en LinkedIn."
   },
   {
-    "q": "¿Qué aprendo en el curso Fundamentos de Ciberseguridad?",
-    "a": "Es el punto de partida, para principiantes. Tiene 3 módulos y 11 labs cortos. Primero, 'Antes de empezar': qué es el hacking ético y qué dice la Ley 1273 de 2009, cómo funciona HTTP, redes (IP, puertos y DNS) y permisos en Linux. Luego, 'Reconocimiento y escaneo': Nmap, Gobuster, curl y Nikto contra el servidor simulado del Campus RutSeg. Por último, 'Primer contacto con vulnerabilidades web': inyección SQL y XSS entendidos desde el código, y cómo reportar una falla de forma responsable. Cada lab tiene un quiz de 5 preguntas y actividades prácticas: terminal, editor de peticiones HTTP, análisis de logs, revisión de código, clasificar y ordenar. Los labs de Mimikatz ahora están en Pentesting Avanzado, en el módulo de Active Directory."
+    "id": "faq:donar",
+    "q": "¿Cómo puedo apoyar o donar a RutSeg?",
+    "a": "En /donar (Donar, en el menú de arriba) hay dos opciones: la llave Bre-B, la recomendada porque llega directo y sin comisión, que envías desde la app de tu banco o billetera; o tarjeta, PSE o Nequi a través de Wompi, que al terminar te devuelve a RutSeg con el resultado del pago. Lo donado paga los servidores, la IA de Uchi y el tiempo para crear laboratorios. La donación es voluntaria: RutSeg sigue siendo gratis para todos."
+  },
+  {
+    "id": "faq:tema-claro-oscuro",
+    "q": "¿Puedo cambiar entre modo claro y oscuro?",
+    "a": "Sí. En el menú de arriba está el botón del tema (también en el celular, junto al botón del menú): púlsalo para cambiar entre claro y oscuro. La elección queda guardada en tu navegador."
+  },
+  {
+    "id": "faq:pistas-en-actividades",
+    "q": "Me atasqué en una actividad, ¿cómo consigo una pista?",
+    "a": "Después de dos intentos fallidos en una actividad aparece su pista. Además, puedes preguntarme a mí (Uchi) desde el lab: te doy pistas por escalones basadas en la lección, sin darte la respuesta. En la terminal, el botón de autocompletar escribe el comando de ejemplo de las instrucciones para que lo adaptes."
   }
 ]
