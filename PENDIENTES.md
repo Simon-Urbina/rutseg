@@ -6,6 +6,7 @@ Registro de los cambios planeados para RutSeg. Se marca `[x]` cuando algo queda 
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⚠️ riesgo / decisión abierta
 
 **Estado en producción al 2026-11-27:** 23 usuarios, 13 cursos, 71 labs, 417 preguntas, 86 actividades interactivas, 33 labs completados, 6090 puntos y 4 certificados.
+**Con las 2 migraciones pendientes de aplicar** (insignias y tanda 4): 76 labs, 467 preguntas y 105 actividades; puntos y certificados no cambian.
 
 ---
 
@@ -17,8 +18,8 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 3 de 8 tandas | Tanda 4: OWASP A01–A02 |
-| 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Insignias nuevas en WEBP (14 ilustraciones listas; falta repartirlas y cambiar `badgeImage()`), heatmap anual en el perfil, ligas por universidad |
+| R | Remodelación de cursos | 🟡 4 de 8 tandas | Aplicar la tanda 4 en producción; luego tanda 5: OWASP A03–A04 |
+| 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Aplicar en producción la migración de insignias; ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
 | 5 | Uchi didáctico (§5) | 🟡 Casi | Ampliar el set de evaluación; embeddings (opcional) |
@@ -35,7 +36,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 
 Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6VCL7hJns). Se hace por tandas; cada tanda se revisa antes de seguir. Al partir o mover labs, quien ya los completó conserva el crédito, los puntos y los certificados.
 
-**Avance (2026-11-27):** 3 de 8 tandas. Remodelados: Fundamentos, Redes y criptografía, y Pentesting avanzado (30 de los 71 labs). Faltan los 10 cursos OWASP.
+**Avance (2026-11-27):** 4 de 8 tandas. Remodelados: Fundamentos, Redes y criptografía, Pentesting avanzado, OWASP A01 y OWASP A02 (44 de los 76 labs). Faltan 8 cursos OWASP (A03–A10).
 
 ### Tanda 1 — base común (2026-11-27, migración `2026-11-27_tanda1_actividades_interactivas.sql`, aplicada)
 - [x] Bloques de código que ya no se rompen con líneas en blanco (estaba mal en 14 labs); tablas con `\|` dentro de las celdas; `# ` como título.
@@ -76,9 +77,26 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Crédito: quien completó PATH hijacking recibió completado *cron jobs inseguros* y quien completó reverse shell, *persistencia en Linux* (1 estudiante cada uno), sin puntos extra. Verificado en producción: labs 62 → 71, completados 31 → 33, puntos 6090 y certificados 4 sin cambios.
 - [ ] Opcional: ampliar el FAQ de Uchi (`knowledge.json`) con los labs nuevos de Redes y Pentesting.
 
+### Tanda 4 — OWASP A01 + A02 (2026-11-27, migración `2026-11-27_tanda4_owasp_a01_a02.sql`, ⚠️ sin aplicar en producción)
+- [x] **Cursos como código** para los dos: `content/a01*.py`, `content/a02*.py` y `build4.py`, que regenera `cursos/owasp1_controlAccess.sql`, `cursos/owasp2_configuracion.sql` y la migración.
+- [x] **A01 Control de Acceso Roto**: 3 módulos, 8 labs (antes 5), 55 preguntas y 15 actividades.
+  - Módulo 1 — *Fundamentos*: autenticación vs. autorización y **modelos y políticas de acceso** (nuevo: RBAC/ABAC, matriz de permisos, denegar por defecto, mínimo privilegio).
+  - Módulo 2 — *Fallas y prevención*: IDOR (certificados del Campus), escalada vertical (asignación masiva y JWT), bypass por método, ruta y cabeceras (X-Forwarded-For) y **prevención y pruebas de autorización** (nuevo, partido del de bypass).
+  - Módulo 3 — *SSRF*: SSRF con evasión de filtros por texto y **defensa contra SSRF** (nuevo: lista blanca exacta, IP final, DNS rebinding, redirecciones, firewall de salida, IMDSv2).
+- [x] **A02 Configuración de Seguridad**: 2 módulos, 6 labs (antes 4), 42 preguntas y 12 actividades.
+  - Módulo 1: qué es una configuración insegura, cuentas por defecto y paneles expuestos, y **archivos olvidados, listado de carpetas y errores detallados** (nuevo).
+  - Módulo 2: cabeceras de seguridad (y atributos de cookie), **buckets y permisos en la nube** y **endurecimiento repetible** (nuevo, partido del de la nube: CIS, paridad de entornos, configuración como código, escáneres).
+- [x] Todos los labs con el esquema de la remodelación (objetivo, escenario en el Campus, concepto, práctica, idea clave) y de 10–14 min; los comandos de terminal ya no usan httpbin.org sino el Campus simulado, con salida.
+- [x] Las 27 actividades pasan el validador del backend y se comprobó que la respuesta correcta se acepta y la inicial no.
+- [x] `sync_course_content` corregida: mover un lab a otro módulo podía chocar con la posición temporal de otro lab (pasó con IDOR, que cambió de módulo). Corregida también en `schema.sql`.
+- [x] Probada en una base local con los seeds viejos: idempotente, créditos por labs partidos, puntos y labs completados intactos.
+- [ ] **Aplicar en producción** (el control de acciones pidió confirmación de Simón). En producción no hay créditos que dar: nadie completó los labs partidos.
+- [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A01 y A02.
+
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
-- [ ] Tandas 4 a 8 — cursos OWASP de dos en dos (A01–A02, A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
+- [x] Tanda 4 — OWASP A01 y A02 (2026-11-27, falta aplicarla en producción).
+- [ ] Tandas 5 a 8 — cursos OWASP de dos en dos (A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
 
@@ -137,25 +155,28 @@ El esquema actual es **muy relacional**: llaves foráneas, `UNIQUE`, `CHECK` y t
 - [x] **Racha** actual y récord (días seguidos con XP > 0, hora de Colombia), función `user_streak`. El historial se rellenó con la actividad existente: 12 usuarios, 17 días activos; el último día con actividad fue el 2026-09-09.
   - [x] **Protector de racha** (2026-11-27): se gana 1 cada 7 días seguidos (máximo 2 guardados). Si faltas un día (o dos, con dos), al volver a practicar el protector lo cubre y la racha sigue; ese día sale como "Protegido" en el calendario. Escudos en la tarjeta del Dashboard.
   - [x] Calendario de las últimas 4 semanas en el Dashboard (sin actividad / practicaste / meta cumplida). La racha también aparece en el perfil público.
-- [x] **Ligas semanales "La Ruta"** (2026-11-26) — una ruta que sube por los pisos térmicos de Colombia, en vez de las piedras de Duolingo:
-  1. Chigüiro · Llanura → 2. Cangrejo azul · Manglar → 3. Guacamaya · Selva → 4. Colibrí · Cafetal → 5. Oso de anteojos · Bosque de niebla → 6. Frailejón · Páramo → 7. Cóndor · Nevado.
+- [x] **Ligas semanales "La Ruta"** (2026-11-26; desde 2026-11-27 con 9 ligas) — una ruta por los ambientes naturales de Colombia, en vez de las piedras de Duolingo. Orden conmemorativo, del mar a la cima:
+  1. Ballena jorobada · Mar → 2. Cangrejo azul · Manglar → 3. Delfín rosado · Río → 4. Cardenal guajiro · Desierto → 5. Tití cabeciblanco · Bosque seco → 6. Chigüiro · Llanura → 7. Jaguar · Amazonía → 8. Oso de anteojos · Bosque andino → 9. Cóndor · Nevado.
+  - (La primera versión tenía 7 ligas por pisos térmicos: Chigüiro → Cangrejo azul → Guacamaya → Colibrí → Oso de anteojos → Frailejón → Cóndor.)
   - [x] Grupos de hasta 20 usuarios por liga y semana (lunes a domingo, hora de Colombia); se entra al ganar el primer XP de la semana.
-  - [x] Cierre semanal: sube el 25 % de arriba (mínimo 50 XP), baja el 20 % de abajo (en el Chigüiro nadie baja). Cierre perezoso en la BD (`close_pending_league_weeks`), sin job programado. Los 23 usuarios empiezan en el Chigüiro.
-  - [x] Insignias por liga superada ("Liga Chigüiro superada"… "Liga Frailejón superada") + "Cima del Nevado" por terminar primero en la liga 7.
+  - [x] Cierre semanal: sube el 25 % de arriba (mínimo 50 XP), baja el 20 % de abajo (en la primera liga nadie baja). Cierre perezoso en la BD (`close_pending_league_weeks`), sin job programado; la última liga es la de mayor `tier` en la tabla `leagues`, no un número fijo. Los 23 usuarios empiezan en la liga 1.
+  - [x] Insignias por liga superada ("Liga Ballena jorobada superada"… "Liga Oso de anteojos superada") + "Cima del Nevado" por terminar arriba en la liga 9.
   - [x] Página `/ligas` (ruta, grupo de la semana con zonas, cuenta regresiva, reglas, insignias, historial), enlace en el Header, línea en la tarjeta de meta diaria, liga e insignias en el perfil público. FAQ en Uchi.
-  - [x] **Emblemas** (2026-11-27): las 7 especies en su hábitat en estilo emblema (hexágono con aro dorado, banda de color facetada y el animal saliéndose del marco), más 7 emblemas de logros con aro plateado. SVG en `frontend/public/insignias/` (el archivo se llama como el slug); generadores en `design/emblemas/`. Bloqueadas = en gris. Se usan en `/ligas`, en el perfil público y en la celebración.
-  - [~] **Insignias nuevas hechas por Simón** (con transparencia): en `frontend/public/insignias/` quedan dos carpetas, `original/` (PNG, la fuente) y `webp/` (lo que sirve la web). Falta:
-    - [x] 14 ilustraciones listas (2026-11-27): ballena, cangrejo azul, cardenal guajiro, chigüiro, colibrí, cóndor, delfín rosado, jaguar, loro orejiamarillo, oso de anteojos, perezoso, rana dorada, tití cabeciblanco y tortuga. De las 7 especies de las ligas actuales faltan la guacamaya y el frailejón.
-    - [ ] Que Simón diga cómo se reparten (qué imagen va con qué liga o logro, y si cambian las ligas).
-    - [ ] Bajar los WEBP a 512 px (calidad ~85): hoy están a 1254 px, igual que los originales, y pesan 120–240 KB cada uno; a 512 px pesan unas 6 veces menos.
-    - [ ] Cambiar `badgeImage()` en `frontend/src/lib/leagues.ts` para que apunte a `insignias/webp/<slug>.webp`, y revisar `/ligas`, el perfil público y la celebración.
-    - [ ] Las tarjetas para compartir (OG / LinkedIn) se quedan en PNG o JPG: no todas las redes leen WEBP.
-    - ⚠️ Los SVG viejos ya están borrados en la carpeta local pero no en el repo: no hacer commit de ese borrado hasta que estén los WEBP y el cambio de `badgeImage()`, o las insignias se verán rotas.
-    - [x] El README usa una copia del cangrejo azul a 256 px en `docs/img/cangrejo-azul.png`, independiente de estas carpetas.
+  - [x] **Emblemas SVG** (2026-11-27, primera versión): generados con código en `design/emblemas/`. Reemplazados el mismo día por las ilustraciones de Simón; los SVG ya no están en `frontend/public/insignias/`.
+  - [x] **Insignias ilustradas por Simón** (2026-11-27, según "Sistema de insignias — La Ruta y Logros"; migración `2026-11-27_insignias_la_ruta_logros.sql`, ⚠️ sin aplicar en producción):
+    - [x] 14 ilustraciones con transparencia. Fuente en `design/insignias/original/` (PNG, fuera de `public/` para no desplegarlas); la web usa `frontend/public/insignias/webp/<slug>.webp` a 512 px (636 KB en total, antes 2,6 MB).
+    - [x] Reparto: las 9 de La Ruta (ballena, cangrejo azul, delfín rosado, cardenal guajiro, tití cabeciblanco, chigüiro, jaguar, oso de anteojos y cóndor) y 5 logros (tortuga, colibrí, rana dorada, perezoso y loro orejiamarillo).
+    - [x] `badgeImage()` apunta a los WEBP; `/ligas` muestra las 9 ligas y las insignias en 3 columnas; backend, Uchi (`prompts.py`, `knowledge.json`) y `share.ts` con las 9 ligas.
+    - [x] Tarjetas para compartir: 9 imágenes `og/og-liga-N.jpg` nuevas con las ilustraciones (JPG, porque no todas las redes leen WEBP).
+    - [x] README con el cangrejo azul nuevo a 256 px en `docs/img/cangrejo-azul.png`.
+    - [ ] **Aplicar la migración en producción.** Borra Jornada cumplida (la tenían 10 personas, sin verla todavía) y los logros que ya no están en la colección; por eso el control de acciones pidió confirmación de Simón.
+    - [ ] **Ilustrar 4 logros**: tucán (Explorador), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián). Mientras tanto muestran `insignias/pendiente.svg`. Al tenerlas: PNG a `design/insignias/original/`, WEBP de 512 px con el slug (`explorador.webp`…) en `webp/`, y quitarlos de `BADGES_WITHOUT_ART` en `leagues.ts`.
+    - [ ] Opcional: el color del aro según la categoría del logro (bronce, plata, morado) ya viene dibujado en cada ilustración; revisar que las 4 nuevas sigan esa progresión.
   - [ ] Si se quiere un acabado más ilustrado (sombreado, texturas), usar estos emblemas como boceto para un ilustrador o para un generador de imágenes y vectorizar el resultado.
   - [ ] Opcional: si se quiere el cierre exacto el domingo a medianoche aunque nadie entre, activar `pg_cron` y programar `SELECT close_pending_league_weeks();`.
   - [ ] Ligas por **universidad/semillero** (competencia entre grupos).
-- [x] **Insignias de logros** (2026-11-27, migración `2026-11-27_logros_protector_perfil.sql`, aplicada), con nombres de La Ruta (migración `2026-11-27_nombres_logros_celebracion.sql`): Primer tramo (1.er lab), Jornada cumplida (1.ª meta diaria), Siete soles / Luna llena / Cien días de camino (rachas de 7 / 30 / 100 días), Primera cumbre (1.er curso) y Cordillera OWASP (los 10 cursos OWASP). Se otorgan en la BD (`award_achievements`) cada vez que alguien gana XP, y se rellenaron para todos: 11 usuarios con Primer laboratorio, 10 con Meta cumplida, 3 con Primer curso. Se ven en `/ligas` (sección Logros) y en el perfil público.
+- [x] **Insignias de logros** (2026-11-27). Desde la migración de insignias ilustradas son la colección inicial acordada, 9 logros: Primeros pasos (1.ª actividad), Colibrí veloz (5 actividades), Destello dorado (100 % en 5 labs), Constancia (racha de 7 días), Explorador (quiz o actividad en 3 cursos distintos), Resistente (lab aprobado tras reprobar el quiz, o actividad lograda tras 2+ fallos), Adaptable (actividades de 5 tipos distintos), Guardián (10 insignias) y Logro especial (un curso al 100 %). "Actividad" = lab aprobado o actividad interactiva lograda; "categoría" = curso. Se otorgan en la BD (`award_achievements`) cada vez que alguien gana XP o sube de liga. Primer tramo → Primeros pasos y Primera cumbre → Logro especial conservan su fecha. Se ven en `/ligas` (sección Logros) y en el perfil público.
+  - (Antes había 7 logros: Primer tramo, Jornada cumplida, Siete soles, Luna llena, Cien días de camino, Primera cumbre y Cordillera OWASP.)
   - [x] **Celebración** al ganar una insignia o subir de liga: ventana con el emblema, chispas y "¡Subiste a la Liga …!" (`BadgeCelebration`). Aparece justo después de enviar un quiz o lograr una actividad, o al volver a entrar; `user_badges.seen_at` guarda cuáles ya se celebraron. Las insignias que se repartieron el 2026-11-27 se celebran la próxima vez que cada usuario entre.
   - [x] El certificado ahora se guarda en la BD apenas el curso llega al 100 % (antes solo al descargar el PDF).
   - [ ] Más ideas para después: primera respuesta útil en el foro (cuando el foro tenga votos, §8), lab sin pistas (cuando existan pistas, §4), madrugador / nocturno.
@@ -346,9 +367,9 @@ Empieza cuando se reactive Railway (backend + chatbot). Hasta entonces, los camb
 
 ### Pruebas funcionales (smoke test)
 - [ ] Rachas: hacer un quiz, una actividad y aprobar un lab → el Dashboard debe sumar 10 + 10 + 30 XP y la racha subir a 1; cambiar la meta diaria.
-- [ ] Ligas: con 2–3 usuarios de prueba ganar XP en la semana → aparecen en el mismo grupo en `/ligas`; al pasar al lunes, el de más XP (≥ 50) sube al Cangrejo azul y recibe la insignia "Liga Chigüiro superada" (visible en su perfil público).
-- [ ] Insignias y protector: aprobar el primer lab → aparece "Primer laboratorio" en `/ligas` y en el perfil; con un usuario de prueba de 7 días de racha, saltarse un día y volver → la racha sigue y el día sale "Protegido".
-- [ ] Celebración: aprobar un lab con un usuario que no tenga "Primer tramo" → aparece la ventana con el emblema; al cerrarla no vuelve a salir. Con un usuario de prueba que suba de liga el lunes → "¡Subiste a la Liga Cangrejo azul!".
+- [ ] Ligas: con 2–3 usuarios de prueba ganar XP en la semana → aparecen en el mismo grupo en `/ligas`; al pasar al lunes, el de más XP (≥ 50) sube al Cangrejo azul y recibe la insignia "Liga Ballena jorobada superada" (visible en su perfil público).
+- [ ] Insignias y protector: aprobar el primer lab → aparece "Primeros pasos" en `/ligas` y en el perfil; con un usuario de prueba de 7 días de racha, saltarse un día y volver → la racha sigue y el día sale "Protegido".
+- [ ] Celebración: aprobar un lab con un usuario que no tenga "Primeros pasos" → aparece la ventana con la ilustración; al cerrarla no vuelve a salir. Con un usuario de prueba que suba de liga el lunes → "¡Subiste a la Liga Cangrejo azul!".
 - [ ] Tarjetas para compartir: pegar `https://rutseg.vercel.app/s/u/<usuario>` en el Post Inspector de LinkedIn (linkedin.com/post-inspector) y revisar título, descripción e imagen de la liga; lo mismo con un enlace `/s/c/...` de certificado. Revisar que `API_URL` esté en las variables de Vercel.
 - [ ] Uchi: abrir el chat con sesión iniciada → saluda con la racha; preguntarle "¿cómo voy?" → menciona la racha una vez.
 - [ ] Perfil privado: ponerlo en privado → en otra sesión `/u/usuario` dice "perfil privado"; el dueño lo ve completo; `/verify/...` sigue validando. "Añadir a LinkedIn" abre el formulario con los datos llenos.
@@ -357,7 +378,8 @@ Empieza cuando se reactive Railway (backend + chatbot). Hasta entonces, los camb
 - [ ] Los 8 tipos de actividad en los cursos remodelados: terminal (comando alternativo, pista tras dos fallos y salida simulada), revisión de código, clasificar, ordenar, HTTP y log en Fundamentos; visor de paquetes (filtros `tcp.port == 22`, `contains`, `!`) en Redes; visualizador de memoria en Pentesting. Revisar en celular que los paneles se vean bien.
 - [ ] Progreso de la remodelación: con uno de los usuarios que recibieron crédito, ver completados los labs nuevos (curl, cron jobs inseguros, persistencia en Linux) y su certificado intacto.
 - [ ] Editor del admin: crear una actividad de cada tipo con su plantilla y probarla como estudiante.
-- [ ] Insignias en WEBP (cuando se haga el cambio): `/ligas`, perfil público y celebración cargan las imágenes nuevas; las bloqueadas salen en gris.
+- [ ] Insignias en WEBP: `/ligas` (9 ligas en una fila en escritorio), perfil público y celebración cargan las ilustraciones; las bloqueadas salen en gris y los 4 logros sin ilustración muestran el marcador.
+- [ ] Cursos A01 y A02 remodelados: las actividades HTTP (IDOR, asignación masiva, X-Forwarded-For, filtro de SSRF, cuenta de fábrica, /backup/, bucket) responden como en las pruebas; revisar en celular las tablas largas de las lecciones.
 - [ ] Registro con código por correo, login con contraseña, login con Google, recuperar contraseña.
 - [ ] Inscribirse en un curso, abrir un lab, usar la terminal, enviar un quiz de 5 preguntas.
 - [ ] Admin: agregar una 6.ª pregunta a un lab, publicarlo y enviar el quiz con 6 respuestas (la nota debe calcularse sobre 6).

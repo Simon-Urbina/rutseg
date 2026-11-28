@@ -26,10 +26,10 @@
 
 ## Qué ofrece
 
-- **13 cursos, 71 laboratorios y 86 actividades interactivas**: Fundamentos de ciberseguridad, los 10 cursos del OWASP Top 10:2025, Redes y criptografía, y Pentesting avanzado.
+- **13 cursos, 76 laboratorios y 105 actividades interactivas**: Fundamentos de ciberseguridad, los 10 cursos del OWASP Top 10:2025, Redes y criptografía, y Pentesting avanzado.
 - **8 tipos de actividad**, todas validadas en el servidor (la solución nunca llega al navegador): terminal simulada, revisión de código, clasificar, ordenar pasos, editor de peticiones HTTP, análisis de logs, visor de paquetes estilo Wireshark y visualizador de memoria.
 - **Uchi**, el asistente de la plataforma (RAG sobre la base de conocimiento). Dentro de un laboratorio trabaja en modo tutor: da pistas por escalones a partir de la lección y nunca entrega la respuesta del quiz.
-- **Progreso y constancia**: XP y meta diaria, rachas con protector, ligas semanales *La Ruta* (de la Llanura al Nevado, por los pisos térmicos de Colombia) e insignias de logros.
+- **Progreso y constancia**: XP y meta diaria, rachas con protector, ligas semanales *La Ruta* (9 ligas por los ambientes naturales de Colombia, del Mar a la cima del Nevado) e insignias de logros ilustradas.
 - **Certificados en PDF** verificables públicamente, perfil público con privacidad configurable y botón *Añadir a LinkedIn*.
 - **Panel de administración**: editor de cursos, laboratorios, preguntas y actividades; gestión de usuarios; estadísticas y embudo de abandono por laboratorio.
 - **Cursos como código**: el contenido remodelado se escribe en Python y se valida antes de generar el SQL.
@@ -91,13 +91,15 @@ cybersec-labs/
 │   ├── knowledge.json           # Base de conocimiento de la plataforma
 │   ├── requirements.txt         # Dependencias Python
 │   └── railway.json             # Configuración de despliegue en Railway
-├── design/emblemas/             # Generadores de los emblemas SVG de ligas y logros
+├── design/
+│   ├── insignias/original/      # Ilustraciones fuente de las insignias (PNG con transparencia)
+│   └── emblemas/                # Generadores de los emblemas SVG de la primera versión (ya no se usan)
 ├── docs/
 │   ├── Documentacion/           # Documentación técnica (backend, frontend, seguridad, errores)
 │   └── img/                     # Imágenes de este README
 └── frontend/
     ├── api/share.ts             # Función de Vercel: tarjetas Open Graph de perfiles y certificados
-    ├── public/                  # insignias/ (emblemas), og/ (imágenes para compartir), logo
+    ├── public/                  # insignias/webp/ (ilustraciones de las insignias), og/ (imágenes para compartir), logo
     └── src/
         ├── context/             # AuthContext, ThemeContext
         ├── lib/                 # api.ts (cliente HTTP), adminApi.ts (/api/admin/*), leagues.ts (ligas e insignias)
@@ -187,7 +189,7 @@ Ejecuta `backend/database/schema.sql` en el editor SQL de Supabase (o en cualqui
 
 #### Cursos como código
 
-Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Hoy están así Fundamentos (`fundamentos*.py`, lo genera `build.py`), Redes y criptografía (`redes*.py`) y Pentesting avanzado (`pentest*.py`), estos dos con `build3.py`. Los 10 cursos OWASP siguen en sus seeds SQL hasta que les llegue su tanda de remodelación (ver [PENDIENTES](PENDIENTES.md)). Para cambiar un curso se edita su definición y se regenera el SQL:
+Los cursos remodelados se escriben en Python dentro de `backend/database/content/` (por ejemplo, `fundamentos_m1.py`: cada lab con su contenido, preguntas y actividades). Hoy están así Fundamentos (`fundamentos*.py`, lo genera `build.py`), Redes y criptografía (`redes*.py`) y Pentesting avanzado (`pentest*.py`), estos dos con `build3.py`, y OWASP A01 y A02 (`a01*.py`, `a02*.py`) con `build4.py`. Los otros 8 cursos OWASP siguen en sus seeds SQL hasta que les llegue su tanda de remodelación (ver [PENDIENTES](PENDIENTES.md)). Para cambiar un curso se edita su definición y se regenera el SQL:
 
 ```bash
 cd backend/database/content
@@ -195,6 +197,8 @@ python3 build.py --check   # solo valida
 python3 build.py           # escribe cursos/<curso>.sql y la migración de la tanda
 python3 build3.py --check  # lo mismo para Redes y Pentesting
 python3 build3.py
+python3 build4.py --check  # y para OWASP A01 y A02
+python3 build4.py
 ```
 
 La validación exige entre 5 y 20 preguntas por lab, una sola opción correcta, que la correcta no sea mucho más larga que las demás ni caiga en la misma posición en 4 o más preguntas del lab, y revisa que cada actividad tenga lo que necesita. El SQL generado llama a `sync_course_content(jsonb)`, que actualiza el curso en su lugar sin perder el progreso: los labs se identifican por su slug y las preguntas por su número. No borra labs; si en la base hay un lab que la definición no tiene, falla para que se decida qué hacer con él.
@@ -374,14 +378,16 @@ Base URL: `http://localhost:3000`
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| GET | `/api/leagues` | — | Catálogo de las 7 ligas (Chigüiro → Cóndor) |
+| GET | `/api/leagues` | — | Catálogo de las 9 ligas (Ballena jorobada → Cóndor) |
 | GET | `/api/leagues/me` | Bearer | Mi liga, mi grupo de la semana con zonas de ascenso/descenso, historial e insignias |
 | GET | `/api/leagues/me/badges/unseen` | Bearer | Insignias ganadas que todavía no se han celebrado (cierra antes las semanas pendientes) |
 | POST | `/api/leagues/me/badges/seen` | Bearer | Marca insignias como celebradas (`{ "slugs": [...] }`) |
 
-Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas son, por pisos térmicos: Chigüiro (Llanura), Cangrejo azul (Manglar), Guacamaya (Selva), Colibrí (Cafetal), Oso de anteojos (Bosque de niebla), Frailejón (Páramo) y Cóndor (Nevado). Superar cada liga da su insignia; terminar primero en el Nevado da *Cima del Nevado*. Página: `/ligas`.
+Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas recorren los ambientes naturales de Colombia, del mar a los Andes: Ballena jorobada (Mar), Cangrejo azul (Manglar), Delfín rosado (Río), Cardenal guajiro (Desierto), Tití cabeciblanco (Bosque seco), Chigüiro (Llanura), Jaguar (Amazonía), Oso de anteojos (Bosque andino) y Cóndor (Nevado). Superar cada liga da su insignia; terminar arriba en la Liga Cóndor da *Cima del Nevado*. Página: `/ligas`.
 
-Los emblemas de las insignias son SVG en `frontend/public/insignias/<slug>.svg` (generadores en `design/emblemas/`). Se están reemplazando por ilustraciones nuevas con transparencia: `insignias/original/` guarda los PNG fuente e `insignias/webp/` las versiones para la web (ver [PENDIENTES](PENDIENTES.md) §2).
+**Logros** (9, independientes de las ligas): Primeros pasos (1.ª actividad), Colibrí veloz (5 actividades), Destello dorado (100 % en 5 labs), Constancia (racha de 7 días), Explorador (3 cursos), Resistente (superar una actividad después de varios intentos), Adaptable (5 tipos de actividad), Guardián (10 insignias) y Logro especial (un curso al 100 %). Una *actividad* es un lab aprobado o una actividad interactiva lograda.
+
+Las insignias son ilustraciones con transparencia: los PNG fuente están en `design/insignias/original/` y la web sirve versiones WEBP de 512 px en `frontend/public/insignias/webp/<slug>.webp` (el archivo se llama como el slug de la tabla `badges`; lo resuelve `badgeImage()` en `frontend/src/lib/leagues.ts`). Los logros que aún no tienen ilustración (Explorador, Resistente, Adaptable y Guardián) muestran `insignias/pendiente.svg`.
 
 **Compartir en redes:** `/s/u/:username` y `/s/c/:username/:slug/:code` los atiende la función de Vercel `frontend/api/share.ts`, que devuelve las etiquetas Open Graph del perfil o del certificado (imagen por liga en `frontend/public/og/`) y redirige a la página real. Usa la variable de entorno `API_URL` (o `VITE_API_URL`) para leer el perfil público del backend.
 
@@ -524,7 +530,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `leagues` | Catálogo de las 7 ligas de La Ruta (tier, especie, hábitat) |
 | `league_groups` | Grupos semanales de hasta 20 usuarios por liga (`week_start` = lunes) |
 | `league_memberships` | XP semanal, posición final y resultado (sube, se queda, baja, cima) de cada usuario por semana; la liga actual está en `users.league_tier` |
-| `badges` / `user_badges` | Catálogo de insignias (`category`: `liga` = La Ruta, `logro` = primer lab, meta, rachas 7/30/100, cursos) y las que ganó cada usuario, con fecha. Los logros los otorga `award_achievements()` cada vez que el usuario gana XP |
+| `badges` / `user_badges` | Catálogo de insignias (`category`: `liga` = La Ruta, `logro` = los 9 logros) y las que ganó cada usuario, con fecha. Los logros los otorga `award_achievements()` cada vez que el usuario gana XP |
 | `user_laboratory_views` | Quién abrió cada laboratorio y cuándo (analíticas de abandono) |
 | `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
