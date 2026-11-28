@@ -5,7 +5,7 @@ Registro de los cambios planeados para RutSeg. Se marca `[x]` cuando algo queda 
 **Creado:** 2026-11-26
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⚠️ riesgo / decisión abierta
 
-**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 91 labs, 614 preguntas, 163 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias.
+**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 95 labs, 656 preguntas, 181 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias.
 
 ---
 
@@ -17,7 +17,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 7 de 8 tandas | Tanda 8 lista, falta aplicarla: OWASP A09–A10 |
+| R | Remodelación de cursos | ✅ 8 de 8 tandas | Opcional: FAQ de Uchi sobre los labs nuevos |
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
@@ -35,7 +35,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 
 Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6VCL7hJns). Se hace por tandas; cada tanda se revisa antes de seguir. Al partir o mover labs, quien ya los completó conserva el crédito, los puntos y los certificados.
 
-**Avance (2026-11-28):** 7 de 8 tandas. Remodelados: Fundamentos, Redes y criptografía, Pentesting avanzado y OWASP A01 a A08 (83 de los 91 labs). Faltan 2 cursos OWASP (A09–A10).
+**Avance (2026-11-28):** ✅ 8 de 8 tandas. Remodelados los 13 cursos: Fundamentos, Redes y criptografía, Pentesting avanzado y OWASP A01 a A10 (95 de 95 labs), todos escritos como código.
 
 ### Tanda 1 — base común (2026-11-27, migración `2026-11-27_tanda1_actividades_interactivas.sql`, aplicada)
 - [x] Bloques de código que ya no se rompen con líneas en blanco (estaba mal en 14 labs); tablas con `\|` dentro de las celdas; `# ` como título.
@@ -139,7 +139,7 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Aplicada en producción (2026-11-28), con el JSON de cada curso subido por partes y verificado por MD5, y una comprobación que exigía exactamente 3 créditos. Verificado: labs 86 → 91, preguntas 565 → 614, actividades 141 → 163, completados 33 → 36 (andressalamanca queda con A07 en 7 de 7; Anakleto conserva su lab); puntos 6090 y certificados 4 sin cambios; todas las de opción múltiple con una sola correcta.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A07 y A08.
 
-### Tanda 8 — OWASP A09 + A10 (2026-11-28, migración `2026-11-28_tanda8_owasp_a09_a10.sql`, ⚠️ sin aplicar en producción)
+### Tanda 8 — OWASP A09 + A10 (2026-11-28, migración `2026-11-28_tanda8_owasp_a09_a10.sql`, aplicada)
 - [x] **Cursos como código**: `content/a09*.py`, `content/a10*.py` y `build8.py`, que regenera `cursos/owasp9_logging.sql`, `cursos/owasp10_excepciones.sql` y la migración. Con esto los 13 cursos quedan como código.
 - [x] **A09 Fallos de registro y alertas** (principiante): 3 módulos, 6 labs (antes 4), 42 preguntas y 12 actividades. Sin avance de estudiantes, así que no hay créditos.
   - Módulo 1 — *Por qué importa el logging*: qué registrar (quién cambió la nota) y **datos sensibles y formato de los registros** (nuevo: claves en el log, JSON estructurado, UTC).
@@ -151,7 +151,7 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
   - Módulo 3 — *Manejo centralizado y pruebas* (nuevo): manejo centralizado de errores con un caso real (pool de conexiones agotado); y **probar condiciones excepcionales** (nuevo: fuzzing, inyección de fallos).
 - [x] 60 preguntas de opción múltiple revisadas una por una, 24 actividades validadas con el validador del backend (y 15 variantes más en HTTP y registros; una corrigió la regla de la inyección en logs, que aceptaba un salto de línea sin texto detrás) y la línea vulnerable de cada revisión de código comprobada.
 - [x] Probada en una base local con los seeds viejos: idempotente, 0 créditos, labs de 13–14 min, todas las de opción múltiple con una sola correcta y sin httpbin.org.
-- [ ] Aplicar en producción (esperado: labs 91 → 95, preguntas 614 → 656, actividades 163 → 181; completados, puntos y certificados sin cambios).
+- [x] Aplicada en producción (2026-11-28), con el JSON de cada curso subido por partes y verificado por MD5, y una comprobación que exigía 0 créditos. Verificado: labs 91 → 95, preguntas 614 → 656, actividades 163 → 181; completados 36, puntos 6090, certificados 4 y las 4 inscripciones a A09/A10 sin cambios; todas las de opción múltiple con una sola correcta y ya nada usa httpbin.org.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A09 y A10.
 
 ### Siguientes tandas
@@ -160,7 +160,7 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Tanda 5 — OWASP A03 y A04 (2026-11-27).
 - [x] Tanda 6 — OWASP A05 y A06 (2026-11-27).
 - [x] Tanda 7 — OWASP A07 y A08 (2026-11-28).
-- [~] Tanda 8 — OWASP A09 (registro y alertas) y A10 (condiciones excepcionales): contenido listo, falta aplicarla en producción. Sin avance de estudiantes en esos cursos: no hay créditos.
+- [x] Tanda 8 — OWASP A09 y A10 (2026-11-28). Con esta termina la remodelación.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
 
@@ -426,6 +426,7 @@ Empieza cuando se reactive Railway (backend + chatbot). Hasta entonces, los camb
 
 ### Despliegue
 - [x] Push a `main` de los commits hasta la tanda 6 (hecho antes del 2026-11-28). Vercel despliega el frontend nuevo al recibirlos; mientras el backend siga apagado no hay desajuste con la BD.
+- [ ] Push a `main` de los commits de las tandas 7 y 8 (están solo en local). Son contenido y migraciones ya aplicadas en producción: no cambian el código del frontend ni del backend.
 - [ ] Reactivar Railway: backend (`backend/railway.json`) y chatbot (`chatbot/railway.json`).
 - [ ] Revisar variables de entorno en Railway y Vercel (`DATABASE_URL`, `JWT_SECRET`, Gmail, Google OAuth, Wompi, `GROQ_API_KEY`, `VITE_API_URL`, `VITE_CHATBOT_URL`).
 - [ ] Desplegar el frontend en Vercel con el código nuevo.
