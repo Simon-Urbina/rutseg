@@ -21,7 +21,7 @@ Actualizado 2026-11-28. Los números de sección son también el prefijo de los 
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
-| 5 | Uchi didáctico (§5) | 🟡 Casi | Base de conocimiento nueva: FAQ al día, labs y guía de navegación (plan en §5) |
+| 5 | Uchi didáctico (§5) | 🟡 Casi | Probar con el modelo real cuando vuelva Railway; ampliar los casos de evaluación |
 | 6 | Analíticas (§6) | 🟡 Base hecha | Eventos de tiempo en el lab y preguntas a Uchi; retención D1/D7/D30 |
 | 7 | OWASP visible (§7) | 🟡 Casi | Revisión curso por curso, lección "2021 → 2025", etiquetas de cursos bonus |
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown + bloques de código + spoilers, luego imágenes |
@@ -314,20 +314,33 @@ Antes la terminal mostraba instrucciones y el estudiante **copiaba la salida y l
 - [x] **Uchi habla de tu racha** (2026-11-27): al abrir el chat saluda con tu racha, la meta de hoy y cuándo ganas el próximo protector; el modelo recibe esos números (validados en `sanitize_context`) con la regla de mencionarlos en una sola frase y sin presionar. Pruebas en `chatbot/tests/test_progress.py`.
 - [~] Set de evaluación: 7 casos de tutor + 6 pruebas offline (`chatbot/tests/test_tutor.py`). Falta ampliarlo a 30–50 (se amplía en el plan de abajo).
 
-### Plan: que Uchi conozca las FAQ, los labs y la navegación (propuesto 2026-11-28; pasos 1 a 3 en curso desde 2026-11-28)
+### Plan: que Uchi conozca las FAQ, los labs y la navegación (propuesto y hecho el 2026-11-28)
 
-Hoy Uchi tiene 64 FAQ escritas a mano (`knowledge.json`, con datos viejos: "quiz de mínimo 5 preguntas", "actividades de terminal"), solo los títulos de los cursos (`catalog.py`, cuyo respaldo todavía lista 6 cursos), una lista fija de rutas sin `/ligas` ni `/donar`, y la lección completa únicamente cuando el estudiante está dentro de un lab. Por eso no sabe en qué lab se ve un tema ni cómo llegar a un lab puntual.
+Antes, Uchi tenía 64 FAQ escritas a mano (`knowledge.json`, con datos viejos: "quiz de mínimo 5 preguntas", "actividades de terminal"), solo los títulos de los cursos (`catalog.py`, cuyo respaldo todavía lista 6 cursos), una lista fija de rutas sin `/ligas` ni `/donar`, y la lección completa únicamente cuando el estudiante está dentro de un lab. Por eso no sabe en qué lab se ve un tema ni cómo llegar a un lab puntual.
 
 Enfoque elegido: **una sola base de conocimiento con tres fuentes, generada desde el repo**, y la misma recuperación de siempre mejorada. Sin herramientas (*tool calling*) por ahora: el corpus es pequeño (unos 200 documentos), y las herramientas suman una segunda llamada al modelo y complican el streaming; además hay fallas reportadas de *tool calling* con gpt-oss en Groq.
 
-- [~] **FAQ al día:** revisar las 64 de `knowledge.json` contra la plataforma actual (8 tipos de actividad, 5–20 preguntas por lab, rachas, ligas, insignias, certificados) y corregir `BASE_PROMPT` y el catálogo de respaldo de `catalog.py`.
-- [~] **Conocimiento de los labs, generado:** `content/export_uchi.py` importa los 13 cursos (todos son código) y escribe `chatbot/knowledge/labs.json` con un documento por lab: curso, módulo, título, ruta exacta `/courses/<curso>/<módulo>/<lab>`, dificultad, minutos, objetivo, títulos de las secciones, idea clave y tipos de actividad. **Nunca** preguntas, opciones, soluciones ni comandos esperados. Se corre junto con cada `buildN.py`.
-- [~] **Guía de navegación:** `chatbot/knowledge/navegacion.json`, un documento por página pública (qué hay, cómo se llega desde el menú, qué botones tiene, si pide sesión) y por tarea frecuente (ver mi liga, descargar el certificado, cambiar la foto, hacer el perfil privado, donar).
-- [ ] **Índice corto en el prompt:** cursos y módulos con su ruta (unas 40 líneas), siempre presente; el detalle de los labs llega por recuperación.
-- [ ] **Recuperación:** juntar las tres fuentes en `retriever.py`, cada documento con un tipo (faq, lab, navegación) y preguntas alternativas para mejorar el emparejamiento; priorizar los labs del curso actual cuando el estudiante está en un lab; y enlazar siempre con la ruta del documento recuperado, nunca con una inventada.
-- [ ] **Pruebas automáticas:** cada lab publicado tiene su documento; ningún documento contiene el texto de una opción correcta ni de una solución; toda ruta citada en las FAQ y en la guía existe en `frontend/src/App.tsx`, y toda página pública de `App.tsx` está en la guía.
-- [ ] **Evaluación de recuperación sin gastar el modelo:** 40–60 preguntas reales con el documento que debería salir ("¿dónde aprendo inyección SQL?", "¿dónde veo mi liga?", "¿qué es un honeytoken?"), midiendo si aparece entre los 4 primeros. Meta: 90 %.
-- [ ] **Embeddings solo si la evaluación no llega a la meta:** `fastembed` con `intfloat/multilingual-e5-small` (384 dimensiones, corre en CPU), con los vectores de los documentos precalculados en el repo y fusionados con TF-IDF. Ojo con la memoria en Railway. Groq no ofrece embeddings de forma confiable, así que se calculan localmente.
+- [x] **FAQ al día:** las 64 de `knowledge.json` revisadas contra el código. Quedan 69, cada una con un id (`faq:…`). Corregidas, entre otras:
+  - editar el perfil (es el botón Editar perfil del Dashboard, no un modal del encabezado) y cerrar sesión (botón Salir);
+  - los 8 tipos de actividad y la terminal simulada (no ejecuta comandos reales);
+  - 5–20 preguntas por lab, la opción múltiple que se corrige al instante y que las actividades se registran solas;
+  - XP por cualquier actividad, no solo la terminal, y que la inscripción es solo desde el Dashboard;
+  - el modelo (decía Llama 3.3 70B; es gpt-oss-120b) y los datos que se recogen.
+  Nuevas: abandonar un curso, cambiar la contraseña, por dónde empezar, donar, tema claro u oscuro y pistas. `BASE_PROMPT` corregido, y el catálogo de respaldo ahora sale de `labs.json` en vez de listar 6 cursos.
+- [x] **Conocimiento de los labs, generado:** `content/export_uchi.py` importa los 13 cursos y escribe `chatbot/knowledge/labs.json` con 13 documentos de curso (descripción y temario) y 95 de lab (curso, módulo, título, ruta exacta, dificultad, objetivo, temas, idea clave, tipos de actividad y número de preguntas). Nunca preguntas, opciones ni soluciones. Los minutos y los puntos no van porque los calcula la base; Uchi remite a la página del curso. Se corre después de cada `buildN.py`; `--check` y una prueba avisan si quedó desactualizado.
+- [x] **Guía de navegación:** `chatbot/knowledge/navegacion.json` con 24 documentos, escritos leyendo cada página del frontend: el menú, cada página pública y tareas como editar el perfil, ver la racha, inscribirse o abandonar, resolver una actividad, el certificado, cerrar sesión y el tema. Además, el widget le manda a Uchi la ruta actual; el servidor la valida contra las páginas conocidas y la reduce a una plantilla (`/u/:usuario`, sin el nombre), y en un curso o lab saca de ahí el curso actual.
+- [x] **Índice corto en el prompt:** una línea por curso con su ruta y sus módulos (13 líneas), siempre presente; el detalle de los labs llega por recuperación.
+- [x] **Recuperación:** `retriever.py` junta las cuatro fuentes (faq, nav, curso, lab) con TF-IDF por palabras y por fragmentos de 3 a 5 letras, que absorben plurales y conjugaciones. Trae hasta 6 documentos con un máximo por tipo, da un poco más de peso a los labs del curso actual y, si la pregunta es muy corta, le suma la anterior. El prompt pide enlazar a un lab solo con la ruta recuperada. El registro del chatbot ya no guarda los primeros 50 caracteres de la pregunta, solo los ids recuperados.
+- [x] **Pruebas automáticas** (`chatbot/tests/test_knowledge.py`, 12 pruebas; con las anteriores son 21):
+  - `labs.json` al día y cada lab publicado con su documento;
+  - ningún documento trae soluciones (comprobado metiendo una a propósito);
+  - toda ruta citada existe, y la lista de páginas coincide con `App.tsx`;
+  - validación de la ruta actual, formato del prompt y poco ruido en preguntas fuera de tema.
+  Decisión: el objetivo y la idea clave pueden nombrar conceptos que el quiz pregunta, porque son frases de la lección y Uchi ya recibe la lección completa dentro del lab.
+- [x] **Evaluación de recuperación sin gastar el modelo** (`python evals/eval_recuperacion.py`): 63 preguntas para ajustar y 25 de control que no se usaron para ajustar. Antes del ajuste, 86 %; con el recuperador nuevo, **98 % y 92 %** (meta: 90 %). Fallan "¿con cuánto paso un lab?", "¿tienen algo de JWT?" y "¿de qué va el curso de redes?".
+- [ ] ~~Embeddings~~: no hacen falta por ahora, la evaluación pasa la meta. Si al ampliar los casos baja del 90 %: `fastembed` con `intfloat/multilingual-e5-small` (384 dimensiones, corre en CPU), con los vectores de los documentos precalculados en el repo y fusionados con TF-IDF. Ojo con la memoria en Railway. Groq no ofrece embeddings de forma confiable, así que se calculan localmente.
+- [ ] **Probar con el modelo real** cuando se reactive Railway: unas 20 preguntas de navegación y de "¿dónde aprendo…?", revisando que enlace con rutas que existen y que en un lab siga sin dar respuestas (`evals/run_eval.py` y a mano).
+- [ ] Ampliar los casos de evaluación con preguntas reales de estudiantes (cuando existan las analíticas de §6).
 - [ ] Después: preguntas personales ("¿cuánto me falta para el certificado de A05?") con el progreso que el frontend ya manda en `context`, sin que Uchi consulte la base.
 
 ---
@@ -445,6 +458,8 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 
 ### Diseño
 - [ ] Auditoría de las páginas principales (landing, catálogo, curso, lab, perfil, ligas): qué confunde, qué sobra y qué se ve genérico.
+- [ ] Textos que no son ciertos: la landing promete "contenedores dedicados y seguros en la nube" (los labs son simulados), la demo dice "terminal real" y "más de 50 ejercicios" (hay 181 actividades), y Ligas dice "haz una actividad de terminal" (cualquier actividad da XP).
+- [ ] Error en Ligas (`LeaguePage.tsx`, línea 185): el aviso "En el Nevado, la zona de subida gana la insignia Cima del Nevado" sale en la liga 7 (Amazonía); el Nevado es la 9.
 - [ ] Quitar lo que hace que se vea hecho por IA: degradados y brillos genéricos, emojis de decoración, tarjetas todas iguales, textos de relleno o con tono de anuncio. Dar una identidad propia a RutSeg (la fauna colombiana de las insignias, el logo de §9).
 - [ ] Jerarquía clara: un objetivo principal por pantalla, menos elementos a la vez, textos cortos y directos, y siempre visible dónde está el estudiante (curso → módulo → lab).
 - [ ] Un sistema de diseño pequeño (colores, tipografía, espaciado, componentes) para que todo se vea coherente.
@@ -477,6 +492,7 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 
 ## 12. Donaciones con PayPal en vez de Wompi
 
+- [ ] La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reemplaza solo a Wompi.
 - [ ] Decidir el tipo de integración: **botón de donación de PayPal** (sin backend, lo más simple) o **PayPal Checkout (Orders API) con webhook verificado**, si se quiere seguir registrando cada donación en la base.
 - [ ] Verificar que la cuenta PayPal desde Colombia pueda recibir donaciones y cómo se retira el dinero (comisiones, cuenta bancaria).
 - [ ] Cambiar `backend/src/services/DonationService.ts`, `DonationController.ts`, `routes/donations.ts`, `frontend/src/pages/DonatePage.tsx` y `DonationResultPage.tsx`.
@@ -492,6 +508,7 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [ ] **Política de privacidad** (`frontend/src/pages/PrivacyPolicyPage.tsx`) según la Ley 1581 de 2012 y el Decreto 1377 de 2013: responsable y contacto, finalidades, datos y encargados, transferencia internacional (servidores en us-west-2), tiempo de conservación, derechos del titular y cómo ejercerlos, cookies, y menores de edad.
 - [ ] **Términos de uso** (`frontend/src/pages/TermsOfUsePage.tsx`): uso ético de lo aprendido (Ley 1273 de 2009: practicar solo en el Campus simulado o con autorización escrita), reglas del foro, qué acredita un certificado, donaciones voluntarias, cuentas y suspensión, y limitación de responsabilidad.
 - [ ] Fecha y versión en cada documento, y aviso a los usuarios cuando cambien (banner o correo).
+- [ ] Corregir lo que hoy está mal en la política: dice que la base está en us-west-2 en un lugar y en us-east-1 en otro; no menciona Groq (los mensajes a Uchi) ni Wompi; y tiene una sección de publicidad con Google AdSense, aunque la página de donar dice "sin publicidad".
 - [ ] Que lo revise alguien con conocimiento legal antes de publicarlo.
 
 ---
