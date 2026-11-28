@@ -4,7 +4,7 @@
 > plataforma.
 > **Fecha:** 2026-08-14
 > **Alcance:** Auditoría manual del código fuente actual (`backend/`, `frontend/`, `chatbot/`) más
-> la configuración de despliegue documentada en `README.md`. No incluye pentesting activo contra el
+> la configuración de despliegue documentada en `README.md` (hoy en `docs/TECNICO.md`). No incluye pentesting activo contra el
 > entorno desplegado, ni acceso al panel de Supabase/Railway/Vercel — donde algo depende de
 > configuración de infraestructura y no de código, se marca explícitamente como **"no verificable
 > desde el repositorio"**.
