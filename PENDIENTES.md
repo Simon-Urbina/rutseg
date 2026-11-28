@@ -107,11 +107,26 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Aplicada en producción (2026-11-27), con el JSON de cada curso subido por partes y verificado por MD5. Sin créditos (nadie había completado labs de A03 ni de A04). Verificado: labs 76 → 81, preguntas 467 → 515, actividades 105 → 122; A03 con 48 preguntas y A04 con 42, todas las de opción múltiple con una sola correcta; completados 33, puntos 6090 y certificados 4 sin cambios.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A03 y A04.
 
+### Tanda 6 — OWASP A05 + A06 (2026-11-27, migración `2026-11-27_tanda6_owasp_a05_a06.sql`, ⚠️ sin aplicar en producción)
+- [x] **Cursos como código**: `content/a05*.py`, `content/a06*.py` y `build6.py`, que regenera `cursos/owasp5_inyection.sql`, `cursos/owasp6_disenioInseguro.sql` y la migración.
+- [x] **A05 Inyección** (intermedio): 3 módulos, 7 labs (antes 4), 49 preguntas y 14 actividades.
+  - Módulo 1 — *Inyección SQL*: **qué es una inyección** (nuevo: dato vs. instrucción, intérpretes, una comilla en el buscador), login saltado y UNION en el servidor de notas de 2023, y **SQLi ciega y sqlmap** (nuevo: por respuesta y por tiempo, registro de tiempos, `sqlmap --dbs`).
+  - Módulo 2 — *Comandos y otros intérpretes*: inyección de comandos en la herramienta de ping (`; id`, `shell=True` → lista de argumentos) y LDAP, **NoSQL (`$ne`) y plantillas (SSTI)** en el lab de LDAP.
+  - Módulo 3 — *XSS y defensa*: XSS reflejado, almacenado y DOM (`innerHTML` → `textContent`, CSP) y **defensa contra inyecciones** (nuevo, partido del de LDAP: defensa por intérprete, lista blanca para `ORDER BY`, mínimo privilegio, WAF, análisis estático).
+- [x] **A06 Diseño inseguro** (avanzado): 3 módulos, 6 labs (antes 4), 42 preguntas y 12 actividades.
+  - Módulo 1: diseño vs. implementación (recuperar la cuenta con la pregunta de seguridad y el perfil público) y **modelado de amenazas con STRIDE** (nuevo: las cuatro preguntas, límites de confianza, certificados verificables).
+  - Módulo 2: lógica de negocio (cantidad negativa en la tienda, regla validada en el servidor) y **límites, flujos y condiciones de carrera** (nuevo: pasos saltados, bots y enumeración, cupón de un solo uso redimido tres veces, UPDATE atómico).
+  - Módulo 3: fallar cerrado (servicio de permisos con `return True` en el timeout), defensa en profundidad e inquilinos, y SDL con casos de mal uso, camino pavimentado, ASVS y SAMM (ese lab no tenía actividad; ahora tiene dos).
+- [x] Ya no se usa httpbin.org: todas las prácticas son del Campus simulado.
+- [x] 65 preguntas de opción múltiple revisadas una por una (la correcta es el primer texto de cada `mc()`), 26 actividades validadas con el validador del backend (y 17 variantes de ataque en las de HTTP) y la línea vulnerable de cada revisión de código comprobada.
+- [x] Probada en una base local con los seeds viejos: idempotente, 1 crédito por el lab partido, puntos sin cambios, labs de 13–14 min.
+- [ ] **Aplicar en producción.** En producción no hay créditos: nadie había completado labs de A05 ni de A06.
+
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
 - [x] Tanda 5 — OWASP A03 y A04 (2026-11-27).
-- [~] Tanda 6 — OWASP A05 (inyección) y A06 (diseño inseguro), en curso desde 2026-11-27.
+- [~] Tanda 6 — OWASP A05 y A06: contenido listo (2026-11-27), falta aplicarla en producción.
 - [ ] Tandas 7 y 8 — cursos OWASP de dos en dos (A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
