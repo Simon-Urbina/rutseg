@@ -5,8 +5,7 @@ Registro de los cambios planeados para RutSeg. Se marca `[x]` cuando algo queda 
 **Creado:** 2026-11-26
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⚠️ riesgo / decisión abierta
 
-**Estado en producción al 2026-11-27:** 23 usuarios, 13 cursos, 71 labs, 417 preguntas, 86 actividades interactivas, 33 labs completados, 6090 puntos y 4 certificados.
-**Con las 2 migraciones pendientes de aplicar** (insignias y tanda 4): 76 labs, 467 preguntas y 105 actividades; puntos y certificados no cambian.
+**Estado en producción al 2026-11-27:** 23 usuarios, 13 cursos, 76 labs, 467 preguntas, 105 actividades interactivas, 33 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias.
 
 ---
 
@@ -18,8 +17,8 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 4 de 8 tandas | Aplicar la tanda 4 en producción; luego tanda 5: OWASP A03–A04 |
-| 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Aplicar en producción la migración de insignias; ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
+| R | Remodelación de cursos | 🟡 4 de 8 tandas | Tanda 5: OWASP A03–A04 |
+| 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
 | 5 | Uchi didáctico (§5) | 🟡 Casi | Ampliar el set de evaluación; embeddings (opcional) |
@@ -77,7 +76,7 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Crédito: quien completó PATH hijacking recibió completado *cron jobs inseguros* y quien completó reverse shell, *persistencia en Linux* (1 estudiante cada uno), sin puntos extra. Verificado en producción: labs 62 → 71, completados 31 → 33, puntos 6090 y certificados 4 sin cambios.
 - [ ] Opcional: ampliar el FAQ de Uchi (`knowledge.json`) con los labs nuevos de Redes y Pentesting.
 
-### Tanda 4 — OWASP A01 + A02 (2026-11-27, migración `2026-11-27_tanda4_owasp_a01_a02.sql`, ⚠️ sin aplicar en producción)
+### Tanda 4 — OWASP A01 + A02 (2026-11-27, migración `2026-11-27_tanda4_owasp_a01_a02.sql`, aplicada)
 - [x] **Cursos como código** para los dos: `content/a01*.py`, `content/a02*.py` y `build4.py`, que regenera `cursos/owasp1_controlAccess.sql`, `cursos/owasp2_configuracion.sql` y la migración.
 - [x] **A01 Control de Acceso Roto**: 3 módulos, 8 labs (antes 5), 55 preguntas y 15 actividades.
   - Módulo 1 — *Fundamentos*: autenticación vs. autorización y **modelos y políticas de acceso** (nuevo: RBAC/ABAC, matriz de permisos, denegar por defecto, mínimo privilegio).
@@ -90,12 +89,13 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [x] Las 27 actividades pasan el validador del backend y se comprobó que la respuesta correcta se acepta y la inicial no.
 - [x] `sync_course_content` corregida: mover un lab a otro módulo podía chocar con la posición temporal de otro lab (pasó con IDOR, que cambió de módulo). Corregida también en `schema.sql`.
 - [x] Probada en una base local con los seeds viejos: idempotente, créditos por labs partidos, puntos y labs completados intactos.
-- [ ] **Aplicar en producción** (el control de acciones pidió confirmación de Simón). En producción no hay créditos que dar: nadie completó los labs partidos.
+- [x] Aplicada en producción (2026-11-27), con el JSON de cada curso verificado por MD5. Sin créditos (nadie había completado los labs partidos). Verificado: labs 71 → 76, preguntas 417 → 467, actividades 86 → 105; completados 33, puntos 6090 y certificados 4 sin cambios.
+- [x] Revisión de respuestas: en 29 preguntas la opción marcada como correcta era otra (las opciones se escribieron en el orden de pantalla, pero `mc()` espera la correcta de primera). Corregido antes de aplicar; el validador no lo detecta porque solo revisa la forma. Al escribir preguntas nuevas: **la correcta siempre es el primer texto** después de la explicación.
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A01 y A02.
 
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
-- [x] Tanda 4 — OWASP A01 y A02 (2026-11-27, falta aplicarla en producción).
+- [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
 - [ ] Tandas 5 a 8 — cursos OWASP de dos en dos (A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
@@ -163,13 +163,13 @@ El esquema actual es **muy relacional**: llaves foráneas, `UNIQUE`, `CHECK` y t
   - [x] Insignias por liga superada ("Liga Ballena jorobada superada"… "Liga Oso de anteojos superada") + "Cima del Nevado" por terminar arriba en la liga 9.
   - [x] Página `/ligas` (ruta, grupo de la semana con zonas, cuenta regresiva, reglas, insignias, historial), enlace en el Header, línea en la tarjeta de meta diaria, liga e insignias en el perfil público. FAQ en Uchi.
   - [x] **Emblemas SVG** (2026-11-27, primera versión): generados con código en `design/emblemas/`. Reemplazados el mismo día por las ilustraciones de Simón; los SVG ya no están en `frontend/public/insignias/`.
-  - [x] **Insignias ilustradas por Simón** (2026-11-27, según "Sistema de insignias — La Ruta y Logros"; migración `2026-11-27_insignias_la_ruta_logros.sql`, ⚠️ sin aplicar en producción):
+  - [x] **Insignias ilustradas por Simón** (2026-11-27, según "Sistema de insignias — La Ruta y Logros"; migración `2026-11-27_insignias_la_ruta_logros.sql`, aplicada):
     - [x] 14 ilustraciones con transparencia. Fuente en `design/insignias/original/` (PNG, fuera de `public/` para no desplegarlas); la web usa `frontend/public/insignias/webp/<slug>.webp` a 512 px (636 KB en total, antes 2,6 MB).
     - [x] Reparto: las 9 de La Ruta (ballena, cangrejo azul, delfín rosado, cardenal guajiro, tití cabeciblanco, chigüiro, jaguar, oso de anteojos y cóndor) y 5 logros (tortuga, colibrí, rana dorada, perezoso y loro orejiamarillo).
     - [x] `badgeImage()` apunta a los WEBP; `/ligas` muestra las 9 ligas y las insignias en 3 columnas; backend, Uchi (`prompts.py`, `knowledge.json`) y `share.ts` con las 9 ligas.
     - [x] Tarjetas para compartir: 9 imágenes `og/og-liga-N.jpg` nuevas con las ilustraciones (JPG, porque no todas las redes leen WEBP).
     - [x] README con el cangrejo azul nuevo a 256 px en `docs/img/cangrejo-azul.png`.
-    - [ ] **Aplicar la migración en producción.** Borra Jornada cumplida (la tenían 10 personas, sin verla todavía) y los logros que ya no están en la colección; por eso el control de acciones pidió confirmación de Simón.
+    - [x] Aplicada en producción (2026-11-27). Los 23 usuarios quedan en la Liga Ballena jorobada. Se borró Jornada cumplida (10 personas, sin haberla visto). Quedaron: Primeros pasos 11, Logro especial 3, Resistente 4, Colibrí veloz 1 y Destello dorado 1. Puntos, certificados y labs sin cambios.
     - [ ] **Ilustrar 4 logros**: tucán (Explorador), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián). Mientras tanto muestran `insignias/pendiente.svg`. Al tenerlas: PNG a `design/insignias/original/`, WEBP de 512 px con el slug (`explorador.webp`…) en `webp/`, y quitarlos de `BADGES_WITHOUT_ART` en `leagues.ts`.
     - [ ] Opcional: el color del aro según la categoría del logro (bronce, plata, morado) ya viene dibujado en cada ilustración; revisar que las 4 nuevas sigan esa progresión.
   - [ ] Si se quiere un acabado más ilustrado (sombreado, texturas), usar estos emblemas como boceto para un ilustrador o para un generador de imágenes y vectorizar el resultado.
