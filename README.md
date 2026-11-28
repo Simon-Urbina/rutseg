@@ -133,5 +133,5 @@ RutSeg es gratis, sin publicidad, y lo sostiene una sola persona. Si te sirvió,
 ---
 
 <p align="center">
-  <sub>¿Vas a trabajar en el código? Todo lo técnico (stack, rutas, API, base de datos, despliegue) está en <a href="docs/TECNICO.md"><strong>docs/TECNICO.md</strong></a>. Lo que viene está en <a href="PENDIENTES.md"><strong>PENDIENTES.md</strong></a>.</sub>
+  <sub>¿Vas a trabajar en el código? Todo lo técnico (stack, rutas, API, base de datos, despliegue) está en <a href="TECNICO.md"><strong>docs/TECNICO.md</strong></a>. Lo que viene está en <a href="PENDIENTES.md"><strong>PENDIENTES.md</strong></a>.</sub>
 </p>
