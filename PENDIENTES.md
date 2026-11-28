@@ -124,12 +124,26 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 - [ ] Pendiente para las tandas 7 y 8: todavía usan httpbin.org 3 labs (`inyeccion-en-logs-y-manipulacion`, `agotamiento-de-recursos-y-condiciones-de-carrera`, `mensajes-de-error-que-filtran-informacion`).
 - [ ] Opcional: FAQ de Uchi sobre los labs nuevos de A05 y A06.
 
+### Tanda 7 — OWASP A07 + A08 (2026-11-28, migración `2026-11-28_tanda7_owasp_a07_a08.sql`, ⚠️ sin aplicar en producción)
+- [x] **Cursos como código**: `content/a07*.py`, `content/a08*.py` y `build7.py`, que regenera `cursos/owasp7_authFailures.sql`, `cursos/owasp8_integridad.sql` y la migración.
+- [x] **A07 Fallos de autenticación** (intermedio): 3 módulos, 7 labs (antes 4), 49 preguntas y 14 actividades. Como hay avance real (andressalamanca con el curso completo y certificado, Anakleto con el primer lab), **cada lab nuevo sale de partir uno existente** y quien lo completó recibe el nuevo como completado, sin puntos extra.
+  - Módulo 1 — *Fundamentos y contraseñas*: autenticación vs. autorización y el login seguro paso a paso; contraseñas según NIST SP 800-63B, fuerza bruta, spraying y relleno de credenciales (registro del lunes); y **enumeración y recuperación de cuenta** (nuevo, partido del de contraseñas).
+  - Módulo 2 — *Sesiones y tokens* (nuevo): session fixation, cookies `__Host-`/`HttpOnly`/`Secure`/`SameSite` y la sesión que no se cerró en el servidor; y **tokens, "recordarme" y expiración** (nuevo, partido del de sesiones: JWT sin `exp`, refresh tokens rotados, localStorage).
+  - Módulo 3 — *MFA, monitoreo y respuesta*: factores que resisten el phishing, fatiga, SIM swapping y el paso de MFA que nadie revisa; y **detectar y responder a una toma de cuenta** (nuevo, partido del de MFA).
+- [x] **A08 Integridad de software y datos** (avanzado): 3 módulos, 6 labs (antes 4), 42 preguntas y 12 actividades. Ya no repite lo de A03 (pipeline, SBOM, sha256sum).
+  - Módulo 1 — *Código que llega de afuera*: qué es un fallo de integridad y SRI para el widget de pagos del CDN; y actualizaciones firmadas del agente del Campus (`gpg --verify`, clave incrustada, rollback, TUF).
+  - Módulo 2 — *Datos que no deben cambiar en el camino* (nuevo): **datos firmados en cookies** (rol en base64, codificar vs. firmar vs. cifrar) y **webhooks firmados** (el pago aprobado sin firma, HMAC del cuerpo crudo, replay).
+  - Módulo 3 — *Deserialización insegura*: pickle, Java, PHP y YAML, cadenas de gadgets y huellas por bytes; y su prevención (JSON con esquema, `yaml.safe_load`, `ObjectInputFilter`).
+- [x] 65 preguntas de opción múltiple revisadas una por una, 26 actividades validadas con el validador del backend (y 15 variantes más en HTTP y registros) y la línea vulnerable de cada revisión de código comprobada.
+- [x] Probada en una base local con los seeds viejos y un estudiante con A07 completo y certificado: idempotente, 3 créditos (queda 7 de 7), puntos y certificado sin cambios, módulos reordenados sin choques, labs de 13–14 min.
+- [ ] **Aplicar en producción.** Créditos esperados: 3 (los de andressalamanca); completados 33 → 36.
+
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
 - [x] Tanda 5 — OWASP A03 y A04 (2026-11-27).
 - [x] Tanda 6 — OWASP A05 y A06 (2026-11-27).
-- [~] Tanda 7 — OWASP A07 (fallos de autenticación) y A08 (integridad de software y datos), en curso desde 2026-11-28. En A07 hay avance real (un estudiante con el curso completo y certificado), así que cada lab nuevo sale de partir uno existente y hereda su crédito.
+- [~] Tanda 7 — OWASP A07 y A08: contenido listo (2026-11-28), falta aplicarla en producción.
 - [ ] Tanda 8 — OWASP A09 y A10: partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
