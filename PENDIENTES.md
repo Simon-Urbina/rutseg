@@ -11,7 +11,7 @@ Registro de los cambios planeados para RutSeg. Se marca `[x]` cuando algo queda 
 
 ## Orden sugerido
 
-Actualizado 2026-11-27. Los números de sección son también el prefijo de los commits (`02 Fase - …` = §2).
+Actualizado 2026-11-28. Los números de sección son también el prefijo de los commits (`02 Fase - …` = §2).
 
 | # | Sección | Estado | Lo que sigue |
 |---|---------|--------|--------------|
@@ -27,6 +27,10 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown + bloques de código + spoilers, luego imágenes |
 | 9 | Logo (§9) | ⬜ Pendiente | Lo diseñas tú con el prompt; luego se vectoriza |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha en peligro, reto del día, PWA |
+| 11 | Frontend claro y accesible (§11) | ⬜ Pendiente | Auditar landing, catálogo, lab y perfil; proponer el estilo nuevo |
+| 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Decidir botón de PayPal o Checkout con webhook |
+| 13 | Políticas de privacidad y de uso (§13) | ⬜ Pendiente | Inventario de qué datos se recogen y a quién se envían |
+| 14 | Cursos nuevos (§14) | ⬜ Pendiente | Temario de ética, defensa y desarrollo seguro para revisar |
 | — | Fase final — Pruebas | ⏸️ En espera | Empieza cuando se reactive Railway |
 
 ---
@@ -417,6 +421,74 @@ Variantes: cambiar la frase del isotipo por el concepto 2 o 3. Consejos:
 - Voz en off con ElevenLabs y videos con HyperFrames (HeyGen), ambos conectados.
 - Subtítulos y versiones del mismo video para cada red.
 - Lo que **no** hace: publicar directamente en Instagram/TikTok ni grabar tu pantalla; esas partes las haces tú.
+
+---
+
+## 11. Frontend más claro y accesible
+
+Que la página sea más linda, más fácil de entender y "menos IA", y que la pueda usar cualquier persona. Meta: WCAG 2.2 nivel AA.
+
+### Diseño
+- [ ] Auditoría de las páginas principales (landing, catálogo, curso, lab, perfil, ligas): qué confunde, qué sobra y qué se ve genérico.
+- [ ] Quitar lo que hace que se vea hecho por IA: degradados y brillos genéricos, emojis de decoración, tarjetas todas iguales, textos de relleno o con tono de anuncio. Dar una identidad propia a RutSeg (la fauna colombiana de las insignias, el logo de §9).
+- [ ] Jerarquía clara: un objetivo principal por pantalla, menos elementos a la vez, textos cortos y directos, y siempre visible dónde está el estudiante (curso → módulo → lab).
+- [ ] Un sistema de diseño pequeño (colores, tipografía, espaciado, componentes) para que todo se vea coherente.
+
+### Visión
+- [ ] **Tamaño de letra ajustable** (A−, A, A+, A++), guardado en el perfil. Todo en `rem`, para que la página aguante el zoom al 200 % sin romperse ni obligar a desplazarse de lado.
+- [ ] **Daltonismo:** nunca usar solo el color para transmitir algo (correcto/incorrecto, estado de un lab, gráficas): agregar ícono, texto o patrón. Paletas probadas con simuladores de protanopia, deuteranopia y tritanopia, y una opción de paleta para daltónicos.
+- [ ] **Contraste:** mínimo 4,5:1 en texto (3:1 en texto grande e íconos) en el tema claro y en el oscuro, más un modo de alto contraste.
+- [ ] **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): HTML semántico, encabezados en orden, texto alternativo en imágenes e insignias, etiqueta en cada botón de ícono, y los resultados de las actividades y de Uchi anunciados con `aria-live`.
+- [ ] Opción de fuente más legible para dislexia y de más espacio entre líneas.
+
+### Movilidad
+- [ ] **Todo con teclado:** foco siempre visible, enlace "saltar al contenido", orden lógico, y alternativa con teclado para las actividades de arrastrar (ordenar, clasificar) y para la terminal.
+- [ ] Objetivos táctiles de al menos 44 × 44 px y nada que exija gestos precisos o mantener presionado.
+
+### Audición
+- [ ] Subtítulos en todo video; nada que dependa solo de un sonido.
+
+### Cognitivo, atención y sensibilidad al movimiento
+- [ ] Respetar `prefers-reduced-motion` (confeti, animaciones de racha y de liga) y un interruptor para apagar animaciones.
+- [ ] Lenguaje claro, instrucciones paso a paso, sin límites de tiempo en los labs (o que se puedan ampliar) y errores que digan cómo arreglarse.
+- [ ] Que el progreso se guarde solo, para poder dejar un lab a medias y volver.
+
+### Verificación
+- [ ] Revisar con Lighthouse, axe y WAVE, y probar a mano con teclado y con NVDA.
+- [ ] Página de **Accesibilidad** con lo que se ofrece y un canal para reportar barreras.
+- [ ] Probarlo con al menos una persona con baja visión o daltonismo.
+
+---
+
+## 12. Donaciones con PayPal en vez de Wompi
+
+- [ ] Decidir el tipo de integración: **botón de donación de PayPal** (sin backend, lo más simple) o **PayPal Checkout (Orders API) con webhook verificado**, si se quiere seguir registrando cada donación en la base.
+- [ ] Verificar que la cuenta PayPal desde Colombia pueda recibir donaciones y cómo se retira el dinero (comisiones, cuenta bancaria).
+- [ ] Cambiar `backend/src/services/DonationService.ts`, `DonationController.ts`, `routes/donations.ts`, `frontend/src/pages/DonatePage.tsx` y `DonationResultPage.tsx`.
+- [ ] Conservar el historial de donaciones de Wompi (no borrar filas) y agregar el proveedor a cada donación.
+- [ ] Variables de entorno: quitar las de Wompi en Railway y Vercel y agregar las de PayPal (client id, secret, webhook id). Probar todo en el sandbox de PayPal.
+- [ ] Actualizar la política de privacidad y los términos con el nuevo procesador de pagos (§13), y el README.
+
+---
+
+## 13. Políticas de privacidad y de uso
+
+- [ ] Inventario de qué datos se recogen hoy y a quién se envían: cuenta, perfil público, rachas y ligas, analíticas, mensajes a Uchi (se envían a Groq), foro, certificados y donaciones; encargados como Supabase, Vercel, Railway, Groq, Google (OAuth y Gmail) y PayPal.
+- [ ] **Política de privacidad** (`frontend/src/pages/PrivacyPolicyPage.tsx`) según la Ley 1581 de 2012 y el Decreto 1377 de 2013: responsable y contacto, finalidades, datos y encargados, transferencia internacional (servidores en us-west-2), tiempo de conservación, derechos del titular y cómo ejercerlos, cookies, y menores de edad.
+- [ ] **Términos de uso** (`frontend/src/pages/TermsOfUsePage.tsx`): uso ético de lo aprendido (Ley 1273 de 2009: practicar solo en el Campus simulado o con autorización escrita), reglas del foro, qué acredita un certificado, donaciones voluntarias, cuentas y suspensión, y limitación de responsabilidad.
+- [ ] Fecha y versión en cada documento, y aviso a los usuarios cuando cambien (banner o correo).
+- [ ] Que lo revise alguien con conocimiento legal antes de publicarlo.
+
+---
+
+## 14. Cursos nuevos: ética, defensa y seguridad en el desarrollo
+
+- [ ] **Ética y legislación:** hacking ético y sus límites, Ley 1273 de 2009, Ley 1581 de 2012, autorización y alcance de una prueba de penetración, divulgación responsable y bug bounty, y casos reales.
+- [ ] **Defensa (blue team):** endurecimiento de sistemas, monitoreo y SIEM, detección con reglas, respuesta a incidentes, forense básico y gestión de vulnerabilidades.
+- [ ] **Seguridad en el desarrollo:** ciclo de desarrollo seguro, modelado de amenazas, revisión de código, SAST/DAST, manejo de secretos, dependencias y SBOM, CI/CD seguro y OWASP ASVS.
+- [ ] Escribir primero un temario por curso (módulos y labs) para revisarlo antes de escribir el contenido, y enlazar lo que ya cubren los cursos OWASP en vez de repetirlo.
+- [ ] Hacerlos como código desde el inicio (`content/*.py` y su `buildN.py`), con el mismo esquema de lab, los mismos tipos de actividad y el Campus simulado.
+- [ ] Agregar sus FAQ a Uchi al publicarlos.
 
 ---
 
