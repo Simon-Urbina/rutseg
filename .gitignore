@@ -52,3 +52,6 @@ docs/superpowers/
 # Python
 __pycache__/
 *.pyc
+
+# Capturas y archivos de trabajo de Claude (no van al repo)
+Claude outputs/
