@@ -17,7 +17,7 @@ Actualizado 2026-11-27. Los números de sección son también el prefijo de los 
 |---|---------|--------|--------------|
 | 0 | BD urgente (§0) | ✅ Hecho | Revisar en GitHub → Actions que el backup semanal salga en verde |
 | 1 | Firebase (§1) | ⛔ Descartado | Se queda Supabase; el plan queda guardado por si se retoma |
-| R | Remodelación de cursos | 🟡 4 de 8 tandas | Tanda 5: OWASP A03–A04 |
+| R | Remodelación de cursos | 🟡 4 de 8 tandas | Tanda 5 en curso: OWASP A03–A04 |
 | 2 | Rachas, ligas, insignias, perfil (§2) | 🟡 Casi | Ilustrar 4 logros (tucán, armadillo, iguana, caimán); heatmap anual en el perfil, ligas por universidad |
 | 3 | Lecciones cortas (§3) | 🟡 Parcial | Los cursos remodelados ya tienen labs de 10–14 min; ⚠️ decidir si se baja a 5–7 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | 8 tipos de actividad listos; siguen la terminal con estado y las mini-apps vulnerables |
@@ -96,7 +96,8 @@ Basada en el [análisis de contenido](https://claude.ai/artifact/BiL9snbPEQR5p6V
 ### Siguientes tandas
 - [x] Tanda 3 — Redes y criptografía, y Pentesting avanzado (2026-11-27).
 - [x] Tanda 4 — OWASP A01 y A02 (2026-11-27).
-- [ ] Tandas 5 a 8 — cursos OWASP de dos en dos (A03–A04, A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
+- [~] Tanda 5 — OWASP A03 (cadena de suministro) y A04 (fallas criptográficas), en curso desde 2026-11-27.
+- [ ] Tandas 6 a 8 — cursos OWASP de dos en dos (A05–A06, A07–A08, A09–A10): partir labs densos, quitar repeticiones, igualar opciones del quiz, actividad en cada lab.
 
 ## 0. Urgente — base de datos pausada (2026-11-26)
 
@@ -361,6 +362,7 @@ Variantes: cambiar la frase del isotipo por el concepto 2 o 3. Consejos:
 Empieza cuando se reactive Railway (backend + chatbot). Hasta entonces, los cambios de código quedan listos en el repo pero sin desplegar; la BD ya tiene las migraciones y es compatible con el backend viejo y con el nuevo.
 
 ### Despliegue
+- [ ] Hacer push a `main` de los commits locales del 2026-11-27 (insignias ilustradas, tandas 4 y 5). Vercel despliega el frontend nuevo al recibirlos; mientras el backend siga apagado no hay desajuste con la BD.
 - [ ] Reactivar Railway: backend (`backend/railway.json`) y chatbot (`chatbot/railway.json`).
 - [ ] Revisar variables de entorno en Railway y Vercel (`DATABASE_URL`, `JWT_SECRET`, Gmail, Google OAuth, Wompi, `GROQ_API_KEY`, `VITE_API_URL`, `VITE_CHATBOT_URL`).
 - [ ] Desplegar el frontend en Vercel con el código nuevo.
