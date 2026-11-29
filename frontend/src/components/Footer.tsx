@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
-import { LogoIcon } from './Logo'
-import { Boop } from './Boop'
+import { LogoWordmark } from './Logo'
 
 const FOOTER_COLUMNS = [
   {
@@ -76,23 +75,7 @@ export default function Footer() {
           {/* Brand block */}
           <div className="md:col-span-5">
             <Link to="/" className="flex items-center gap-3 mb-4 w-fit">
-              <Boop rotation={12} scale={1.12}>
-                <LogoIcon className="w-9 h-9" />
-              </Boop>
-              <div>
-                <p
-                  className="font-display text-[18px] leading-none font-bold"
-                  style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
-                >
-                  RutSeg
-                </p>
-                <p
-                  className="font-mono text-[9px] tracking-[0.22em] uppercase mt-1 font-semibold"
-                  style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-                >
-                  RUTA · SEGURA
-                </p>
-              </div>
+              <LogoWordmark isDark={isDark} size="lg" />
             </Link>
 
             <p

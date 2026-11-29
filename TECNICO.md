@@ -58,7 +58,7 @@ cybersec-labs/
 │       ├── services/            # Lógica de negocio
 │       ├── controllers/         # Manejo request/response
 │       ├── routes/              # Definición de rutas Hono
-│       ├── assets/logo.svg      # Copia local del logo, usada por CertificateService (PDF)
+│       ├── assets/logo.svg      # Copia local del escudo (igual a frontend/public/logo.svg), usada por CertificateService (PDF)
 │       └── utils/               # activities.ts (validación de los 8 tipos de actividad), errors.ts,
 │                                # response.ts, email.ts, certificate.ts
 ├── chatbot/
@@ -83,7 +83,7 @@ cybersec-labs/
 │   └── TECNICO.md               # Este documento
 └── frontend/
     ├── api/share.ts             # Función de Vercel: tarjetas Open Graph de perfiles y certificados
-    ├── public/                  # insignias/webp/ (ilustraciones de las insignias), og/ (imágenes para compartir), logo
+    ├── public/                  # insignias/webp/ (ilustraciones de las insignias), og/ (imágenes para compartir), logo.svg y logo/ (nombre azul y blanco)
     └── src/
         ├── context/             # AuthContext, ThemeContext
         ├── lib/                 # api.ts (cliente HTTP), adminApi.ts (/api/admin/*), leagues.ts (ligas e insignias)
@@ -412,6 +412,8 @@ Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agr
 **Logros** (9, independientes de las ligas): Primeros pasos (1.ª actividad), Colibrí veloz (5 actividades), Destello dorado (100 % en 5 labs), Constancia (racha de 7 días), Explorador (3 cursos), Resistente (superar una actividad después de varios intentos), Adaptable (5 tipos de actividad), Guardián (10 insignias) y Logro especial (un curso al 100 %). Una *actividad* es un lab aprobado o una actividad interactiva lograda.
 
 Las insignias son ilustraciones con transparencia: los PNG fuente están en `design/insignias/original/` y la web sirve versiones WEBP de 512 px en `frontend/public/insignias/webp/<slug>.webp` (el archivo se llama como el slug de la tabla `badges`; lo resuelve `badgeImage()` en `frontend/src/lib/leagues.ts`). Las 18 insignias tienen ilustración; un logro nuevo que aún no la tenga se agrega a `BADGES_WITHOUT_ART` y muestra `insignias/pendiente.svg`.
+
+**Logo** (2026-11-28): un escudo con una ruta que sube a una bandera, y el nombre "Rut/Seg". Los PNG originales están en `design/logo/original/` y se vectorizaron con los scripts de `design/logo/vectorizar/` (cada zona del escudo se traza por separado y se le devuelven los degradados). En la web: `frontend/public/logo.svg` (escudo, también favicon), `frontend/public/logo/rutseg-azul.svg` (tema claro) y `rutseg-blanco.svg` (tema oscuro), y `apple-touch-icon.png`; los componentes están en `frontend/src/components/Logo.tsx` (`LogoIcon`, `LogoName`, `LogoWordmark`). El certificado usa la copia `backend/src/assets/logo.svg`, que debe ser igual a `frontend/public/logo.svg`.
 
 **Compartir en redes:** `/s/u/:username` y `/s/c/:username/:slug/:code` los atiende la función de Vercel `frontend/api/share.ts`, que devuelve las etiquetas Open Graph del perfil o del certificado (imagen por liga en `frontend/public/og/`) y redirige a la página real. Usa la variable de entorno `API_URL` (o `VITE_API_URL`) para leer el perfil público del backend.
 

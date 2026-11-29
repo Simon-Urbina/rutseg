@@ -27,7 +27,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 6 | Analíticas (§6) | 🟡 Base hecha | Eventos que faltan y retención |
 | 7 | OWASP visible (§7) | 🟡 Casi | Fecha de revisión y etiquetas de los cursos que no son OWASP |
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown, código y spoilers |
-| 9 | Logo (§9) | ⬜ Pendiente | Elegir concepto y generarlo |
+| 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
 | 11 | Frontend claro y accesible (§11) | ⬜ Pendiente | Auditoría y textos que no son ciertos |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
@@ -303,19 +303,13 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 
 ## 9. Logo
 
-El logo actual es un escudo con `< / >` (azules `#0A1545`, `#1A3F96`, `#2596be` y amarillo `#F5C500`) en `frontend/public/logo.svg` y `backend/src/assets/logo.svg` (certificado PDF): el final tiene que existir en SVG.
+- [ ] Usar el logo nuevo en las redes (foto de perfil de Instagram y TikTok: el escudo sobre fondo azul marino) y en el póster y las diapositivas de la ponencia.
 
-- [ ] Elegir concepto y generarlo. Conceptos:
-  1. **Escudo + ruta:** un camino sinuoso que entra al escudo y termina en un candado (*Ruta Segura*).
-  2. **Monograma "R":** la R como trazo de mapa con puntos de control; el último nodo es un escudo.
-  3. **Prompt de terminal:** `>_` donde el guion bajo se vuelve una ruta, dentro de un escudo redondeado. Muy legible en tamaño pequeño.
-  4. **Con Uchi:** un isotipo de la mascota para redes, y el logo formal para la web y el certificado.
+<details>
+<summary>Hecho (2026-11-28)</summary>
 
-  Opciones: ⭐ **A.** generar variaciones con el prompt de abajo (concepto 1 o 3), elegir una y vectorizarla a SVG; **B.** diseñarlo a mano en Figma o Canva; **C.** encargarlo.
-
-> **Prompt:** Diseña un logotipo minimalista y moderno para "RutSeg", una plataforma educativa gratuita de ciberseguridad práctica (hacking ético y OWASP Top 10) para estudiantes universitarios en Latinoamérica. El nombre viene de "Ruta Segura". Isotipo: un escudo de bordes suaves; dentro, un camino sinuoso que avanza hacia arriba y termina en un candado abierto que se cierra; estilo flat, geométrico, sin degradados complejos, líneas gruesas y legibles en 32×32 px. Paleta: azul marino #0A1545, azul #1A3F96, cian #2596be y un acento amarillo #F5C500. Fondo blanco liso, logo centrado, sin texto adicional, sin efectos 3D, sin sombras realistas. Que funcione en blanco y negro y como ícono de app. Muestra 4 variaciones.
-
-Pedirlo **sin texto** (los generadores escriben mal las letras); el nombre se agrega después con una tipografía como Space Grotesk, JetBrains Mono o Sora.
+- [x] **Logo nuevo** (PNG originales en `design/logo/original/`): escudo con una ruta que sube por la montaña hasta una bandera, píxeles que se desprenden y el nombre "Rut/Seg" (versión azul y blanca). **Vectorizado a SVG** por capas con sus degradados (`design/logo/vectorizar/`): favicon, `apple-touch-icon`, encabezado, pie de página, pantallas de acceso, marca de agua del lab y certificado en PDF. Encabezado, pie y acceso muestran escudo + nombre en imagen (azul en tema claro, blanco en oscuro); se quitó "ruta · segura".
+</details>
 
 ---
 
@@ -354,7 +348,7 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [ ] **Rediseño.** Opciones:
   - ⭐ **A.** Auditoría con capturas de las páginas principales (landing, catálogo, curso, lab, perfil, ligas) y un sistema de diseño pequeño (colores, tipografía, espaciado y componentes como variables de Tailwind v4); luego página por página, empezando por el lab, que es donde más tiempo pasa la gente.
   - **B.** Diseñar primero todas las pantallas nuevas (en Claude Design o Figma) y después implementarlas de una vez.
-  - En ambas: quitar lo que se ve hecho por IA (degradados y brillos genéricos, emojis decorativos, tarjetas todas iguales, textos con tono de anuncio), un objetivo principal por pantalla y que siempre se vea dónde está el estudiante (curso → módulo → lab). La identidad propia sale de la fauna de las insignias y del logo (§9).
+  - En ambas: quitar lo que se ve hecho por IA (degradados y brillos genéricos, emojis decorativos, tarjetas todas iguales, textos con tono de anuncio), un objetivo principal por pantalla y que siempre se vea dónde está el estudiante (curso → módulo → lab). La identidad propia sale de la fauna de las insignias y del logo nuevo (§9: azules `#1E5FD9`, `#012263` y `#04BCE1`, amarillo `#FDC010`).
 
 ### Visión
 - [ ] **Tamaño de letra ajustable** (A−, A, A+, A++). ⭐ Escalar el tamaño de letra base de la página (todo en `rem`), guardado en el navegador y en el perfil; que aguante el zoom al 200 % sin desplazarse de lado.

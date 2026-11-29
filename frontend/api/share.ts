@@ -136,7 +136,7 @@ export default async function handler(req: Request): Promise<Response> {
 <meta property="og:image" content="${esc(card.image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Emblema de RutSeg">
+<meta property="og:image:alt" content="Logo de RutSeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(card.title)}">
 <meta name="twitter:description" content="${esc(card.description)}">
