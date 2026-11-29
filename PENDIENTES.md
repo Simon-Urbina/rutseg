@@ -20,7 +20,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 0 | Base de datos y respaldos (§0) | ✅ Hecho | Revisar de vez en cuando que el backup salga en verde |
 | R | Remodelación de los cursos | ✅ 8 de 8 tandas | — |
 | — | **Despliegue y pruebas** | ⏸️ Bloqueado | **Reactivar el backend y el chatbot**: sin eso no se puede probar ni lanzar nada de lo nuevo |
-| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Dos errores pequeños en Ligas, 4 ilustraciones, tarjeta para compartir |
+| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Dos errores pequeños en Ligas y tarjeta para compartir |
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
@@ -57,7 +57,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
 - [ ] Remodelación: con uno de los usuarios que recibieron crédito, ver completados los labs nuevos (curl, cron jobs inseguros, persistencia en Linux, los partidos de A07) y su certificado intacto.
 - [ ] Rachas: un quiz, una actividad y aprobar un lab → el Dashboard suma 10 + 10 + 30 XP y la racha sube a 1; cambiar la meta diaria.
 - [ ] Ligas: con 2–3 usuarios de prueba ganar XP → quedan en el mismo grupo en `/ligas`; el lunes, el de más XP (≥ 50) sube al Cangrejo azul y recibe su insignia.
-- [ ] Insignias y protector: aprobar el primer lab → "Primeros pasos" y la celebración (no vuelve a salir al cerrarla); con 7 días de racha, saltarse un día y volver → la racha sigue y el día sale "Protegido". Las insignias en WEBP cargan en `/ligas`, el perfil y la celebración; los 4 logros sin ilustración muestran el marcador.
+- [ ] Insignias y protector: aprobar el primer lab → "Primeros pasos" y la celebración (no vuelve a salir al cerrarla); con 7 días de racha, saltarse un día y volver → la racha sigue y el día sale "Protegido". Las insignias en WEBP cargan en `/ligas`, el perfil y la celebración; las 18 tienen su ilustración (ninguna muestra el marcador).
 - [ ] Certificado: descargar con uno de los 4 que ya lo tienen (fecha de finalización), verificarlo en `/verify`, y agregar un lab a ese curso → lo conservan.
 - [ ] Perfil privado: en otra sesión `/u/usuario` dice "perfil privado"; el dueño lo ve completo; `/verify` sigue validando; "Añadir a LinkedIn" abre el formulario lleno.
 - [ ] Tarjetas para compartir: `https://rutseg.vercel.app/s/u/<usuario>` y un `/s/c/...` en el Post Inspector de LinkedIn (linkedin.com/post-inspector).
@@ -152,10 +152,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 - [ ] **Error en Ligas** (`frontend/src/pages/LeaguePage.tsx`, línea 185): el aviso "En el Nevado, la zona de subida gana la insignia Cima del Nevado" sale en la liga 7 (Amazonía); el Nevado es la 9. Arreglo: comparar con la última liga (`data.leagues.length`) en vez de un número fijo.
 - [ ] Ligas dice "Gana tu primer XP (envía un quiz, haz una actividad de terminal…)": cualquier actividad da XP. Cambiar a "resuelve una actividad".
-- [ ] **Ilustrar 4 logros**: tucán (Explorador), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián); mientras tanto muestran `insignias/pendiente.svg`. Al tenerlos: PNG en `design/insignias/original/`, WEBP de 512 px con el slug en `frontend/public/insignias/webp/` y quitarlos de `BADGES_WITHOUT_ART` en `leagues.ts`. Que el aro siga la progresión de color de su categoría. Opciones:
-  - ⭐ **A.** Los ilustras tú, como las otras 14: el estilo queda igual.
-  - **B.** Un generador de imágenes con varias insignias actuales como referencia de estilo, y luego retoque y recorte.
-  - **C.** Encargarlos a un ilustrador.
 - [ ] **Tarjeta genérica para compartir** (`frontend/public/og/og-default.jpg`, la que sale al compartir la página principal): todavía usa los emblemas de la primera versión, no las ilustraciones. Opciones:
   - ⭐ **A.** Un script (Python con Pillow) en `design/og/` que arme todas las tarjetas (genérica, certificado y las 9 ligas) con las ilustraciones WEBP: se pueden regenerar cuando cambie algo.
   - **B.** Rehacerla a mano en Canva o Figma.
@@ -171,12 +167,13 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [ ] Más logros. Candidatos: madrugador / nocturno, lab sin pistas, primera respuesta útil en el foro (cuando el foro tenga votos, §8). Opciones: ⭐ **A.** madrugador / nocturno primero (salen de datos que ya existen); **B.** esperar a tener pistas (§4) y votos (§8).
 
 <details>
-<summary>Hecho (2026-11-26 y 2026-11-27)</summary>
+<summary>Hecho (2026-11-26 al 2026-11-28)</summary>
 
 - [x] **Meta diaria** configurable (Relajada 20 / Normal 50 / Intensa 100 XP). XP por acciones validadas en la base: +10 primer quiz de un lab en el día, +10 por actividad lograda (de cualquier tipo), +30 por lab aprobado. No toca los puntos del ranking.
 - [x] **Racha** actual y récord (`user_streak`), con el historial rellenado; **protector de racha** (1 cada 7 días, máximo 2; el día cubierto sale "Protegido"); calendario de 4 semanas en el Dashboard; la racha también en el perfil público.
 - [x] **Ligas "La Ruta"**: 9 ligas del Mar al Nevado (Ballena jorobada, Cangrejo azul, Delfín rosado, Cardenal guajiro, Tití cabeciblanco, Chigüiro, Jaguar, Oso de anteojos y Cóndor), grupos de hasta 20 por semana, sube el 25 % de arriba con ≥ 50 XP y baja el 20 % de abajo (en la primera nadie baja). Página `/ligas`, enlace en el menú y liga en el perfil.
 - [x] **Insignias ilustradas por Simón**: 14 ilustraciones (9 de La Ruta y 5 logros) en `design/insignias/original/`, WEBP de 512 px en la web; insignia por liga superada y "Cima del Nevado".
+- [x] **Las 4 ilustraciones que faltaban** (2026-11-28): tucán (Explorador, aro de bronce), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián), los tres con aro de plata; WEBP de 512 px con el slug y fuera de `BADGES_WITHOUT_ART`. Ya son 18 de 18.
 - [x] **9 logros**: Primeros pasos, Colibrí veloz, Destello dorado, Constancia, Explorador, Resistente, Adaptable, Guardián y Logro especial (`award_achievements`). **Celebración** en pantalla al ganar una insignia o subir de liga.
 - [x] **Perfil público** (`/u/usuario`): racha, liga, insignias y cursos completados con su verificación; interruptor de perfil privado; tarjetas propias al compartir (`/s/u/…` y `/s/c/…`, función de Vercel `frontend/api/share.ts`, imágenes en `frontend/public/og/`); "Añadir a LinkedIn" y "Compartir en LinkedIn".
 - [x] El certificado se guarda en la base apenas el curso llega al 100 %.

@@ -25,8 +25,11 @@ export const LEAGUE_EMBLEMS: Record<number, string> = {
   9: 'cima-del-nevado',
 }
 
-/** Logros que todavía no tienen ilustración: muestran el marcador "en camino". */
-const BADGES_WITHOUT_ART = new Set(['explorador', 'resistente', 'adaptable', 'guardian'])
+/**
+ * Logros que todavía no tienen ilustración: muestran el marcador "en camino".
+ * Hoy las 18 insignias tienen la suya; se deja para los logros nuevos que lleguen sin ilustración.
+ */
+const BADGES_WITHOUT_ART = new Set<string>()
 
 /** Ruta de la ilustración de una insignia (WEBP en /public/insignias/webp, con el nombre del slug). */
 export function badgeImage(slug: string): string {

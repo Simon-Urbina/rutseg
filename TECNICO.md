@@ -411,7 +411,7 @@ Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agr
 
 **Logros** (9, independientes de las ligas): Primeros pasos (1.ª actividad), Colibrí veloz (5 actividades), Destello dorado (100 % en 5 labs), Constancia (racha de 7 días), Explorador (3 cursos), Resistente (superar una actividad después de varios intentos), Adaptable (5 tipos de actividad), Guardián (10 insignias) y Logro especial (un curso al 100 %). Una *actividad* es un lab aprobado o una actividad interactiva lograda.
 
-Las insignias son ilustraciones con transparencia: los PNG fuente están en `design/insignias/original/` y la web sirve versiones WEBP de 512 px en `frontend/public/insignias/webp/<slug>.webp` (el archivo se llama como el slug de la tabla `badges`; lo resuelve `badgeImage()` en `frontend/src/lib/leagues.ts`). Los logros que aún no tienen ilustración (Explorador, Resistente, Adaptable y Guardián) muestran `insignias/pendiente.svg`.
+Las insignias son ilustraciones con transparencia: los PNG fuente están en `design/insignias/original/` y la web sirve versiones WEBP de 512 px en `frontend/public/insignias/webp/<slug>.webp` (el archivo se llama como el slug de la tabla `badges`; lo resuelve `badgeImage()` en `frontend/src/lib/leagues.ts`). Las 18 insignias tienen ilustración; un logro nuevo que aún no la tenga se agrega a `BADGES_WITHOUT_ART` y muestra `insignias/pendiente.svg`.
 
 **Compartir en redes:** `/s/u/:username` y `/s/c/:username/:slug/:code` los atiende la función de Vercel `frontend/api/share.ts`, que devuelve las etiquetas Open Graph del perfil o del certificado (imagen por liga en `frontend/public/og/`) y redirige a la página real. Usa la variable de entorno `API_URL` (o `VITE_API_URL`) para leer el perfil público del backend.
 

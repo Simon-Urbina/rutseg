@@ -102,10 +102,14 @@ Y los **logros**, por tu avance:
   <img src="frontend/public/insignias/webp/colibri-veloz.webp" width="72" alt="Colibrí veloz" title="Colibrí veloz: 5 actividades">
   <img src="frontend/public/insignias/webp/destello-dorado.webp" width="72" alt="Destello dorado" title="Destello dorado: 100 % en 5 labs">
   <img src="frontend/public/insignias/webp/constancia.webp" width="72" alt="Constancia" title="Constancia: racha de 7 días">
+  <img src="frontend/public/insignias/webp/explorador.webp" width="72" alt="Explorador" title="Explorador: 3 cursos">
+  <img src="frontend/public/insignias/webp/resistente.webp" width="72" alt="Resistente" title="Resistente: superar una actividad después de varios intentos">
+  <img src="frontend/public/insignias/webp/adaptable.webp" width="72" alt="Adaptable" title="Adaptable: 5 tipos de actividad">
+  <img src="frontend/public/insignias/webp/guardian.webp" width="72" alt="Guardián" title="Guardián: 10 insignias">
   <img src="frontend/public/insignias/webp/logro-especial.webp" width="72" alt="Logro especial" title="Logro especial: un curso al 100 %">
 </p>
 
-<sub>Primeros pasos · Colibrí veloz · Destello dorado · Constancia · Logro especial. Explorador, Resistente, Adaptable y Guardián tendrán pronto su ilustración.</sub>
+<sub>Primeros pasos · Colibrí veloz · Destello dorado · Constancia · Explorador · Resistente · Adaptable · Guardián · Logro especial</sub>
 
 ## Comparte lo que logras
 
