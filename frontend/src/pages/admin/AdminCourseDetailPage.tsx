@@ -65,7 +65,7 @@ export default function AdminCourseDetailPage() {
       .finally(() => setLoading(false))
   }, [courseSlug])
 
-  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p></PageShell>
+  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>Cargando…</p></PageShell>
   if (error || !course) return <PageShell isDark={isDark}><ErrorBanner message={error || 'Curso no encontrado.'} isDark={isDark} /></PageShell>
 
   return (
@@ -96,7 +96,7 @@ export default function AdminCourseDetailPage() {
           )}
 
           {modules.length === 0 && !showModuleForm && (
-            <p className="text-[0.875rem] mt-4" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.875rem] mt-4" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
               Este curso todavía no tiene módulos.
             </p>
           )}

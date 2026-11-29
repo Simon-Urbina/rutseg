@@ -96,7 +96,7 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
 
           <p
             className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2"
-            style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+            style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
           >
             // confirmar inscripción
           </p>
@@ -106,18 +106,18 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
             style={{ fontSize: '1.5rem', lineHeight: 1.2, color: isDark ? '#C8D5EE' : '#0A1545' }}
           >
             ¿Inscribirte en{' '}
-            <span style={{ color: '#1A3F96' }}>{course.title}</span>?
+            <span style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>{course.title}</span>?
           </h3>
           <p
             className="text-[0.875rem] font-light mb-7"
-            style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
+            style={{ color: isDark ? '#8AA6EA' : '#2451C8', lineHeight: 1.65 }}
           >
             Vas a unirte a este curso. Tendrás acceso a sus{' '}
             <span style={{ color: isDark ? '#C8D5EE' : '#0A1545', fontWeight: 600 }}>
               {course.labCount} laboratorio{course.labCount === 1 ? '' : 's'}
             </span>
             {' '}y podrás empezar a sumar hasta{' '}
-            <span style={{ color: isDark ? '#F5C500' : '#998000', fontWeight: 600 }}>
+            <span style={{ color: isDark ? '#F5C500' : '#7A6500', fontWeight: 600 }}>
               {course.totalPoints.toLocaleString('es-CO')} puntos
             </span>.
           </p>
@@ -131,7 +131,7 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
                 borderLeft: '3px solid #1A3F96',
               }}
             >
-              <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
+              <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
               <p className="text-sm" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
             </div>
           )}

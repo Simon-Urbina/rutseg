@@ -51,8 +51,8 @@ export default function LeaguePage() {
   }, [])
 
   const text = isDark ? '#EEF3FC' : '#0A1545'
-  const muted = isDark ? '#4A70CC' : '#2451C8'
-  const kicker = isDark ? '#3A5AB8' : '#1A3F96'
+  const muted = isDark ? '#8AA6EA' : '#2451C8'
+  const kicker = isDark ? '#7290DC' : '#1A3F96'
   const rowBorder = isDark ? 'rgba(26,63,150,0.25)' : 'rgba(26,63,150,0.14)'
   const upBg = isDark ? 'rgba(74,222,128,0.08)' : 'rgba(46,125,70,0.07)'
   const downBg = isDark ? 'rgba(248,113,113,0.08)' : 'rgba(178,59,59,0.06)'
@@ -91,7 +91,7 @@ export default function LeaguePage() {
                     <li
                       key={l.tier}
                       className="hud-panel hud-static p-3 text-center flex sm:flex-col items-center gap-3 sm:gap-2"
-                      style={{ outline: isCurrent ? `2px solid ${color}` : undefined, outlineOffset: 2, opacity: !isCurrent && !passed ? 0.75 : 1 }}
+                      style={{ outline: isCurrent ? `2px solid ${color}` : undefined, outlineOffset: 2 }}
                       aria-current={isCurrent ? 'step' : undefined}
                       title={l.description}
                     >
@@ -104,7 +104,7 @@ export default function LeaguePage() {
                       <span className="text-left sm:text-center">
                         <span className="block font-mono text-[0.5625rem] tracking-[0.14em] uppercase" style={{ color: kicker }}>{l.habitat}</span>
                         <span className="block text-[0.8125rem] font-semibold" style={{ color: text }}>{l.name}</span>
-                        {isCurrent && <span className="block text-[0.6875rem] mt-0.5" style={{ color }}>Estás aquí</span>}
+                        {isCurrent && <span className="block text-[0.6875rem] mt-0.5" style={{ color: isDark ? '#C8D5EE' : color }}>Estás aquí</span>}
                       </span>
                     </li>
                   )
@@ -171,7 +171,7 @@ export default function LeaguePage() {
                           </td>
                           <td className="px-5 py-2.5">
                             <Link to={`/u/${s.username}`} className="hover:underline">{s.username}</Link>
-                            {s.isMe && <span className="ml-2 text-[0.6875rem]" style={{ color: accent }}>(tú)</span>}
+                            {s.isMe && <span className="ml-2 text-[0.6875rem]" style={{ color: isDark ? '#C8D5EE' : accent }}>(tú)</span>}
                           </td>
                           <td className="px-5 py-2.5 text-right num-display">{s.weeklyXp}</td>
                         </tr>

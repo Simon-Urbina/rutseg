@@ -122,7 +122,7 @@ export default function Footer() {
               <div key={label}>
                 <p
                   className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4 font-semibold"
-                  style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                  style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                 >
                   // {label.toLowerCase()}
                 </p>
@@ -168,7 +168,7 @@ export default function Footer() {
         {/* Bottom row */}
         <div
           className="pt-6 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[0.625rem] tracking-[0.2em] uppercase"
-          style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)', color: isDark ? '#3A5AB8' : '#1A3F96' }}
+          style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)', color: isDark ? '#7290DC' : '#1A3F96' }}
         >
           <p>RutSeg © 2026 — Simón Jacobo Urbina Martínez</p>
           <span

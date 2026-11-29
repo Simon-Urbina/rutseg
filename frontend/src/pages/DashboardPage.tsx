@@ -93,7 +93,7 @@ export default function DashboardPage() {
     {
       label: 'Labs completados',
       value: profile?.completedLabs?.toString() ?? '—',
-      accent: '#2596be',
+      accent: isDark ? '#2596be' : '#17698A',
       kicker: '// PROGRESO',
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -105,7 +105,7 @@ export default function DashboardPage() {
       label: 'Puntos totales',
       value: profile?.points?.toLocaleString('es-CO') ?? '—',
       unit: 'pts',
-      accent: '#F5C500',
+      accent: isDark ? '#F5C500' : '#7A6500',
       kicker: '// PUNTAJE',
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -116,7 +116,7 @@ export default function DashboardPage() {
     {
       label: 'Posición ranking',
       value: profile?.rank ? `#${profile.rank}` : '—',
-      accent: '#1A3F96',
+      accent: isDark ? '#7B9FE8' : '#1A3F96',
       kicker: '// CLASIFICACIÓN',
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -147,9 +147,9 @@ export default function DashboardPage() {
             <button
               onClick={() => navigate(-1)}
               className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase transition-colors mb-6"
-              style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+              style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
               onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
-              onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#3A5AB8' : '#4A70CC')}
+              onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#7290DC' : '#3A5FBB')}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                 <polyline points="15 18 9 12 15 6"/>
@@ -170,7 +170,7 @@ export default function DashboardPage() {
                 <div>
                   <p
                     className="font-mono text-xs tracking-[0.18em] uppercase mb-2 font-medium"
-                    style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                    style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                   >
                     // DASHBOARD — {new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                   </p>
@@ -178,7 +178,7 @@ export default function DashboardPage() {
                     className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-1"
                     style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
                   >
-                    Hola, <span style={{ color: '#1A3F96' }}>{user?.username}</span>
+                    Hola, <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>{user?.username}</span>
                   </h1>
                   <p
                     className="text-sm sm:text-base font-light"
@@ -233,7 +233,7 @@ export default function DashboardPage() {
 
                   <p
                     className="font-mono text-xs tracking-widest uppercase mb-1"
-                    style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                    style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                   >
                     {label}
                   </p>
@@ -275,7 +275,7 @@ export default function DashboardPage() {
                 <CourseFilterPanel filters={filters} onChange={setFilters} isDark={isDark} />
               </div>
               {filteredCourses.length === 0 && (
-                <p className="text-sm font-mono" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <p className="text-sm font-mono" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                   Ningún curso coincide con la búsqueda o los filtros.
                 </p>
               )}
@@ -379,13 +379,13 @@ export default function DashboardPage() {
               <div>
                 <p
                   className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-6 font-semibold"
-                  style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                  style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                 >
                   // IDENTIDAD DE ESTUDIANTE
                 </p>
 
                 {profileError && (
-                  <p className="text-sm" style={{ color: '#1A3F96' }}>{profileError}</p>
+                  <p className="text-sm text-error">{profileError}</p>
                 )}
 
                 {!profileError && (
@@ -415,7 +415,7 @@ export default function DashboardPage() {
               <div className="mb-6">
                 <p
                   className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2 font-semibold"
-                  style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                  style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                 >
                   // CLASIFICACIÓN
                 </p>
@@ -531,7 +531,7 @@ function SectionHeader({
       <div>
         <p
           className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2 font-semibold"
-          style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+          style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
         >
           {kicker}
         </p>
@@ -612,7 +612,7 @@ function CourseSearchBar({
     >
       <svg
         width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-        style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+        style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
         className="shrink-0 ml-2"
       >
         <circle cx="11" cy="11" r="8"/>
@@ -679,14 +679,14 @@ function Row({
     <div>
       <p
         className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1 font-semibold"
-        style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+        style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
       >
         {label}
       </p>
       <p
         className={mono ? 'font-mono text-sm' : 'text-sm'}
         style={{
-          color: muted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#C8D5EE' : '#0A1545'),
+          color: muted ? (isDark ? '#7290DC' : '#3A5FBB') : (isDark ? '#C8D5EE' : '#0A1545'),
           fontStyle: muted ? 'italic' : 'normal',
         }}
       >

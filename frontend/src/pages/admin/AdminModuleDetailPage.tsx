@@ -36,7 +36,7 @@ export default function AdminModuleDetailPage() {
       .finally(() => setLoading(false))
   }, [courseSlug, moduleSlug])
 
-  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p></PageShell>
+  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>Cargando…</p></PageShell>
   if (error || !course || !module) return <PageShell isDark={isDark}><ErrorBanner message={error || 'Módulo no encontrado.'} isDark={isDark} /></PageShell>
 
   return (
@@ -66,7 +66,7 @@ export default function AdminModuleDetailPage() {
           </div>
 
           {labs.length === 0 && (
-            <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
               Este módulo todavía no tiene laboratorios.
             </p>
           )}

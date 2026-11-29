@@ -220,7 +220,7 @@ export default function LandingPage() {
               {[
                 { label: 'CURSOS', val: stats ? String(stats.courseCount) : '—', color: isDark ? '#EEF3FC' : '#0A1545' },
                 { label: 'LABORATORIOS', val: stats ? String(stats.labCount) : '—', color: isDark ? '#7B9FE8' : '#1A3F96' },
-                { label: 'PUNTOS DISPONIBLES', val: stats ? `${stats.totalPoints.toLocaleString('es-CO')}` : '—', color: isDark ? '#F5C500' : '#998000' },
+                { label: 'PUNTOS DISPONIBLES', val: stats ? `${stats.totalPoints.toLocaleString('es-CO')}` : '—', color: isDark ? '#F5C500' : '#7A6500' },
                 { label: 'USUARIOS', val: stats ? String(stats.userCount) : '—', color: '#2596be' },
               ].map(({ label, val, color }) => (
                 <div key={label} className="text-center">
@@ -229,7 +229,7 @@ export default function LandingPage() {
                   </p>
                   <p
                     className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mt-2 font-medium"
-                    style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                    style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                   >
                     {label}
                   </p>
@@ -248,7 +248,7 @@ export default function LandingPage() {
             <div className="max-w-3xl mb-14">
               <p
                 className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
-                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
               >
                 // ¿POR QUÉ RUTSEG?
               </p>
@@ -257,7 +257,7 @@ export default function LandingPage() {
                 style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
               >
                 Una plataforma pensada para aprender{' '}
-                <span style={{ color: '#1A3F96' }}>haciendo</span>
+                <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>haciendo</span>
                 , no solo leyendo.
               </h2>
             </div>
@@ -280,7 +280,7 @@ export default function LandingPage() {
             <div className="max-w-2xl mb-14">
               <p
                 className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
-                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
               >
                 // METODOLOGÍA
               </p>
@@ -305,7 +305,7 @@ export default function LandingPage() {
             <div className="mb-12">
               <p
                 className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
-                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
               >
                 // TOP OPERADORES
               </p>
@@ -313,7 +313,7 @@ export default function LandingPage() {
                 className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-2"
                 style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
               >
-                Los <span style={{ color: isDark ? '#F5C500' : '#998000' }}>5 mejores</span> estudiantes de la plataforma.
+                Los <span style={{ color: isDark ? '#F5C500' : '#7A6500' }}>5 mejores</span> estudiantes de la plataforma.
               </h2>
               <p
                 className="text-sm font-light"
@@ -335,7 +335,7 @@ export default function LandingPage() {
             <div className="max-w-3xl mx-auto px-6">
               <p
                 className="font-mono text-xs tracking-[0.22em] uppercase mb-4 font-semibold"
-                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
               >
                 // REGISTRO DE ESTUDIANTES
               </p>
@@ -343,7 +343,7 @@ export default function LandingPage() {
                 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-6"
                 style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}
               >
-                ¿Listo para <span style={{ color: '#1A3F96' }}>empezar</span>?
+                ¿Listo para <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>empezar</span>?
               </h2>
               <p
                 className="text-base sm:text-lg font-light mb-8 max-w-xl mx-auto"

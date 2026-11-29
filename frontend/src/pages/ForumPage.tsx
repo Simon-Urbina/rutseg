@@ -11,7 +11,7 @@ const ForumMarkdown = lazy(() => import('../components/ForumMarkdown'))
 
 function CommentBody({ content, isDeleted, isDark, small }: { content: string; isDeleted: boolean; isDark: boolean; small?: boolean }) {
   const style = {
-    color: isDeleted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#8BAAD8' : '#1E2A4A'),
+    color: isDeleted ? (isDark ? '#7290DC' : '#3A5FBB') : (isDark ? '#8BAAD8' : '#1E2A4A'),
     fontStyle: isDeleted ? 'italic' : 'normal',
   } as const
   const cls = `${small ? 'text-[0.8125rem]' : 'text-[0.875rem]'} leading-relaxed break-words`
@@ -186,7 +186,7 @@ function CommentCard({
                 {comment.author?.username ?? 'Usuario eliminado'}
               </span>
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                   {timeAgo(comment.createdAt)}
                 </span>
                 {showDelete && (
@@ -212,9 +212,9 @@ function CommentCard({
           <button
             onClick={toggleReplies}
             className="mt-3 ml-[48px] font-mono text-[0.75rem] transition-colors"
-            style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+            style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#2596be' }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#3A5AB8' : '#1A3F96' }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#7290DC' : '#1A3F96' }}
           >
             {loadingReplies
               ? 'Cargando…'
@@ -239,7 +239,7 @@ function CommentCard({
                     {reply.author?.username ?? 'Usuario eliminado'}
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                    <span className="font-mono text-[0.625rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                       {timeAgo(reply.createdAt)}
                     </span>
                     {!reply.isDeleted && (
@@ -284,7 +284,7 @@ function CommentCard({
               </button>
             </form>
           ) : (
-            <p className="text-[0.8125rem] mt-2" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+            <p className="text-[0.8125rem] mt-2" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
               <Link to="/login" style={{ color: '#2596be' }}>Inicia sesión</Link> para responder.
             </p>
           )}
@@ -372,20 +372,20 @@ export default function ForumPage() {
         {/* Hero */}
         <div className="relative border-b overflow-hidden" style={{ borderColor: border, background: heroBg }}>
           <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-14">
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               // comunidad
             </p>
             <h1
               className="font-display mb-3"
               style={{ fontSize: 'clamp(2rem,4vw,3rem)', lineHeight: 1.1, color: isDark ? '#C8D5EE' : '#0A1545' }}
             >
-              Foro de la <span style={{ color: '#1A3F96' }}>Comunidad</span>
+              Foro de la <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>Comunidad</span>
             </h1>
-            <p style={{ color: isDark ? '#4A70CC' : '#2451C8', maxWidth: '480px', lineHeight: 1.65 }}>
+            <p style={{ color: isDark ? '#8AA6EA' : '#2451C8', maxWidth: '480px', lineHeight: 1.65 }}>
               Comparte dudas, recursos y experiencias con otros estudiantes de ciberseguridad.
             </p>
             {data && (
-              <p className="font-mono text-[0.6875rem] mt-4" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+              <p className="font-mono text-[0.6875rem] mt-4" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                 {data.total} comentario{data.total !== 1 ? 's' : ''}
               </p>
             )}
@@ -404,7 +404,7 @@ export default function ForumPage() {
               '--hud-border-hover': border,
             } as React.CSSProperties}
           >
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               // nuevo comentario
             </p>
             {user ? (
@@ -423,7 +423,7 @@ export default function ForumPage() {
                   }}
                 />
                 <div className="flex items-center justify-between gap-4 flex-wrap">
-                  <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                     {newComment.length}/2000 · Markdown: **negrita**, `código`, bloques con ``` y ||spoiler|| para no regalar respuestas
                   </span>
                   <button
@@ -438,7 +438,7 @@ export default function ForumPage() {
                 {submitError && <p className="text-[0.8125rem]" style={{ color: '#e05c5c' }}>{submitError}</p>}
               </form>
             ) : (
-              <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+              <p className="text-[0.875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                 <Link to="/login" style={{ color: '#2596be', fontWeight: 500 }}>Inicia sesión</Link>
                 {' '}para participar en el foro. ¿No tienes cuenta?{' '}
                 <Link to="/register" style={{ color: '#2596be', fontWeight: 500 }}>Regístrate gratis.</Link>
@@ -487,7 +487,7 @@ export default function ForumPage() {
                   <p className="font-display mb-2" style={{ fontSize: '1.25rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     Sin comentarios aún
                   </p>
-                  <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                  <p className="text-[0.875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                     Sé el primero en iniciar una conversación.
                   </p>
                 </div>

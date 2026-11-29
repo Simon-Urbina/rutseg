@@ -114,7 +114,6 @@ html:not(.dark) .hud-panel {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
-  opacity: 0.85;
 }
 
 /* ────────────────────────────────────────────────
@@ -513,3 +512,18 @@ html.dark { --focus-ring: #FDC010; }
 }
 html:not(.dark) .skip-link { color: #fff; }
 .skip-link:focus { top: 1rem; }
+
+/* ────────────────────────────────────────────────
+   CONTRASTE (§11) — WCAG AA: 4,5:1 en texto
+──────────────────────────────────────────────── */
+/* Rótulo de error ("ERR") de los formularios */
+.text-error { color: #B23B3B; }
+html.dark .text-error { color: #f87171; }
+
+/* El cian de marca (#2596be) da 2,7–3,4:1 sobre los fondos claros. En tema claro, todo
+   texto con ese color en línea pasa a un cian más oscuro (#17698A, 4,9:1 o más) sin tocar
+   los fondos ni los bordes. Solo afecta la propiedad `color`, no `background-color`. */
+html:not(.dark) [style^="color: rgb(37, 150, 190)"],
+html:not(.dark) [style*="; color: rgb(37, 150, 190)"] {
+  color: #17698A !important;
+}

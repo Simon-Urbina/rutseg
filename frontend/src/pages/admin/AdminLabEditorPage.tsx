@@ -58,7 +58,7 @@ export default function AdminLabEditorPage() {
       .finally(() => setLoading(false))
   }, [courseSlug, moduleSlug, labSlug, isNew])
 
-  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p></PageShell>
+  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>Cargando…</p></PageShell>
   if (error || !course || !module) return <PageShell isDark={isDark}><ErrorBanner message={error || 'No encontrado.'} isDark={isDark} /></PageShell>
 
   return (

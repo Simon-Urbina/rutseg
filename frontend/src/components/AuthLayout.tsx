@@ -8,8 +8,8 @@ import { api } from '../lib/api'
 
 const TERMINAL_LINES = [
   { text: '$ nmap -sV --script vuln 10.10.14.1', color: '#2596be', delay: '0.9s' },
-  { text: 'Starting Nmap 7.94SVN...', color: '#3A5AB8', delay: '1.4s' },
-  { text: 'PORT   STATE  SERVICE    VERSION', color: '#3A5AB8', delay: '1.9s' },
+  { text: 'Starting Nmap 7.94SVN...', color: '#7290DC', delay: '1.4s' },
+  { text: 'PORT   STATE  SERVICE    VERSION', color: '#7290DC', delay: '1.9s' },
   { text: '22/tcp  open  ssh        OpenSSH 8.9p1', color: '#3DAED0', delay: '2.4s' },
   { text: '80/tcp  open  http       Apache 2.4.54', color: '#1A3F96', delay: '2.9s' },
   { text: '443/tcp open  ssl/https  nginx 1.23.4', color: '#1A3F96', delay: '3.3s' },
@@ -79,7 +79,7 @@ export default function AuthLayout({
           <div className="flex-1 flex flex-col justify-center mt-12 space-y-8">
             <p
               className="font-mono text-[0.6875rem] tracking-[0.22em] uppercase animate-fade-up-2"
-              style={{ color: '#3A5AB8' }}
+              style={{ color: '#7290DC' }}
             >
               {terminalComment}
             </p>
@@ -111,7 +111,7 @@ export default function AuthLayout({
                   </p>
                   <p
                     className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mt-1.5"
-                    style={{ color: '#3A5AB8' }}
+                    style={{ color: '#7290DC' }}
                   >
                     {label}
                   </p>
@@ -140,7 +140,7 @@ export default function AuthLayout({
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(37,150,190,0.30)' }} />
               <span
                 className="ml-3 font-mono text-[0.625rem] tracking-[0.15em]"
-                style={{ color: '#3A5AB8' }}
+                style={{ color: '#7290DC' }}
               >
                 terminal — bash
               </span>
@@ -199,7 +199,7 @@ export default function AuthLayout({
         <footer className="px-4 sm:px-8 py-5 text-center">
           <p
             className="font-mono text-[0.625rem] tracking-[0.2em] uppercase"
-            style={{ color: isDark ? 'rgba(26,63,150,0.4)' : 'rgba(26,63,150,0.3)' }}
+            style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
           >
             RutSeg © 2026
           </p>

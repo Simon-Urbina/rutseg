@@ -256,16 +256,16 @@ function TerminalPanel({
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round">
             <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
           </svg>
-          <span id="terminal-title" className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase flex-1 truncate" style={{ color: '#3A5AB8' }}>
+          <span id="terminal-title" className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase flex-1 truncate" style={{ color: '#7290DC' }}>
             {activity.title}
           </span>
           <button
             onClick={onClose}
             aria-label="Cerrar terminal"
             className="font-mono text-[0.8125rem] w-6 h-6 flex items-center justify-center rounded transition-colors"
-            style={{ color: '#3A5AB8' }}
+            style={{ color: '#7290DC' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#f87171')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
+            onMouseLeave={e => (e.currentTarget.style.color = '#7290DC')}
           >
             ✕
           </button>
@@ -288,7 +288,7 @@ function TerminalPanel({
             <button onClick={onClose} tabIndex={-1} aria-hidden="true" className="w-3 h-3 rounded-full hover:opacity-80 transition-opacity" style={{ background: '#ff5f57' }} />
             <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
             <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
-            <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.12em]" style={{ color: '#3A5AB8' }}>
+            <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.12em]" style={{ color: '#7290DC' }}>
               Terminal — root@rutseg:~
             </span>
           </div>
@@ -338,9 +338,9 @@ function TerminalPanel({
                 <button
                   onClick={() => { setInput(suggest); inputRef.current?.focus() }}
                   className="font-mono text-[0.625rem] px-2 py-1 rounded shrink-0 transition-colors"
-                  style={{ color: '#3A5AB8', border: '1px solid rgba(26,63,150,0.2)' }}
+                  style={{ color: '#7290DC', border: '1px solid rgba(26,63,150,0.2)' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
+                  onMouseLeave={e => (e.currentTarget.style.color = '#7290DC')}
                   title="Autocompletar comando"
                   aria-label={`Escribir el comando sugerido: ${suggest}`}
                 >
@@ -359,9 +359,9 @@ function TerminalPanel({
               <button
                 onClick={onClose}
                 className="font-mono text-[0.6875rem] px-3 py-1.5 rounded transition-colors shrink-0"
-                style={{ color: '#3A5AB8', border: '1px solid rgba(26,63,150,0.2)' }}
+                style={{ color: '#7290DC', border: '1px solid rgba(26,63,150,0.2)' }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
-                onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#7290DC')}
               >
                 cerrar ahora
               </button>
@@ -395,7 +395,7 @@ function TerminalPanel({
             Terminal
           </div>
           <div className="flex-1" />
-          <span className="font-mono text-[0.6875rem] tabular-nums" style={{ color: '#3A5AB8' }}>
+          <span className="font-mono text-[0.6875rem] tabular-nums" style={{ color: '#7290DC' }}>
             {clock.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
@@ -466,7 +466,7 @@ function ResultModal({
           <p className="num-display" style={{ fontSize: '4.5rem', lineHeight: 1, color: accent }}>
             {displayScore}%
           </p>
-          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase mt-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase mt-2" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
             {result.correctAnswersCount}/{result.totalQuestions} respuestas correctas
           </p>
         </div>
@@ -482,21 +482,21 @@ function ResultModal({
           {result.pointsEarned > 0 && (
             <div className="flex items-center justify-center gap-2">
               <Sparkles active={showSparkles}>
-                <span className="font-mono text-[0.8125rem] font-semibold" style={{ color: isDark ? '#F5C500' : '#998000' }}>
+                <span className="font-mono text-[0.8125rem] font-semibold" style={{ color: isDark ? '#F5C500' : '#7A6500' }}>
                   +{result.pointsEarned} pts
                 </span>
               </Sparkles>
-              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                 añadidos a tu perfil
               </span>
             </div>
           )}
           {!passed && (
-            <p className="text-[0.8125rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.8125rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
               Necesitas al menos el 60% para completar el lab.
             </p>
           )}
-          <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+          <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
             Intento #{result.attemptNumber}
           </p>
         </div>
@@ -585,7 +585,7 @@ function QuestionItem({
         '--hud-border-hover': isOpen ? 'rgba(26,63,150,0.55)' : isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
       } as React.CSSProperties}
     >
-      <span className="hud-corner-tag" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+      <span className="hud-corner-tag" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
         {q.questionType === 'multiple_choice' ? 'MULT' : 'ACT'}
       </span>
       {/* Header */}
@@ -614,7 +614,7 @@ function QuestionItem({
           {isAnswered && <span className="sr-only">{state?.isCorrect ? 'Correcta.' : 'Incorrecta.'}</span>}
         </span>
         <div className="flex-1 min-w-0">
-          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-0.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-0.5" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
             Pregunta {index + 1} — {q.questionType === 'multiple_choice' ? 'opción múltiple' : 'actividad'}
           </p>
           <p className="text-[0.875rem] leading-snug line-clamp-2" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -623,7 +623,7 @@ function QuestionItem({
         </div>
         <svg
           width="15" height="15" viewBox="0 0 24 24" fill="none"
-          stroke={isDark ? '#3A5AB8' : '#4A70CC'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+          stroke={isDark ? '#7290DC' : '#3A5FBB'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
           className="shrink-0 transition-transform duration-200"
           style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
         >
@@ -667,7 +667,7 @@ function QuestionItem({
                   >
                     <span
                       className="w-4 h-4 rounded-full shrink-0 flex items-center justify-center transition-all"
-                      style={{ border: `2px solid ${isCorrectOpt ? correctColor : isWrongSelection ? wrongColor : selected ? '#1A3F96' : isDark ? '#3A5AB8' : '#4A70CC'}` }}
+                      style={{ border: `2px solid ${isCorrectOpt ? correctColor : isWrongSelection ? wrongColor : selected ? '#1A3F96' : isDark ? '#7290DC' : '#3A5FBB'}` }}
                     >
                       {(selected || isCorrectOpt) && (
                         <span className="w-2 h-2 rounded-full" style={{ background: isCorrectOpt ? correctColor : isWrongSelection ? wrongColor : '#1A3F96' }} />
@@ -693,7 +693,7 @@ function QuestionItem({
                     '--hud-border-hover': 'rgba(26,63,150,0.30)',
                   } as React.CSSProperties}
                 >
-                  <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                  <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
                     // explicación
                   </p>
                   <p className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -723,7 +723,7 @@ function QuestionItem({
                 <p className="text-[0.9375rem] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   {q.activity.title}
                 </p>
-                <p className="text-[0.8125rem] mt-1" style={{ color: isDark ? '#4A70CC' : '#2596be' }}>
+                <p className="text-[0.8125rem] mt-1" style={{ color: isDark ? '#8AA6EA' : '#2596be' }}>
                   {(q.activity.activityType ?? 'terminal') === 'terminal'
                     ? 'Escribe el comando en la terminal. Cuando sea el correcto, tu respuesta queda registrada sola.'
                     : `Actividad interactiva · ${ACTIVITY_LABELS[q.activity.activityType!] ?? ''}. Al resolverla, tu respuesta queda registrada sola.`}
@@ -1000,7 +1000,7 @@ export default function LabPage() {
           <div className="flex-1 flex items-center justify-center flex-col gap-4">
             <div className="w-10 h-10 rounded-full border-2 border-t-transparent animate-spin"
               style={{ borderColor: '#1A3F96', borderTopColor: 'transparent' }} />
-            <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               Cargando laboratorio…
             </p>
           </div>
@@ -1042,9 +1042,9 @@ export default function LabPage() {
           <button
             onClick={() => navigate(`/courses/${slug}`)}
             className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6 transition-colors"
-            style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+            style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
-            onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#3A5AB8' : '#4A70CC')}
+            onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#7290DC' : '#3A5FBB')}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               <polyline points="15 18 9 12 15 6"/>
@@ -1052,7 +1052,7 @@ export default function LabPage() {
             Volver al curso
           </button>
 
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
             // laboratorio · {data.lab.estimatedMinutes} min · {data.lab.points} pts
           </p>
           <h1 className="font-display mb-5"
@@ -1069,12 +1069,12 @@ export default function LabPage() {
                   border: `1px solid ${data.progress.status === 'completed' ? 'rgba(74,222,128,0.25)' : 'rgba(245,197,0,0.25)'}`,
                   color: data.progress.status === 'completed'
                     ? (isDark ? '#4ade80' : '#316843')
-                    : (isDark ? '#F5C500' : '#998000'),
+                    : (isDark ? '#F5C500' : '#7A6500'),
                 }}
               >
                 {data.progress.status === 'completed' ? '✓ Completado' : 'En progreso'}
               </span>
-              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                 {data.progress.attemptsCount} intento{data.progress.attemptsCount !== 1 ? 's' : ''} · mejor: {Math.round(data.progress.bestScorePercent)}%
               </span>
             </div>
@@ -1106,7 +1106,7 @@ export default function LabPage() {
           <div className="absolute inset-0 flex items-center justify-center">
             <span
               className="px-5 font-mono text-[0.625rem] tracking-[0.28em] uppercase"
-              style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: isDark ? '#7290DC' : '#1A3F96' }}
             >
               // quiz · {data.questions.length} preguntas
             </span>
@@ -1130,7 +1130,7 @@ export default function LabPage() {
               } as React.CSSProperties}
             >
               <div className="flex items-center gap-3">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isDark ? '#3A5AB8' : '#1A3F96'} strokeWidth="2" strokeLinecap="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isDark ? '#7290DC' : '#1A3F96'} strokeWidth="2" strokeLinecap="round">
                   <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
                 <span className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
@@ -1145,7 +1145,7 @@ export default function LabPage() {
               </div>
               <svg
                 width="14" height="14" viewBox="0 0 24 24" fill="none"
-                stroke={isDark ? '#3A5AB8' : '#4A70CC'} strokeWidth="2" strokeLinecap="round"
+                stroke={isDark ? '#7290DC' : '#3A5FBB'} strokeWidth="2" strokeLinecap="round"
                 style={{ transform: historyOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}
               >
                 <polyline points="6 9 12 15 18 9"/>
@@ -1166,7 +1166,7 @@ export default function LabPage() {
                         '--hud-border-hover': isDark ? 'rgba(26,63,150,0.24)' : 'rgba(26,63,150,0.20)',
                       } as React.CSSProperties}
                     >
-                      <span className="font-mono text-[0.6875rem] shrink-0" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                      <span className="font-mono text-[0.6875rem] shrink-0" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                         #{h.attemptNumber}
                       </span>
                       <div
@@ -1175,10 +1175,10 @@ export default function LabPage() {
                       >
                         {Math.round(h.scorePercent)}%
                       </div>
-                      <span className="text-[0.75rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                      <span className="text-[0.75rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                         {h.correctAnswersCount} correctas
                       </span>
-                      <span className="ml-auto font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                      <span className="ml-auto font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                         {formatDate(h.submittedAt)}
                       </span>
                     </div>
@@ -1214,7 +1214,7 @@ export default function LabPage() {
         <div className="flex flex-col items-center gap-5 pb-8 animate-fade-up-3">
           <div className="w-full max-w-sm">
             <div className="flex justify-between font-mono text-[0.625rem] tracking-[0.15em] uppercase mb-2"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+              style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               <span>Progreso del quiz</span>
               <span>{answeredCount}/{data.questions.length}</span>
             </div>

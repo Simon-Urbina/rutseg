@@ -22,7 +22,7 @@ export default function ResetPasswordPage() {
   const [focusCf, setFocusCf] = useState(false)
 
   const textMain = isDark ? '#C8D5EE' : '#0A1545'
-  const textMuted = isDark ? '#3A5AB8' : '#4A70CC'
+  const textMuted = isDark ? '#7290DC' : '#3A5FBB'
   const textSub = isDark ? '#7B9FE8' : '#2451C8'
   const focusColor = '#2596be'
   const borderIdle = isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.35)'
@@ -162,7 +162,7 @@ export default function ResetPasswordPage() {
           {error && (
             <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
               style={{ background: isDark ? 'rgba(6,13,31,0.6)' : '#eef0f8', border: '1px solid rgba(26,63,150,0.25)', borderLeft: '3px solid #f87171' }}>
-              <span className="font-mono text-xs mt-0.5" style={{ color: '#f87171' }}>ERR</span>
+              <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
               <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
             </div>
           )}

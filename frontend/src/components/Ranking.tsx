@@ -86,7 +86,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
             '--hud-border-hover': 'rgba(26,63,150,0.35)',
           } as React.CSSProperties}
         >
-          <span className="font-mono text-xs" style={{ color: '#1A3F96' }}>ERR</span>
+          <span className="font-mono text-xs text-error">ERR</span>
           <p className="text-sm mt-1" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
         </div>
       )}
@@ -100,7 +100,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
             '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
           } as React.CSSProperties}
         >
-          <p className="font-mono text-sm" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-sm" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
             // sin operadores aún
           </p>
         </div>
@@ -109,14 +109,14 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
       {!loading && !error && rows.length > 0 && (
         <p
           className="font-mono text-[0.625rem] tracking-[0.18em] uppercase px-1 pb-1"
-          style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+          style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
         >
           // clic en cualquier hacker para ver su perfil
         </p>
       )}
 
       {!loading && !error && rows.map(row => {
-        const accent = RANK_ACCENTS[row.rank]?.color ?? (isDark ? '#3A5AB8' : '#4A70CC')
+        const accent = RANK_ACCENTS[row.rank]?.color ?? (isDark ? '#7290DC' : '#3A5FBB')
         // Text/icon color: in light mode the vivid medal hues (gold, silver,
         // bronze) are too close to white to read as text, so swap in the
         // darker textColor variant there. Dark mode keeps the vivid hue.
@@ -182,7 +182,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                   {user?.username === row.username && (
                     <span
                       className="font-mono text-[0.5625rem] tracking-[0.18em] px-1.5 py-0.5 rounded"
-                      style={{ color: '#2596be', background: 'rgba(37,150,190,0.12)', border: '1px solid rgba(37,150,190,0.30)' }}
+                      style={{ color: isDark ? '#45B0D6' : '#2596be', background: 'rgba(37,150,190,0.12)', border: '1px solid rgba(37,150,190,0.30)' }}
                     >
                       TÚ
                     </span>
@@ -191,7 +191,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                 {row.bio && (
                   <p
                     className="text-xs truncate"
-                    style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                    style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
                   >
                     {row.bio}
                   </p>
@@ -236,7 +236,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
         <>
           <div className="flex items-center gap-3 py-1">
             <div className="flex-1 h-px" style={{ background: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.10)' }} />
-            <span className="font-mono text-[0.5625rem] tracking-[0.18em]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>···</span>
+            <span className="font-mono text-[0.5625rem] tracking-[0.18em]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>···</span>
             <div className="flex-1 h-px" style={{ background: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.10)' }} />
           </div>
           <Link
@@ -261,12 +261,12 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                     {selfProfile.username}
                   </p>
                   <span className="font-mono text-[0.5625rem] tracking-[0.18em] px-1.5 py-0.5 rounded"
-                    style={{ color: '#2596be', background: 'rgba(37,150,190,0.12)', border: '1px solid rgba(37,150,190,0.30)' }}>
+                    style={{ color: isDark ? '#45B0D6' : '#2596be', background: 'rgba(37,150,190,0.12)', border: '1px solid rgba(37,150,190,0.30)' }}>
                     TÚ
                   </span>
                 </div>
                 {selfProfile.bio && (
-                  <p className="text-xs truncate" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>{selfProfile.bio}</p>
+                  <p className="text-xs truncate" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>{selfProfile.bio}</p>
                 )}
                 <div className="mt-2 h-1 rounded-full overflow-hidden" style={{ background: isDark ? 'rgba(26,63,150,0.10)' : 'rgba(26,63,150,0.08)' }}>
                   <div className="h-full rounded-full" style={{ width: `${Math.max((selfProfile.points / maxPoints) * 100, 2)}%`, background: 'linear-gradient(90deg, #2596be, #2596bedd)' }} />

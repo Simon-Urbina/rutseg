@@ -57,7 +57,7 @@ export default function ConfirmDeleteModal({ open, title, warningDetail, require
         } as React.CSSProperties}
         onClick={e => e.stopPropagation()}
       >
-        <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: '#1A3F96' }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3 text-error">
           // acción irreversible
         </p>
         <h3 id="confirm-delete-title" className="font-display mb-3" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>

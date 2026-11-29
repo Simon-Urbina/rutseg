@@ -81,7 +81,7 @@ export default function TrialLabPage() {
 
   const textMain = isDark ? '#C8D5EE' : '#0A1545'
   const textSub = isDark ? '#7B9FE8' : '#2451C8'
-  const textMuted = isDark ? '#3A5AB8' : '#4A70CC'
+  const textMuted = isDark ? '#7290DC' : '#3A5FBB'
   const correctColor = isDark ? '#4ade80' : '#2E7D46'
   const wrongColor = isDark ? '#f87171' : '#B23B3B'
 

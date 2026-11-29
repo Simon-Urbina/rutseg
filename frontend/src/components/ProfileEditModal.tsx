@@ -39,7 +39,7 @@ function Field({
     <div className="space-y-2">
       <label
         className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
-        style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+        style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
       >
         {label}
       </label>
@@ -73,7 +73,7 @@ function Field({
         />
       </div>
       {hint && (
-        <p className="text-[0.75rem] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#4A70CC' }}>
+        <p className="text-[0.75rem] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#3A5FBB' }}>
           {hint}
         </p>
       )}
@@ -95,7 +95,7 @@ function TextareaField({
     <div className="space-y-2">
       <label
         className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
-        style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+        style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
       >
         {label}
       </label>
@@ -115,7 +115,7 @@ function TextareaField({
         } as React.CSSProperties}
       />
       {hint && (
-        <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+        <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
           {hint}
         </p>
       )}
@@ -128,7 +128,7 @@ function SectionHeading({ isDark, kicker, title }: { isDark: boolean; kicker: st
     <div>
       <p
         className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-1.5 font-semibold"
-        style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+        style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
       >
         {kicker}
       </p>
@@ -343,7 +343,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
           <div>
             <p
               className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-1"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
             >
               // configuración
             </p>
@@ -432,7 +432,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 <p className="text-[0.8125rem] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   Foto de perfil
                 </p>
-                <p className="font-mono text-[0.625rem] mt-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <p className="font-mono text-[0.625rem] mt-1" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                   JPG · máx 5 MB
                 </p>
               </div>
@@ -468,7 +468,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 <span className="block text-[0.875rem] font-medium" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
                   Perfil público
                 </span>
-                <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                   {profilePublic
                     ? 'Cualquiera con el enlace ve tu racha, tu actividad del último año, tu liga, insignias y certificados. Tu correo nunca se muestra.'
                     : 'Solo tú ves tu perfil. Tus certificados se pueden seguir verificando con su código.'}
@@ -487,7 +487,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 <span className="block text-[0.875rem] font-medium" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
                   Recordatorios por correo
                 </span>
-                <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
                   {emailReminders
                     ? 'Te escribimos si tu racha está por perderse y un resumen los domingos. Los correos de tu cuenta llegan igual.'
                     : 'No recibes recordatorios. Los correos de tu cuenta (como recuperar la contraseña) llegan igual.'}
@@ -569,7 +569,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                   <p className="text-[0.875rem] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     Google
                   </p>
-                  <p className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  <p className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                     {googleLinked ? 'Conectada' : 'No conectada'}
                   </p>
                 </div>
@@ -619,7 +619,7 @@ function ErrorBox({ isDark, message }: { isDark: boolean; message: string }) {
         borderLeft: '3px solid #1A3F96',
       }}
     >
-      <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
+      <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
       <p className="text-sm" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{message}</p>
     </div>
   )

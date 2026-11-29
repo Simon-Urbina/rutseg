@@ -177,7 +177,7 @@ const SECTIONS = [
           ].map(({ k, v }) => (
             <p key={k} className="font-mono text-[0.8125rem]">
               <span style={{ color: '#2596be' }}>{k}</span>
-              <span style={{ color: '#3A5AB8' }}>: </span>
+              <span style={{ color: 'inherit' }}>: </span>
               <span>{v}</span>
             </p>
           ))}
@@ -220,7 +220,7 @@ export default function TermsOfUsePage() {
           <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-16">
             <p
               className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
             >
               // legal
             </p>
@@ -232,14 +232,14 @@ export default function TermsOfUsePage() {
                 color: isDark ? '#C8D5EE' : '#0A1545',
               }}
             >
-              Términos de <span style={{ color: '#1A3F96' }}>Uso</span>
+              Términos de <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>Uso</span>
             </h1>
-            <p style={{ color: isDark ? '#4A70CC' : '#2451C8', maxWidth: '520px', lineHeight: 1.65 }}>
+            <p style={{ color: isDark ? '#8AA6EA' : '#2451C8', maxWidth: '520px', lineHeight: 1.65 }}>
               Al usar RutSeg aceptas estos términos. Léelos con atención antes de registrarte.
             </p>
             <p
               className="font-mono text-[0.6875rem] mt-6"
-              style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+              style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
             >
               Última actualización: agosto 2026
             </p>

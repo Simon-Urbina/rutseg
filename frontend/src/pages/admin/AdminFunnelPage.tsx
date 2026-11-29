@@ -28,7 +28,7 @@ function pct(part: number, total: number): string {
 function useColors(isDark: boolean) {
   return {
     text: isDark ? '#C8D5EE' : '#0A1545',
-    muted: isDark ? '#4A70CC' : '#2451C8',
+    muted: isDark ? '#8AA6EA' : '#2451C8',
     label: isDark ? '#7B9FE8' : '#1A3F96',
     surface: isDark ? '#0C1940' : '#f8faff', // separador de 2px entre barras/segmentos
     axis: isDark ? AXIS_COLOR_DARK : AXIS_COLOR_LIGHT,
@@ -59,7 +59,7 @@ function KpiTile({ isDark, label, value, hint }: { isDark: boolean; label: strin
 
 function SectionTitle({ isDark, children }: { isDark: boolean; children: React.ReactNode }) {
   return (
-    <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4 mt-12" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+    <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4 mt-12" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
       {children}
     </h2>
   )

@@ -24,7 +24,7 @@ const SECTIONS = [
           ].map(({ k, v }) => (
             <p key={k} className="font-mono text-[0.8125rem]">
               <span style={{ color: '#2596be' }}>{k}</span>
-              <span style={{ color: '#3A5AB8' }}>: </span>
+              <span style={{ color: 'inherit' }}>: </span>
               <span>{v}</span>
             </p>
           ))}
@@ -325,7 +325,7 @@ const SECTIONS = [
             { label: 'Correo electrónico', value: 'jacobitourbinalol@gmail.com', href: 'mailto:jacobitourbinalol@gmail.com' },
           ].map(({ label, value, href }) => (
             <div key={label} className="flex items-center gap-4 rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.05)', border: '1px solid rgba(26,63,150,0.12)' }}>
-              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase w-36 shrink-0" style={{ color: '#3A5AB8' }}>{label}</span>
+              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase w-36 shrink-0" style={{ color: 'inherit' }}>{label}</span>
               <a href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer"
                 className="font-mono text-[0.8125rem] transition-colors" style={{ color: '#2596be' }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#F5C500')}
@@ -382,14 +382,14 @@ export default function PrivacyPolicyPage() {
           )}
 
           <div className="relative max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20">
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               // politica_de_privacidad.md
             </p>
             <h1
               className="font-display mb-4 animate-fade-up-2"
               style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
             >
-              Política de <span style={{ color: '#1A3F96' }}>Privacidad</span>
+              Política de <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>Privacidad</span>
             </h1>
             <p className="text-[1rem] font-light max-w-xl mb-8 animate-fade-up-3" style={{ color: textSecondary, lineHeight: 1.65 }}>
               RutSeg se compromete a proteger tus datos personales de acuerdo con la legislación colombiana
@@ -402,7 +402,7 @@ export default function PrivacyPolicyPage() {
                 { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
               ].map(({ label, value }) => (
                 <div key={label}>
-                  <p className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{label}</p>
+                  <p className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mb-1" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>{label}</p>
                   <p className="font-mono text-[0.8125rem]" style={{ color: textPrimary }}>{value}</p>
                 </div>
               ))}
@@ -455,7 +455,7 @@ export default function PrivacyPolicyPage() {
                   >
                     <span
                       className="font-mono text-[0.6875rem] tracking-[0.14em] shrink-0 w-8"
-                      style={{ color: isOpen ? '#F5C500' : (isDark ? '#3A5AB8' : '#4A70CC') }}
+                      style={{ color: isOpen ? '#F5C500' : (isDark ? '#7290DC' : '#3A5FBB') }}
                     >
                       {label}
                     </span>
@@ -471,7 +471,7 @@ export default function PrivacyPolicyPage() {
                     <span
                       className="shrink-0 font-mono text-[1.125rem] transition-transform duration-300"
                       style={{
-                        color: isDark ? '#3A5AB8' : '#4A70CC',
+                        color: isDark ? '#7290DC' : '#3A5FBB',
                         transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
                       }}
                     >
@@ -502,10 +502,10 @@ export default function PrivacyPolicyPage() {
               '--hud-border-hover': cardBorder,
             } as React.CSSProperties}
           >
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               // marco legal
             </p>
-            <p className="text-[0.8125rem] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.8125rem] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
               Esta política está elaborada en cumplimiento de la{' '}
               <strong style={{ color: textPrimary }}>Ley Estatutaria 1581 de 2012</strong> (Protección de Datos Personales de Colombia),
               el <strong style={{ color: textPrimary }}>Decreto 1377 de 2013</strong> y los principios del

@@ -21,7 +21,7 @@ export interface Course {
 // the darker gold-700 token there instead.
 const DIFFICULTY_META: Record<Course['difficulty'], { color: string; textColor: string; label: string; bg: string }> = {
   principiante: { color: '#2596be', textColor: '#2596be', label: 'PRINCIPIANTE', bg: 'rgba(37, 150, 190, 0.10)' },
-  intermedio:   { color: '#F5C500', textColor: '#998000', label: 'INTERMEDIO',   bg: 'rgba(245, 197, 0, 0.10)' },
+  intermedio:   { color: '#F5C500', textColor: '#7A6500', label: 'INTERMEDIO',   bg: 'rgba(245, 197, 0, 0.10)' },
   avanzado:     { color: '#1A3F96', textColor: '#1A3F96', label: 'AVANZADO',     bg: 'rgba(26, 63, 150, 0.10)' },
 }
 
@@ -63,7 +63,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
           </div>
 
           {course.isEnrolled && (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[0.625rem] font-semibold tracking-wider text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full uppercase">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[0.625rem] font-semibold tracking-wider bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full uppercase" style={{ color: isDark ? '#34d399' : '#047857' }}>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
@@ -109,7 +109,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
             <p className="num-display text-lg font-bold leading-none" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
               {course.moduleCount}
             </p>
-            <p className="font-mono text-[0.5625rem] tracking-widest uppercase mt-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.5625rem] tracking-widest uppercase mt-1" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               Módulos
             </p>
           </div>
@@ -118,16 +118,16 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
             <p className="num-display text-lg font-bold leading-none" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
               {course.labCount}
             </p>
-            <p className="font-mono text-[0.5625rem] tracking-widest uppercase mt-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.5625rem] tracking-widest uppercase mt-1" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               Labs
             </p>
           </div>
 
           <div>
-            <p className="num-display text-lg font-bold leading-none" style={{ color: isDark ? '#F5C500' : '#998000' }}>
+            <p className="num-display text-lg font-bold leading-none" style={{ color: isDark ? '#F5C500' : '#7A6500' }}>
               {course.totalPoints.toLocaleString('es-CO')}
             </p>
-            <p className="font-mono text-[0.5625rem] tracking-widest uppercase mt-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <p className="font-mono text-[0.5625rem] tracking-widest uppercase mt-1" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               Puntos
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
         {course.isEnrolled && (
           <div className="mb-6">
             <div className="flex items-center justify-between text-xs font-mono mb-2">
-              <span className="uppercase tracking-widest text-[0.5625rem]" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>PROGRESO</span>
+              <span className="uppercase tracking-widest text-[0.5625rem]" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>PROGRESO</span>
               <span className="text-xs font-bold" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                 {course.completedLabsCount ?? 0} / {course.labCount} labs
               </span>
@@ -166,7 +166,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
             <button
               onClick={() => onAbandon?.(course)}
               className="shrink-0 px-3 py-2.5 rounded-xl border text-[0.75rem] font-semibold transition-colors"
-              style={{ borderColor: 'rgba(220,38,38,0.4)', color: '#dc2626', background: 'transparent' }}
+              style={{ borderColor: 'rgba(220,38,38,0.4)', color: isDark ? '#f87171' : '#dc2626', background: 'transparent' }}
               onMouseEnter={e => {
                 e.currentTarget.style.background = 'rgba(220,38,38,0.10)'
                 e.currentTarget.style.borderColor = 'rgba(220,38,38,0.6)'

@@ -81,10 +81,10 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
   }
 
   const text = isDark ? '#EEF3FC' : '#0A1545'
-  const muted = isDark ? '#4A70CC' : '#2451C8'
-  const kicker = isDark ? '#3A5AB8' : '#1A3F96'
-  const flame = isDark ? '#F5C500' : '#998000'
-  const cian = '#2596be'
+  const muted = isDark ? '#8AA6EA' : '#2451C8'
+  const kicker = isDark ? '#7290DC' : '#1A3F96'
+  const flame = isDark ? '#F5C500' : '#7A6500'
+  const cian = isDark ? '#2596be' : '#17698A'
   const emptyCell = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.08)'
   const practicedCell = isDark ? 'rgba(37,150,190,0.45)' : 'rgba(37,150,190,0.35)'
   const shield = isDark ? '#8FB3FF' : '#1A3F96'

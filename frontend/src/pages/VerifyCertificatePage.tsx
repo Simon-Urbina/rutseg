@@ -35,7 +35,7 @@ export default function VerifyCertificatePage() {
   const cardBg     = isDark ? 'rgba(13,27,70,0.7)' : '#f8faff'
   const cardBorder = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.12)'
   const textMain   = isDark ? '#C8D5EE' : '#0A1545'
-  const textMuted  = isDark ? '#3A5AB8' : '#4A70CC'
+  const textMuted  = isDark ? '#7290DC' : '#3A5FBB'
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: bg }}>

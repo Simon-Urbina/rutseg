@@ -63,7 +63,7 @@ type LabStatus = 'completed' | 'in_progress' | 'available' | 'locked'
 // the darker gold-700 token there instead.
 const DIFF_META = {
   principiante: { color: '#2596be', textColor: '#2596be', label: 'PRINCIPIANTE' },
-  intermedio:   { color: '#F5C500', textColor: '#998000', label: 'INTERMEDIO'   },
+  intermedio:   { color: '#F5C500', textColor: '#7A6500', label: 'INTERMEDIO'   },
   avanzado:     { color: '#1A3F96', textColor: '#1A3F96', label: 'AVANZADO'     },
 } as const
 
@@ -185,9 +185,9 @@ export default function CoursePage() {
             <button
               onClick={() => navigate('/dashboard')}
               className="flex items-center gap-2 mb-8 font-mono text-[0.6875rem] tracking-[0.2em] uppercase transition-colors"
-              style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+              style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = isDark ? diff.color : diff.textColor }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#3A5AB8' : '#4A70CC' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#7290DC' : '#3A5FBB' }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="15 18 9 12 15 6"/>
@@ -235,7 +235,7 @@ export default function CoursePage() {
             {course.description && (
               <p
                 className="text-base font-light max-w-2xl mb-8 animate-fade-up-2"
-                style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
+                style={{ color: isDark ? '#8AA6EA' : '#2451C8', lineHeight: 1.65 }}
               >
                 {course.description}
               </p>
@@ -247,7 +247,7 @@ export default function CoursePage() {
               <Divider isDark={isDark} />
               <HeroStat label="Laboratorios" value={course.labCount.toString()}                 accent={isDark ? diff.color : diff.textColor} isDark={isDark} />
               <Divider isDark={isDark} />
-              <HeroStat label="Puntos"       value={course.totalPoints.toLocaleString('es-CO')} accent={isDark ? '#F5C500' : '#998000'}       isDark={isDark} />
+              <HeroStat label="Puntos"       value={course.totalPoints.toLocaleString('es-CO')} accent={isDark ? '#F5C500' : '#7A6500'}       isDark={isDark} />
             </div>
 
             {/* Progress bar */}
@@ -257,7 +257,7 @@ export default function CoursePage() {
                   <span className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? diff.color : diff.textColor }}>
                     Tu progreso
                   </span>
-                  <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                     <span className="num-display" style={{ fontSize: '0.85rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                       {completed}
                     </span>
@@ -287,11 +287,11 @@ export default function CoursePage() {
                 >
                   {downloadingCert ? 'Generando…' : 'Descargar certificado'}
                 </button>
-                <p className="mt-2.5 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <p className="mt-2.5 text-[0.75rem] font-light" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                   Pon tu nombre completo real en tu perfil para un certificado más profesional.
                 </p>
                 {user && (
-                  <p className="mt-1 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  <p className="mt-1 text-[0.75rem] font-light" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
                     ¿Lo quieres en LinkedIn?{' '}
                     <Link to={`/u/${user.username}`} className="underline hover:no-underline">
                       Añádelo desde tu perfil público
@@ -391,7 +391,7 @@ function ModuleSection({
                 {mod.title}
               </h2>
               {mod.description && (
-                <p className="text-[0.8125rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.6 }}>
+                <p className="text-[0.8125rem] font-light" style={{ color: isDark ? '#8AA6EA' : '#2451C8', lineHeight: 1.6 }}>
                   {mod.description}
                 </p>
               )}
@@ -420,7 +420,7 @@ function ModuleSection({
         ? <LabsSkeleton isDark={isDark} />
         : mod.labs.length === 0
         ? (
-          <p className="py-8 text-center font-mono text-[0.6875rem] tracking-[0.22em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#9BADD0' }}>
+          <p className="py-8 text-center font-mono text-[0.6875rem] tracking-[0.22em] uppercase" style={{ color: isDark ? '#7290DC' : '#9BADD0' }}>
             // sin laboratorios publicados
           </p>
         )
@@ -521,9 +521,9 @@ interface StatusStyle {
 
 const STATUS_STYLES: Record<LabStatus, StatusStyle> = {
   completed:  { lightBg: '#EEF8F2', darkBg: '#091C10',  lightBorder: 'rgba(82,173,112,0.55)',  darkBorder: 'rgba(82,173,112,0.60)',  lightFg: '#316843', darkFg: '#52ad70', glow: 'rgba(82,173,112,0.28)' },
-  in_progress:{ lightBg: '#EAF5FA', darkBg: '#07151F',  lightBorder: '#2596be',                darkBorder: '#2596be',                lightFg: '#1E7DA0', darkFg: '#3DAED0', glow: 'rgba(37,150,190,0.32)' },
+  in_progress:{ lightBg: '#EAF5FA', darkBg: '#07151F',  lightBorder: '#2596be',                darkBorder: '#2596be',                lightFg: '#17698A', darkFg: '#3DAED0', glow: 'rgba(37,150,190,0.32)' },
   available:  { lightBg: '#EEF3FC', darkBg: '#0D1A3D',  lightBorder: 'rgba(26,63,150,0.45)',   darkBorder: 'rgba(26,63,150,0.60)',   lightFg: '#1A3F96', darkFg: '#7B9FE8', glow: 'none' },
-  locked:     { lightBg: '#F5F7FE', darkBg: '#080D1C',  lightBorder: 'rgba(26,63,150,0.35)',   darkBorder: 'rgba(26,63,150,0.18)',   lightFg: '#2451C8', darkFg: '#3A5AB8', glow: 'none' },
+  locked:     { lightBg: '#F5F7FE', darkBg: '#080D1C',  lightBorder: 'rgba(26,63,150,0.35)',   darkBorder: 'rgba(26,63,150,0.18)',   lightFg: '#2451C8', darkFg: '#7290DC', glow: 'none' },
 }
 
 function LabRow({ lab, status, isLeft, isDark, onClick }: {
@@ -676,13 +676,13 @@ function LabCard({ lab, status, fg, isDark, clickable, hovered, onHover, onClick
       </p>
 
       <div className="flex items-center gap-4">
-        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#F5C500' : '#998000' }}>
+        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#F5C500' : '#7A6500' }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
           <span className="num-display" style={{ fontSize: '0.6875rem' }}>{lab.points}</span> pts
         </span>
-        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
           </svg>
@@ -693,10 +693,10 @@ function LabCard({ lab, status, fg, isDark, clickable, hovered, onHover, onClick
       {isCompleted && lab.progress && (
         <div className="mt-2.5 pt-2.5" style={{ borderTop: '1px solid rgba(82,173,112,0.14)' }}>
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[0.5625rem] tracking-wider" style={{ color: 'rgba(82,173,112,0.65)' }}>
+            <span className="font-mono text-[0.5625rem] tracking-wider" style={{ color: isDark ? '#52ad70' : '#316843' }}>
               MEJOR PUNTAJE
             </span>
-            <span className="num-display" style={{ fontSize: '0.6875rem', color: '#52ad70' }}>
+            <span className="num-display" style={{ fontSize: '0.6875rem', color: isDark ? '#52ad70' : '#316843' }}>
               {lab.progress.bestScorePercent.toFixed(0)}%
             </span>
           </div>
@@ -789,7 +789,7 @@ function LabsSkeleton({ isDark }: { isDark: boolean }) {
 function EmptyModules({ isDark }: { isDark: boolean }) {
   return (
     <div className="py-24 text-center">
-      <p className="font-mono text-[0.625rem] tracking-[0.28em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.28em] uppercase mb-3" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
         // sin módulos
       </p>
       <p className="font-display text-xl" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -812,7 +812,7 @@ function Spinner({ isDark }: { isDark: boolean }) {
             />
           ))}
         </div>
-        <p className="font-mono text-[0.625rem] tracking-[0.25em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.25em] uppercase" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
           Cargando curso…
         </p>
       </div>
@@ -824,7 +824,7 @@ function ErrorScreen({ isDark, message, onBack }: { isDark: boolean; message: st
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <div className="text-center max-w-sm px-6">
-        <p className="font-mono text-[0.625rem] tracking-[0.25em] uppercase mb-3" style={{ color: '#1A3F96' }}>Error</p>
+        <p className="font-mono text-[0.625rem] tracking-[0.25em] uppercase mb-3 text-error">Error</p>
         <p className="font-display text-xl mb-8" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
           {message ?? 'Curso no encontrado.'}
         </p>

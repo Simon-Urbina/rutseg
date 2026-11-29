@@ -48,7 +48,7 @@ function InputField({
             aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             aria-pressed={show}
             className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded transition-opacity"
-            style={{ color: isDark ? '#3A5AB8' : '#4A70CC', opacity: 0.7 }}
+            style={{ color: isDark ? '#7290DC' : '#3A5FBB', opacity: 0.7 }}
             onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
             onMouseLeave={e => (e.currentTarget.style.opacity = '0.7')}
           >
@@ -170,7 +170,7 @@ export default function LoginPage() {
               borderLeft: '3px solid #1A3F96',
             }}
           >
-            <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
+            <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
             <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
           </div>
         )}

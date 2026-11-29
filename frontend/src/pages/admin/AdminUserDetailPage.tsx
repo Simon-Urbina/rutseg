@@ -35,7 +35,7 @@ export default function AdminUserDetailPage() {
       .finally(() => setLoading(false))
   }, [id])
 
-  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p></PageShell>
+  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>Cargando…</p></PageShell>
   if (error || !targetUser) return <PageShell isDark={isDark}><ErrorBanner message={error || 'Usuario no encontrado.'} isDark={isDark} /></PageShell>
 
   const isSelf = targetUser.id === currentUser?.id

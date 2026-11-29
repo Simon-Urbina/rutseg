@@ -111,7 +111,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
           </h3>
           <p
             className="text-[0.875rem] font-light mb-7"
-            style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
+            style={{ color: isDark ? '#8AA6EA' : '#2451C8', lineHeight: 1.65 }}
           >
             Perderás acceso a los laboratorios de este curso hasta que te vuelvas a inscribir.
             Tu progreso y puntos ya ganados{' '}
@@ -130,7 +130,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
                 borderLeft: '3px solid #dc2626',
               }}
             >
-              <span className="font-mono text-xs mt-0.5" style={{ color: '#dc2626' }}>ERR</span>
+              <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
               <p className="text-sm" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
             </div>
           )}

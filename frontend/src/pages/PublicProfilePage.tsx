@@ -101,7 +101,7 @@ export default function PublicProfilePage() {
   const cardBg = isDark ? 'rgba(13,27,70,0.7)' : '#f8faff'
   const cardBorder = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.12)'
   const textMain = isDark ? '#C8D5EE' : '#0A1545'
-  const textMuted = isDark ? '#3A5AB8' : '#4A70CC'
+  const textMuted = isDark ? '#7290DC' : '#3A5FBB'
   const textSub = isDark ? '#7B9FE8' : '#2451C8'
 
   return (
@@ -255,9 +255,9 @@ export default function PublicProfilePage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: 'Posición', value: profile.rank ? `#${profile.rank}` : '—', accent: isDark ? (rankStyle?.color ?? textSub) : (rankStyle?.textColor ?? textSub) },
-                { label: 'Puntos', value: profile.points.toLocaleString('es-CO'), accent: isDark ? '#F5C500' : '#998000' },
+                { label: 'Puntos', value: profile.points.toLocaleString('es-CO'), accent: isDark ? '#F5C500' : '#7A6500' },
                 { label: 'Labs completados', value: profile.completedLabs, accent: isDark ? '#4ade80' : '#2E7D46' },
-                { label: `Racha (récord ${profile.streak?.longest ?? 0})`, value: `${profile.streak?.current ?? 0} d`, accent: isDark ? '#F5C500' : '#998000' },
+                { label: `Racha (récord ${profile.streak?.longest ?? 0})`, value: `${profile.streak?.current ?? 0} d`, accent: isDark ? '#F5C500' : '#7A6500' },
               ].map(({ label, value, accent }, i) => (
                 <div
                   key={label}

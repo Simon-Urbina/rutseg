@@ -42,7 +42,7 @@ export default function NotFoundPage() {
             <div className="max-w-xl">
               <p
                 className="font-mono text-xs tracking-[0.22em] uppercase mb-8 animate-fade-up-1"
-                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
               >
                 // error · ruta no encontrada
               </p>
@@ -73,7 +73,7 @@ export default function NotFoundPage() {
 
               <p
                 className="text-base font-light mb-10 animate-fade-up-4"
-                style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65, maxWidth: '38ch' }}
+                style={{ color: isDark ? '#8AA6EA' : '#2451C8', lineHeight: 1.65, maxWidth: '38ch' }}
               >
                 La ruta que intentas acceder no existe o fue movida. Revisa la URL o regresa al inicio.
               </p>

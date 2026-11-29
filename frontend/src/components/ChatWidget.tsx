@@ -247,7 +247,7 @@ export default function ChatWidget() {
   const bg     = isDark ? 'rgba(9,21,32,0.96)'  : 'rgba(248,250,255,0.97)'
   const border = isDark ? 'rgba(26,63,150,0.28)' : 'rgba(26,63,150,0.22)'
   const textPrimary   = isDark ? '#C8D5EE' : '#0A1545'
-  const textSecondary = isDark ? '#4A70CC' : '#2451C8'
+  const textSecondary = isDark ? '#8AA6EA' : '#2451C8'
   const inputBg       = isDark ? 'rgba(6,13,31,0.6)' : 'rgba(232,238,250,0.7)'
 
   const panelWidth  = isMobile ? `calc(100vw - 3rem)` : '380px'
@@ -579,12 +579,12 @@ export default function ChatWidget() {
             <rect x="15.8" y="15.1" width="0.7" height="0.7" rx="0.15" fill="#030810"/>
             <rect x="16.82" y="15.1" width="0.7" height="0.7" rx="0.15" fill="#030810"/>
             {/* Whiskers: circuit lines with node dots */}
-            <line x1="7.1" y1="14.2" x2="2.5" y2="13.3" stroke={isDark ? '#7B9FE8' : '#4A70CC'} strokeWidth="0.65" strokeLinecap="round"/>
-            <line x1="7.1" y1="15.3" x2="2.5" y2="16.1" stroke={isDark ? '#7B9FE8' : '#4A70CC'} strokeWidth="0.65" strokeLinecap="round"/>
+            <line x1="7.1" y1="14.2" x2="2.5" y2="13.3" stroke={isDark ? '#7B9FE8' : '#3A5FBB'} strokeWidth="0.65" strokeLinecap="round"/>
+            <line x1="7.1" y1="15.3" x2="2.5" y2="16.1" stroke={isDark ? '#7B9FE8' : '#3A5FBB'} strokeWidth="0.65" strokeLinecap="round"/>
             <circle cx="4.7" cy="13.75" r="0.38" fill="#2596be"/>
             <circle cx="4.65" cy="15.78" r="0.38" fill="#2596be"/>
-            <line x1="16.9" y1="14.2" x2="21.5" y2="13.3" stroke={isDark ? '#7B9FE8' : '#4A70CC'} strokeWidth="0.65" strokeLinecap="round"/>
-            <line x1="16.9" y1="15.3" x2="21.5" y2="16.1" stroke={isDark ? '#7B9FE8' : '#4A70CC'} strokeWidth="0.65" strokeLinecap="round"/>
+            <line x1="16.9" y1="14.2" x2="21.5" y2="13.3" stroke={isDark ? '#7B9FE8' : '#3A5FBB'} strokeWidth="0.65" strokeLinecap="round"/>
+            <line x1="16.9" y1="15.3" x2="21.5" y2="16.1" stroke={isDark ? '#7B9FE8' : '#3A5FBB'} strokeWidth="0.65" strokeLinecap="round"/>
             <circle cx="19.3" cy="13.75" r="0.38" fill="#2596be"/>
             <circle cx="19.35" cy="15.78" r="0.38" fill="#2596be"/>
           </svg>

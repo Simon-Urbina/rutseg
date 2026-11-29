@@ -44,7 +44,7 @@ export default function DonatePage() {
 
   const textPrimary = isDark ? '#C8D5EE' : '#0A1545'
   const textSecondary = isDark ? '#7B9FE8' : '#2451C8'
-  const muted = isDark ? '#3A5AB8' : '#4A70CC'
+  const muted = isDark ? '#7290DC' : '#3A5FBB'
   const cardBg = isDark ? 'rgba(13,27,70,0.85)' : '#f8faff'
   const cardBorder = isDark ? 'rgba(26,63,150,0.16)' : 'rgba(26,63,150,0.12)'
 
@@ -121,7 +121,7 @@ export default function DonatePage() {
                 className="rounded-2xl p-6 border"
                 style={{ background: cardBg, borderColor: cardBorder }}
               >
-                <p className="font-mono text-[0.75rem] mb-2" style={{ color: '#FF3D6E' }}>
+                <p className="font-mono text-[0.75rem] mb-2" style={{ color: isDark ? '#FF3D6E' : '#C41E4F' }}>
                   {String(i + 1).padStart(2, '0')}
                 </p>
                 <p className="font-semibold text-[1rem] mb-2">{title}</p>
@@ -137,7 +137,7 @@ export default function DonatePage() {
             </p>
             <span
               className="font-mono text-[0.625rem] tracking-[0.12em] uppercase px-2 py-0.5 rounded"
-              style={{ color: '#22c55e', background: 'rgba(34,197,94,0.10)', border: '1px solid rgba(34,197,94,0.25)' }}
+              style={{ color: isDark ? '#22c55e' : '#1A6B35', background: 'rgba(34,197,94,0.10)', border: '1px solid rgba(34,197,94,0.25)' }}
             >
               Recomendada · sin comisión
             </span>
@@ -192,7 +192,7 @@ export default function DonatePage() {
                     style={{
                       background: active ? 'rgba(255,61,110,0.12)' : 'transparent',
                       borderColor: active ? '#FF3D6E' : cardBorder,
-                      color: active ? '#FF3D6E' : textPrimary,
+                      color: active ? (isDark ? '#FF3D6E' : '#C41E4F') : textPrimary,
                     }}
                   >
                     {formatCop(value)}

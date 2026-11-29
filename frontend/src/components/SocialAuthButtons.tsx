@@ -77,7 +77,7 @@ export default function SocialAuthButtons() {
   if (!GOOGLE_CLIENT_ID) return null
 
   const lineColor = isDark ? 'rgba(26,63,150,0.3)' : 'rgba(26,63,150,0.2)'
-  const labelColor = isDark ? '#3A5AB8' : '#4A70CC'
+  const labelColor = isDark ? '#7290DC' : '#3A5FBB'
 
   return (
     <div>

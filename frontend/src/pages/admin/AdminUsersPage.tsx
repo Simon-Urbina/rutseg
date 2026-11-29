@@ -65,7 +65,7 @@ export default function AdminUsersPage() {
       {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
 
       {!loading && !error && users.length === 0 && (
-        <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+        <p className="text-[0.875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
           No se encontraron usuarios{search ? ` para "${search}"` : ''}.
         </p>
       )}

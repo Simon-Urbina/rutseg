@@ -87,7 +87,7 @@ export function ErrorBanner({ message, isDark }: { message: string; isDark: bool
         borderLeft: '3px solid #1A3F96',
       }}
     >
-      <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
+      <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
       <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{message}</p>
     </div>
   )

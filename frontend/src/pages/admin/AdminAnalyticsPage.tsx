@@ -52,7 +52,7 @@ function KpiTile({ isDark, label, value }: { isDark: boolean; label: string; val
         '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
       } as React.CSSProperties}
     >
-      <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase mb-1" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase mb-1" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
         {label}
       </p>
       <p className="font-display" style={{ fontSize: '1.6rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -63,7 +63,7 @@ function KpiTile({ isDark, label, value }: { isDark: boolean; label: string; val
 }
 
 function RetentionSection({ isDark, data }: { isDark: boolean; data: AnalyticsRetention }) {
-  const muted = isDark ? '#4A70CC' : '#2451C8'
+  const muted = isDark ? '#8AA6EA' : '#2451C8'
   const main = isDark ? '#C8D5EE' : '#0A1545'
   const panel = {
     background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
@@ -76,7 +76,7 @@ function RetentionSection({ isDark, data }: { isDark: boolean; data: AnalyticsRe
   ]
   return (
     <section className="mb-12">
-      <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+      <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
         // retención
       </h2>
       <p className="text-[0.8125rem] mb-6" style={{ color: muted }}>
@@ -112,7 +112,7 @@ function RetentionSection({ isDark, data }: { isDark: boolean; data: AnalyticsRe
 }
 
 function SurveySection({ isDark, data }: { isDark: boolean; data: AnalyticsSurvey }) {
-  const muted = isDark ? '#4A70CC' : '#2451C8'
+  const muted = isDark ? '#8AA6EA' : '#2451C8'
   const main = isDark ? '#C8D5EE' : '#0A1545'
   const panel = {
     background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
@@ -126,7 +126,7 @@ function SurveySection({ isDark, data }: { isDark: boolean; data: AnalyticsSurve
   ]
   return (
     <section className="mb-12">
-      <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+      <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
         // test de perfil
       </h2>
       <p className="text-[0.8125rem] mb-6" style={{ color: muted }}>
@@ -203,7 +203,7 @@ export default function AdminAnalyticsPage() {
       {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
 
       {loading && !data && (
-        <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p>
+        <p className="text-[0.875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>Cargando…</p>
       )}
 
       {data && (
@@ -216,7 +216,7 @@ export default function AdminAnalyticsPage() {
           </div>
 
           <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
-            <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase flex items-center gap-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase flex items-center gap-2" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
               // actividad en el tiempo
               {loading && <span className="normal-case tracking-normal opacity-70">· actualizando…</span>}
             </h2>
@@ -243,7 +243,7 @@ export default function AdminAnalyticsPage() {
           {data.retention && <RetentionSection isDark={isDark} data={data.retention} />}
           {data.survey && <SurveySection isDark={isDark} data={data.survey} />}
 
-          <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
             // estado actual
           </h2>
 
