@@ -272,7 +272,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 ## 7. Cursos con la versión de OWASP visible
 
-- [ ] **"Qué cambió de 2021 a 2025"** en el OWASP Top 10. Opciones: ⭐ **A.** un lab corto al inicio de A01, para quien llega de material de 2021; **B.** una página pública fuera de los cursos, que además ayuda al SEO (§10).
+- [~] **"Qué cambió de 2021 a 2025"** (opción A): lab `que-cambio-del-2021-al-2025`, primero del módulo 1 de A01 (`content/a01_cambios.py`, 6 preguntas y una actividad de clasificar, verificado contra la introducción oficial del Top 10:2025). Generado con `build9.py`: migración canónica `2026-11-28_a01_cambios_2021_2025.sql` y parche corto `..._parche.sql`. **Falta aplicarlo en producción**: Supabase pidió confirmación y no se respondió a tiempo. Uchi ya lo conoce (`labs.json`).
 - [ ] Revisión anual del contenido; la próxima edición del Top 10 se espera alrededor de 2029.
 
 <details>

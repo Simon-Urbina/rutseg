@@ -137,6 +137,7 @@
      "titulo": "Fundamentos del control de acceso",
      "descripcion": "Qué es autorizar, por qué la decisión se toma en el servidor y cómo se organiza una política de permisos que niega por defecto.",
      "labs": [
+      "Del Top 10:2021 al 2025: qué cambió",
       "Autenticación vs. autorización: la diferencia crítica",
       "Modelos de acceso: roles, atributos y denegar por defecto"
      ]
@@ -1286,6 +1287,31 @@
    "actividades": [
     "Clasificar",
     "Ordenar pasos"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:owasp-a01-control-acceso/que-cambio-del-2021-al-2025",
+   "curso": "owasp-a01-control-acceso",
+   "curso_titulo": "OWASP A01: Control de Acceso Roto",
+   "modulo": "fundamentos-control-acceso",
+   "modulo_titulo": "Fundamentos del control de acceso",
+   "titulo": "Del Top 10:2021 al 2025: qué cambió",
+   "ruta": "/courses/owasp-a01-control-acceso/fundamentos-control-acceso/que-cambio-del-2021-al-2025",
+   "dificultad": "intermedio",
+   "objetivo": "Al terminar sabrás leer material escrito con el OWASP Top 10:2021 y ubicar cada riesgo en la lista de 2025: cuáles son nuevos, cuáles se movieron y cuáles cambiaron de nombre o de alcance.",
+   "temas": [
+    "Qué es el Top 10",
+    "La lista 2025 frente a la de 2021",
+    "Los cambios, en cuatro grupos"
+   ],
+   "idea_clave": "El número cambia, el riesgo no. Cuando leas \"A03\" o \"A10\", fíjate de qué año es la lista: en 2025 la inyección es A05 y SSRF vive dentro de A01.",
+   "terminos": [
+    "SSRF"
+   ],
+   "actividades": [
+    "Clasificar"
    ],
    "preguntas": 7,
    "aviso_etico": false

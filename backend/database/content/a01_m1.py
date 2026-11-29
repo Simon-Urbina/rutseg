@@ -1,4 +1,5 @@
 from rutseg_content import Lab, Module, Activity, mc, act
+from a01_cambios import CAMBIOS_2025
 
 # ═════════════════════════════════════════════════════════════════════════════
 # A01 · Módulo 1 — Fundamentos del control de acceso
@@ -293,5 +294,5 @@ MODULO_1 = Module(
     slug='fundamentos-control-acceso',
     title='Fundamentos del control de acceso',
     description='Qué es autorizar, por qué la decisión se toma en el servidor y cómo se organiza una política de permisos que niega por defecto.',
-    labs=[AUTENTICACION, MODELOS],
+    labs=[CAMBIOS_2025, AUTENTICACION, MODELOS],
 )
