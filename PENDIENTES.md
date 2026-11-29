@@ -24,7 +24,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
-| 6 | Analíticas (§6) | 🟡 Base hecha | Eventos que faltan y retención |
+| 6 | Analíticas (§6) | 🟡 Base y retención | Eventos que faltan |
 | 7 | OWASP visible (§7) | 🟡 Casi | "Qué cambió de 2021 a 2025" |
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown, código y spoilers |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
@@ -254,7 +254,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
   - ⭐ **A.** En la base propia: eventos nuevos en `learning_events` desde el frontend, en lote. Sin terceros y sin cambiar el aviso de cookies.
   - **B.** PostHog: embudos y grabación de sesiones listos, pero es un tercero más (política de privacidad y aviso de cookies, §13).
   - **C.** Eventos personalizados de Vercel Analytics (ya instalado): fácil, pero limitado en el plan gratuito.
-- [ ] **Retención D1 / D7 / D30** y el efecto de las rachas. ⭐ Una consulta sobre `user_daily_activity` con su gráfica en el panel de analíticas.
 - [ ] Por pregunta y actividad: intentos promedio y tiempo (el % de fallo ya está).
 - [ ] Mapa de calor del abandono por lab en el panel.
 - [ ] En unas semanas de uso: comparar cuánta gente pasa del lab de Gobuster y del lab 1 de los OWASP ahora que están remodelados.
@@ -265,6 +264,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] `/admin/analytics/abandono`: estado por estudiante y curso (completó, activo, inactivo, abandonó) y "se quedó en"; embudo lab por lab, preguntas con más error y éxito de las actividades.
 - [x] Tablas `user_laboratory_views` y `learning_events`; se registran inscripciones, abandonos, vistas de labs, envíos de quiz e intentos de actividad.
 - [x] Con la primera lectura (gente que no pasaba de Gobuster ni del lab 1 de los OWASP) se rediseñaron esos cursos en la remodelación.
+- [x] **Retención D1 / D7 / D30 y efecto de las rachas** (2026-11-28): sección en `/admin/analytics` con quién vuelve a practicar al día siguiente, entre el día 2 y el 7 y entre el 8 y el 30 (solo quien ya cumplió la ventana, con el número de usuarios detrás), y el D30 de quienes hicieron racha en su primera semana contra el resto. Hoy, con 23 usuarios: D1 2 de 23, D7 2 de 23 y D30 1 de 23.
 </details>
 
 ---

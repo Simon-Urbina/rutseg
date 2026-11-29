@@ -181,8 +181,15 @@ export interface AnalyticsCourseCompletion {
   ratePercent: number
 }
 
+export interface AnalyticsRetentionRate { eligible: number; retained: number; ratePercent: number }
+export interface AnalyticsRetention {
+  windows: ({ key: 'd1' | 'd7' | 'd30'; label: string; detail: string } & AnalyticsRetentionRate)[]
+  streakEffect: { withStreak: AnalyticsRetentionRate; withoutStreak: AnalyticsRetentionRate }
+}
+
 export interface AdminAnalytics {
   kpis: AnalyticsKpis
+  retention: AnalyticsRetention
   timeSeries: {
     newUsers: AnalyticsTimeBucket[]
     labsCompleted: AnalyticsTimeBucket[]

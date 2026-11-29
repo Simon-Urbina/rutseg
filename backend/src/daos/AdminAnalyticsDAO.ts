@@ -56,7 +56,44 @@ export interface CourseCompletionRawRow {
   fullyCompletedCount: number
 }
 
+export interface RetentionRow {
+  key: 'd1' | 'd7' | 'd30'
+  /** Hizo racha de 2 días seguidos en su primera semana */
+  streak: boolean
+  eligible: number
+  retained: number
+}
+
 export class AdminAnalyticsDAO {
+  /**
+   * Retención por ventanas desde el día del registro (hora de Colombia), contando como
+   * "volvió" cualquier día con XP: D1 = el día siguiente, D7 = días 2 a 7, D30 = días 8 a 30.
+   * Solo entra quien ya cumplió la ventana completa. Separado por si hizo racha (2 días
+   * seguidos con XP en su primera semana), para ver el efecto de las rachas.
+   */
+  static async getRetention(): Promise<RetentionRow[]> {
+    return sql<RetentionRow[]>`
+      WITH u AS (
+        SELECT id, rutseg_day(created_at) AS d0 FROM users WHERE deleted_at IS NULL
+      ), w(key, lo, hi) AS (VALUES ('d1', 1, 1), ('d7', 2, 7), ('d30', 8, 30)),
+      s AS (
+        SELECT u.id, EXISTS (
+          SELECT 1 FROM user_daily_activity a
+          JOIN user_daily_activity b ON b.user_id = a.user_id AND b.day = a.day + 1
+          WHERE a.user_id = u.id AND a.xp > 0 AND b.xp > 0 AND a.day BETWEEN u.d0 AND u.d0 + 5
+        ) AS streak FROM u
+      )
+      SELECT w.key, s.streak,
+        COUNT(*) FILTER (WHERE u.d0 + w.hi <= rutseg_day(now()))::int AS eligible,
+        COUNT(*) FILTER (WHERE u.d0 + w.hi <= rutseg_day(now()) AND EXISTS (
+          SELECT 1 FROM user_daily_activity a
+          WHERE a.user_id = u.id AND a.xp > 0 AND a.day BETWEEN u.d0 + w.lo AND u.d0 + w.hi
+        ))::int AS retained
+      FROM w CROSS JOIN u JOIN s ON s.id = u.id
+      GROUP BY w.key, s.streak
+    `
+  }
+
   static async getKpis(since: Date): Promise<KpiRow> {
     const [row] = await sql<[KpiRow]>`
       SELECT

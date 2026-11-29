@@ -463,7 +463,7 @@ Las insignias son ilustraciones con transparencia: los PNG fuente están en `des
 | PUT | `/api/admin/users/:id` | Editar username/email/bio/rol (un admin no puede quitarse el rol a sí mismo) |
 | POST | `/api/admin/users/:id/password` | Establece una nueva contraseña sin pedir la actual |
 | DELETE | `/api/admin/users/:id` | Borra un usuario (soft-delete; un admin no puede auto-eliminarse) |
-| GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | KPIs y 11 gráficas del panel de estadísticas (usuarios, puntos, cursos, actividad) |
+| GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | KPIs, retención D1/D7/D30 (con el efecto de las rachas) y 11 gráficas del panel de estadísticas (usuarios, puntos, cursos, actividad) |
 | GET | `/api/admin/analytics/funnel` | Embudo de abandono: estado de cada estudiante por curso y dónde se quedó |
 | GET | `/api/admin/analytics/funnel/:courseId` | Embudo lab por lab, preguntas con más error y éxito de las actividades de un curso |
 

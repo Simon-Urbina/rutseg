@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
-import { adminApi, type AdminAnalytics, type AnalyticsRange } from '../../lib/adminApi'
+import { adminApi, type AdminAnalytics, type AnalyticsRange, type AnalyticsRetention } from '../../lib/adminApi'
 import { ErrorBanner } from './AdminFormControls'
 import { PageShell, Breadcrumb } from './AdminCourseDetailPage'
 import { TimeSeriesAreaChart, CategoryBarChart, RankedHorizontalBarChart, VALIDATED_CHART_PALETTE } from './AdminAnalyticsCharts'
@@ -58,6 +58,55 @@ function KpiTile({ isDark, label, value }: { isDark: boolean; label: string; val
         {value.toLocaleString('es-CO')}
       </p>
     </div>
+  )
+}
+
+function RetentionSection({ isDark, data }: { isDark: boolean; data: AnalyticsRetention }) {
+  const muted = isDark ? '#4A70CC' : '#2451C8'
+  const main = isDark ? '#C8D5EE' : '#0A1545'
+  const panel = {
+    background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
+    '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
+  } as React.CSSProperties
+  const { withStreak, withoutStreak } = data.streakEffect
+  const bars = [
+    { label: 'Con racha en su primera semana', ...withStreak, color: VALIDATED_CHART_PALETTE.cian },
+    { label: 'Sin racha', ...withoutStreak, color: VALIDATED_CHART_PALETTE.grisAzulado },
+  ]
+  return (
+    <section className="mb-12">
+      <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+        // retención
+      </h2>
+      <p className="text-[0.8125rem] mb-6" style={{ color: muted }}>
+        Quién vuelve a practicar (cualquier día con XP) después de registrarse, en hora de Colombia. Solo cuenta quien ya cumplió la ventana completa; con pocos usuarios, cada persona mueve mucho el porcentaje.
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        {data.windows.map(w => (
+          <div key={w.key} className="hud-panel px-5 py-4" style={panel}>
+            <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase mb-1" style={{ color: muted }}>{w.label} · {w.detail}</p>
+            <p className="font-display" style={{ fontSize: '1.6rem', color: main }}>{w.eligible > 0 ? `${w.ratePercent.toLocaleString('es-CO')} %` : '—'}</p>
+            <p className="text-[0.75rem]" style={{ color: muted }}>{w.retained} de {w.eligible} usuarios</p>
+          </div>
+        ))}
+      </div>
+      <div className="hud-panel px-5 py-4" style={panel}>
+        <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase mb-3" style={{ color: muted }}>Efecto de las rachas · D30</p>
+        <div className="space-y-3">
+          {bars.map(b => (
+            <div key={b.label}>
+              <div className="flex justify-between text-[0.8125rem] mb-1" style={{ color: main }}>
+                <span>{b.label}</span>
+                <span>{b.eligible > 0 ? `${b.ratePercent.toLocaleString('es-CO')} %` : '—'} <span style={{ color: muted }}>({b.retained} de {b.eligible})</span></span>
+              </div>
+              <div className="h-2 rounded-full" style={{ background: isDark ? 'rgba(123,159,232,0.14)' : 'rgba(26,63,150,0.10)' }}>
+                <div className="h-2 rounded-full" style={{ width: `${Math.min(100, b.ratePercent)}%`, background: b.color }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -140,6 +189,8 @@ export default function AdminAnalyticsPage() {
             <TimeSeriesAreaChart isDark={isDark} title="Puntos otorgados" data={asBucketData(data.timeSeries.pointsAwarded)} dataKey="points" color={VALIDATED_CHART_PALETTE.oro} bucketUnit={bucketUnit} />
             <TimeSeriesAreaChart isDark={isDark} title="Comentarios del foro" data={asBucketData(data.timeSeries.forumComments)} dataKey="count" color={VALIDATED_CHART_PALETTE.morado} bucketUnit={bucketUnit} />
           </div>
+
+          {data.retention && <RetentionSection isDark={isDark} data={data.retention} />}
 
           <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // estado actual

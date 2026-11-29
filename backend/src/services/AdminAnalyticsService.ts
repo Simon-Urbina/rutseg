@@ -93,6 +93,7 @@ export class AdminAnalyticsService {
       enrollmentsByCourse,
       quizScoreDistributionRaw,
       courseCompletionRaw,
+      retentionRaw,
     ] = await withTimeout(
       runChunked(
         [
@@ -108,6 +109,7 @@ export class AdminAnalyticsService {
           () => AdminAnalyticsDAO.getEnrollmentsByCourse(),
           () => AdminAnalyticsDAO.getQuizScoreDistribution(),
           () => AdminAnalyticsDAO.getCourseCompletionRaw(),
+          () => AdminAnalyticsDAO.getRetention(),
         ] as const,
         CHUNK_SIZE,
       ),
@@ -128,8 +130,26 @@ export class AdminAnalyticsService {
       ratePercent: c.enrolledCount > 0 ? Math.round((c.fullyCompletedCount / c.enrolledCount) * 1000) / 10 : 0,
     }))
 
+    const rate = (retained: number, eligible: number) => (eligible > 0 ? Math.round((retained / eligible) * 1000) / 10 : 0)
+    const sumBy = (key: string, streak?: boolean) => {
+      const rows = retentionRaw.filter(r => r.key === key && (streak === undefined || r.streak === streak))
+      const eligible = rows.reduce((s, r) => s + r.eligible, 0)
+      const retained = rows.reduce((s, r) => s + r.retained, 0)
+      return { eligible, retained, ratePercent: rate(retained, eligible) }
+    }
+    const retention = {
+      windows: [
+        { key: 'd1', label: 'D1', detail: 'volvió al día siguiente', ...sumBy('d1') },
+        { key: 'd7', label: 'D7', detail: 'volvió entre el día 2 y el 7', ...sumBy('d7') },
+        { key: 'd30', label: 'D30', detail: 'volvió entre el día 8 y el 30', ...sumBy('d30') },
+      ],
+      // Efecto de las rachas: D30 de quienes hicieron 2 días seguidos en su primera semana vs. el resto
+      streakEffect: { withStreak: sumBy('d30', true), withoutStreak: sumBy('d30', false) },
+    }
+
     return {
       kpis,
+      retention,
       timeSeries: {
         newUsers,
         labsCompleted,
