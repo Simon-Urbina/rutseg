@@ -1519,7 +1519,9 @@ INSERT INTO badges (slug, name, description, league_tier, sort_order, category) 
   ('resistente',      'Resistente',      'Superaste una actividad después de varios intentos.',               NULL, 106, 'logro'),
   ('adaptable',       'Adaptable',       'Completaste actividades de 5 tipos diferentes.',                     NULL, 107, 'logro'),
   ('guardian',        'Guardián',        'Desbloqueaste 10 insignias.',                                        NULL, 108, 'logro'),
-  ('logro-especial',  'Logro especial',  'Completaste un curso al 100 % y ganaste tu certificado.',           NULL, 109, 'logro')
+  ('logro-especial',  'Logro especial',  'Completaste un curso al 100 % y ganaste tu certificado.',           NULL, 109, 'logro'),
+  ('guacharaca-madrugadora', 'Guacharaca madrugadora', 'Aprobaste un laboratorio de madrugada, entre las 4:00 y las 7:59.', NULL, 110, 'logro'),
+  ('mono-nocturno',          'Mono nocturno',          'Aprobaste un laboratorio de noche, entre las 22:00 y las 3:59.',    NULL, 111, 'logro')
 ON CONFLICT (slug) DO UPDATE SET
   name = EXCLUDED.name, description = EXCLUDED.description, league_tier = EXCLUDED.league_tier,
   sort_order = EXCLUDED.sort_order, category = EXCLUDED.category;
@@ -1719,6 +1721,22 @@ BEGIN
   SELECT p_user, 'logro-especial', MIN(issued_at)
   FROM certificates WHERE user_id = p_user
   HAVING COUNT(*) > 0
+  ON CONFLICT DO NOTHING;
+
+  -- Guacharaca madrugadora y Mono nocturno: aprobar un lab de madrugada (4:00–7:59)
+  -- o de noche (22:00–3:59), en hora de Colombia; la fecha es la del primero
+  INSERT INTO user_badges (user_id, badge_slug, earned_at)
+  SELECT p_user, x.slug, MIN(x.completed_at)
+  FROM (
+    SELECT ulp.completed_at,
+      CASE WHEN t.h BETWEEN 4 AND 7 THEN 'guacharaca-madrugadora'
+           WHEN t.h >= 22 OR t.h < 4 THEN 'mono-nocturno' END AS slug
+    FROM user_laboratory_progress ulp,
+      LATERAL (SELECT EXTRACT(HOUR FROM ulp.completed_at AT TIME ZONE 'America/Bogota')::int AS h) t
+    WHERE ulp.user_id = p_user AND ulp.status = 'completed' AND ulp.completed_at IS NOT NULL
+  ) x
+  WHERE x.slug IS NOT NULL
+  GROUP BY x.slug
   ON CONFLICT DO NOTHING;
 
   -- Guardián: 10 insignias de cualquier tipo (va de último)

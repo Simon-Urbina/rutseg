@@ -2,12 +2,12 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos y §7)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos, §7, Uchi, heatmap y logros de horario)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
 
-**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 95 labs, 656 preguntas, 181 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 18 insignias. El backend y el chatbot (Railway) están apagados; la base (Supabase) y el frontend (Vercel) funcionan.
+**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 95 labs, 656 preguntas, 181 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 20 insignias (2 sin ilustración todavía). El backend y el chatbot (Railway) están apagados; la base (Supabase) y el frontend (Vercel) funcionan.
 
 ---
 
@@ -20,7 +20,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 0 | Base de datos y respaldos (§0) | ✅ Hecho | Revisar de vez en cuando que el backup salga en verde |
 | R | Remodelación de los cursos | ✅ 8 de 8 tandas | — |
 | — | **Despliegue y pruebas** | ⏸️ Bloqueado | **Reactivar el backend y el chatbot**: sin eso no se puede probar ni lanzar nada de lo nuevo |
-| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Ligas por institución y más logros |
+| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | 2 ilustraciones (guacharaca y mono nocturno) y ligas por institución |
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
@@ -44,7 +44,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
   - ⭐ **A. Reactivar Railway** (plan Hobby, de pago mensual): no cambia nada del código ni de la configuración (`backend/railway.json`, `chatbot/railway.json`). Lo más rápido.
   - **B. Otro proveedor con capa gratuita** (Render, Koyeb, Fly.io): gratis o más barato, pero los servicios gratuitos se duermen y la primera petición tarda; hay que mover variables y dominios.
   - **C. Backend en Vercel Functions** (Hono corre ahí) y solo el chatbot en un servidor: un proveedor menos, pero hay que adaptar el backend (Bun, tareas largas como el PDF del certificado) y probarlo bien.
-- [ ] Push a `main` de los commits locales (Uchi con su base de conocimiento y la documentación nueva; y del 2026-11-28 en la noche: las 4 insignias, el logo nuevo, las tarjetas para compartir, los arreglos de Ligas, los textos de la landing y la demo y las etiquetas de §7). Al subir, Vercel publica el frontend: el logo y las tarjetas cambian para todos. El widget de Uchi cambia un poco, pero es compatible con el chatbot viejo.
+- [ ] Push a `main` de los 4 commits locales del 2026-11-28 en la noche (recuperación de Uchi, heatmap del perfil, logros de horario y PENDIENTES). Lo anterior —insignias, logo, tarjetas, Ligas, textos y §7— ya está en `main`. El heatmap necesita además el backend nuevo en Railway para salir; el widget de Uchi es compatible con el chatbot viejo.
 - [ ] **Correo que no venza:** si el proyecto de Google Cloud sigue en modo "Testing", el `GMAIL_REFRESH_TOKEN` vence cada 7 días y dejan de llegar los códigos de registro y de recuperación (ver `docs/Documentacion/Documentacion-Backend.md`). Opciones:
   - ⭐ **A.** Pasar la app de OAuth a producción y pedir a Google la verificación del permiso `gmail.send`: se conserva el envío actual, pero la verificación puede tardar.
   - **B.** Un servicio de correo transaccional (Resend, Brevo…) con un dominio propio y DKIM: más confiable, pero hay que comprar y configurar el dominio.
@@ -57,7 +57,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
 - [ ] Remodelación: con uno de los usuarios que recibieron crédito, ver completados los labs nuevos (curl, cron jobs inseguros, persistencia en Linux, los partidos de A07) y su certificado intacto.
 - [ ] Rachas: un quiz, una actividad y aprobar un lab → el Dashboard suma 10 + 10 + 30 XP y la racha sube a 1; cambiar la meta diaria.
 - [ ] Ligas: con 2–3 usuarios de prueba ganar XP → quedan en el mismo grupo en `/ligas`; el lunes, el de más XP (≥ 50) sube al Cangrejo azul y recibe su insignia.
-- [ ] Insignias y protector: aprobar el primer lab → "Primeros pasos" y la celebración (no vuelve a salir al cerrarla); con 7 días de racha, saltarse un día y volver → la racha sigue y el día sale "Protegido". Las insignias en WEBP cargan en `/ligas`, el perfil y la celebración; las 18 tienen su ilustración (ninguna muestra el marcador).
+- [ ] Insignias y protector: aprobar el primer lab → "Primeros pasos" y la celebración (no vuelve a salir al cerrarla); con 7 días de racha, saltarse un día y volver → la racha sigue y el día sale "Protegido". Las insignias en WEBP cargan en `/ligas`, el perfil y la celebración; las 18 con ilustración la muestran y los 2 logros nuevos, el marcador. Aprobar un lab de madrugada (4:00–7:59) o de noche (22:00–3:59) → Guacharaca madrugadora o Mono nocturno con su celebración. El heatmap del perfil muestra los días con práctica.
 - [ ] Certificado: descargar con uno de los 4 que ya lo tienen (fecha de finalización y **escudo nuevo** arriba), verificarlo en `/verify`, y agregar un lab a ese curso → lo conservan.
 - [ ] Perfil privado: en otra sesión `/u/usuario` dice "perfil privado"; el dueño lo ve completo; `/verify` sigue validando; "Añadir a LinkedIn" abre el formulario lleno.
 - [ ] Tarjetas para compartir: la página principal, `https://rutseg.vercel.app/s/u/<usuario>` y un `/s/c/...` en el Post Inspector de LinkedIn (linkedin.com/post-inspector): que salgan las tarjetas nuevas con el logo (LinkedIn guarda en caché las viejas; el inspector las refresca).
@@ -157,7 +157,8 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
   - **B.** Campo "institución" opcional en el perfil y una clasificación por institución (suma de XP de la semana).
   - **C.** Ligas separadas por institución: con tan pocos usuarios, los grupos quedarían vacíos.
 - [ ] Cierre de la semana de las ligas. Opciones: ⭐ **A.** dejar el cierre perezoso (funciona: cierra la primera vez que alguien entra en la semana nueva); **B.** `pg_cron` en Supabase con `SELECT close_pending_league_weeks();` el domingo a medianoche, si se quiere el cierre exacto aunque nadie entre.
-- [ ] Más logros. Candidatos: madrugador / nocturno, lab sin pistas, primera respuesta útil en el foro (cuando el foro tenga votos, §8). Opciones: ⭐ **A.** madrugador / nocturno primero (salen de datos que ya existen); **B.** esperar a tener pistas (§4) y votos (§8).
+- [ ] **Ilustrar 2 logros**: guacharaca colombiana (*Ortalis columbiana*, Guacharaca madrugadora) y mono nocturno (Mono nocturno); mientras tanto muestran `insignias/pendiente.svg`. Al tenerlos: PNG en `design/insignias/original/` (`guacharaca.png` y `mono_nocturno.png`), WEBP de 512 px con el slug (`guacharaca-madrugadora.webp` y `mono-nocturno.webp`) y quitarlos de `BADGES_WITHOUT_ART` en `leagues.ts`. Opciones: ⭐ **A.** los ilustras tú, como los demás; **B.** generador de imágenes con las insignias actuales como referencia de estilo.
+- [ ] Más logros después: lab sin pistas y primera respuesta útil en el foro (dependen de las pistas de §4 y los votos de §8).
 
 <details>
 <summary>Hecho (2026-11-26 al 2026-11-28)</summary>
@@ -170,6 +171,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] **Tarjetas para compartir con el logo nuevo** (2026-11-28, opción A): `design/og/generar_og.py` arma las 11 (genérica con el lema "el camino seguro hacia el aprendizaje de hacking ético", certificado con el escudo y las 9 ligas con su ilustración); se regeneran cuando cambie algo.
 - [x] **Dos errores en Ligas** (2026-11-28): el aviso "En el Nevado…" ahora sale en la última liga (`data.leagues.length`) y no en la 7; el texto para entrar a la liga dice "resuelve una actividad" (cualquier actividad da XP).
 - [x] **Heatmap de actividad del último año** en el perfil público (2026-11-28, opción A): `ActivityHeatmap.tsx` en SVG, sin dependencias, sobre `user_daily_activity` (el perfil público trae los días con XP); semanas de lunes a domingo, niveles por las metas diarias (20 / 50 / 100 XP), cada día con su texto al pasar el mouse y un resumen escrito (no depende solo del color). Respeta el perfil privado.
+- [x] **Logros Guacharaca madrugadora y Mono nocturno** (2026-11-28, opción A): aprobar un lab entre las 4:00 y las 7:59, o entre las 22:00 y las 3:59 (hora de Colombia, con la hora en que se aprobó). Retroactivos (hoy nadie los cumple: todos los labs se aprobaron entre las 8:00 y las 20:59). Migración `2026-11-28_logros_madrugador_nocturno.sql`, aplicada en producción y probada con una transacción que se deshace. Uchi ya los conoce. Ya son 20 insignias (9 de La Ruta y 11 logros).
 - [x] **9 logros**: Primeros pasos, Colibrí veloz, Destello dorado, Constancia, Explorador, Resistente, Adaptable, Guardián y Logro especial (`award_achievements`). **Celebración** en pantalla al ganar una insignia o subir de liga.
 - [x] **Perfil público** (`/u/usuario`): racha, liga, insignias y cursos completados con su verificación; interruptor de perfil privado; tarjetas propias al compartir (`/s/u/…` y `/s/c/…`, función de Vercel `frontend/api/share.ts`, imágenes en `frontend/public/og/`); "Añadir a LinkedIn" y "Compartir en LinkedIn".
 - [x] El certificado se guarda en la base apenas el curso llega al 100 %.

@@ -109,7 +109,7 @@ Y los **logros**, por tu avance:
   <img src="frontend/public/insignias/webp/logro-especial.webp" width="72" alt="Logro especial" title="Logro especial: un curso al 100 %">
 </p>
 
-<sub>Primeros pasos · Colibrí veloz · Destello dorado · Constancia · Explorador · Resistente · Adaptable · Guardián · Logro especial</sub>
+<sub>Primeros pasos · Colibrí veloz · Destello dorado · Constancia · Explorador · Resistente · Adaptable · Guardián · Logro especial. Guacharaca madrugadora y Mono nocturno (aprobar un lab de madrugada o de noche) tendrán pronto su ilustración.</sub>
 
 ## Comparte lo que logras
 
