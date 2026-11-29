@@ -327,7 +327,7 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
 ### Atraer gente nueva
-- [ ] **Después del próximo deploy de Vercel:** registrar `rutseg.vercel.app` en Google Search Console, enviar `sitemap.xml` y revisar que `/aprende/...` cargue la página estática (no la SPA).
+- [ ] **Después del próximo deploy de Vercel:** en Google Search Console (propiedad "Prefijo de la URL" `https://rutseg.vercel.app/`, ya creada; la etiqueta de verificación está en `frontend/index.html` desde el 2026-11-29) darle **Verificar**, luego en Sitemaps enviar `sitemap.xml`, y revisar que `/aprende/...` cargue la página estática (no la SPA).
 - [ ] **Glosario público** (`/aprende/glosario`) con definiciones cortas de los ~80 términos que marcan los labs, enlazado a ellos (se dejó para después).
 - [ ] Poner el laboratorio de prueba (`/demo`) como enlace principal en redes.
 - [ ] Programa de referidos (XP o insignia por invitar).
