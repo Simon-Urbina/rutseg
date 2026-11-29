@@ -20,7 +20,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 0 | Base de datos y respaldos (§0) | ✅ Hecho | Revisar de vez en cuando que el backup salga en verde |
 | R | Remodelación de los cursos | ✅ 8 de 8 tandas | — |
 | — | **Despliegue y pruebas** | ⏸️ Bloqueado | **Reactivar el backend y el chatbot**: sin eso no se puede probar ni lanzar nada de lo nuevo |
-| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Dos errores pequeños en Ligas |
+| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Heatmap, ligas por institución y más logros |
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
@@ -150,8 +150,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 ## 2. Rachas, ligas, insignias y perfil público
 
-- [ ] **Error en Ligas** (`frontend/src/pages/LeaguePage.tsx`, línea 185): el aviso "En el Nevado, la zona de subida gana la insignia Cima del Nevado" sale en la liga 7 (Amazonía); el Nevado es la 9. Arreglo: comparar con la última liga (`data.leagues.length`) en vez de un número fijo.
-- [ ] Ligas dice "Gana tu primer XP (envía un quiz, haz una actividad de terminal…)": cualquier actividad da XP. Cambiar a "resuelve una actividad".
 - [ ] Captura del README (`docs/img/plataforma.png`): muestra "71 laboratorios" (hoy son 95). Retomarla cuando el backend vuelva, ojalá con un lab de A09 o A10.
 - [ ] **Heatmap de actividad de todo el año** en el perfil, como el de GitHub. Opciones:
   - ⭐ **A.** Componente propio con CSS grid sobre `user_daily_activity` (ya guarda el XP por día): sin dependencias.
@@ -172,6 +170,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] **Insignias ilustradas por Simón**: 14 ilustraciones (9 de La Ruta y 5 logros) en `design/insignias/original/`, WEBP de 512 px en la web; insignia por liga superada y "Cima del Nevado".
 - [x] **Las 4 ilustraciones que faltaban** (2026-11-28): tucán (Explorador, aro de bronce), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián), los tres con aro de plata; WEBP de 512 px con el slug y fuera de `BADGES_WITHOUT_ART`. Ya son 18 de 18.
 - [x] **Tarjetas para compartir con el logo nuevo** (2026-11-28, opción A): `design/og/generar_og.py` arma las 11 (genérica con el lema "el camino seguro hacia el aprendizaje de hacking ético", certificado con el escudo y las 9 ligas con su ilustración); se regeneran cuando cambie algo.
+- [x] **Dos errores en Ligas** (2026-11-28): el aviso "En el Nevado…" ahora sale en la última liga (`data.leagues.length`) y no en la 7; el texto para entrar a la liga dice "resuelve una actividad" (cualquier actividad da XP).
 - [x] **9 logros**: Primeros pasos, Colibrí veloz, Destello dorado, Constancia, Explorador, Resistente, Adaptable, Guardián y Logro especial (`award_achievements`). **Celebración** en pantalla al ganar una insignia o subir de liga.
 - [x] **Perfil público** (`/u/usuario`): racha, liga, insignias y cursos completados con su verificación; interruptor de perfil privado; tarjetas propias al compartir (`/s/u/…` y `/s/c/…`, función de Vercel `frontend/api/share.ts`, imágenes en `frontend/public/og/`); "Añadir a LinkedIn" y "Compartir en LinkedIn".
 - [x] El certificado se guarda en la base apenas el curso llega al 100 %.

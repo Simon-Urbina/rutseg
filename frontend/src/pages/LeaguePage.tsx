@@ -130,7 +130,7 @@ export default function LeaguePage() {
               </div>
               {!data.joined && (
                 <p className="mt-6 text-[14px]" style={{ color: text }}>
-                  Todavía no entras a la liga de esta semana. Gana tu primer XP (envía un quiz, haz una actividad de terminal o aprueba un lab)
+                  Todavía no entras a la liga de esta semana. Gana tu primer XP (envía un quiz, resuelve una actividad o aprueba un lab)
                   y te sumamos a un grupo. <Link to="/dashboard" className="underline" style={{ color: accent }}>Ir a mis cursos →</Link>
                 </p>
               )}
@@ -182,7 +182,7 @@ export default function LeaguePage() {
                 <p className="text-[12px] mt-2" style={{ color: muted }}>
                   ▲ Zona de subida: el {data.rules.promotePercent} % de arriba con al menos {data.rules.minXpToPromote} XP.
                   {current.tier > 1 && ` ▼ Zona de bajada: el ${data.rules.demotePercent} % de abajo.`}
-                  {current.tier === 7 && ' En el Nevado, la zona de subida gana la insignia Cima del Nevado.'}
+                  {current.tier === data.leagues.length && ' En el Nevado, la zona de subida gana la insignia Cima del Nevado.'}
                 </p>
               </section>
             )}
