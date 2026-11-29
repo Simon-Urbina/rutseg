@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos, §7, Uchi, heatmap, logros de horario, reto del día, test de perfil, recordatorios por correo y SEO)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO y Search Console)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -44,7 +44,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
   - ⭐ **A. Reactivar Railway** (plan Hobby, de pago mensual): no cambia nada del código ni de la configuración (`backend/railway.json`, `chatbot/railway.json`). Lo más rápido.
   - **B. Otro proveedor con capa gratuita** (Render, Koyeb, Fly.io): gratis o más barato, pero los servicios gratuitos se duermen y la primera petición tarda; hay que mover variables y dominios.
   - **C. Backend en Vercel Functions** (Hono corre ahí) y solo el chatbot en un servidor: un proveedor menos, pero hay que adaptar el backend (Bun, tareas largas como el PDF del certificado) y probarlo bien.
-- [ ] Push a `main` de los commits locales del 2026-11-28 en la noche (Uchi, heatmap, logros de horario, políticas, accesibilidad, barra de progreso, retención, foro con Markdown y lo que siga). Lo anterior —insignias, logo, tarjetas, Ligas, textos y §7— ya está en `main`. El heatmap y la retención necesitan además el backend nuevo en Railway; el widget de Uchi es compatible con el chatbot viejo.
+- [x] Push a `main` de todo lo hecho hasta la verificación de Search Console (2026-11-29). Lo de §2–§11 y §10 está en Vercel; lo que usa el backend nuevo (heatmap, retención, reto del día, test de perfil, recordatorios) espera a que vuelva el backend. Desde ahí, cada commit nuevo se sube con `git push`.
 - [ ] **`bun install` en `frontend/`** en tu computador: el foro trae 4 dependencias nuevas (`react-markdown`, `rehype-sanitize`, `rehype-highlight`, `highlight.js`); `bun.lock` ya está al día, así que Vercel las instala solo.
 - [ ] **Correo que no venza:** si el proyecto de Google Cloud sigue en modo "Testing", el `GMAIL_REFRESH_TOKEN` vence cada 7 días y dejan de llegar los códigos de registro y de recuperación (ver `docs/Documentacion/Documentacion-Backend.md`). Opciones:
   - ⭐ **A.** Pasar la app de OAuth a producción y pedir a Google la verificación del permiso `gmail.send`: se conserva el envío actual, pero la verificación puede tardar.
@@ -323,7 +323,7 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 ### Retener
 - [ ] **PWA instalable y notificaciones push.** Opciones: ⭐ **A.** `vite-plugin-pwa` y Web Push estándar desde el backend; **B.** Firebase Cloud Messaging solo para las notificaciones.
 - [ ] Correo "te falta 1 lab para el certificado" (el sistema de recordatorios ya está; falta este tipo).
-- [ ] Los recordatorios por correo ya están hechos; se activan con los secrets de la sección **Despliegue y pruebas**.
+> Los recordatorios por correo ya están hechos (ver "Hecho"); se activan con los secrets de la sección **Despliegue y pruebas**.
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
 ### Atraer gente nueva
