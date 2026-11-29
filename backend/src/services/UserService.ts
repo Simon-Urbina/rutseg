@@ -124,6 +124,7 @@ export class UserService {
       hasPassword: user.passwordHash !== null,
       linkedProviders,
       profilePublic: user.profilePublic !== false,
+      emailReminders: user.emailReminders !== false,
     }
   }
 

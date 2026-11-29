@@ -136,7 +136,10 @@ GMAIL_REFRESH_TOKEN=1//xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 GOOGLE_CLIENT_ID=xxxxx.apps.googleusercontent.com
 WOMPI_PUBLIC_KEY=pub_test_xxxxxxxx
 WOMPI_INTEGRITY_SECRET=test_integrity_xxxxxxxx
+CRON_SECRET=una_cadena_larga_y_aleatoria
 ```
+
+> `CRON_SECRET` (16 caracteres o más) protege `POST /api/internal/reminders`, que llama el workflow `recordatorios.yml` para enviar los correos de racha y el resumen semanal. Sin él, ese endpoint responde 503.
 
 > `WOMPI_PUBLIC_KEY` y `WOMPI_INTEGRITY_SECRET` salen del panel de comercio de Wompi (Desarrolladores → Secretos para integración técnica). Con llaves `pub_test_` se usa el sandbox; con `pub_prod_`, producción. Si faltan, `/donar` sigue funcionando con la llave Bre-B y el botón de Wompi muestra un aviso.
 
@@ -367,6 +370,12 @@ Base URL: `http://localhost:3000`
 | POST | `/api/users/me/link-google` | Bearer | Vincular una cuenta de Google a la cuenta actual |
 | GET | `/api/users/me/daily` | Bearer | XP de hoy, meta diaria, racha, protectores, liga actual y días recientes |
 | PUT | `/api/users/me/daily-goal` | Bearer | Cambiar la meta diaria (20, 50 o 100 XP) |
+| GET | `/api/users/me/challenge` | Bearer | Reto del día: una pregunta de opción múltiple de un curso inscrito (o de Fundamentos), la misma todo el día; si ya respondió, trae el resultado |
+| POST | `/api/users/me/challenge` | Bearer | Responder el reto (`questionId`, `optionId`): un intento por día, 20 XP si acierta y 5 si no |
+| GET | `/api/users/me/survey` | Bearer | Test de perfil: si ya lo respondió o lo saltó |
+| PUT | `/api/users/me/survey` | Bearer | Guardar el test (`studies`, `interest`, `level`) o saltarlo (`skipped: true`) |
+| PUT | `/api/users/me/email-reminders` | Bearer | Activar o desactivar los recordatorios por correo |
+| POST | `/api/users/unsubscribe` | Pública | Darse de baja de los recordatorios con el enlace firmado del correo (`u`, `t` = HMAC con `JWT_SECRET`); también acepta el clic de un toque de Gmail (`List-Unsubscribe-Post`) |
 | GET | `/api/users/:username` | Opcional | Perfil público: racha, liga, insignias, certificados y actividad del último año (XP por día, para el heatmap); respeta la privacidad del perfil |
 
 ### Cursos (`/api/courses`)
@@ -474,6 +483,12 @@ Las insignias son ilustraciones con transparencia: los PNG fuente están en `des
 | POST | `/api/donations/checkout` | — | Recibe `{ amount }` en COP (2.000–5.000.000), firma la referencia con el secreto de integridad y devuelve `checkoutUrl` de Wompi |
 | GET | `/api/donations/status/:id` | — | Estado de una transacción de Wompi (solo referencias `DON-…`), usado por `/donar/gracias` |
 
+### Interno (`/api/internal`)
+
+| Método | Ruta | Auth | Descripción |
+|--------|------|------|-------------|
+| POST | `/api/internal/reminders?kind=racha\|semanal` | Header `x-cron-secret` | Envía hasta 150 recordatorios: `racha` a quien tiene racha de 2+ días y no ha sumado XP hoy; `semanal` a quien estuvo activo en las últimas 4 semanas. Cada envío queda en `email_log` para no repetirlo |
+
 ### Health check
 
 ```
@@ -565,6 +580,9 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `course_enrollments` | Inscripciones usuario-curso |
 | `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel) |
 | `user_oauth_accounts` | Cuentas externas vinculadas (Google) para el login social |
+| `daily_challenge_answers` | Respuesta de cada usuario al reto del día (una por día de Colombia); un trigger calcula si acertó y el XP (20 / 5) y otro lo suma con `add_daily_xp` |
+| `user_profile_survey` | Test de perfil del registro: qué estudia, qué le interesa y cuánto sabe (o si lo saltó). Las analíticas solo muestran conteos |
+| `email_log` | Recordatorios enviados (`kind` = `racha` o `semanal`, `ref` = día o semana) para no mandar dos veces el mismo; la baja está en `users.email_reminders` |
 
 ### Triggers automáticos
 
@@ -599,7 +617,10 @@ GMAIL_REFRESH_TOKEN
 GOOGLE_CLIENT_ID
 WOMPI_PUBLIC_KEY
 WOMPI_INTEGRITY_SECRET
+CRON_SECRET
 ```
+
+> Los recordatorios salen del workflow `.github/workflows/recordatorios.yml` (racha a las 7:07 p. m. y resumen los domingos a las 6:13 p. m., hora de Colombia), que necesita los secrets `API_URL` (URL pública del backend, sin `/api`) y `CRON_SECRET` (el mismo del backend). Si faltan, el workflow termina sin hacer nada.
 
 > El email se envía directo por la **API HTTP de Gmail con OAuth2** (no SMTP — Railway bloquea los puertos SMTP salientes). El correo sale firmado por Google mismo desde `GMAIL_SENDER_EMAIL`, por lo que no necesita dominio propio ni verificación de remitente en un tercero. `GMAIL_CLIENT_ID`/`GMAIL_CLIENT_SECRET` salen de un OAuth Client en Google Cloud Console, y `GMAIL_REFRESH_TOKEN` se obtiene una sola vez autorizando el scope `gmail.send` para `GMAIL_SENDER_EMAIL`.
 

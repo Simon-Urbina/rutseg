@@ -187,9 +187,17 @@ export interface AnalyticsRetention {
   streakEffect: { withStreak: AnalyticsRetentionRate; withoutStreak: AnalyticsRetentionRate }
 }
 
+export interface AnalyticsSurvey {
+  studies: { value: string; count: number }[]
+  interest: { value: string; count: number }[]
+  level: { value: string; count: number }[]
+  skipped: number
+}
+
 export interface AdminAnalytics {
   kpis: AnalyticsKpis
   retention: AnalyticsRetention
+  survey?: AnalyticsSurvey
   timeSeries: {
     newUsers: AnalyticsTimeBucket[]
     labsCompleted: AnalyticsTimeBucket[]

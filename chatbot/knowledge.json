@@ -343,5 +343,20 @@
     "id": "faq:pistas-en-actividades",
     "q": "Me atasqué en una actividad, ¿cómo consigo una pista?",
     "a": "Después de dos intentos fallidos en una actividad aparece su pista. Además, puedes preguntarme a mí (Uchi) desde el lab: te doy pistas por escalones basadas en la lección, sin darte la respuesta. En la terminal, el botón de autocompletar escribe el comando de ejemplo de las instrucciones para que lo adaptes."
+  },
+  {
+    "id": "faq:reto-del-dia",
+    "q": "¿Qué es el reto del día?",
+    "a": "Es una pregunta de opción múltiple de tus cursos (si no estás inscrito en ninguno, de Fundamentos) que aparece en tu Dashboard, una por día en hora de Colombia. Tienes un intento: si aciertas ganas 20 XP y si no, 5 XP por intentarlo, y ves la explicación. Cuenta para tu racha, tu meta diaria y tu liga. Al día siguiente hay otro."
+  },
+  {
+    "id": "faq:recordatorios-por-correo",
+    "q": "¿RutSeg me envía correos? ¿Cómo dejo de recibir los recordatorios?",
+    "a": "Además de los correos de tu cuenta (código de verificación y recuperar la contraseña), RutSeg puede escribirte si tu racha está por perderse (en la noche, si no has practicado ese día) y un resumen los domingos. Para dejar de recibirlos usa el enlace \"No quiero recibir más recordatorios\" al final del correo, o desmarca \"Recordatorios por correo\" en Editar perfil, en el Dashboard. Los correos de tu cuenta siguen llegando."
+  },
+  {
+    "id": "faq:test-de-perfil",
+    "q": "¿Para qué son las preguntas que salen al crear la cuenta?",
+    "a": "Son tres preguntas (qué estudias, qué te interesa y cuánto sabes) para recomendarte por qué curso empezar. Se pueden saltar. Las respuestas solo se usan para eso y, sin tu nombre, para saber en conjunto quién usa RutSeg. Puedes volver a responderlas en /bienvenida."
   }
 ]

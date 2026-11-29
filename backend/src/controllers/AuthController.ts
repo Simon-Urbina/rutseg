@@ -29,7 +29,7 @@ export class AuthController {
     const code = generateCode()
     pendingRegistrations.set(prepared.email, {
       ...prepared,
-      privacyPolicyVersion: privacyPolicyVersion ?? '1.1',
+      privacyPolicyVersion: privacyPolicyVersion ?? '1.2',
       code,
       expiresAt: Date.now() + 900_000, // 15 minutos
     })
@@ -90,14 +90,14 @@ export class AuthController {
     const { idToken, privacyPolicyVersion } = await c.req.json()
     if (!idToken) throw new BadRequestError('idToken es requerido.')
     const identity = await verifyGoogleIdToken(idToken)
-    const { user, token } = await AuthService.findOrCreateOAuthUser({
+    const { user, token, isNewUser } = await AuthService.findOrCreateOAuthUser({
       provider: 'google',
       providerUserId: identity.providerUserId,
       email: identity.email,
       name: identity.name,
-      privacyPolicyVersion: privacyPolicyVersion ?? '1.1',
+      privacyPolicyVersion: privacyPolicyVersion ?? '1.2',
     })
-    return c.json({ token, user: { id: user.id, username: user.username, email: user.email, role: user.role } })
+    return c.json({ token, isNewUser, user: { id: user.id, username: user.username, email: user.email, role: user.role } })
   }
 
   static async forgotPassword(c: Context) {

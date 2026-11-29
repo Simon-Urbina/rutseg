@@ -25,9 +25,10 @@ export default function SocialAuthButtons() {
   const googleButtonRef = useRef<HTMLDivElement>(null)
   const [error, setError] = useState('')
 
-  const finishAuth = (res: AuthResponse) => {
+  const finishAuth = (res: AuthResponse & { isNewUser?: boolean }) => {
     login(res.token, res.user)
-    navigate(res.user.role === 'admin' ? '/admin' : '/dashboard')
+    // Cuenta nueva con Google: pasa por el test de perfil (§10), igual que el registro con correo
+    navigate(res.user.role === 'admin' ? '/admin' : res.isNewUser ? '/bienvenida' : '/dashboard')
   }
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function SocialAuthButtons() {
             try {
               const res = await api.post<AuthResponse>('/api/auth/google', {
                 idToken: response.credential,
-                privacyPolicyVersion: '1.1',
+                privacyPolicyVersion: '1.2',
               })
               finishAuth(res)
             } catch (err: any) {

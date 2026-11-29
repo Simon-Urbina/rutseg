@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos, §7, Uchi, heatmap y logros de horario)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos, §7, Uchi, heatmap, logros de horario, reto del día, test de perfil y recordatorios por correo)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -28,7 +28,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
-| 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
+| 10 | Crecimiento (§10) | 🟡 Empezado | SEO (en curso), PWA, CTF mensual |
 | 11 | Frontend claro y accesible (§11) | 🟡 Empezado | Teclado, contraste, lectores de pantalla y el rediseño |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
@@ -320,10 +320,9 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 ## 10. Crecimiento y retención
 
 ### Retener
-- [ ] **Correos automáticos** ("tu racha está en peligro", resumen semanal, "te falta 1 lab para el certificado"). Opciones: ⭐ **A.** un workflow diario de GitHub Actions que llame a un endpoint protegido del backend, que envía con la Gmail API (igual que el keepalive); **B.** `pg_cron` en Supabase con una función que llame al backend. Ojo con el límite diario de envíos de Gmail y con poder darse de baja.
 - [ ] **PWA instalable y notificaciones push.** Opciones: ⭐ **A.** `vite-plugin-pwa` y Web Push estándar desde el backend; **B.** Firebase Cloud Messaging solo para las notificaciones.
-- [ ] **"Reto del día"** de 2 minutos que alimente la racha. ⭐ Una pregunta o actividad corta tomada de los labs ya escritos, la misma para todos cada día.
-- [ ] **Test diagnóstico** al registrarse que recomiende curso y nivel.
+- [ ] Correo "te falta 1 lab para el certificado" (el sistema de recordatorios ya está; falta este tipo).
+- [ ] **Para que los recordatorios funcionen:** poner `CRON_SECRET` en el backend de Railway y los secrets `API_URL` y `CRON_SECRET` en GitHub (ver TECNICO.md → Despliegue).
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
 ### Atraer gente nueva
@@ -340,6 +339,9 @@ Ideas de series: "Hackeo en 60 segundos" con la terminal de RutSeg; "¿Encuentra
 
 - [x] Certificado compartible en LinkedIn con su enlace de verificación (2026-11-27, §2).
 - [x] Laboratorio de prueba sin registro (`/demo`).
+- [x] **Reto del día** (2026-11-28, opción elegida: una pregunta de opción múltiple de los cursos inscritos, distinta para cada usuario pero fija todo el día; un intento, 20 XP si acierta y 5 por intentarlo, y suma a la racha). Tarjeta en el dashboard, tabla `daily_challenge_answers` (`2026-11-28_reto_perfil_correos.sql`).
+- [x] **Test de perfil** al terminar el registro (2026-11-28): 3 preguntas (qué estudias, qué te interesa, cuánto sabes) en `/bienvenida`, se puede saltar, recomienda curso; los conteos salen en Analíticas.
+- [x] **Correos automáticos** (2026-11-28, ⭐ A): "tu racha está en peligro" y resumen semanal desde `.github/workflows/recordatorios.yml` → `POST /api/internal/reminders`; baja de un clic (`/baja` y `List-Unsubscribe`), interruptor en el perfil, `email_log` para no repetir y tope de 150 por envío. Falta configurar los secrets.
 </details>
 
 ---

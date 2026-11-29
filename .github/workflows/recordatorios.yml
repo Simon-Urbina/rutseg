@@ -1,0 +1,37 @@
+# Correos de recordatorio de RutSeg (§10): "racha en peligro" cada noche y el resumen
+# semanal los domingos. Llama a un endpoint protegido del backend, que elige a quién
+# escribir, envía con la Gmail API y registra cada envío para no repetirlo.
+# Requiere los secrets API_URL (p. ej. https://<tu-backend>.up.railway.app) y CRON_SECRET
+# (el mismo valor de la variable CRON_SECRET del backend, mínimo 16 caracteres).
+# Si faltan, el workflow termina sin hacer nada (el backend puede estar apagado).
+name: Recordatorios por correo
+
+on:
+  schedule:
+    - cron: '7 0 * * *'     # todos los días, 7:07 p. m. hora Colombia → racha en peligro
+    - cron: '13 23 * * 0'   # domingos, 6:13 p. m. hora Colombia → resumen semanal
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'racha o semanal'
+        required: true
+        default: racha
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Enviar recordatorios
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          KIND: ${{ github.event.inputs.kind || (github.event.schedule == '13 23 * * 0' && 'semanal' || 'racha') }}
+        run: |
+          if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Faltan los secrets API_URL o CRON_SECRET: no se envía nada."
+            exit 0
+          fi
+          curl -fsS --max-time 300 -X POST \
+            -H "x-cron-secret: $CRON_SECRET" \
+            "$API_URL/api/internal/reminders?kind=$KIND"

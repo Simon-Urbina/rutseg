@@ -18,6 +18,7 @@ interface FullProfile {
   hasPassword: boolean
   linkedProviders: string[]
   profilePublic?: boolean
+  emailReminders?: boolean
 }
 
 function Field({
@@ -153,6 +154,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
   const [email, setEmail] = useState(initialProfile.email)
   const [bio, setBio] = useState(initialProfile.bio ?? '')
   const [profilePublic, setProfilePublic] = useState(initialProfile.profilePublic !== false)
+  const [emailReminders, setEmailReminders] = useState(initialProfile.emailReminders !== false)
   const [profileError, setProfileError] = useState('')
   const [profileSuccess, setProfileSuccess] = useState('')
   const [profileLoading, setProfileLoading] = useState(false)
@@ -177,6 +179,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
       setEmail(initialProfile.email)
       setBio(initialProfile.bio ?? '')
       setProfilePublic(initialProfile.profilePublic !== false)
+      setEmailReminders(initialProfile.emailReminders !== false)
       setCurrentPassword('')
       setNewPassword('')
       setConfirmPassword('')
@@ -246,7 +249,8 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
     username.trim() !== initialProfile.username ||
     email.trim() !== initialProfile.email ||
     (bio.trim() || null) !== (initialProfile.bio ?? null) ||
-    profilePublic !== (initialProfile.profilePublic !== false)
+    profilePublic !== (initialProfile.profilePublic !== false) ||
+    emailReminders !== (initialProfile.emailReminders !== false)
 
   const submitProfile = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -263,7 +267,12 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
       if ((bio.trim() || null) !== (initialProfile.bio ?? null)) patch.bio = bio.trim() || null
       if (profilePublic !== (initialProfile.profilePublic !== false)) patch.profilePublic = profilePublic
 
-      const next = await api.put<FullProfile>('/api/users/me', patch)
+      let next: FullProfile = initialProfile
+      if (Object.keys(patch).length > 0) next = await api.put<FullProfile>('/api/users/me', patch)
+      if (emailReminders !== (initialProfile.emailReminders !== false)) {
+        await api.put('/api/users/me/email-reminders', { emailReminders })
+        next = { ...next, emailReminders }
+      }
       updateUser({ username: next.username, email: next.email })
       onUpdated(next)
       setProfileSuccess('Perfil actualizado.')
@@ -459,8 +468,27 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 </span>
                 <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
                   {profilePublic
-                    ? 'Cualquiera con el enlace ve tu racha, liga, insignias y certificados. Tu correo nunca se muestra.'
+                    ? 'Cualquiera con el enlace ve tu racha, tu actividad del último año, tu liga, insignias y certificados. Tu correo nunca se muestra.'
                     : 'Solo tú ves tu perfil. Tus certificados se pueden seguir verificando con su código.'}
+                </span>
+              </span>
+            </label>
+
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={emailReminders}
+                onChange={e => setEmailReminders(e.target.checked)}
+                className="mt-1 w-4 h-4 accent-[#2596be]"
+              />
+              <span>
+                <span className="block text-[0.875rem] font-medium" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                  Recordatorios por correo
+                </span>
+                <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                  {emailReminders
+                    ? 'Te escribimos si tu racha está por perderse y un resumen los domingos. Los correos de tu cuenta llegan igual.'
+                    : 'No recibes recordatorios. Los correos de tu cuenta (como recuperar la contraseña) llegan igual.'}
                 </span>
               </span>
             </label>

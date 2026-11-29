@@ -51,11 +51,11 @@ const SECTIONS = [
             },
             {
               cat: 'Datos de perfil',
-              items: ['Biografía (bio) — opcional', 'Foto de perfil (JPG/JPEG, máx. 5 MB) — opcional'],
+              items: ['Biografía (bio) — opcional', 'Foto de perfil (JPG/JPEG, máx. 5 MB) — opcional', 'Test de perfil al registrarte — opcional y se puede saltar: qué estudias, qué te interesa y cuánto sabes de ciberseguridad'],
             },
             {
               cat: 'Datos de actividad',
-              items: ['Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)'],
+              items: ['Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día'],
             },
             {
               cat: 'Datos técnicos',
@@ -94,8 +94,10 @@ const SECTIONS = [
           {[
             ['Autenticación y seguridad', 'Verificar tu identidad al iniciar sesión, proteger tu cuenta mediante verificación de correo electrónico y restablecer contraseñas de forma segura.'],
             ['Funcionamiento de la plataforma', 'Registrar tu progreso en labs y cursos, calcular puntos, mostrar tu posición en el ranking y personalizar tu experiencia.'],
-            ['Comunicaciones transaccionales', 'Enviar correos de verificación de cuenta y restablecimiento de contraseña. No enviamos publicidad ni newsletters sin tu consentimiento explícito.'],
-            ['Perfil público', 'Mostrar tu username y puntos en el ranking global y en las ligas semanales, y en tu perfil público (/u/:username) tu bio, racha, liga, insignias y cursos completados con su enlace de verificación. Puedes ponerlo en privado cuando quieras desde "Editar perfil"; el ranking y las ligas siguen mostrando tu username.'],
+            ['Comunicaciones transaccionales', 'Enviar correos de verificación de cuenta y restablecimiento de contraseña. No enviamos publicidad.'],
+            ['Recordatorios por correo', 'Avisarte en la noche si tu racha está por perderse y enviarte un resumen los domingos. Puedes darte de baja con el enlace de cada correo o en "Editar perfil"; los correos de tu cuenta siguen llegando.'],
+            ['Recomendación de ruta', 'Con el test de perfil, recomendarte por qué curso empezar. Sus respuestas también se analizan en conjunto, sin nombres, para saber quién usa RutSeg.'],
+            ['Perfil público', 'Mostrar tu username y puntos en el ranking global y en las ligas semanales, y en tu perfil público (/u/:username) tu bio, racha, actividad del último año (XP por día), liga, insignias y cursos completados con su enlace de verificación. Puedes ponerlo en privado cuando quieras desde "Editar perfil"; el ranking y las ligas siguen mostrando tu username.'],
             ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
           ].map(([title, body]) => (
             <div key={title as string} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.12)' }}>

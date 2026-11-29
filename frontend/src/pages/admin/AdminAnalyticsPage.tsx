@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
-import { adminApi, type AdminAnalytics, type AnalyticsRange, type AnalyticsRetention } from '../../lib/adminApi'
+import { adminApi, type AdminAnalytics, type AnalyticsRange, type AnalyticsRetention, type AnalyticsSurvey } from '../../lib/adminApi'
+import { STUDIES, INTERESTS, LEVELS } from '../../lib/survey'
 import { ErrorBanner } from './AdminFormControls'
 import { PageShell, Breadcrumb } from './AdminCourseDetailPage'
 import { TimeSeriesAreaChart, CategoryBarChart, RankedHorizontalBarChart, VALIDATED_CHART_PALETTE } from './AdminAnalyticsCharts'
@@ -110,6 +111,55 @@ function RetentionSection({ isDark, data }: { isDark: boolean; data: AnalyticsRe
   )
 }
 
+function SurveySection({ isDark, data }: { isDark: boolean; data: AnalyticsSurvey }) {
+  const muted = isDark ? '#4A70CC' : '#2451C8'
+  const main = isDark ? '#C8D5EE' : '#0A1545'
+  const panel = {
+    background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
+    '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
+  } as React.CSSProperties
+  const answered = data.studies.reduce((s, r) => s + r.count, 0)
+  const groups = [
+    { title: '¿Qué estudias?', options: STUDIES, rows: data.studies },
+    { title: '¿Qué te interesa más?', options: INTERESTS, rows: data.interest },
+    { title: '¿Cuánto sabe?', options: LEVELS, rows: data.level },
+  ]
+  return (
+    <section className="mb-12">
+      <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+        // test de perfil
+      </h2>
+      <p className="text-[0.8125rem] mb-6" style={{ color: muted }}>
+        Lo que respondieron al registrarse: {answered} {answered === 1 ? 'persona' : 'personas'}, {data.skipped} lo saltaron. Solo conteos, sin nombres.
+      </p>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {groups.map(g => {
+          const total = g.rows.reduce((s, r) => s + r.count, 0)
+          return (
+            <div key={g.title} className="hud-panel px-5 py-4 space-y-3" style={panel}>
+              <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase" style={{ color: muted }}>{g.title}</p>
+              {g.options.map(o => {
+                const n = g.rows.find(r => r.value === o.id)?.count ?? 0
+                const pct = total > 0 ? Math.round((n / total) * 100) : 0
+                return (
+                  <div key={o.id}>
+                    <div className="flex justify-between gap-2 text-[0.75rem] mb-1" style={{ color: main }}>
+                      <span>{o.label}</span><span className="shrink-0 whitespace-nowrap tabular-nums">{n} ({pct}&nbsp;%)</span>
+                    </div>
+                    <div className="h-1.5 rounded-full" style={{ background: isDark ? 'rgba(123,159,232,0.14)' : 'rgba(26,63,150,0.10)' }}>
+                      <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, background: '#2596be' }} />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export default function AdminAnalyticsPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
@@ -191,6 +241,7 @@ export default function AdminAnalyticsPage() {
           </div>
 
           {data.retention && <RetentionSection isDark={isDark} data={data.retention} />}
+          {data.survey && <SurveySection isDark={isDark} data={data.survey} />}
 
           <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // estado actual

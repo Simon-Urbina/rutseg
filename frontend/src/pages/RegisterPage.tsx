@@ -106,7 +106,7 @@ export default function RegisterPage() {
     try {
       const res = await api.post<{ message: string; email: string }>('/api/auth/register', {
         ...form,
-        privacyPolicyVersion: '1.1',
+        privacyPolicyVersion: '1.2',
       })
       setPendingEmail(res.email)
       setStep('verify')
@@ -127,7 +127,7 @@ export default function RegisterPage() {
         code: code.trim(),
       })
       login(res.token, res.user)
-      navigate(res.user.role === 'admin' ? '/admin' : '/dashboard')
+      navigate(res.user.role === 'admin' ? '/admin' : '/bienvenida')
     } catch (err: any) {
       setError(err.message)
     } finally {

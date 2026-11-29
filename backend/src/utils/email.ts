@@ -43,7 +43,7 @@ function encodeHeaderWord(text: string): string {
   return `=?UTF-8?B?${Buffer.from(text, 'utf-8').toString('base64')}?=`
 }
 
-async function sendRawEmail(to: string, subject: string, html: string): Promise<void> {
+async function sendRawEmail(to: string, subject: string, html: string, extraHeaders: string[] = []): Promise<void> {
   const senderEmail = process.env.GMAIL_SENDER_EMAIL
   if (!senderEmail) throw new Error('GMAIL_SENDER_EMAIL es requerido')
 
@@ -53,6 +53,7 @@ async function sendRawEmail(to: string, subject: string, html: string): Promise<
     `From: RutSeg <${senderEmail}>`,
     `To: ${to}`,
     `Subject: ${encodeHeaderWord(subject)}`,
+    ...extraHeaders,
     'MIME-Version: 1.0',
     'Content-Type: text/html; charset="UTF-8"',
     '',
@@ -168,3 +169,57 @@ export async function sendPasswordResetEmail(to: string, resetLink: string): Pro
 
   await sendRawEmail(to, 'Restablece tu contraseña — RutSeg', html)
 }
+
+// ─── Recordatorios (§10): racha en peligro y resumen semanal ─────────────────
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!))
+}
+
+function button(href: string, label: string): string {
+  return `
+    <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:28px">
+      <tr>
+        <td style="border-radius:10px;background:#F5C500">
+          <a href="${href}" style="display:inline-block;padding:14px 32px;color:#0A1545;text-decoration:none;font-family:'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;border-radius:10px">${label}</a>
+        </td>
+      </tr>
+    </table>`
+}
+
+/**
+ * Correo de recordatorio con enlace de baja visible y cabeceras List-Unsubscribe
+ * (los clientes de correo muestran "Cancelar suscripción" con un clic).
+ */
+export async function sendReminderEmail(opts: {
+  to: string
+  subject: string
+  title: string
+  subtitle: string
+  paragraphs: string[]   // HTML ya escapado
+  cta: { href: string; label: string }
+  unsubscribePageUrl: string
+  unsubscribeApiUrl: string
+}): Promise<void> {
+  const body = opts.paragraphs
+    .map(p => `<p style="color:#374151;line-height:1.7;font-size:15px;font-family:'Segoe UI',Arial,sans-serif;margin:0 0 18px">${p}</p>`)
+    .join('')
+  const html = `
+    <div style="background:#EEF3FC;padding:32px 16px;font-family:'Segoe UI',Arial,sans-serif">
+      <div style="max-width:520px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 4px 32px rgba(10,21,69,0.12)">
+        ${emailHeader(opts.title, opts.subtitle)}
+        <div style="background:#ffffff;padding:0 36px 8px">
+          ${body}
+          ${button(opts.cta.href, opts.cta.label)}
+        </div>
+        ${emailFooter(`Te escribimos porque tienes una cuenta en RutSeg. <a href="${opts.unsubscribePageUrl}" style="color:#1A3F96">No quiero recibir más recordatorios</a>.`)}
+      </div>
+    </div>
+  `
+  await sendRawEmail(opts.to, opts.subject, html, [
+    `List-Unsubscribe: <${opts.unsubscribeApiUrl}>`,
+    'List-Unsubscribe-Post: List-Unsubscribe=One-Click',
+  ])
+}
+
+export { escapeHtml }

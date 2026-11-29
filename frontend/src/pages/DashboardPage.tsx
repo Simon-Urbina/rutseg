@@ -10,6 +10,7 @@ import EnrollConfirmModal from '../components/EnrollConfirmModal'
 import AbandonCourseModal from '../components/AbandonCourseModal'
 import Footer from '../components/Footer'
 import DailyGoalCard from '../components/DailyGoalCard'
+import DailyChallengeCard from '../components/DailyChallengeCard'
 import { CourseFilterPanel } from '../components/CourseFilters'
 import { emptyCourseFilters, courseMatchesFilters, hasActiveCourseFilters, type CourseFilterState } from '../lib/courseFilters'
 import { ContinuousPagination } from '../components/ContinuousPagination'
@@ -252,6 +253,9 @@ export default function DashboardPage() {
 
           {/* Racha y meta diaria */}
           <DailyGoalCard isDark={isDark} />
+
+          {/* Reto del día (§10) */}
+          <DailyChallengeCard isDark={isDark} />
 
           {/* Search + filters */}
           {!coursesLoading && courses.length > 0 && (

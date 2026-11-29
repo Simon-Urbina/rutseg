@@ -32,6 +32,8 @@ import AdminLabEditorPage from './pages/admin/AdminLabEditorPage'
 import AdminUsersPage from './pages/admin/AdminUsersPage'
 import AdminUserDetailPage from './pages/admin/AdminUserDetailPage'
 import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage'
+import WelcomeSurveyPage from './pages/WelcomeSurveyPage'
+import UnsubscribePage from './pages/UnsubscribePage'
 import AdminFunnelPage from './pages/admin/AdminFunnelPage'
 import LeaguePage from './pages/LeaguePage'
 import BadgeCelebration from './components/BadgeCelebration'
@@ -76,6 +78,10 @@ function AppShell() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         {/* App pages — header + content */}
+        {/* Test de perfil al terminar el registro y baja de los recordatorios (§10) */}
+        <Route path="/bienvenida" element={<PrivateRoute><WelcomeSurveyPage /></PrivateRoute>} />
+        <Route path="/baja" element={<UnsubscribePage />} />
+
         <Route path="/dashboard" element={
           <PrivateRoute>
             <>

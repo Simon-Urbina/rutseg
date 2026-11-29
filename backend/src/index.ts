@@ -14,6 +14,7 @@ import forumRoutes from './routes/forum.js'
 import certificateRoutes from './routes/certificates.js'
 import donationRoutes from './routes/donations.js'
 import leagueRoutes from './routes/leagues.js'
+import internalRoutes from './routes/internal.js'
 
 const app = new Hono()
 
@@ -50,6 +51,7 @@ app.route('/api/forum', forumRoutes)
 app.route('/api/certificates', certificateRoutes)
 app.route('/api/donations', donationRoutes)
 app.route('/api/leagues', leagueRoutes)
+app.route('/api/internal', internalRoutes)
 
 app.get('/health', (c) => c.json({ status: 'ok' }))
 

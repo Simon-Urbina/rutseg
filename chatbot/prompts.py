@@ -109,6 +109,8 @@ RUTAS = [
     (r"/register", "/register", "Crear cuenta"),
     (r"/forgot-password", "/forgot-password", "Recuperar contraseña"),
     (r"/reset-password", "/reset-password", "Restablecer contraseña"),
+    (r"/bienvenida", "/bienvenida", "el test de perfil de bienvenida"),
+    (r"/baja", "/baja", "la baja de los recordatorios por correo"),
     (r"/u/[^/]+", "/u/:usuario", "un perfil público"),
     (r"/verify/[^/]+/[^/]+/[^/]+", "/verify/:usuario/:curso/:codigo", "la verificación de un certificado"),
     (r"/courses/([^/]+)", "/courses/:curso", "la página de un curso"),

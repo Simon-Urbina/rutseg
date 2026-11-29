@@ -1,3 +1,4 @@
+import { GrowthDAO } from '../daos/GrowthDAO.js'
 import { AdminAnalyticsDAO, type AnalyticsRange, type BucketUnit } from '../daos/AdminAnalyticsDAO.js'
 import { BadRequestError } from '../utils/errors.js'
 
@@ -94,6 +95,7 @@ export class AdminAnalyticsService {
       quizScoreDistributionRaw,
       courseCompletionRaw,
       retentionRaw,
+      surveyRaw,
     ] = await withTimeout(
       runChunked(
         [
@@ -110,6 +112,7 @@ export class AdminAnalyticsService {
           () => AdminAnalyticsDAO.getQuizScoreDistribution(),
           () => AdminAnalyticsDAO.getCourseCompletionRaw(),
           () => AdminAnalyticsDAO.getRetention(),
+          () => GrowthDAO.getSurveyCounts(),
         ] as const,
         CHUNK_SIZE,
       ),
@@ -147,9 +150,19 @@ export class AdminAnalyticsService {
       streakEffect: { withStreak: sumBy('d30', true), withoutStreak: sumBy('d30', false) },
     }
 
+    // Test de perfil (§10): conteos agregados por respuesta, sin datos personales
+    const surveyOf = (field: string) => surveyRaw.filter(r => r.field === field).map(r => ({ value: r.value, count: r.count }))
+    const survey = {
+      studies: surveyOf('studies'),
+      interest: surveyOf('interest'),
+      level: surveyOf('level'),
+      skipped: surveyRaw.find(r => r.field === 'skipped')?.count ?? 0,
+    }
+
     return {
       kpis,
       retention,
+      survey,
       timeSeries: {
         newUsers,
         labsCompleted,

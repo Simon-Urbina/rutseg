@@ -18,6 +18,8 @@ export interface User {
   deletedAt: Date | null
   /** Perfil visible en /u/:username (columna profile_public). */
   profilePublic?: boolean
+  /** Recibe correos de recordatorio (columna email_reminders, §10). */
+  emailReminders?: boolean
 }
 
 export type OAuthProviderName = 'google' | 'microsoft'

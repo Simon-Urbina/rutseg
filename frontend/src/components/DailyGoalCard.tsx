@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
+import { PROGRESS_EVENT } from '../lib/celebrate'
 import { leagueAccent } from '../lib/leagues'
 
 interface DailyDay {
@@ -60,7 +61,11 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
   const [savingGoal, setSavingGoal] = useState<number | null>(null)
 
   useEffect(() => {
-    api.get<DailyProgress>('/api/users/me/daily').then(setData).catch(err => setError(err.message))
+    const load = () => api.get<DailyProgress>('/api/users/me/daily').then(setData).catch(err => setError(err.message))
+    load()
+    // Se actualiza cuando ganas XP en la misma página (p. ej. el reto del día)
+    window.addEventListener(PROGRESS_EVENT, load)
+    return () => window.removeEventListener(PROGRESS_EVENT, load)
   }, [])
 
   const changeGoal = async (goal: number) => {
