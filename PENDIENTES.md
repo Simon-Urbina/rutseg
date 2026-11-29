@@ -50,6 +50,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
   - ⭐ **A.** Pasar la app de OAuth a producción y pedir a Google la verificación del permiso `gmail.send`: se conserva el envío actual, pero la verificación puede tardar.
   - **B.** Un servicio de correo transaccional (Resend, Brevo…) con un dominio propio y DKIM: más confiable, pero hay que comprar y configurar el dominio.
 - [ ] Revisar las variables de entorno en Railway (o el proveedor elegido) y Vercel: `DATABASE_URL`, `JWT_SECRET`, Gmail, Google OAuth, Wompi (o PayPal, §12), `GROQ_API_KEY`, `RUTSEG_API_URL`, `VITE_API_URL`, `VITE_CHATBOT_URL`, `API_URL`.
+- [ ] **Secrets de los recordatorios por correo (§10):** generar una cadena aleatoria de 16+ caracteres (por ejemplo `openssl rand -hex 24`) y ponerla como `CRON_SECRET` en el backend de Railway; en GitHub (Settings → Secrets and variables → Actions) crear `CRON_SECRET` con el mismo valor y `API_URL` con la URL pública del backend, sin `/api`. Sin ellos el workflow `recordatorios.yml` corre y termina sin enviar nada. Probarlo con "Run workflow" y revisar `email_log`.
 
 ### Pruebas funcionales (smoke test)
 - [ ] Registro con código por correo, login con contraseña, login con Google y recuperar contraseña.
@@ -322,7 +323,7 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 ### Retener
 - [ ] **PWA instalable y notificaciones push.** Opciones: ⭐ **A.** `vite-plugin-pwa` y Web Push estándar desde el backend; **B.** Firebase Cloud Messaging solo para las notificaciones.
 - [ ] Correo "te falta 1 lab para el certificado" (el sistema de recordatorios ya está; falta este tipo).
-- [ ] **Para que los recordatorios funcionen:** poner `CRON_SECRET` en el backend de Railway y los secrets `API_URL` y `CRON_SECRET` en GitHub (ver TECNICO.md → Despliegue).
+- [ ] Los recordatorios por correo ya están hechos; se activan con los secrets de la sección **Despliegue y pruebas**.
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
 ### Atraer gente nueva
