@@ -62,7 +62,7 @@ export default function AdminCoursesPage() {
         <h1 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
           Cursos
         </h1>
-        <button onClick={() => setShowForm(s => !s)} className="btn-neon flex items-center gap-2 px-5 py-2.5 rounded-xl text-[14px]">
+        <button onClick={() => setShowForm(s => !s)} className="btn-neon flex items-center gap-2 px-5 py-2.5 rounded-xl text-[0.875rem]">
           <IconPlus />
           Nuevo curso
         </button>
@@ -78,7 +78,7 @@ export default function AdminCoursesPage() {
       {error && <div className="mt-6"><ErrorBanner message={error} isDark={isDark} /></div>}
 
       {!loading && !error && courses.length === 0 && (
-        <p className="text-[14px] mt-8" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+        <p className="text-[0.875rem] mt-8" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
           Aún no hay cursos. Crea el primero arriba.
         </p>
       )}
@@ -103,7 +103,7 @@ export default function AdminCoursesPage() {
       )}
 
       {!loading && !error && courses.length > 0 && filteredCourses.length === 0 && (
-        <p className="text-[14px] mt-6" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+        <p className="text-[0.875rem] mt-6" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
           Ningún curso coincide con la búsqueda o los filtros.
         </p>
       )}
@@ -128,7 +128,7 @@ export default function AdminCoursesPage() {
                 </h3>
                 <StatusBadge published={course.isPublished} />
               </div>
-              <p className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+              <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
                 /{course.slug} · {course.moduleCount} módulos · {course.labCount} labs
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function AdminCoursesPage() {
 
       {totalPages > 1 && (
         <div className="flex flex-col items-center gap-3 mt-8">
-          <span className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+          <span className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
             Página {safePage} de {totalPages} · {filteredCourses.length} cursos
           </span>
           <ContinuousPagination currentPage={safePage} totalPages={totalPages} onPageChange={setPage} />
@@ -221,7 +221,7 @@ function CourseSearchBar({
 export function StatusBadge({ published }: { published: boolean }) {
   return (
     <span
-      className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-1 rounded"
+      className="font-mono text-[0.625rem] tracking-[0.14em] uppercase px-2 py-1 rounded"
       style={{
         color: published ? '#52ad70' : '#F5C500',
         background: published ? 'rgba(82,173,112,0.10)' : 'rgba(245,197,0,0.10)',
@@ -272,7 +272,7 @@ function NewCourseForm({ isDark, onCreated }: { isDark: boolean; onCreated: (c: 
       <AdminTextarea label="Descripción" value={description} onChange={setDescription} isDark={isDark} rows={3} placeholder="Aprende los conceptos base de..." />
       <AdminSelect label="Dificultad" value={difficulty} onChange={setDifficulty} isDark={isDark} options={DIFFICULTIES} />
       {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button type="submit" disabled={loading} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+      <button type="submit" disabled={loading} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
         {loading ? 'Creando…' : 'Crear curso'}
       </button>
     </form>

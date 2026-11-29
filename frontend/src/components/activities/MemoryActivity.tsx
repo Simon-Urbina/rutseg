@@ -77,7 +77,7 @@ export default function MemoryActivity({ config, pal, busy, done, submit }: Acti
     <div className="space-y-4">
       <div className="rounded-lg p-3 space-y-2" style={{ border: `1px solid ${pal.border}`, background: pal.surface }}>
         <label className="block">
-          <span className="flex justify-between text-[12px] font-semibold mb-1" style={{ color: pal.text }}>
+          <span className="flex justify-between text-[0.75rem] font-semibold mb-1" style={{ color: pal.text }}>
             <span>Bytes de relleno ({fill})</span>
             <span className="font-mono" style={{ color: pal.accent }}>{padding}</span>
           </span>
@@ -86,17 +86,17 @@ export default function MemoryActivity({ config, pal, busy, done, submit }: Acti
         </label>
         <div className="flex items-center gap-2">
           <button type="button" disabled={done || padding <= 0} onClick={() => setPadding(p => Math.max(0, p - 1))}
-            className="px-2.5 py-1 rounded-md font-mono text-[13px]" style={{ border: `1px solid ${pal.border}`, color: pal.text }} aria-label="Un byte menos">−1</button>
+            className="px-2.5 py-1 rounded-md font-mono text-[0.8125rem]" style={{ border: `1px solid ${pal.border}`, color: pal.text }} aria-label="Un byte menos">−1</button>
           <button type="button" disabled={done || padding >= max} onClick={() => setPadding(p => Math.min(max, p + 1))}
-            className="px-2.5 py-1 rounded-md font-mono text-[13px]" style={{ border: `1px solid ${pal.border}`, color: pal.text }} aria-label="Un byte más">+1</button>
-          <code className="ml-2 text-[12px] font-mono truncate" style={{ color: pal.muted }}>
+            className="px-2.5 py-1 rounded-md font-mono text-[0.8125rem]" style={{ border: `1px solid ${pal.border}`, color: pal.text }} aria-label="Un byte más">+1</button>
+          <code className="ml-2 text-[0.75rem] font-mono truncate" style={{ color: pal.muted }}>
             entrada = "{fill}" × {padding} + "{marker}"  ({written} bytes)
           </code>
         </div>
       </div>
 
       <div className="rounded-lg overflow-auto max-h-80" style={{ border: `1px solid ${pal.border}`, background: pal.code }}>
-        <table className="w-full font-mono text-[12px]" style={{ color: pal.text }}>
+        <table className="w-full font-mono text-[0.75rem]" style={{ color: pal.text }}>
           <thead className="sticky top-0" style={{ background: pal.surface, color: pal.muted }}>
             <tr><th className="text-left px-2 py-1.5">Dirección</th><th className="text-left px-2 py-1.5">Bytes</th><th className="text-left px-2 py-1.5">ASCII</th><th className="text-left px-2 py-1.5">Región</th></tr>
           </thead>
@@ -132,18 +132,18 @@ export default function MemoryActivity({ config, pal, busy, done, submit }: Acti
           const cur = bytes.slice(s.start, s.end)
           return (
             <div key={s.r.id} className="rounded-lg px-3 py-2" style={{ border: `1px solid ${pal.border}` }}>
-              <p className="text-[11px]" style={{ color: pal.muted }}>{s.r.label}</p>
-              <p className="font-mono text-[14px]" style={{ color: pal.text }}>{asValue(cur)}</p>
+              <p className="text-[0.6875rem]" style={{ color: pal.muted }}>{s.r.label}</p>
+              <p className="font-mono text-[0.875rem]" style={{ color: pal.text }}>{asValue(cur)}</p>
             </div>
           )
         })}
       </div>
 
-      <p className="text-[13px] font-semibold" style={{ color: status.color }} aria-live="polite">{status.text}</p>
+      <p className="text-[0.8125rem] font-semibold" style={{ color: status.color }} aria-live="polite">{status.text}</p>
 
       {!done && (
         <button type="button" disabled={busy} onClick={() => submit({ padding })}
-          className="btn-neon px-5 py-2.5 rounded-xl text-[13px] font-semibold disabled:opacity-50">
+          className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] font-semibold disabled:opacity-50">
           {busy ? 'Revisando…' : `Comprobar con ${padding} bytes de relleno`}
         </button>
       )}

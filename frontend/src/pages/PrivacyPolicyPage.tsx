@@ -22,7 +22,7 @@ const SECTIONS = [
             { k: 'Correo de contacto', v: 'jacobitourbinalol@gmail.com' },
             { k: 'Sitio web', v: 'https://rutseg.vercel.app' },
           ].map(({ k, v }) => (
-            <p key={k} className="font-mono text-[13px]">
+            <p key={k} className="font-mono text-[0.8125rem]">
               <span style={{ color: '#2596be' }}>{k}</span>
               <span style={{ color: '#3A5AB8' }}>: </span>
               <span>{v}</span>
@@ -63,12 +63,12 @@ const SECTIONS = [
             },
           ].map(({ cat, items }) => (
             <div key={cat}>
-              <p className="font-mono text-[11px] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>
+              <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>
                 // {cat.toLowerCase()}
               </p>
               <ul className="space-y-1 pl-4">
                 {items.map(item => (
-                  <li key={item} className="flex items-start gap-2 text-[14px]">
+                  <li key={item} className="flex items-start gap-2 text-[0.875rem]">
                     <span className="mt-2 w-1 h-1 rounded-full shrink-0" style={{ background: '#2596be' }} />
                     {item}
                   </li>
@@ -77,7 +77,7 @@ const SECTIONS = [
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[13px]" style={{ color: '#6b7280' }}>
+        <p className="mt-4 text-[0.8125rem]" style={{ color: '#6b7280' }}>
           No recopilamos datos de pago, documentos de identidad ni información financiera.
         </p>
       </>
@@ -99,8 +99,8 @@ const SECTIONS = [
             ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
           ].map(([title, body]) => (
             <div key={title as string} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.12)' }}>
-              <p className="font-semibold text-[14px] mb-1">{title as string}</p>
-              <p className="text-[13px] leading-relaxed" style={{ color: '#6b7280' }}>{body as string}</p>
+              <p className="font-semibold text-[0.875rem] mb-1">{title as string}</p>
+              <p className="text-[0.8125rem] leading-relaxed" style={{ color: '#6b7280' }}>{body as string}</p>
             </div>
           ))}
         </div>
@@ -165,26 +165,26 @@ const SECTIONS = [
             <div key={name} className="rounded-xl p-5" style={{ background: 'rgba(26,63,150,0.05)', border: '1px solid rgba(26,63,150,0.12)' }}>
               <div className="flex items-start justify-between gap-4 flex-wrap mb-2">
                 <div>
-                  <span className="font-mono text-[13px] font-semibold">{name}</span>
-                  <span className="font-mono text-[10px] tracking-[0.12em] uppercase ml-3 px-2 py-0.5 rounded" style={{ color: '#2596be', background: 'rgba(37,150,190,0.10)', border: '1px solid rgba(37,150,190,0.20)' }}>
+                  <span className="font-mono text-[0.8125rem] font-semibold">{name}</span>
+                  <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase ml-3 px-2 py-0.5 rounded" style={{ color: '#2596be', background: 'rgba(37,150,190,0.10)', border: '1px solid rgba(37,150,190,0.20)' }}>
                     {role}
                   </span>
                 </div>
-                <a href={providerUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] transition-colors" style={{ color: '#2596be' }}
+                <a href={providerUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-[0.6875rem] transition-colors" style={{ color: '#2596be' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#F5C500')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#2596be')}>
                   Ver política →
                 </a>
               </div>
-              <p className="text-[13px] leading-relaxed" style={{ color: '#6b7280' }}>{desc}</p>
+              <p className="text-[0.8125rem] leading-relaxed" style={{ color: '#6b7280' }}>{desc}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-5 space-y-3">
           <div className="rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.14)' }}>
-            <p className="font-mono text-[11px] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// transferencia internacional de datos</p>
-            <p className="text-[14px] leading-relaxed" style={{ color: '#6b7280' }}>
+            <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// transferencia internacional de datos</p>
+            <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }}>
               Los servidores de Supabase (AWS us-west-2, Oregón), Railway, Vercel y Groq se encuentran en Estados Unidos,
               país que no cuenta con declaración de adecuación por parte de Colombia. La transferencia
               internacional de tus datos se realiza sobre la base de la <strong>autorización expresa</strong> que
@@ -193,8 +193,8 @@ const SECTIONS = [
             </p>
           </div>
           <div className="rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.14)' }}>
-            <p className="font-mono text-[11px] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// retención de datos</p>
-            <p className="text-[14px] leading-relaxed" style={{ color: '#6b7280' }}>
+            <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// retención de datos</p>
+            <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }}>
               Tus datos se conservan mientras tu cuenta esté activa. Si solicitas la eliminación, tu cuenta
               se marcará como inactiva (<em>soft delete</em>) durante <strong>90 días</strong> —período
               en el que puedes solicitar su restauración— tras los cuales los datos personales identificables
@@ -225,14 +225,14 @@ const SECTIONS = [
             ['Queja ante la autoridad', 'Presentar una queja ante la Superintendencia de Industria y Comercio (SIC) si consideras que se han vulnerado tus derechos.'],
           ].map(([right, desc]) => (
             <div key={right as string} className="flex gap-4">
-              <span className="font-mono text-[11px] tracking-[0.1em] uppercase shrink-0 mt-0.5 px-2 py-1 rounded h-fit" style={{ color: '#1A3F96', background: 'rgba(26,63,150,0.08)', border: '1px solid rgba(26,63,150,0.18)' }}>
+              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase shrink-0 mt-0.5 px-2 py-1 rounded h-fit" style={{ color: '#1A3F96', background: 'rgba(26,63,150,0.08)', border: '1px solid rgba(26,63,150,0.18)' }}>
                 {right as string}
               </span>
-              <p className="text-[14px] leading-relaxed" style={{ color: '#6b7280' }}>{desc as string}</p>
+              <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }}>{desc as string}</p>
             </div>
           ))}
         </div>
-        <p className="mt-5 text-[13px]" style={{ color: '#6b7280' }}>
+        <p className="mt-5 text-[0.8125rem]" style={{ color: '#6b7280' }}>
           Para ejercer cualquiera de estos derechos, envía una solicitud a nuestro correo de contacto indicando tu nombre de usuario, el derecho que deseas ejercer y la información relacionada.
         </p>
       </>
@@ -255,12 +255,12 @@ const SECTIONS = [
             'La base de datos implementa <strong>soft delete</strong>: los registros eliminados se marcan con una fecha de borrado y no se eliminan físicamente de inmediato.',
           ].map((item, i) => (
             <div key={i} className="flex items-start gap-3 rounded-lg px-4 py-3" style={{ background: 'rgba(26,63,150,0.04)', border: '1px solid rgba(26,63,150,0.10)' }}>
-              <span className="font-mono text-[11px] shrink-0 mt-0.5" style={{ color: '#2596be' }}>✓</span>
-              <p className="text-[14px] leading-relaxed" style={{ color: '#6b7280' }} dangerouslySetInnerHTML={{ __html: item }} />
+              <span className="font-mono text-[0.6875rem] shrink-0 mt-0.5" style={{ color: '#2596be' }}>✓</span>
+              <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }} dangerouslySetInnerHTML={{ __html: item }} />
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[13px]" style={{ color: '#9ca3af' }}>
+        <p className="mt-4 text-[0.8125rem]" style={{ color: '#9ca3af' }}>
           Ningún sistema es 100% infalible. Si descubres una vulnerabilidad de seguridad, repórtala responsablemente a{' '}
           <a href="mailto:jacobitourbinalol@gmail.com" style={{ color: '#2596be' }}>
             jacobitourbinalol@gmail.com
@@ -323,9 +323,9 @@ const SECTIONS = [
             { label: 'Correo electrónico', value: 'jacobitourbinalol@gmail.com', href: 'mailto:jacobitourbinalol@gmail.com' },
           ].map(({ label, value, href }) => (
             <div key={label} className="flex items-center gap-4 rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.05)', border: '1px solid rgba(26,63,150,0.12)' }}>
-              <span className="font-mono text-[11px] tracking-[0.1em] uppercase w-36 shrink-0" style={{ color: '#3A5AB8' }}>{label}</span>
+              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase w-36 shrink-0" style={{ color: '#3A5AB8' }}>{label}</span>
               <a href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer"
-                className="font-mono text-[13px] transition-colors" style={{ color: '#2596be' }}
+                className="font-mono text-[0.8125rem] transition-colors" style={{ color: '#2596be' }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#F5C500')}
                 onMouseLeave={e => (e.currentTarget.style.color = '#2596be')}>
                 {value}
@@ -333,7 +333,7 @@ const SECTIONS = [
             </div>
           ))}
         </div>
-        <p className="mt-5 text-[13px]" style={{ color: '#9ca3af' }}>
+        <p className="mt-5 text-[0.8125rem]" style={{ color: '#9ca3af' }}>
           Respondemos solicitudes en un plazo máximo de <strong>10 días hábiles</strong>, conforme a lo
           establecido en el artículo 14 de la Ley 1581 de 2012.
         </p>
@@ -379,7 +379,7 @@ export default function PrivacyPolicyPage() {
         )}
 
         <div className="relative max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20">
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // politica_de_privacidad.md
           </p>
           <h1
@@ -388,7 +388,7 @@ export default function PrivacyPolicyPage() {
           >
             Política de <span style={{ color: '#1A3F96' }}>Privacidad</span>
           </h1>
-          <p className="text-[16px] font-light max-w-xl mb-8 animate-fade-up-3" style={{ color: textSecondary, lineHeight: 1.65 }}>
+          <p className="text-[1rem] font-light max-w-xl mb-8 animate-fade-up-3" style={{ color: textSecondary, lineHeight: 1.65 }}>
             RutSeg se compromete a proteger tus datos personales de acuerdo con la legislación colombiana
             e internacional vigente.
           </p>
@@ -399,8 +399,8 @@ export default function PrivacyPolicyPage() {
               { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
             ].map(({ label, value }) => (
               <div key={label}>
-                <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{label}</p>
-                <p className="font-mono text-[13px]" style={{ color: textPrimary }}>{value}</p>
+                <p className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{label}</p>
+                <p className="font-mono text-[0.8125rem]" style={{ color: textPrimary }}>{value}</p>
               </div>
             ))}
           </div>
@@ -419,8 +419,8 @@ export default function PrivacyPolicyPage() {
             '--hud-border-hover': 'rgba(37,150,190,0.35)',
           } as React.CSSProperties}
         >
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// resumen ejecutivo</p>
-          <p className="text-[14px] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// resumen ejecutivo</p>
+          <p className="text-[0.875rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
             Recopilamos únicamente los datos necesarios para que la plataforma funcione. No vendemos tu
             información, no enviamos spam y nunca almacenamos contraseñas en texto plano. Tienes control total
             sobre tus datos y puedes solicitar su eliminación en cualquier momento.
@@ -451,7 +451,7 @@ export default function PrivacyPolicyPage() {
                   style={{ background: 'transparent' }}
                 >
                   <span
-                    className="font-mono text-[11px] tracking-[0.14em] shrink-0 w-8"
+                    className="font-mono text-[0.6875rem] tracking-[0.14em] shrink-0 w-8"
                     style={{ color: isOpen ? '#F5C500' : (isDark ? '#3A5AB8' : '#4A70CC') }}
                   >
                     {label}
@@ -466,7 +466,7 @@ export default function PrivacyPolicyPage() {
                     {title}
                   </span>
                   <span
-                    className="shrink-0 font-mono text-[18px] transition-transform duration-300"
+                    className="shrink-0 font-mono text-[1.125rem] transition-transform duration-300"
                     style={{
                       color: isDark ? '#3A5AB8' : '#4A70CC',
                       transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
@@ -479,7 +479,7 @@ export default function PrivacyPolicyPage() {
                 {/* Body */}
                 {isOpen && (
                   <div
-                    className="px-7 pb-8 text-[14px] leading-relaxed space-y-3"
+                    className="px-7 pb-8 text-[0.875rem] leading-relaxed space-y-3"
                     style={{ color: isDark ? '#7B9FE8' : '#2451C8', borderTop: `1px solid ${cardBorder}` }}
                   >
                     <div className="pt-6">{content}</div>
@@ -499,10 +499,10 @@ export default function PrivacyPolicyPage() {
             '--hud-border-hover': cardBorder,
           } as React.CSSProperties}
         >
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // marco legal
           </p>
-          <p className="text-[13px] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+          <p className="text-[0.8125rem] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
             Esta política está elaborada en cumplimiento de la{' '}
             <strong style={{ color: textPrimary }}>Ley Estatutaria 1581 de 2012</strong> (Protección de Datos Personales de Colombia),
             el <strong style={{ color: textPrimary }}>Decreto 1377 de 2013</strong> y los principios del

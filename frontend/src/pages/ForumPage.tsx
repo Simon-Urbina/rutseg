@@ -163,18 +163,18 @@ function CommentCard({
           <Avatar author={comment.author} isDark={isDark} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <span className="font-mono text-[13px] font-semibold" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+              <span className="font-mono text-[0.8125rem] font-semibold" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                 {comment.author?.username ?? 'Usuario eliminado'}
               </span>
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                   {timeAgo(comment.createdAt)}
                 </span>
                 {showDelete && (
                   <button
                     onClick={() => handleDelete(comment.id)}
                     disabled={deleting}
-                    className="font-mono text-[11px] transition-colors"
+                    className="font-mono text-[0.6875rem] transition-colors"
                     style={{ color: '#e05c5c', opacity: deleting ? 0.5 : 1 }}
                   >
                     {deleting ? 'eliminando…' : 'eliminar'}
@@ -183,7 +183,7 @@ function CommentCard({
               </div>
             </div>
             <p
-              className="text-[14px] leading-relaxed break-words"
+              className="text-[0.875rem] leading-relaxed break-words"
               style={{
                 color: comment.isDeleted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#8BAAD8' : '#1E2A4A'),
                 fontStyle: comment.isDeleted ? 'italic' : 'normal',
@@ -192,7 +192,7 @@ function CommentCard({
               {comment.content}
             </p>
             {deleteError && (
-              <p className="font-mono text-[11px] mt-1" style={{ color: '#e05c5c' }}>{deleteError}</p>
+              <p className="font-mono text-[0.6875rem] mt-1" style={{ color: '#e05c5c' }}>{deleteError}</p>
             )}
           </div>
         </div>
@@ -200,7 +200,7 @@ function CommentCard({
         {!comment.isDeleted && (
           <button
             onClick={toggleReplies}
-            className="mt-3 ml-[48px] font-mono text-[12px] transition-colors"
+            className="mt-3 ml-[48px] font-mono text-[0.75rem] transition-colors"
             style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#2596be' }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#3A5AB8' : '#1A3F96' }}
@@ -224,11 +224,11 @@ function CommentCard({
               <Avatar author={reply.author} size={28} isDark={isDark} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                  <span className="font-mono text-[12px] font-semibold" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                  <span className="font-mono text-[0.75rem] font-semibold" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     {reply.author?.username ?? 'Usuario eliminado'}
                   </span>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[10px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                    <span className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                       {timeAgo(reply.createdAt)}
                     </span>
                     {!reply.isDeleted && (
@@ -237,7 +237,7 @@ function CommentCard({
                     ) && (
                       <button
                         onClick={() => handleDeleteReply(reply.id)}
-                        className="font-mono text-[10px]"
+                        className="font-mono text-[0.625rem]"
                         style={{ color: '#e05c5c' }}
                       >
                         eliminar
@@ -246,7 +246,7 @@ function CommentCard({
                   </div>
                 </div>
                 <p
-                  className="text-[13px] leading-relaxed break-words"
+                  className="text-[0.8125rem] leading-relaxed break-words"
                   style={{
                     color: reply.isDeleted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#8BAAD8' : '#1E2A4A'),
                     fontStyle: reply.isDeleted ? 'italic' : 'normal',
@@ -265,7 +265,7 @@ function CommentCard({
                 onChange={e => setReplyText(e.target.value)}
                 placeholder="Escribe una respuesta…"
                 maxLength={2000}
-                className="tech-input flex-1 min-w-0 px-4 py-2 text-[13px]"
+                className="tech-input flex-1 min-w-0 px-4 py-2 text-[0.8125rem]"
                 style={{
                   background: isDark ? 'rgba(6,13,31,0.6)' : '#fff',
                   color: isDark ? '#C8D5EE' : '#0A1545',
@@ -274,18 +274,18 @@ function CommentCard({
               <button
                 type="submit"
                 disabled={submittingReply || !replyText.trim()}
-                className="px-4 py-2 rounded-xl font-mono text-[12px] font-medium transition-all disabled:opacity-40"
+                className="px-4 py-2 rounded-xl font-mono text-[0.75rem] font-medium transition-all disabled:opacity-40"
                 style={{ background: '#1A3F96', color: '#fff' }}
               >
                 {submittingReply ? '…' : 'Responder'}
               </button>
             </form>
           ) : (
-            <p className="text-[13px] mt-2" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+            <p className="text-[0.8125rem] mt-2" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
               <Link to="/login" style={{ color: '#2596be' }}>Inicia sesión</Link> para responder.
             </p>
           )}
-          {replyError && <p className="text-[12px] mt-1" style={{ color: '#e05c5c' }}>{replyError}</p>}
+          {replyError && <p className="text-[0.75rem] mt-1" style={{ color: '#e05c5c' }}>{replyError}</p>}
         </div>
       )}
     </div>
@@ -368,7 +368,7 @@ export default function ForumPage() {
       {/* Hero */}
       <div className="relative border-b overflow-hidden" style={{ borderColor: border, background: heroBg }}>
         <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-14">
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // comunidad
           </p>
           <h1
@@ -381,7 +381,7 @@ export default function ForumPage() {
             Comparte dudas, recursos y experiencias con otros estudiantes de ciberseguridad.
           </p>
           {data && (
-            <p className="font-mono text-[11px] mt-4" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+            <p className="font-mono text-[0.6875rem] mt-4" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
               {data.total} comentario{data.total !== 1 ? 's' : ''}
             </p>
           )}
@@ -400,7 +400,7 @@ export default function ForumPage() {
             '--hud-border-hover': border,
           } as React.CSSProperties}
         >
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // nuevo comentario
           </p>
           {user ? (
@@ -412,29 +412,29 @@ export default function ForumPage() {
                 placeholder="Escribe tu comentario aquí…"
                 rows={4}
                 maxLength={2000}
-                className="tech-input w-full px-4 py-3 text-[14px] resize-none"
+                className="tech-input w-full px-4 py-3 text-[0.875rem] resize-none"
                 style={{
                   background: isDark ? 'rgba(6,13,31,0.6)' : '#fff',
                   color: isDark ? '#C8D5EE' : '#0A1545',
                 }}
               />
               <div className="flex items-center justify-between gap-4 flex-wrap">
-                <span className="font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                   {newComment.length}/2000
                 </span>
                 <button
                   type="submit"
                   disabled={submitting || !newComment.trim()}
-                  className="px-6 py-2.5 rounded-xl font-mono text-[13px] font-medium transition-all disabled:opacity-40"
+                  className="px-6 py-2.5 rounded-xl font-mono text-[0.8125rem] font-medium transition-all disabled:opacity-40"
                   style={{ background: '#1A3F96', color: '#fff' }}
                 >
                   {submitting ? 'Publicando…' : 'Publicar'}
                 </button>
               </div>
-              {submitError && <p className="text-[13px]" style={{ color: '#e05c5c' }}>{submitError}</p>}
+              {submitError && <p className="text-[0.8125rem]" style={{ color: '#e05c5c' }}>{submitError}</p>}
             </form>
           ) : (
-            <p className="text-[14px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
               <Link to="/login" style={{ color: '#2596be', fontWeight: 500 }}>Inicia sesión</Link>
               {' '}para participar en el foro. ¿No tienes cuenta?{' '}
               <Link to="/register" style={{ color: '#2596be', fontWeight: 500 }}>Regístrate gratis.</Link>
@@ -483,7 +483,7 @@ export default function ForumPage() {
                 <p className="font-display mb-2" style={{ fontSize: '1.25rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   Sin comentarios aún
                 </p>
-                <p className="text-[14px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
                   Sé el primero en iniciar una conversación.
                 </p>
               </div>
@@ -504,7 +504,7 @@ export default function ForumPage() {
               <button
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="w-full py-3 rounded-2xl font-mono text-[13px] transition-all disabled:opacity-40"
+                className="w-full py-3 rounded-2xl font-mono text-[0.8125rem] transition-all disabled:opacity-40"
                 style={{
                   color: isDark ? '#7B9FE8' : '#1A3F96',
                   background: isDark ? 'rgba(26,63,150,0.08)' : 'rgba(26,63,150,0.06)',

@@ -106,10 +106,10 @@ export default function InteractiveActivityPanel({
       >
         <header className="flex items-center gap-3 px-6 py-4 shrink-0" style={{ borderBottom: `1px solid ${pal.border}` }}>
           <div className="flex-1 min-w-0">
-            <p className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{ color: pal.accent }}>
+            <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase" style={{ color: pal.accent }}>
               // {ACTIVITY_LABELS[activity.activityType] ?? 'Actividad'}
             </p>
-            <h2 id="activity-title" className="text-[17px] font-semibold truncate" style={{ color: pal.text }}>{activity.title}</h2>
+            <h2 id="activity-title" className="text-[1.0625rem] font-semibold truncate" style={{ color: pal.text }}>{activity.title}</h2>
           </div>
           <button type="button" onClick={onClose} aria-label="Cerrar actividad"
             className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ color: pal.muted, border: `1px solid ${pal.border}` }}>✕</button>
@@ -121,27 +121,27 @@ export default function InteractiveActivityPanel({
           {Body ? (
             <Body config={activity.config} isDark={isDark} pal={pal} busy={busy} done={done} submit={submit} last={last} />
           ) : (
-            <p className="text-[13px]" style={{ color: pal.bad }}>Este tipo de actividad todavía no se puede mostrar.</p>
+            <p className="text-[0.8125rem]" style={{ color: pal.bad }}>Este tipo de actividad todavía no se puede mostrar.</p>
           )}
 
           <div aria-live="polite" className="space-y-3">
-            {error && <p className="text-[13px]" style={{ color: pal.bad }}>{error}</p>}
+            {error && <p className="text-[0.8125rem]" style={{ color: pal.bad }}>{error}</p>}
             {done && (
               <div className="rounded-lg p-4" style={{ background: 'rgba(74,222,128,0.08)', border: `1px solid ${pal.ok}` }}>
-                <p className="font-semibold text-[14px]" style={{ color: pal.ok }}>✓ Actividad completada</p>
-                {last?.feedback && <p className="text-[13px] mt-1" style={{ color: pal.text }}>{last.feedback}</p>}
-                <button type="button" onClick={onClose} className="btn-ghost-light mt-3 px-4 py-2 rounded-lg text-[13px]">Volver al quiz</button>
+                <p className="font-semibold text-[0.875rem]" style={{ color: pal.ok }}>✓ Actividad completada</p>
+                {last?.feedback && <p className="text-[0.8125rem] mt-1" style={{ color: pal.text }}>{last.feedback}</p>}
+                <button type="button" onClick={onClose} className="btn-ghost-light mt-3 px-4 py-2 rounded-lg text-[0.8125rem]">Volver al quiz</button>
               </div>
             )}
             {!done && showFeedback && (
               <div className="rounded-lg p-3" style={{ border: `1px solid ${pal.border}`, background: pal.surface }}>
-                <p className="text-[13px]" style={{ color: pal.text }}>{last!.feedback}</p>
+                <p className="text-[0.8125rem]" style={{ color: pal.text }}>{last!.feedback}</p>
               </div>
             )}
             {!done && hint && (
               <div className="rounded-lg p-3" style={{ border: `1px dashed ${pal.accent}` }}>
-                <p className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1" style={{ color: pal.accent }}>Pista</p>
-                <p className="text-[13px]" style={{ color: pal.text }}>{hint}</p>
+                <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: pal.accent }}>Pista</p>
+                <p className="text-[0.8125rem]" style={{ color: pal.text }}>{hint}</p>
               </div>
             )}
           </div>

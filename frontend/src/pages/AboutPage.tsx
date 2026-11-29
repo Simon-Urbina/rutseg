@@ -297,7 +297,7 @@ export default function AboutPage() {
                 {['IA & Machine Learning', 'Ciberseguridad', 'Desarrollo Web'].map(tag => (
                   <span
                     key={tag}
-                    className="font-mono text-[11px] tracking-[0.14em] px-3 py-1.5 rounded-lg"
+                    className="font-mono text-[0.6875rem] tracking-[0.14em] px-3 py-1.5 rounded-lg"
                     style={{
                       color: isDark ? '#7B9FE8' : '#1A3F96',
                       background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.07)',
@@ -339,8 +339,8 @@ export default function AboutPage() {
                   >
                     <span style={{ color: 'inherit' }}>{svg}</span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.14em] uppercase leading-none mb-0.5" style={{ color: 'inherit', opacity: 0.7 }}>{label}</p>
-                      <p className="font-mono text-[12px] leading-none" style={{ color: 'inherit' }}>{handle}</p>
+                      <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase leading-none mb-0.5" style={{ color: 'inherit', opacity: 0.7 }}>{label}</p>
+                      <p className="font-mono text-[0.75rem] leading-none" style={{ color: 'inherit' }}>{handle}</p>
                     </div>
                   </a>
                 ))}
@@ -363,12 +363,12 @@ export default function AboutPage() {
                   <span className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
                   <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
                   <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
-                  <span className="flex-1 text-center font-mono text-[10px] tracking-[0.15em]" style={{ color: '#3A5AB8' }}>
+                  <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.15em]" style={{ color: '#3A5AB8' }}>
                     simon@rutseg — whoami
                   </span>
                 </div>
                 {/* Content */}
-                <div className="px-6 py-5 font-mono text-[13px] space-y-2 leading-6">
+                <div className="px-6 py-5 font-mono text-[0.8125rem] space-y-2 leading-6">
                   <p style={{ color: '#4ade80' }}>$ whoami</p>
                   <p style={{ color: '#C8D5EE' }}>simón_urbina</p>
                   <p style={{ color: '#4ade80' }}>$ cat perfil.txt</p>
@@ -427,7 +427,7 @@ export default function AboutPage() {
                 <h3 className="font-display mb-3" style={{ fontSize: '1.4rem', color: isDark ? '#EEF3FC' : '#0A1545' }}>
                   {title}
                 </h3>
-                <p className="text-[14px] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
+                <p className="text-[0.875rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
                   {body}
                 </p>
               </div>
@@ -456,7 +456,7 @@ export default function AboutPage() {
                 Por qué existe <br></br>
                 <span style={{ color: '#2596be' }}>RutSeg</span>.
               </h2>
-              <div className="space-y-4 text-[15px] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.8 }}>
+              <div className="space-y-4 text-[0.9375rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.8 }}>
                 <p>
                   Aprender ciberseguridad en Colombia es difícil. La mayoría de recursos son en inglés, costosos o puramente teóricos. Los estudiantes terminan viendo diapositivas sobre conceptos que nunca ponen en práctica.
                 </p>
@@ -486,8 +486,8 @@ export default function AboutPage() {
                     }}
                   >
                     <span className="flex items-center justify-center shrink-0" style={{ width: 15, height: 15 }}>{icon}</span>
-                    <span className="font-mono text-[12px]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{name}</span>
-                    <span className="font-mono text-[10px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{category}</span>
+                    <span className="font-mono text-[0.75rem]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{name}</span>
+                    <span className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{category}</span>
                   </div>
                 ))}
               </div>
@@ -501,16 +501,16 @@ export default function AboutPage() {
                   '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
                 } as React.CSSProperties}
               >
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
                   // proyecto
                 </p>
                 <p className="font-display text-xl mb-1" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   Proyecto independiente
                 </p>
-                <p className="text-[14px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
                   Desarrollado de forma autónoma por Simón Urbina — Colombia
                 </p>
-                <p className="font-mono text-[11px] mt-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <p className="font-mono text-[0.6875rem] mt-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                   Sin afiliación institucional · Gratuito y en español
                 </p>
               </div>
@@ -533,7 +533,7 @@ export default function AboutPage() {
               ¿Tienes alguna{' '}
               <span style={{ color: '#2596be' }}>pregunta</span>?
             </h2>
-            <p className="text-[15px] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
+            <p className="text-[0.9375rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
               Si quieres colaborar, reportar un problema, proponer contenido o simplemente saludar, aquí están los canales directos.
             </p>
           </div>
@@ -560,10 +560,10 @@ export default function AboutPage() {
                   {logo}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                  <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
                     // {label.toLowerCase()}
                   </p>
-                  <p className="font-mono text-[13px] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                  <p className="font-mono text-[0.8125rem] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     {handle}
                   </p>
                 </div>
@@ -593,10 +593,10 @@ export default function AboutPage() {
                 </svg>
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
                   // linkedin
                 </p>
-                <p className="font-mono text-[13px] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                <p className="font-mono text-[0.8125rem] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   simon-urbina-martinez
                 </p>
               </div>

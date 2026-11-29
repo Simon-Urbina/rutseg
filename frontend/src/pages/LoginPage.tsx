@@ -18,7 +18,7 @@ function InputField({
   return (
     <div className="space-y-2">
       <label
-        className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+        className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
         style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
       >
         {label}
@@ -32,7 +32,7 @@ function InputField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           placeholder={placeholder}
-          className="input-terminal w-full text-[15px] px-5 py-3.5"
+          className="input-terminal w-full text-[0.9375rem] px-5 py-3.5"
           style={{
             color: isDark ? '#C8D5EE' : '#0A1545',
             border: `1px solid ${focused ? '#2596be' : isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.35)'}`,
@@ -110,7 +110,7 @@ export default function LoginPage() {
     >
       <div className="mb-10">
         <p
-          className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4"
+          className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
           style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
         >
           // acceso a la plataforma
@@ -121,7 +121,7 @@ export default function LoginPage() {
         >
           Iniciar sesión
         </h2>
-        <p className="text-[15px] mt-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+        <p className="text-[0.9375rem] mt-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
           ¿Primera vez?{' '}
           <Link
             to="/register"
@@ -152,7 +152,7 @@ export default function LoginPage() {
           <div className="flex justify-end">
             <Link
               to="/forgot-password"
-              className="font-mono text-[10px] tracking-[0.12em] transition-colors hover:underline"
+              className="font-mono text-[0.625rem] tracking-[0.12em] transition-colors hover:underline"
               style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
             >
               ¿Olvidaste tu contraseña?
@@ -170,14 +170,14 @@ export default function LoginPage() {
             }}
           >
             <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
-            <p className="text-[14px]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
           </div>
         )}
 
         <button
           type="submit"
           disabled={loading}
-          className="btn-neon w-full py-4 rounded-xl text-[15px] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-neon w-full py-4 rounded-xl text-[0.9375rem] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Autenticando</span>

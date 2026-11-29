@@ -54,7 +54,7 @@ export default function VerifyCertificatePage() {
             <div className="flex flex-col items-center gap-4 py-8">
               <div className="w-9 h-9 rounded-full border-2 animate-spin"
                 style={{ borderColor: '#1A3F96', borderTopColor: 'transparent' }} />
-              <p className="font-mono text-[11px] tracking-[0.2em] uppercase" style={{ color: textMuted }}>
+              <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: textMuted }}>
                 Verificando certificado…
               </p>
             </div>
@@ -68,7 +68,7 @@ export default function VerifyCertificatePage() {
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
               </div>
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-3" style={{ color: '#52ad70' }}>
+              <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: '#52ad70' }}>
                 Certificado válido
               </p>
               <p className="font-display mb-2" style={{ fontSize: 'clamp(1.3rem,3vw,1.7rem)', color: textMain }}>
@@ -77,7 +77,7 @@ export default function VerifyCertificatePage() {
               <p className="font-display mb-6" style={{ fontSize: 'clamp(1.3rem,3vw,1.7rem)', color: '#2596be' }}>
                 "{result.courseTitle}"
               </p>
-              <p className="text-[13px] font-light" style={{ color: textMuted }}>
+              <p className="text-[0.8125rem] font-light" style={{ color: textMuted }}>
                 en RutSeg, plataforma de laboratorios prácticos en ciberseguridad.
               </p>
             </>
@@ -91,10 +91,10 @@ export default function VerifyCertificatePage() {
                   <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                 </svg>
               </div>
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-3" style={{ color: '#f87171' }}>
+              <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: '#f87171' }}>
                 Certificado no válido
               </p>
-              <p className="text-[15px] font-light" style={{ color: textMain }}>
+              <p className="text-[0.9375rem] font-light" style={{ color: textMain }}>
                 No se pudo verificar este certificado.
               </p>
             </>
@@ -104,7 +104,7 @@ export default function VerifyCertificatePage() {
         <p className="text-center mt-6">
           <Link
             to="/"
-            className="font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+            className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase transition-colors"
             style={{ color: textMuted }}
           >
             ← Volver a RutSeg

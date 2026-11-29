@@ -53,6 +53,32 @@ interface SubmissionResult {
   totalQuestions: number; scorePercent: number; pointsEarned: number
 }
 
+// Respuestas de opción múltiple sin enviar, guardadas en el navegador por lab
+// (si sales del lab antes de enviar, al volver siguen ahí). Vencen a los 14 días.
+const DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000
+const draftKey = (labId: string) => `lab_draft_${labId}`
+
+function loadDraft(labId: string): Record<string, QuestionState> {
+  try {
+    const raw = localStorage.getItem(draftKey(labId))
+    if (!raw) return {}
+    const { savedAt, states } = JSON.parse(raw) as { savedAt: number; states: Record<string, QuestionState> }
+    if (Date.now() - savedAt > DRAFT_TTL_MS) { localStorage.removeItem(draftKey(labId)); return {} }
+    return states ?? {}
+  } catch { return {} }
+}
+
+function saveDraft(labId: string, states: Record<string, QuestionState>) {
+  try {
+    if (Object.keys(states).length === 0) localStorage.removeItem(draftKey(labId))
+    else localStorage.setItem(draftKey(labId), JSON.stringify({ savedAt: Date.now(), states }))
+  } catch { /* sin almacenamiento: no pasa nada */ }
+}
+
+function clearDraft(labId: string) {
+  try { localStorage.removeItem(draftKey(labId)) } catch { /* nada */ }
+}
+
 interface QuestionState {
   selectedOptionId?: string
   generatedResponse?: string  // correct answer from terminal
@@ -223,12 +249,12 @@ function TerminalPanel({
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round">
             <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
           </svg>
-          <span className="font-mono text-[11px] tracking-[0.15em] uppercase flex-1 truncate" style={{ color: '#3A5AB8' }}>
+          <span className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase flex-1 truncate" style={{ color: '#3A5AB8' }}>
             {activity.title}
           </span>
           <button
             onClick={onClose}
-            className="font-mono text-[13px] w-6 h-6 flex items-center justify-center rounded transition-colors"
+            className="font-mono text-[0.8125rem] w-6 h-6 flex items-center justify-center rounded transition-colors"
             style={{ color: '#3A5AB8' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#f87171')}
             onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
@@ -254,7 +280,7 @@ function TerminalPanel({
             <button onClick={onClose} className="w-3 h-3 rounded-full hover:opacity-80 transition-opacity" style={{ background: '#ff5f57' }} />
             <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
             <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
-            <span className="flex-1 text-center font-mono text-[10px] tracking-[0.12em]" style={{ color: '#3A5AB8' }}>
+            <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.12em]" style={{ color: '#3A5AB8' }}>
               Terminal — root@rutseg:~
             </span>
           </div>
@@ -262,7 +288,7 @@ function TerminalPanel({
           {/* Output */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto px-5 py-4 font-mono text-[13px] leading-6 space-y-0.5"
+            className="flex-1 overflow-y-auto px-5 py-4 font-mono text-[0.8125rem] leading-6 space-y-0.5"
             style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
           >
             {history.map((line, i) => (
@@ -280,7 +306,7 @@ function TerminalPanel({
               className="flex items-center gap-2 px-5 py-3 shrink-0"
               style={{ borderTop: '1px solid rgba(0,200,100,0.06)' }}
             >
-              <span className="font-mono text-[13px] shrink-0" style={{ color: '#4ade80' }}>
+              <span className="font-mono text-[0.8125rem] shrink-0" style={{ color: '#4ade80' }}>
                 root@rutseg:~#
               </span>
               <input
@@ -290,13 +316,13 @@ function TerminalPanel({
                 onKeyDown={e => e.key === 'Enter' && run()}
                 disabled={busy}
                 placeholder={suggest ? `ej: ${suggest}` : 'escribe el comando...'}
-                className="flex-1 bg-transparent outline-none font-mono text-[13px] min-w-0"
+                className="flex-1 bg-transparent outline-none font-mono text-[0.8125rem] min-w-0"
                 style={{ color: '#C8D5EE', caretColor: '#4ade80' }}
               />
               {suggest && (
                 <button
                   onClick={() => { setInput(suggest); inputRef.current?.focus() }}
-                  className="font-mono text-[10px] px-2 py-1 rounded shrink-0 transition-colors"
+                  className="font-mono text-[0.625rem] px-2 py-1 rounded shrink-0 transition-colors"
                   style={{ color: '#3A5AB8', border: '1px solid rgba(26,63,150,0.2)' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
@@ -311,12 +337,12 @@ function TerminalPanel({
               className="flex items-center justify-between gap-3 px-5 py-3 shrink-0"
               style={{ borderTop: '1px solid rgba(0,200,100,0.06)' }}
             >
-              <span className="font-mono text-[11px]" style={{ color: '#4ade80' }}>
+              <span className="font-mono text-[0.6875rem]" style={{ color: '#4ade80' }}>
                 {justCompleted ? '✓ Actividad completada — cerrando…' : '✓ Actividad completada'}
               </span>
               <button
                 onClick={onClose}
-                className="font-mono text-[11px] px-3 py-1.5 rounded transition-colors shrink-0"
+                className="font-mono text-[0.6875rem] px-3 py-1.5 rounded transition-colors shrink-0"
                 style={{ color: '#3A5AB8', border: '1px solid rgba(26,63,150,0.2)' }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
                 onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
@@ -345,7 +371,7 @@ function TerminalPanel({
               <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
             </svg>
           </button>
-          <div className="flex items-center gap-1.5 px-2.5 h-6 rounded font-mono text-[11px]"
+          <div className="flex items-center gap-1.5 px-2.5 h-6 rounded font-mono text-[0.6875rem]"
             style={{ background: 'rgba(0,200,100,0.07)', border: '1px solid rgba(0,200,100,0.14)', color: '#4ade80' }}>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
@@ -353,7 +379,7 @@ function TerminalPanel({
             Terminal
           </div>
           <div className="flex-1" />
-          <span className="font-mono text-[11px] tabular-nums" style={{ color: '#3A5AB8' }}>
+          <span className="font-mono text-[0.6875rem] tabular-nums" style={{ color: '#3A5AB8' }}>
             {clock.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
@@ -418,7 +444,7 @@ function ResultModal({
           <p className="num-display" style={{ fontSize: '4.5rem', lineHeight: 1, color: accent }}>
             {displayScore}%
           </p>
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase mt-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase mt-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             {result.correctAnswersCount}/{result.totalQuestions} respuestas correctas
           </p>
         </div>
@@ -434,21 +460,21 @@ function ResultModal({
           {result.pointsEarned > 0 && (
             <div className="flex items-center justify-center gap-2">
               <Sparkles active={showSparkles}>
-                <span className="font-mono text-[13px] font-semibold" style={{ color: isDark ? '#F5C500' : '#998000' }}>
+                <span className="font-mono text-[0.8125rem] font-semibold" style={{ color: isDark ? '#F5C500' : '#998000' }}>
                   +{result.pointsEarned} pts
                 </span>
               </Sparkles>
-              <span className="font-mono text-[11px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
                 añadidos a tu perfil
               </span>
             </div>
           )}
           {!passed && (
-            <p className="text-[13px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.8125rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
               Necesitas al menos el 60% para completar el lab.
             </p>
           )}
-          <p className="font-mono text-[10px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+          <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
             Intento #{result.attemptNumber}
           </p>
         </div>
@@ -458,14 +484,14 @@ function ResultModal({
           {passed && nextLab && onNext ? (
             <button
               onClick={onNext}
-              className="btn-neon w-full py-3.5 rounded-xl text-[14px] font-semibold"
+              className="btn-neon w-full py-3.5 rounded-xl text-[0.875rem] font-semibold"
             >
               Siguiente lab →
             </button>
           ) : (
             <button
               onClick={onDashboard}
-              className="btn-neon w-full py-3.5 rounded-xl text-[14px] font-semibold"
+              className="btn-neon w-full py-3.5 rounded-xl text-[0.875rem] font-semibold"
             >
               Volver al dashboard
             </button>
@@ -473,7 +499,7 @@ function ResultModal({
           {passed && nextLab && (
             <button
               onClick={onDashboard}
-              className="w-full py-3.5 rounded-xl text-[14px] font-mono transition-all"
+              className="w-full py-3.5 rounded-xl text-[0.875rem] font-mono transition-all"
               style={{
                 color: isDark ? '#7B9FE8' : '#1A3F96',
                 border: '1px solid rgba(26,63,150,0.22)',
@@ -488,7 +514,7 @@ function ResultModal({
           {!passed && (
             <button
               onClick={onRetry}
-              className="w-full py-3.5 rounded-xl text-[14px] font-mono transition-all"
+              className="w-full py-3.5 rounded-xl text-[0.875rem] font-mono transition-all"
               style={{
                 color: isDark ? '#7B9FE8' : '#1A3F96',
                 border: '1px solid rgba(26,63,150,0.22)',
@@ -547,7 +573,7 @@ function QuestionItem({
         style={{ background: isOpen ? isDark ? 'rgba(26,63,150,0.09)' : 'rgba(26,63,150,0.04)' : 'transparent' }}
       >
         <span
-          className="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-[12px] shrink-0 transition-all"
+          className="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-[0.75rem] shrink-0 transition-all"
           style={{
             background: isAnswered
               ? state?.isCorrect ? 'rgba(74,222,128,0.12)' : 'rgba(248,113,113,0.12)'
@@ -563,10 +589,10 @@ function QuestionItem({
           {isAnswered ? (state?.isCorrect ? '✓' : '✗') : index + 1}
         </span>
         <div className="flex-1 min-w-0">
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-0.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-0.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             Pregunta {index + 1} — {q.questionType === 'multiple_choice' ? 'opción múltiple' : 'actividad'}
           </p>
-          <p className="text-[14px] leading-snug line-clamp-2" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+          <p className="text-[0.875rem] leading-snug line-clamp-2" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
             {q.questionText}
           </p>
         </div>
@@ -621,9 +647,9 @@ function QuestionItem({
                         <span className="w-2 h-2 rounded-full" style={{ background: isCorrectOpt ? correctColor : isWrongSelection ? wrongColor : '#1A3F96' }} />
                       )}
                     </span>
-                    <span className="text-[14px]" style={{ color: textColor }}>{opt.optionText}</span>
-                    {isCorrectOpt && <span className="ml-auto font-mono text-[11px]" style={{ color: correctColor }}>✓ correcta</span>}
-                    {isWrongSelection && <span className="ml-auto font-mono text-[11px]" style={{ color: wrongColor }}>✗ incorrecta</span>}
+                    <span className="text-[0.875rem]" style={{ color: textColor }}>{opt.optionText}</span>
+                    {isCorrectOpt && <span className="ml-auto font-mono text-[0.6875rem]" style={{ color: correctColor }}>✓ correcta</span>}
+                    {isWrongSelection && <span className="ml-auto font-mono text-[0.6875rem]" style={{ color: wrongColor }}>✗ incorrecta</span>}
                   </button>
                 )
               })}
@@ -639,10 +665,10 @@ function QuestionItem({
                     '--hud-border-hover': 'rgba(26,63,150,0.30)',
                   } as React.CSSProperties}
                 >
-                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                  <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
                     // explicación
                   </p>
-                  <p className="text-[13px] leading-relaxed" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                  <p className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     {state.explanation}
                   </p>
                 </div>
@@ -662,13 +688,13 @@ function QuestionItem({
                   '--hud-border-hover': 'rgba(37,150,190,0.35)',
                 } as React.CSSProperties}
               >
-                <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-1.5" style={{ color: '#2596be' }}>
+                <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-1.5" style={{ color: '#2596be' }}>
                   // actividad práctica
                 </p>
-                <p className="text-[15px] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                <p className="text-[0.9375rem] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   {q.activity.title}
                 </p>
-                <p className="text-[13px] mt-1" style={{ color: isDark ? '#4A70CC' : '#2596be' }}>
+                <p className="text-[0.8125rem] mt-1" style={{ color: isDark ? '#4A70CC' : '#2596be' }}>
                   {(q.activity.activityType ?? 'terminal') === 'terminal'
                     ? 'Escribe el comando en la terminal. Cuando sea el correcto, tu respuesta queda registrada sola.'
                     : `Actividad interactiva · ${ACTIVITY_LABELS[q.activity.activityType!] ?? ''}. Al resolverla, tu respuesta queda registrada sola.`}
@@ -679,7 +705,7 @@ function QuestionItem({
               {!state?.responseText && (
                 <button
                   onClick={() => onOpenTerminal(q.activity!)}
-                  className="flex items-center gap-2.5 px-5 py-3 rounded-xl font-mono text-[13px] tracking-wide transition-all duration-150"
+                  className="flex items-center gap-2.5 px-5 py-3 rounded-xl font-mono text-[0.8125rem] tracking-wide transition-all duration-150"
                   style={{ background: 'rgba(0,200,100,0.06)', border: '1px solid rgba(0,200,100,0.18)', color: isDark ? '#4ade80' : '#2E7D46' }}
                   onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.background = 'rgba(0,200,100,0.12)'; el.style.borderColor = 'rgba(0,200,100,0.32)' }}
                   onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.background = 'rgba(0,200,100,0.06)'; el.style.borderColor = 'rgba(0,200,100,0.18)' }}
@@ -695,13 +721,13 @@ function QuestionItem({
               {state?.responseText && (
                 <div className="space-y-2.5">
                   <span
-                    className="font-mono text-[11px] tracking-[0.15em] uppercase"
+                    className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase"
                     style={{ color: correctColor }}
                   >
                     ✓ Actividad completada
                   </span>
                   <div
-                    className="font-mono text-[12px] px-4 py-3 rounded-lg overflow-x-auto"
+                    className="font-mono text-[0.75rem] px-4 py-3 rounded-lg overflow-x-auto"
                     style={{
                       background: 'rgba(74,222,128,0.05)',
                       border: '1px solid rgba(74,222,128,0.18)',
@@ -787,7 +813,19 @@ export default function LabPage() {
             init[q.id] = { responseText: q.activity.generatedResponse, isCorrect: true }
           }
         }
+        // Respuestas de opción múltiple que quedaron sin enviar (solo de preguntas y opciones que siguen existiendo)
+        const draft = loadDraft(d.lab.id)
+        const open = new Set([0])
+        d.questions.forEach((q, i) => {
+          const st = draft[q.id]
+          if (q.questionType === 'multiple_choice' && st?.selectedOptionId && q.options.some(o => o.id === st.selectedOptionId)) {
+            init[q.id] = st
+            open.add(i)
+            if (i + 1 < d.questions.length) open.add(i + 1)
+          }
+        })
         setQuestionStates(init)
+        setOpenQuestions(open)
       })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false))
@@ -807,6 +845,17 @@ export default function LabPage() {
     if (!data) return
     api.get<SubmissionHistory[]>(`/api/labs/${data.lab.id}/submissions`).then(setAttemptHistory).catch(() => {})
   }, [data?.lab.id])
+
+  // Guarda las respuestas de opción múltiple mientras no se envíe el quiz
+  useEffect(() => {
+    if (!data || result) return
+    const mc: Record<string, QuestionState> = {}
+    for (const q of data.questions) {
+      const st = questionStates[q.id]
+      if (q.questionType === 'multiple_choice' && st?.selectedOptionId && st.checked) mc[q.id] = st
+    }
+    saveDraft(data.lab.id, mc)
+  }, [questionStates, data, result])
 
   const nextLab = useMemo(() => {
     if (!courseNav || !moduleSlug || !labSlug) return null
@@ -877,6 +926,7 @@ export default function LabPage() {
     playRising()
     try {
       const res = await api.post<SubmissionResult>(`/api/labs/${data.lab.id}/submit`, { answers: answersArray })
+      clearDraft(data.lab.id)
       setResult(res)
       notifyProgress()
     } catch (err: any) {
@@ -887,6 +937,7 @@ export default function LabPage() {
   }
 
   const handleRetry = () => {
+    if (data) clearDraft(data.lab.id)
     setResult(null)
     setQuestionStates({})
     setOpenQuestions(new Set([0]))
@@ -919,7 +970,7 @@ export default function LabPage() {
         <div className="flex-1 flex items-center justify-center flex-col gap-4">
           <div className="w-10 h-10 rounded-full border-2 border-t-transparent animate-spin"
             style={{ borderColor: '#1A3F96', borderTopColor: 'transparent' }} />
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             Cargando laboratorio…
           </p>
         </div>
@@ -936,7 +987,7 @@ export default function LabPage() {
           <p className="font-display text-xl" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
             {error ?? 'Laboratorio no encontrado.'}
           </p>
-          <button onClick={() => navigate(`/courses/${slug}`)} className="btn-neon px-6 py-3 rounded-xl text-[14px]">
+          <button onClick={() => navigate(`/courses/${slug}`)} className="btn-neon px-6 py-3 rounded-xl text-[0.875rem]">
             ← Volver al curso
           </button>
         </div>
@@ -957,7 +1008,7 @@ export default function LabPage() {
         <div className="animate-fade-up-1">
           <button
             onClick={() => navigate(`/courses/${slug}`)}
-            className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase mb-6 transition-colors"
+            className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6 transition-colors"
             style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
             onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#3A5AB8' : '#4A70CC')}
@@ -968,7 +1019,7 @@ export default function LabPage() {
             Volver al curso
           </button>
 
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // laboratorio · {data.lab.estimatedMinutes} min · {data.lab.points} pts
           </p>
           <h1 className="font-display mb-5"
@@ -979,7 +1030,7 @@ export default function LabPage() {
           {data.progress && data.progress.status !== 'not_started' && (
             <div className="flex items-center gap-3">
               <span
-                className="font-mono text-[11px] tracking-[0.15em] uppercase px-3 py-1.5 rounded-lg"
+                className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase px-3 py-1.5 rounded-lg"
                 style={{
                   background: data.progress.status === 'completed' ? 'rgba(74,222,128,0.08)' : 'rgba(245,197,0,0.08)',
                   border: `1px solid ${data.progress.status === 'completed' ? 'rgba(74,222,128,0.25)' : 'rgba(245,197,0,0.25)'}`,
@@ -990,7 +1041,7 @@ export default function LabPage() {
               >
                 {data.progress.status === 'completed' ? '✓ Completado' : 'En progreso'}
               </span>
-              <span className="font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                 {data.progress.attemptsCount} intento{data.progress.attemptsCount !== 1 ? 's' : ''} · mejor: {Math.round(data.progress.bestScorePercent)}%
               </span>
             </div>
@@ -1005,8 +1056,8 @@ export default function LabPage() {
               style={{ background: isDark ? 'rgba(245,197,0,0.06)' : 'rgba(245,197,0,0.10)', border: `1px solid ${isDark ? 'rgba(245,197,0,0.30)' : 'rgba(153,128,0,0.35)'}` }}
               aria-label="Uso ético y legal"
             >
-              <span aria-hidden="true" className="text-[18px] leading-none mt-0.5">⚖️</span>
-              <p className="text-[13.5px] leading-relaxed" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+              <span aria-hidden="true" className="text-[1.125rem] leading-none mt-0.5">⚖️</span>
+              <p className="text-[0.8438rem] leading-relaxed" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
                 <strong>Uso ético y legal.</strong> Practica estas técnicas solo en los entornos simulados de RutSeg, en sistemas propios o con
                 autorización por escrito del dueño. En Colombia, acceder sin permiso a un sistema informático o interceptar sus datos es delito
                 (Ley 1273 de 2009, artículos 269A y 269C).
@@ -1021,14 +1072,14 @@ export default function LabPage() {
           <div className="h-px w-full" style={{ background: isDark ? 'rgba(26,63,150,0.2)' : 'rgba(26,63,150,0.15)' }} />
           <div className="absolute inset-0 flex items-center justify-center">
             <span
-              className="px-5 font-mono text-[10px] tracking-[0.28em] uppercase"
+              className="px-5 font-mono text-[0.625rem] tracking-[0.28em] uppercase"
               style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: isDark ? '#3A5AB8' : '#1A3F96' }}
             >
               // quiz · {data.questions.length} preguntas
             </span>
           </div>
         </div>
-        <p className="text-center text-[13px] -mt-4 animate-fade-up-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+        <p className="text-center text-[0.8125rem] -mt-4 animate-fade-up-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
           Aprueba con el 60 % o más para ganar <strong>{data.lab.points} puntos</strong>.
         </p>
 
@@ -1049,11 +1100,11 @@ export default function LabPage() {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isDark ? '#3A5AB8' : '#1A3F96'} strokeWidth="2" strokeLinecap="round">
                   <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
-                <span className="font-mono text-[11px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+                <span className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
                   Intentos anteriores
                 </span>
                 <span
-                  className="font-mono text-[10px] px-2 py-0.5 rounded"
+                  className="font-mono text-[0.625rem] px-2 py-0.5 rounded"
                   style={{ background: isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.10)', color: isDark ? '#7B9FE8' : '#1A3F96' }}
                 >
                   {attemptHistory.length}
@@ -1082,19 +1133,19 @@ export default function LabPage() {
                         '--hud-border-hover': isDark ? 'rgba(26,63,150,0.24)' : 'rgba(26,63,150,0.20)',
                       } as React.CSSProperties}
                     >
-                      <span className="font-mono text-[11px] shrink-0" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                      <span className="font-mono text-[0.6875rem] shrink-0" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                         #{h.attemptNumber}
                       </span>
                       <div
-                        className="font-mono text-[13px] font-semibold"
+                        className="font-mono text-[0.8125rem] font-semibold"
                         style={{ color: ok ? (isDark ? '#4ade80' : '#2E7D46') : (isDark ? '#f87171' : '#B23B3B'), minWidth: '3.5rem' }}
                       >
                         {Math.round(h.scorePercent)}%
                       </div>
-                      <span className="text-[12px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                      <span className="text-[0.75rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
                         {h.correctAnswersCount} correctas
                       </span>
-                      <span className="ml-auto font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                      <span className="ml-auto font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                         {formatDate(h.submittedAt)}
                       </span>
                     </div>
@@ -1129,7 +1180,7 @@ export default function LabPage() {
         {/* Submit */}
         <div className="flex flex-col items-center gap-5 pb-8 animate-fade-up-3">
           <div className="w-full max-w-sm">
-            <div className="flex justify-between font-mono text-[10px] tracking-[0.15em] uppercase mb-2"
+            <div className="flex justify-between font-mono text-[0.625rem] tracking-[0.15em] uppercase mb-2"
               style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
               <span>Progreso del quiz</span>
               <span>{answeredCount}/{data.questions.length}</span>
@@ -1145,13 +1196,13 @@ export default function LabPage() {
           <button
             onClick={handleSubmit}
             disabled={!allAnswered || submitting}
-            className="btn-neon px-10 py-4 rounded-xl text-[15px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+            className="btn-neon px-10 py-4 rounded-xl text-[0.9375rem] font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {submitting ? <span className="font-mono text-[13px] tracking-[0.15em]">Enviando…</span> : 'Enviar respuestas'}
+            {submitting ? <span className="font-mono text-[0.8125rem] tracking-[0.15em]">Enviando…</span> : 'Enviar respuestas'}
           </button>
 
           {submitError && (
-            <p className="text-[13px] text-center" style={{ color: isDark ? '#f87171' : '#B23B3B' }}>{submitError}</p>
+            <p className="text-[0.8125rem] text-center" style={{ color: isDark ? '#f87171' : '#B23B3B' }}>{submitError}</p>
           )}
         </div>
       </main>

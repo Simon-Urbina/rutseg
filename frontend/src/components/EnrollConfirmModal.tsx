@@ -94,7 +94,7 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
           </div>
 
           <p
-            className="font-mono text-[10px] tracking-[0.22em] uppercase mb-2"
+            className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2"
             style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
           >
             // confirmar inscripción
@@ -107,7 +107,7 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
             <span style={{ color: '#1A3F96' }}>{course.title}</span>?
           </h3>
           <p
-            className="text-[14px] font-light mb-7"
+            className="text-[0.875rem] font-light mb-7"
             style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
           >
             Vas a unirte a este curso. Tendrás acceso a sus{' '}
@@ -138,7 +138,7 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
             <button
               onClick={onClose}
               disabled={loading}
-              className="flex-1 py-3 rounded-xl text-[14px] font-medium transition-all disabled:opacity-50"
+              className="flex-1 py-3 rounded-xl text-[0.875rem] font-medium transition-all disabled:opacity-50"
               style={{
                 background: 'transparent',
                 color: isDark ? '#7B9FE8' : '#1A3F96',
@@ -157,7 +157,7 @@ export default function EnrollConfirmModal({ course, onClose, onEnrolled }: Prop
             <button
               onClick={handleConfirm}
               disabled={loading}
-              className="btn-neon flex-1 py-3 rounded-xl text-[14px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-neon flex-1 py-3 rounded-xl text-[0.875rem] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Inscribiendo</span>

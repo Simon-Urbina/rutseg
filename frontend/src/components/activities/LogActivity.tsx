@@ -27,25 +27,25 @@ export default function LogActivity({ config, pal, busy, done, submit }: Activit
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2 items-end">
         <label className="flex-1 min-w-[180px]">
-          <span className="block text-[12px] font-semibold mb-1" style={{ color: pal.muted }}>Filtrar (contiene)</span>
+          <span className="block text-[0.75rem] font-semibold mb-1" style={{ color: pal.muted }}>Filtrar (contiene)</span>
           <input value={filter} onChange={e => setFilter(e.target.value)} placeholder="p. ej. LOGIN_FAILED"
-            className="w-full font-mono text-[12.5px] rounded-lg px-3 py-2" style={field} spellCheck={false} />
+            className="w-full font-mono text-[0.7812rem] rounded-lg px-3 py-2" style={field} spellCheck={false} />
         </label>
         <label>
-          <span className="block text-[12px] font-semibold mb-1" style={{ color: pal.muted }}>Agrupar por</span>
-          <select value={groupBy} onChange={e => setGroupBy(Number(e.target.value))} className="text-[12.5px] rounded-lg px-2 py-2" style={field}>
+          <span className="block text-[0.75rem] font-semibold mb-1" style={{ color: pal.muted }}>Agrupar por</span>
+          <select value={groupBy} onChange={e => setGroupBy(Number(e.target.value))} className="text-[0.7812rem] rounded-lg px-2 py-2" style={field}>
             <option value={-1}>Sin agrupar</option>
             {columns.map((c, i) => <option key={c} value={i}>{c}</option>)}
           </select>
         </label>
       </div>
 
-      <p className="font-mono text-[11px]" style={{ color: pal.faint }} aria-live="polite">
+      <p className="font-mono text-[0.6875rem]" style={{ color: pal.faint }} aria-live="polite">
         {visible.length} de {rows.length} líneas
       </p>
 
       {groupBy >= 0 ? (
-        <table className="w-full text-[12.5px] font-mono" style={{ color: pal.text }}>
+        <table className="w-full text-[0.7812rem] font-mono" style={{ color: pal.text }}>
           <thead><tr style={{ color: pal.muted }}><th className="text-left py-1">{columns[groupBy]}</th><th className="text-right py-1">Líneas</th></tr></thead>
           <tbody>
             {groups.map(([k, n]) => (
@@ -55,7 +55,7 @@ export default function LogActivity({ config, pal, busy, done, submit }: Activit
         </table>
       ) : (
         <div className="rounded-lg overflow-auto max-h-72" style={{ border: `1px solid ${pal.border}`, background: pal.code }}>
-          <table className="w-full text-[12px] font-mono" style={{ color: pal.text }}>
+          <table className="w-full text-[0.75rem] font-mono" style={{ color: pal.text }}>
             <thead className="sticky top-0" style={{ background: pal.surface }}>
               <tr>{columns.map(c => <th key={c} className="text-left px-2 py-1.5 font-semibold" style={{ color: pal.muted }}>{c}</th>)}</tr>
             </thead>
@@ -73,10 +73,10 @@ export default function LogActivity({ config, pal, busy, done, submit }: Activit
       {!done && (
         <form className="flex gap-2 items-end" onSubmit={e => { e.preventDefault(); if (answer.trim()) submit({ answer }) }}>
           <label className="flex-1">
-            <span className="block text-[12px] font-semibold mb-1" style={{ color: pal.text }}>{config.answerLabel ?? 'Tu respuesta'}</span>
-            <input value={answer} onChange={e => setAnswer(e.target.value)} className="w-full font-mono text-[13px] rounded-lg px-3 py-2" style={field} spellCheck={false} />
+            <span className="block text-[0.75rem] font-semibold mb-1" style={{ color: pal.text }}>{config.answerLabel ?? 'Tu respuesta'}</span>
+            <input value={answer} onChange={e => setAnswer(e.target.value)} className="w-full font-mono text-[0.8125rem] rounded-lg px-3 py-2" style={field} spellCheck={false} />
           </label>
-          <button type="submit" disabled={busy || !answer.trim()} className="btn-neon px-5 py-2.5 rounded-xl text-[13px] font-semibold disabled:opacity-50">
+          <button type="submit" disabled={busy || !answer.trim()} className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] font-semibold disabled:opacity-50">
             {busy ? 'Revisando…' : 'Comprobar'}
           </button>
         </form>

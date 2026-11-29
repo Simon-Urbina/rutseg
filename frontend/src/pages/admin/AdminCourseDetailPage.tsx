@@ -26,7 +26,7 @@ export function PageShell({ isDark, children }: { isDark: boolean; children: Rea
 export function Breadcrumb({ isDark, items }: { isDark: boolean; items: { label: string; to?: string }[] }) {
   const navigate = useNavigate()
   return (
-    <div className="flex items-center gap-2 font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+    <div className="flex items-center gap-2 font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
       {items.map((item, i) => (
         <span key={i} className="flex items-center gap-2">
           {i > 0 && <span>/</span>}
@@ -80,7 +80,7 @@ export default function AdminCourseDetailPage() {
             <h2 className="font-display" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
               Módulos
             </h2>
-            <button onClick={() => setShowModuleForm(s => !s)} className="btn-neon flex items-center gap-2 px-4 py-2 rounded-xl text-[13px]">
+            <button onClick={() => setShowModuleForm(s => !s)} className="btn-neon flex items-center gap-2 px-4 py-2 rounded-xl text-[0.8125rem]">
               <IconPlus size={12} />
               Nuevo módulo
             </button>
@@ -96,7 +96,7 @@ export default function AdminCourseDetailPage() {
           )}
 
           {modules.length === 0 && !showModuleForm && (
-            <p className="text-[14px] mt-4" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.875rem] mt-4" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
               Este curso todavía no tiene módulos.
             </p>
           )}
@@ -118,7 +118,7 @@ export default function AdminCourseDetailPage() {
                   <p className="font-display" style={{ fontSize: '1rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     {m.position}. {m.title}
                   </p>
-                  <p className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>/{m.slug}</p>
+                  <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>/{m.slug}</p>
                 </div>
                 <IconChevronRight />
               </button>
@@ -203,16 +203,16 @@ function EditCourseForm({
       {error && <ErrorBanner message={error} isDark={isDark} />}
 
       <div className="flex items-center gap-3 flex-wrap">
-        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
           {saving ? 'Guardando…' : 'Guardar cambios'}
         </button>
-        <button type="button" onClick={togglePublish} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[14px]">
+        <button type="button" onClick={togglePublish} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[0.875rem]">
           {course.isPublished ? 'Despublicar' : 'Publicar'}
         </button>
         <button
           type="button"
           onClick={onDeleteClick}
-          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-medium"
+          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.8125rem] font-medium"
           style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
         >
           <IconTrash size={13} />
@@ -264,7 +264,7 @@ function NewModuleForm({
       <AdminTextarea label="Descripción" value={description} onChange={setDescription} isDark={isDark} rows={2} />
       <AdminInput label="Posición" type="number" value={position} onChange={setPosition} isDark={isDark} />
       {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button type="submit" disabled={loading} className="btn-neon px-5 py-2.5 rounded-xl text-[13px] disabled:opacity-50">
+      <button type="submit" disabled={loading} className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] disabled:opacity-50">
         {loading ? 'Creando…' : 'Crear módulo'}
       </button>
     </form>

@@ -40,7 +40,7 @@ const SECTIONS = [
             'Usar las técnicas y herramientas aprendidas exclusivamente en entornos controlados y con autorización explícita.',
           ].map((item, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="font-mono text-[11px] mt-0.5 shrink-0" style={{ color: '#2596be' }}>▸</span>
+              <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#2596be' }}>▸</span>
               <span>{item}</span>
             </li>
           ))}
@@ -65,7 +65,7 @@ const SECTIONS = [
             'Automatizar el envío de respuestas o manipular el sistema de puntuación con herramientas externas.',
           ].map((item, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="font-mono text-[11px] mt-0.5 shrink-0" style={{ color: '#e05c5c' }}>✕</span>
+              <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#e05c5c' }}>✕</span>
               <span>{item}</span>
             </li>
           ))}
@@ -139,7 +139,7 @@ const SECTIONS = [
             'No ceder ni compartir tu acceso con terceros.',
           ].map((item, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="font-mono text-[11px] mt-0.5 shrink-0" style={{ color: '#2596be' }}>▸</span>
+              <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#2596be' }}>▸</span>
               <span>{item}</span>
             </li>
           ))}
@@ -175,7 +175,7 @@ const SECTIONS = [
             { k: 'Correo', v: 'jacobitourbinalol@gmail.com' },
             { k: 'Proyecto', v: 'RutSeg — proyecto independiente' },
           ].map(({ k, v }) => (
-            <p key={k} className="font-mono text-[13px]">
+            <p key={k} className="font-mono text-[0.8125rem]">
               <span style={{ color: '#2596be' }}>{k}</span>
               <span style={{ color: '#3A5AB8' }}>: </span>
               <span>{v}</span>
@@ -218,7 +218,7 @@ export default function TermsOfUsePage() {
         />
         <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-16">
           <p
-            className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4"
+            className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
             style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
           >
             // legal
@@ -237,7 +237,7 @@ export default function TermsOfUsePage() {
             Al usar RutSeg aceptas estos términos. Léelos con atención antes de registrarte.
           </p>
           <p
-            className="font-mono text-[11px] mt-6"
+            className="font-mono text-[0.6875rem] mt-6"
             style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
           >
             Última actualización: agosto 2026
@@ -260,7 +260,7 @@ export default function TermsOfUsePage() {
           >
             <div className="flex items-start gap-5 mb-5">
               <span
-                className="font-mono text-[11px] tracking-[0.18em] shrink-0 mt-1"
+                className="font-mono text-[0.6875rem] tracking-[0.18em] shrink-0 mt-1"
                 style={{ color: '#2596be' }}
               >
                 {label}
@@ -276,7 +276,7 @@ export default function TermsOfUsePage() {
               </h2>
             </div>
             <div
-              className="text-[15px] leading-relaxed space-y-3"
+              className="text-[0.9375rem] leading-relaxed space-y-3"
               style={{ color: isDark ? '#8BAAD8' : '#1E2A4A' }}
             >
               {content}

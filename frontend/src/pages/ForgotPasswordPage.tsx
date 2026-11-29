@@ -43,13 +43,13 @@ export default function ForgotPasswordPage() {
       subheadline="Ingresa tu correo y te enviaremos las instrucciones para restablecer tu contraseña."
     >
       <div className="mb-10">
-        <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4" style={{ color: textSub }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: textSub }}>
           // restablecer contraseña
         </p>
         <h2 className="font-display" style={{ fontSize: 'clamp(1.6rem, 7vw, 2.25rem)', lineHeight: 1.15, color: textMain }}>
           ¿Olvidaste tu contraseña?
         </h2>
-        <p className="text-[15px] mt-3" style={{ color: textSub }}>
+        <p className="text-[0.9375rem] mt-3" style={{ color: textSub }}>
           ¿Ya la recordaste?{' '}
           <Link to="/login" className="font-semibold hover:underline transition-colors" style={{ color: isDark ? '#F5C500' : '#1A3F96' }}>
             Volver al login →
@@ -72,12 +72,12 @@ export default function ForgotPasswordPage() {
             </svg>
           </div>
           <p className="font-display text-xl" style={{ color: textMain }}>Instrucciones enviadas</p>
-          <p className="text-[14px]" style={{ color: textMuted }}>
+          <p className="text-[0.875rem]" style={{ color: textMuted }}>
             Si <span style={{ color: '#2596be' }}>{email}</span> está registrado, recibirás un enlace para restablecer tu contraseña.
           </p>
           <Link
             to="/login"
-            className="inline-block mt-2 font-mono text-[12px] tracking-wide hover:underline"
+            className="inline-block mt-2 font-mono text-[0.75rem] tracking-wide hover:underline"
             style={{ color: textMuted }}
           >
             ← Volver al login
@@ -86,7 +86,7 @@ export default function ForgotPasswordPage() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-8">
           <div className="space-y-2">
-            <label className="block font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: textSub }}>
+            <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: textSub }}>
               Correo electrónico
             </label>
             <input
@@ -97,7 +97,7 @@ export default function ForgotPasswordPage() {
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
               placeholder="operador@example.com"
-              className="input-terminal w-full text-[15px] px-5 py-3.5"
+              className="input-terminal w-full text-[0.9375rem] px-5 py-3.5"
               style={{
                 color: textMain,
                 border: `1px solid ${focused ? '#2596be' : isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.35)'}`,
@@ -111,14 +111,14 @@ export default function ForgotPasswordPage() {
             <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
               style={{ background: isDark ? 'rgba(6,13,31,0.6)' : '#eef0f8', border: '1px solid rgba(26,63,150,0.25)', borderLeft: '3px solid #1A3F96' }}>
               <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
-              <p className="text-[14px]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
+              <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
             </div>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="btn-neon w-full py-4 rounded-xl text-[15px] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-neon w-full py-4 rounded-xl text-[0.9375rem] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Enviando</span> : 'Enviar instrucciones'}
           </button>

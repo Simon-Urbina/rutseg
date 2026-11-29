@@ -110,9 +110,9 @@ export default function ActivityHeatmap({ today, days, isDark }: Props) {
           )}
         </svg>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: textMuted }}>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem]" style={{ color: textMuted }}>
         <span>{summary}</span>
-        <span className="flex items-center gap-1 font-mono text-[10px]">
+        <span className="flex items-center gap-1 font-mono text-[0.625rem]">
           Menos
           {palette.map((c, i) => (
             <span

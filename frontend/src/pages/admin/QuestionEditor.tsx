@@ -35,7 +35,7 @@ export default function QuestionEditor({ order, labId, question, isDark, onSaved
     return (
       <button
         onClick={() => setPickingType(true)}
-        className="w-full flex items-center justify-center gap-2 px-5 py-6 rounded-xl text-[14px] font-medium transition-all"
+        className="w-full flex items-center justify-center gap-2 px-5 py-6 rounded-xl text-[0.875rem] font-medium transition-all"
         style={{ ...boxStyle, color: isDark ? '#7B9FE8' : '#1A3F96', borderStyle: 'dashed' }}
       >
         <IconPlus size={13} />
@@ -47,18 +47,18 @@ export default function QuestionEditor({ order, labId, question, isDark, onSaved
   if (!question && pickingType && !draftType) {
     return (
       <div className="hud-panel hud-static p-6 space-y-4" style={hudStyle}>
-        <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
           Pregunta {order} — elige el tipo
         </p>
         <div className="flex gap-3 flex-wrap">
-          <button onClick={() => setDraftType('multiple_choice')} className="btn-ghost-light px-5 py-3 rounded-xl text-[14px]">
+          <button onClick={() => setDraftType('multiple_choice')} className="btn-ghost-light px-5 py-3 rounded-xl text-[0.875rem]">
             Opción múltiple
           </button>
-          <button onClick={() => setDraftType('activity_response')} className="btn-ghost-light px-5 py-3 rounded-xl text-[14px]">
+          <button onClick={() => setDraftType('activity_response')} className="btn-ghost-light px-5 py-3 rounded-xl text-[0.875rem]">
             Actividad práctica
           </button>
         </div>
-        <button onClick={() => setPickingType(false)} className="text-[13px] underline" style={{ color: '#4A70CC' }}>
+        <button onClick={() => setPickingType(false)} className="text-[0.8125rem] underline" style={{ color: '#4A70CC' }}>
           Cancelar
         </button>
       </div>
@@ -82,13 +82,13 @@ export default function QuestionEditor({ order, labId, question, isDark, onSaved
     return (
       <div className="hud-panel hud-static flex items-center justify-between gap-4 p-5" style={hudStyle}>
         <div>
-          <p className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
             Pregunta {order} · {question.questionType === 'multiple_choice' ? 'Opción múltiple' : 'Actividad práctica'}
           </p>
-          <p className="text-[14px]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{question.questionText}</p>
+          <p className="text-[0.875rem]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{question.questionText}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <button onClick={() => setCollapsed(false)} className="btn-ghost-light px-4 py-2 rounded-lg text-[13px]">
+          <button onClick={() => setCollapsed(false)} className="btn-ghost-light px-4 py-2 rounded-lg text-[0.8125rem]">
             Editar
           </button>
           <button
@@ -147,17 +147,17 @@ function NewQuestionForm({
       '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
       '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
     } as React.CSSProperties}>
-      <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         Pregunta {order} — {questionType === 'multiple_choice' ? 'Opción múltiple' : 'Actividad práctica'}
       </p>
       <AdminInput label="Texto de la pregunta" value={questionText} onChange={setQuestionText} isDark={isDark} />
       <AdminTextarea label="Explicación (se muestra tras responder)" value={explanation} onChange={setExplanation} isDark={isDark} rows={2} />
       {error && <ErrorBanner message={error} isDark={isDark} />}
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={loading} className="btn-neon px-5 py-2.5 rounded-xl text-[13px] disabled:opacity-50">
+        <button type="submit" disabled={loading} className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] disabled:opacity-50">
           {loading ? 'Creando…' : 'Crear pregunta'}
         </button>
-        <button type="button" onClick={onCancel} className="text-[13px] underline" style={{ color: '#4A70CC' }}>
+        <button type="button" onClick={onCancel} className="text-[0.8125rem] underline" style={{ color: '#4A70CC' }}>
           Cancelar
         </button>
       </div>
@@ -193,10 +193,10 @@ function ExistingQuestionEditor({
       '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
     } as React.CSSProperties}>
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
           Pregunta {order} · {question.questionType === 'multiple_choice' ? 'Opción múltiple' : 'Actividad práctica'}
         </p>
-        <button onClick={onCollapse} className="text-[13px] underline" style={{ color: '#4A70CC' }}>
+        <button onClick={onCollapse} className="text-[0.8125rem] underline" style={{ color: '#4A70CC' }}>
           Cerrar
         </button>
       </div>
@@ -204,7 +204,7 @@ function ExistingQuestionEditor({
       <AdminInput label="Texto de la pregunta" value={questionText} onChange={setQuestionText} isDark={isDark} />
       <AdminTextarea label="Explicación" value={explanation} onChange={setExplanation} isDark={isDark} rows={2} />
       {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button onClick={handleSaveText} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[13px] disabled:opacity-50">
+      <button onClick={handleSaveText} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[0.8125rem] disabled:opacity-50">
         {saving ? 'Guardando…' : 'Guardar texto'}
       </button>
 
@@ -281,7 +281,7 @@ function OptionsEditor({
 
   return (
     <div className="space-y-3 pt-2" style={{ borderTop: `1px solid ${isDark ? 'rgba(26,63,150,0.14)' : 'rgba(26,63,150,0.10)'}` }}>
-      <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         Opciones — marca la correcta
       </p>
       {error && <ErrorBanner message={error} isDark={isDark} />}
@@ -303,7 +303,7 @@ function OptionsEditor({
             value={option.optionText}
             onChange={e => handleTextChange(option.id, e.target.value)}
             onBlur={() => handleTextBlur(option)}
-            className="tech-input flex-1 min-w-0 px-4 py-2 text-[14px]"
+            className="tech-input flex-1 min-w-0 px-4 py-2 text-[0.875rem]"
             style={{ background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff', color: isDark ? '#C8D5EE' : '#0A1545' }}
           />
           <button
@@ -317,11 +317,11 @@ function OptionsEditor({
         </div>
       ))}
       {lengthWarning(question.options) && (
-        <p className="text-[12px] rounded-lg px-3 py-2" style={{ color: isDark ? '#F5C500' : '#7A6400', background: 'rgba(245,197,0,0.08)', border: '1px solid rgba(245,197,0,0.3)' }}>
+        <p className="text-[0.75rem] rounded-lg px-3 py-2" style={{ color: isDark ? '#F5C500' : '#7A6400', background: 'rgba(245,197,0,0.08)', border: '1px solid rgba(245,197,0,0.3)' }}>
           {lengthWarning(question.options)}
         </p>
       )}
-      <button onClick={handleAdd} className="flex items-center gap-2 text-[13px] font-medium" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <button onClick={handleAdd} className="flex items-center gap-2 text-[0.8125rem] font-medium" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         <IconPlus size={12} />
         Agregar opción
       </button>
@@ -448,7 +448,7 @@ function ActivityEditor({
 
   return (
     <div className="space-y-4 pt-2" style={{ borderTop: `1px solid ${isDark ? 'rgba(26,63,150,0.14)' : 'rgba(26,63,150,0.10)'}` }}>
-      <p className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         Actividad práctica
       </p>
       <AdminSelect label="Tipo de actividad" value={activityType} onChange={setActivityType} isDark={isDark} options={TYPE_OPTIONS} />
@@ -486,7 +486,7 @@ function ActivityEditor({
         </>
       ) : (
         <>
-          <button type="button" onClick={useTemplate} className="btn-ghost-light px-4 py-2 rounded-xl text-[12px]">
+          <button type="button" onClick={useTemplate} className="btn-ghost-light px-4 py-2 rounded-xl text-[0.75rem]">
             Cargar plantilla de este tipo
           </button>
           <AdminTextarea label="Configuración (la ve el estudiante, JSON)" value={configText} onChange={setConfigText} isDark={isDark} rows={8} mono />
@@ -496,7 +496,7 @@ function ActivityEditor({
       <AdminInput label="Pista (aparece tras 2 intentos fallidos)" value={hint} onChange={setHint} isDark={isDark} placeholder="Revisa qué parte de la URL identifica el recurso." />
       <AdminInput label="Mensaje de éxito" value={successFeedback} onChange={setSuccessFeedback} isDark={isDark} placeholder="¡Correcto! ..." />
       {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button onClick={handleSave} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[13px] disabled:opacity-50">
+      <button onClick={handleSave} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[0.8125rem] disabled:opacity-50">
         {saving ? 'Guardando…' : activity ? 'Guardar actividad' : 'Crear actividad'}
       </button>
     </div>

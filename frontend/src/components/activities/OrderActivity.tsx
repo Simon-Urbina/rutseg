@@ -29,16 +29,16 @@ export default function OrderActivity({ config, pal, busy, done, submit }: Activ
             className="flex items-center gap-3 rounded-lg p-3"
             style={{ background: dragging === i ? pal.selected : pal.surface, border: `1px solid ${dragging === i ? pal.accent : pal.border}`, cursor: done ? 'default' : 'grab' }}
           >
-            <span className="font-mono text-[12px] w-6 h-6 rounded-full flex items-center justify-center shrink-0" style={{ background: pal.accent, color: '#fff' }}>
+            <span className="font-mono text-[0.75rem] w-6 h-6 rounded-full flex items-center justify-center shrink-0" style={{ background: pal.accent, color: '#fff' }}>
               {i + 1}
             </span>
-            <span className="flex-1 text-[13.5px]" style={{ color: pal.text }}>{st.text}</span>
+            <span className="flex-1 text-[0.8438rem]" style={{ color: pal.text }}>{st.text}</span>
             {!done && (
               <span className="flex flex-col gap-0.5">
                 <button type="button" aria-label={`Subir: ${st.text}`} disabled={i === 0} onClick={() => move(i, i - 1)}
-                  className="w-7 h-6 rounded text-[12px] disabled:opacity-30" style={{ border: `1px solid ${pal.border}`, color: pal.muted }}>↑</button>
+                  className="w-7 h-6 rounded text-[0.75rem] disabled:opacity-30" style={{ border: `1px solid ${pal.border}`, color: pal.muted }}>↑</button>
                 <button type="button" aria-label={`Bajar: ${st.text}`} disabled={i === steps.length - 1} onClick={() => move(i, i + 1)}
-                  className="w-7 h-6 rounded text-[12px] disabled:opacity-30" style={{ border: `1px solid ${pal.border}`, color: pal.muted }}>↓</button>
+                  className="w-7 h-6 rounded text-[0.75rem] disabled:opacity-30" style={{ border: `1px solid ${pal.border}`, color: pal.muted }}>↓</button>
               </span>
             )}
           </li>
@@ -47,7 +47,7 @@ export default function OrderActivity({ config, pal, busy, done, submit }: Activ
       {!done && (
         <button
           type="button"
-          className="btn-neon px-5 py-2.5 rounded-xl text-[13px] font-semibold disabled:opacity-50"
+          className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] font-semibold disabled:opacity-50"
           disabled={busy}
           onClick={() => submit({ order: steps.map(s => s.id) })}
         >

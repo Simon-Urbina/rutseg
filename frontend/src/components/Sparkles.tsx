@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import { prefersReducedMotion } from '../lib/a11y'
 
 const COLORS = ['#F5C500', '#2596be', '#C8D5EE', '#ffffff']
 const LIFETIME_MS = 700
@@ -41,7 +42,7 @@ function useRandomInterval(
   callbackRef.current = callback
 
   useEffect(() => {
-    if (minDelay === null || maxDelay === null) return
+    if (minDelay === null || maxDelay === null || prefersReducedMotion()) return
 
     let timeoutId: ReturnType<typeof setTimeout> | undefined
 

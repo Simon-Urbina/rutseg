@@ -58,7 +58,7 @@ export default function GoogleLinkButton<T>({ isDark, onLinked }: { isDark: bool
     <div>
       <div ref={buttonRef} className="flex justify-center" style={{ opacity: loading ? 0.6 : 1, pointerEvents: loading ? 'none' : 'auto' }} />
       {error && (
-        <p className="text-[12px] mt-2 text-center" style={{ color: '#ef4444' }}>{error}</p>
+        <p className="text-[0.75rem] mt-2 text-center" style={{ color: '#ef4444' }}>{error}</p>
       )}
     </div>
   )

@@ -329,7 +329,7 @@ export default function ChatWidget() {
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: textPrimary, lineHeight: 1 }}>
                   Uchi
                 </p>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: textSecondary, letterSpacing: '0.18em', textTransform: 'uppercase', marginTop: '2px' }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.5625rem', color: textSecondary, letterSpacing: '0.18em', textTransform: 'uppercase', marginTop: '2px' }}>
                   {thinking ? 'pensando...' : streaming ? 'escribiendo...' : 'asistente'}
                 </p>
               </div>
@@ -359,15 +359,15 @@ export default function ChatWidget() {
           >
             {messages.length === 0 && (
               <div style={{ margin: 'auto', textAlign: 'center', padding: '1rem' }}>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: textSecondary, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: textSecondary, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                   // Uchi listo
                 </p>
                 {user && progress && (
-                  <p style={{ fontSize: '14px', color: textPrimary, lineHeight: 1.5, marginBottom: '0.5rem' }}>
+                  <p style={{ fontSize: '0.875rem', color: textPrimary, lineHeight: 1.5, marginBottom: '0.5rem' }}>
                     {streakGreeting(progress)}
                   </p>
                 )}
-                <p style={{ fontSize: '13px', color: textSecondary, lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.8125rem', color: textSecondary, lineHeight: 1.5 }}>
                   Pregúntame sobre tus labs, conceptos de ciberseguridad o cómo usar la plataforma.
                 </p>
               </div>
@@ -390,7 +390,7 @@ export default function ChatWidget() {
                       ? 'rgba(26,63,150,0.18)'
                       : isDark ? 'rgba(6,13,31,0.5)' : 'rgba(210,220,245,0.5)',
                     border: `1px solid ${msg.role === 'user' ? 'rgba(26,63,150,0.3)' : border}`,
-                    fontSize: '13px',
+                    fontSize: '0.8125rem',
                     lineHeight: 1.55,
                     color: textPrimary,
                     fontFamily: 'var(--font-sans)',
@@ -399,7 +399,7 @@ export default function ChatWidget() {
                   }}
                 >
                   {msg.role === 'assistant' && thinking && i === messages.length - 1 && msg.content === '' ? (
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#2596be', letterSpacing: '0.15em' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: '#2596be', letterSpacing: '0.15em' }}>
                       pensando
                       <span className="cursor-blink">...</span>
                     </span>
@@ -409,7 +409,7 @@ export default function ChatWidget() {
                         ? renderMessageContent(msg.content, handleLinkNavigate, '#2596be')
                         : msg.content}
                       {msg.role === 'assistant' && streaming && !thinking && i === messages.length - 1 && (
-                        <span className="cursor-blink" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#2596be' }}>▋</span>
+                        <span className="cursor-blink" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: '#2596be' }}>▋</span>
                       )}
                     </>
                   )}
@@ -446,7 +446,7 @@ export default function ChatWidget() {
                 disabled={streaming}
                 style={{
                   flex: 1, background: 'transparent', border: 'none', outline: 'none',
-                  resize: 'none', fontFamily: 'var(--font-sans)', fontSize: '13px',
+                  resize: 'none', fontFamily: 'var(--font-sans)', fontSize: '0.8125rem',
                   color: textPrimary, lineHeight: '20px', maxHeight: '100px',
                   overflowY: 'hidden', padding: 0, margin: 0,
                   height: '20px', display: 'block',
@@ -476,7 +476,7 @@ export default function ChatWidget() {
               </button>
             </div>
             {!isMobile && (
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: textSecondary, textAlign: 'center', marginTop: '0.375rem', letterSpacing: '0.1em' }}>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.5625rem', color: textSecondary, textAlign: 'center', marginTop: '0.375rem', letterSpacing: '0.1em' }}>
                 Enter para enviar · Shift+Enter nueva línea
               </p>
             )}

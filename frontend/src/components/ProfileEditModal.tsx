@@ -36,7 +36,7 @@ function Field({
   return (
     <div className="space-y-2">
       <label
-        className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+        className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
         style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
       >
         {label}
@@ -50,7 +50,7 @@ function Field({
           onBlur={() => setFocused(false)}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className="input-terminal w-full text-[15px]"
+          className="input-terminal w-full text-[0.9375rem]"
           style={{
             color: isDark ? '#C8D5EE' : '#0A1545',
             borderBottomWidth: '1.5px',
@@ -71,7 +71,7 @@ function Field({
         />
       </div>
       {hint && (
-        <p className="text-[12px] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#4A70CC' }}>
+        <p className="text-[0.75rem] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#4A70CC' }}>
           {hint}
         </p>
       )}
@@ -92,7 +92,7 @@ function TextareaField({
   return (
     <div className="space-y-2">
       <label
-        className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+        className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
         style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
       >
         {label}
@@ -103,7 +103,7 @@ function TextareaField({
         placeholder={placeholder}
         rows={3}
         maxLength={500}
-        className="tech-input w-full text-[15px] p-3"
+        className="tech-input w-full text-[0.9375rem] p-3"
         style={{
           background: isDark ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.02)',
           color: isDark ? '#C8D5EE' : '#0A1545',
@@ -113,7 +113,7 @@ function TextareaField({
         } as React.CSSProperties}
       />
       {hint && (
-        <p className="font-mono text-[10px]" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+        <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
           {hint}
         </p>
       )}
@@ -125,7 +125,7 @@ function SectionHeading({ isDark, kicker, title }: { isDark: boolean; kicker: st
   return (
     <div>
       <p
-        className="font-mono text-[10px] tracking-[0.22em] uppercase mb-1.5 font-semibold"
+        className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-1.5 font-semibold"
         style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
       >
         {kicker}
@@ -332,7 +332,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
         >
           <div>
             <p
-              className="font-mono text-[10px] tracking-[0.22em] uppercase mb-1"
+              className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-1"
               style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
             >
               // configuración
@@ -418,10 +418,10 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 </div>
               </label>
               <div>
-                <p className="text-[13px] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                <p className="text-[0.8125rem] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   Foto de perfil
                 </p>
-                <p className="font-mono text-[10px] mt-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <p className="font-mono text-[0.625rem] mt-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                   JPG · máx 5 MB
                 </p>
               </div>
@@ -454,10 +454,10 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 className="mt-1 w-4 h-4 accent-[#2596be]"
               />
               <span>
-                <span className="block text-[14px] font-medium" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                <span className="block text-[0.875rem] font-medium" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
                   Perfil público
                 </span>
-                <span className="block text-[12px] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <span className="block text-[0.75rem] mt-0.5" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
                   {profilePublic
                     ? 'Cualquiera con el enlace ve tu racha, liga, insignias y certificados. Tu correo nunca se muestra.'
                     : 'Solo tú ves tu perfil. Tus certificados se pueden seguir verificando con su código.'}
@@ -471,7 +471,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
             <button
               type="submit"
               disabled={profileLoading || !profileChanged}
-              className="btn-neon w-full py-3.5 rounded-xl text-[15px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-neon w-full py-3.5 rounded-xl text-[0.9375rem] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {profileLoading ? (
                 <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Guardando</span>
@@ -488,7 +488,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
             <SectionHeading isDark={isDark} kicker="// seguridad" title="Contraseña" />
 
             {!initialProfile.hasPassword && (
-              <p className="text-[13px] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+              <p className="text-[0.8125rem] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
                 Tu cuenta inicia sesión con Google. Puedes agregar una contraseña como método de respaldo — no hace falta la actual porque todavía no tienes una.
               </p>
             )}
@@ -508,7 +508,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
                 passwordLoading || !newPassword || !confirmPassword ||
                 (initialProfile.hasPassword && !currentPassword)
               }
-              className="btn-gold w-full py-3.5 rounded-xl text-[15px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-gold w-full py-3.5 rounded-xl text-[0.9375rem] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {passwordLoading ? (
                 <span className="font-mono text-xs tracking-[0.15em] cursor-blink">
@@ -536,17 +536,17 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
               <div className="flex items-center gap-3">
                 <GoogleGlyph />
                 <div>
-                  <p className="text-[14px] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                  <p className="text-[0.875rem] font-medium" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     Google
                   </p>
-                  <p className="font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  <p className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                     {googleLinked ? 'Conectada' : 'No conectada'}
                   </p>
                 </div>
               </div>
               {googleLinked ? (
                 <span
-                  className="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 rounded shrink-0"
+                  className="font-mono text-[0.625rem] tracking-[0.14em] uppercase px-2.5 py-1 rounded shrink-0"
                   style={{ color: '#52ad70', background: 'rgba(82,173,112,0.10)', border: '1px solid rgba(82,173,112,0.30)' }}
                 >
                   ✓ Vinculada

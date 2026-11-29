@@ -82,7 +82,7 @@ export default function SocialAuthButtons() {
     <div>
       <div className="flex items-center gap-3 my-6">
         <div className="flex-1 h-px" style={{ background: lineColor }} />
-        <span className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: labelColor }}>
+        <span className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: labelColor }}>
           o continúa con
         </span>
         <div className="flex-1 h-px" style={{ background: lineColor }} />
@@ -92,7 +92,7 @@ export default function SocialAuthButtons() {
         <div ref={googleButtonRef} className="flex justify-center" />
       </div>
 
-      <p className="text-[12px] mt-3 text-center leading-relaxed" style={{ color: labelColor }}>
+      <p className="text-[0.75rem] mt-3 text-center leading-relaxed" style={{ color: labelColor }}>
         Al continuar con Google, aceptas nuestra{' '}
         <Link to="/privacy-policy" target="_blank" className="font-semibold hover:underline" style={{ color: labelColor }}>
           Política de Privacidad
@@ -104,7 +104,7 @@ export default function SocialAuthButtons() {
       </p>
 
       {error && (
-        <p className="text-[13px] mt-2 text-center" style={{ color: '#ef4444' }}>{error}</p>
+        <p className="text-[0.8125rem] mt-2 text-center" style={{ color: '#ef4444' }}>{error}</p>
       )}
     </div>
   )

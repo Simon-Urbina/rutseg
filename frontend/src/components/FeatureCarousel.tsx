@@ -73,7 +73,7 @@ export function FeatureCarousel({ cards }: { cards: FeatureCarouselCard[] }) {
                   <div className="flex items-center justify-between mb-6">
                     <IconBadge isDark={isDark} accent={activeCard.accent} icon={activeCard.icon} />
                     <span
-                      className="font-mono text-[10px] tracking-[0.18em] uppercase px-3 py-1 rounded border font-semibold"
+                      className="font-mono text-[0.625rem] tracking-[0.18em] uppercase px-3 py-1 rounded border font-semibold"
                       style={{ color: activeCard.accent, background: `${activeCard.accent}10`, borderColor: `${activeCard.accent}30` }}
                     >
                       {activeCard.kicker}

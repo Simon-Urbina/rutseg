@@ -45,7 +45,7 @@ export default function DonationResultPage() {
       <Header />
       <section className="max-w-2xl mx-auto px-6 py-24 flex flex-col items-center text-center min-h-[70vh]">
         {!msg ? (
-          <p className="font-mono text-[13px]" style={{ color: textSecondary }}>Consultando tu donación…</p>
+          <p className="font-mono text-[0.8125rem]" style={{ color: textSecondary }}>Consultando tu donación…</p>
         ) : (
           <>
             <div className="mb-8" style={{ opacity: msg.ok ? 1 : 0.45, filter: msg.ok ? undefined : 'grayscale(0.6)' }}>
@@ -55,22 +55,22 @@ export default function DonationResultPage() {
               {msg.title}
             </h1>
             {status === 'APPROVED' && amountCop !== null && (
-              <p className="font-mono text-[15px] mb-4" style={{ color: '#FF3D6E' }}>
+              <p className="font-mono text-[0.9375rem] mb-4" style={{ color: '#FF3D6E' }}>
                 ${amountCop.toLocaleString('es-CO')} COP
               </p>
             )}
-            <p className="text-[16px] font-light mb-10" style={{ color: textSecondary, lineHeight: 1.65 }}>
+            <p className="text-[1rem] font-light mb-10" style={{ color: textSecondary, lineHeight: 1.65 }}>
               {msg.body}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {!msg.ok && (
-                <Link to="/donar" className="btn-neon px-6 py-3 text-[14px] font-semibold" style={{ borderRadius: '9999px' }}>
+                <Link to="/donar" className="btn-neon px-6 py-3 text-[0.875rem] font-semibold" style={{ borderRadius: '9999px' }}>
                   Volver a donaciones
                 </Link>
               )}
               <Link
                 to="/"
-                className="px-6 py-3 text-[14px] font-semibold rounded-full border"
+                className="px-6 py-3 text-[0.875rem] font-semibold rounded-full border"
                 style={{ borderColor: isDark ? 'rgba(26,63,150,0.35)' : 'rgba(26,63,150,0.25)', color: textSecondary }}
               >
                 Ir al inicio

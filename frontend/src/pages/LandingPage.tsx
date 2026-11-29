@@ -196,15 +196,15 @@ export default function LandingPage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-8">
             {token ? (
-              <Link to="/dashboard" className="btn-neon text-[15px]">
+              <Link to="/dashboard" className="btn-neon text-[0.9375rem]">
                 Ir al dashboard →
               </Link>
             ) : (
               <>
-                <Link to="/register" className="btn-neon text-[15px]">
+                <Link to="/register" className="btn-neon text-[0.9375rem]">
                   Empezar gratis →
                 </Link>
-                <Link to="/login" className="btn-ghost-light text-[15px]">
+                <Link to="/login" className="btn-ghost-light text-[0.9375rem]">
                   Ya tengo cuenta
                 </Link>
               </>
@@ -227,7 +227,7 @@ export default function LandingPage() {
                   {val}
                 </p>
                 <p
-                  className="font-mono text-[10px] tracking-[0.2em] uppercase mt-2 font-medium"
+                  className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mt-2 font-medium"
                   style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
                 >
                   {label}
@@ -351,10 +351,10 @@ export default function LandingPage() {
               Crea tu cuenta institucional gratis, accede a tu primer laboratorio y comienza a sumar puntos.
             </p>
             <div className="flex flex-col items-center justify-center gap-4">
-              <Link to="/demo" className="btn-ghost-light text-[16px] py-3.5 px-8">
+              <Link to="/demo" className="btn-ghost-light text-[1rem] py-3.5 px-8">
                 Probar un laboratorio gratis, sin registro →
               </Link>
-              <Link to="/register" className="btn-neon text-[16px] py-3.5 px-8">
+              <Link to="/register" className="btn-neon text-[1rem] py-3.5 px-8">
                 Crear cuenta gratis →
               </Link>
             </div>

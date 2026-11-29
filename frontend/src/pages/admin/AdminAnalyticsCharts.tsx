@@ -76,7 +76,7 @@ export function ChartCard({ isDark, title, children }: { isDark: boolean; title:
         '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
       } as CSSProperties}
     >
-      <h3 className="font-mono text-[11px] tracking-[0.16em] uppercase mb-4" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+      <h3 className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase mb-4" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
         {title}
       </h3>
       {children}

@@ -49,27 +49,27 @@ export default function ConfirmDeleteModal({ open, title, warningDetail, require
         } as React.CSSProperties}
         onClick={e => e.stopPropagation()}
       >
-        <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-3" style={{ color: '#1A3F96' }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: '#1A3F96' }}>
           // acción irreversible
         </p>
         <h3 className="font-display mb-3" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
           Borrar {title}
         </h3>
         {warningDetail && (
-          <p className="text-[14px] mb-4" style={{ color: isDark ? '#7B9FE8' : '#2451C8', lineHeight: 1.6 }}>
+          <p className="text-[0.875rem] mb-4" style={{ color: isDark ? '#7B9FE8' : '#2451C8', lineHeight: 1.6 }}>
             {warningDetail}
           </p>
         )}
         {requireTypedSlug && (
           <div className="mb-4">
-            <label className="block font-mono text-[10px] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+            <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-2" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
               Escribe «{requireTypedSlug}» para confirmar
             </label>
             <input
               type="text"
               value={typed}
               onChange={e => setTyped(e.target.value)}
-              className="tech-input w-full px-4 py-2.5 text-[14px]"
+              className="tech-input w-full px-4 py-2.5 text-[0.875rem]"
               style={{
                 background: 'transparent',
                 color: isDark ? '#C8D5EE' : '#0A1545',
@@ -81,15 +81,15 @@ export default function ConfirmDeleteModal({ open, title, warningDetail, require
             />
           </div>
         )}
-        {error && <p className="text-[13px] mb-4" style={{ color: '#c65b5b' }}>{error}</p>}
+        {error && <p className="text-[0.8125rem] mb-4" style={{ color: '#c65b5b' }}>{error}</p>}
         <div className="flex gap-3 justify-end">
-          <button onClick={onCancel} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[14px]">
+          <button onClick={onCancel} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[0.875rem]">
             Cancelar
           </button>
           <button
             onClick={handleConfirm}
             disabled={!canConfirm || loading}
-            className="px-5 py-2.5 rounded-xl text-[14px] font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-xl text-[0.875rem] font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed"
             style={{ background: '#8a2020' }}
           >
             {loading ? 'Borrando…' : 'Borrar definitivamente'}

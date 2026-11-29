@@ -95,7 +95,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
           </div>
 
           <p
-            className="font-mono text-[10px] tracking-[0.22em] uppercase mb-2"
+            className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2"
             style={{ color: '#dc2626' }}
           >
             // abandonar curso
@@ -108,7 +108,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
             <span style={{ color: '#dc2626' }}>{course.title}</span>?
           </h3>
           <p
-            className="text-[14px] font-light mb-7"
+            className="text-[0.875rem] font-light mb-7"
             style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
           >
             Perderás acceso a los laboratorios de este curso hasta que te vuelvas a inscribir.
@@ -137,7 +137,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
             <button
               onClick={onClose}
               disabled={loading}
-              className="flex-1 py-3 rounded-xl text-[14px] font-medium transition-all disabled:opacity-50"
+              className="flex-1 py-3 rounded-xl text-[0.875rem] font-medium transition-all disabled:opacity-50"
               style={{
                 background: 'transparent',
                 color: isDark ? '#7B9FE8' : '#1A3F96',
@@ -156,7 +156,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
             <button
               onClick={handleConfirm}
               disabled={loading}
-              className="flex-1 py-3 rounded-xl text-[14px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="flex-1 py-3 rounded-xl text-[0.875rem] font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               style={{ background: '#dc2626', color: '#fff' }}
               onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#b91c1c' }}
               onMouseLeave={e => { e.currentTarget.style.background = '#dc2626' }}

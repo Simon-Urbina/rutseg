@@ -52,20 +52,20 @@ export default function AdminUsersPage() {
             value={searchInput}
             onChange={e => setSearchInput(e.target.value)}
             placeholder="Buscar por username o email…"
-            className="tech-input px-4 py-2.5 text-[14px] w-64"
+            className="tech-input px-4 py-2.5 text-[0.875rem] w-64"
             style={{
               background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
               color: isDark ? '#C8D5EE' : '#0A1545',
             }}
           />
-          <button type="submit" className="btn-neon px-5 py-2.5 rounded-xl text-[14px]">Buscar</button>
+          <button type="submit" className="btn-neon px-5 py-2.5 rounded-xl text-[0.875rem]">Buscar</button>
         </form>
       </div>
 
       {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
 
       {!loading && !error && users.length === 0 && (
-        <p className="text-[14px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+        <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
           No se encontraron usuarios{search ? ` para "${search}"` : ''}.
         </p>
       )}
@@ -90,7 +90,7 @@ export default function AdminUsersPage() {
                 </h3>
                 <RoleBadge role={u.role} />
               </div>
-              <p className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+              <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
                 {u.email} · {u.points} pts · desde {new Date(u.createdAt).toLocaleDateString('es-CO')}
               </p>
             </div>
@@ -101,7 +101,7 @@ export default function AdminUsersPage() {
 
       {totalPages > 1 && (
         <div className="flex flex-col items-center gap-3 mt-8">
-          <span className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+          <span className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
             Página {page} de {totalPages} · {total} usuarios
           </span>
           <ContinuousPagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
@@ -115,7 +115,7 @@ export function RoleBadge({ role }: { role: 'user' | 'admin' }) {
   const isAdmin = role === 'admin'
   return (
     <span
-      className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-1 rounded"
+      className="font-mono text-[0.625rem] tracking-[0.14em] uppercase px-2 py-1 rounded"
       style={{
         color: isAdmin ? '#8a5cf6' : '#4A70CC',
         background: isAdmin ? 'rgba(138,92,246,0.10)' : 'rgba(74,112,204,0.10)',

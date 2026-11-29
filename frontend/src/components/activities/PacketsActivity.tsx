@@ -109,20 +109,20 @@ export default function PacketsActivity({ config, pal, busy, done, submit }: Act
   return (
     <div className="space-y-3">
       <label className="block">
-        <span className="block text-[12px] font-semibold mb-1" style={{ color: pal.muted }}>Filtro de visualización</span>
+        <span className="block text-[0.75rem] font-semibold mb-1" style={{ color: pal.muted }}>Filtro de visualización</span>
         <input value={filter} onChange={e => setFilter(e.target.value)} placeholder='p. ej.  http   ·   arp   ·   ip.addr == 10.10.10.5   ·   frame contains "pass"'
           aria-invalid={!compiled.ok} spellCheck={false}
-          className="w-full font-mono text-[12.5px] rounded-lg px-3 py-2"
+          className="w-full font-mono text-[0.7812rem] rounded-lg px-3 py-2"
           style={{ ...field, border: `1.5px solid ${filterBorder}` }} />
       </label>
-      <p className="font-mono text-[11px]" style={{ color: compiled.ok ? pal.faint : pal.bad }} aria-live="polite">
+      <p className="font-mono text-[0.6875rem]" style={{ color: compiled.ok ? pal.faint : pal.bad }} aria-live="polite">
         {compiled.ok
           ? `${visible.length} de ${packets.length} paquetes`
           : 'Filtro no reconocido. Prueba con un protocolo (http, arp, dns), ip.addr == …, tcp.port == …, eth.src == … o frame contains "texto". Se pueden unir con && y ||.'}
       </p>
 
       <div className="rounded-lg overflow-auto max-h-64" style={{ border: `1px solid ${pal.border}`, background: pal.code }}>
-        <table className="w-full text-[12px] font-mono" style={{ color: pal.text }}>
+        <table className="w-full text-[0.75rem] font-mono" style={{ color: pal.text }}>
           <thead className="sticky top-0" style={{ background: pal.surface }}>
             <tr style={{ color: pal.muted }}>
               {['No.', 'Tiempo', 'Origen', 'Destino', 'Protocolo', 'Long.', 'Info'].map(h => (
@@ -155,11 +155,11 @@ export default function PacketsActivity({ config, pal, busy, done, submit }: Act
       <div className="rounded-lg p-3 min-h-[84px]" style={{ border: `1px solid ${pal.border}`, background: pal.surface }} aria-live="polite">
         {current ? (
           <div className="space-y-2">
-            <p className="font-mono text-[11px] tracking-[0.12em] uppercase" style={{ color: pal.accent }}>Paquete {current.no} · {current.proto}</p>
+            <p className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase" style={{ color: pal.accent }}>Paquete {current.no} · {current.proto}</p>
             {(current.layers ?? []).map((l, i) => (
               <details key={i} open={i === (current.layers?.length ?? 0) - 1}>
-                <summary className="cursor-pointer text-[12.5px] font-semibold" style={{ color: pal.text }}>{l.title}</summary>
-                <dl className="mt-1 ml-4 grid gap-x-3 gap-y-0.5 font-mono text-[12px]" style={{ gridTemplateColumns: 'max-content 1fr', color: pal.text }}>
+                <summary className="cursor-pointer text-[0.7812rem] font-semibold" style={{ color: pal.text }}>{l.title}</summary>
+                <dl className="mt-1 ml-4 grid gap-x-3 gap-y-0.5 font-mono text-[0.75rem]" style={{ gridTemplateColumns: 'max-content 1fr', color: pal.text }}>
                   {l.fields.map(([k, v], j) => (
                     <div key={j} className="contents"><dt style={{ color: pal.muted }}>{k}</dt><dd className="break-all">{v}</dd></div>
                   ))}
@@ -167,21 +167,21 @@ export default function PacketsActivity({ config, pal, busy, done, submit }: Act
               </details>
             ))}
             {current.payload && (
-              <pre className="font-mono text-[12px] whitespace-pre-wrap break-all rounded-md p-2" style={{ background: pal.code, color: pal.text, border: `1px solid ${pal.border}` }}>{current.payload}</pre>
+              <pre className="font-mono text-[0.75rem] whitespace-pre-wrap break-all rounded-md p-2" style={{ background: pal.code, color: pal.text, border: `1px solid ${pal.border}` }}>{current.payload}</pre>
             )}
           </div>
         ) : (
-          <p className="text-[12.5px]" style={{ color: pal.faint }}>Haz clic en un paquete para ver sus capas y su contenido.</p>
+          <p className="text-[0.7812rem]" style={{ color: pal.faint }}>Haz clic en un paquete para ver sus capas y su contenido.</p>
         )}
       </div>
 
       {!done && (
         <form className="flex gap-2 items-end" onSubmit={e => { e.preventDefault(); if (answer.trim()) submit({ answer }) }}>
           <label className="flex-1">
-            <span className="block text-[12px] font-semibold mb-1" style={{ color: pal.text }}>{config.answerLabel ?? 'Tu respuesta'}</span>
-            <input value={answer} onChange={e => setAnswer(e.target.value)} className="w-full font-mono text-[13px] rounded-lg px-3 py-2" style={field} spellCheck={false} />
+            <span className="block text-[0.75rem] font-semibold mb-1" style={{ color: pal.text }}>{config.answerLabel ?? 'Tu respuesta'}</span>
+            <input value={answer} onChange={e => setAnswer(e.target.value)} className="w-full font-mono text-[0.8125rem] rounded-lg px-3 py-2" style={field} spellCheck={false} />
           </label>
-          <button type="submit" disabled={busy || !answer.trim()} className="btn-neon px-5 py-2.5 rounded-xl text-[13px] font-semibold disabled:opacity-50">
+          <button type="submit" disabled={busy || !answer.trim()} className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] font-semibold disabled:opacity-50">
             {busy ? 'Revisando…' : 'Comprobar'}
           </button>
         </form>

@@ -11,7 +11,7 @@ export function AdminInput({
 }: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; type?: string }) {
   return (
     <div className="space-y-1.5">
-      <label className="block font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         {label}
       </label>
       <input
@@ -19,13 +19,13 @@ export function AdminInput({
         value={value}
         onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="tech-input w-full px-4 py-2.5 text-[14px]"
+        className="tech-input w-full px-4 py-2.5 text-[0.875rem]"
         style={{
           background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
           color: isDark ? '#C8D5EE' : '#0A1545',
         }}
       />
-      {hint && <p className="text-[12px]" style={{ color: '#4A70CC' }}>{hint}</p>}
+      {hint && <p className="text-[0.75rem]" style={{ color: '#4A70CC' }}>{hint}</p>}
     </div>
   )
 }
@@ -35,16 +35,16 @@ export function AdminTextarea({
 }: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; rows?: number; mono?: boolean }) {
   return (
     <div className="space-y-1.5">
-      <label className="block font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         {label}
       </label>
-      {hint && <p className="text-[12px] mb-1" style={{ color: '#4A70CC' }}>{hint}</p>}
+      {hint && <p className="text-[0.75rem] mb-1" style={{ color: '#4A70CC' }}>{hint}</p>}
       <textarea
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className={`tech-input w-full px-4 py-3 text-[14px] resize-y ${mono ? 'font-mono' : ''}`}
+        className={`tech-input w-full px-4 py-3 text-[0.875rem] resize-y ${mono ? 'font-mono' : ''}`}
         style={{
           background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
           color: isDark ? '#C8D5EE' : '#0A1545',
@@ -59,13 +59,13 @@ export function AdminSelect({
 }: FieldProps & { value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
   return (
     <div className="space-y-1.5">
-      <label className="block font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
+      <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
         {label}
       </label>
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="tech-input w-full px-4 py-2.5 text-[14px]"
+        className="tech-input w-full px-4 py-2.5 text-[0.875rem]"
         style={{
           background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
           color: isDark ? '#C8D5EE' : '#0A1545',
@@ -88,7 +88,7 @@ export function ErrorBanner({ message, isDark }: { message: string; isDark: bool
       }}
     >
       <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
-      <p className="text-[14px]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{message}</p>
+      <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{message}</p>
     </div>
   )
 }

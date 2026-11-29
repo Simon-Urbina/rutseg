@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { LogoIcon, LogoWordmark } from './Logo'
 import ThemeToggle from './ThemeToggle'
+import A11yMenu from './A11yMenu'
 import { api } from '../lib/api'
 
 const TERMINAL_LINES = [
@@ -76,7 +77,7 @@ export default function AuthLayout({
           {/* Hero */}
           <div className="flex-1 flex flex-col justify-center mt-12 space-y-8">
             <p
-              className="font-mono text-[11px] tracking-[0.22em] uppercase animate-fade-up-2"
+              className="font-mono text-[0.6875rem] tracking-[0.22em] uppercase animate-fade-up-2"
               style={{ color: '#3A5AB8' }}
             >
               {terminalComment}
@@ -108,7 +109,7 @@ export default function AuthLayout({
                     {value}
                   </p>
                   <p
-                    className="font-mono text-[9px] tracking-[0.2em] uppercase mt-1.5"
+                    className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mt-1.5"
                     style={{ color: '#3A5AB8' }}
                   >
                     {label}
@@ -137,7 +138,7 @@ export default function AuthLayout({
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(26,63,150,0.35)' }} />
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'rgba(37,150,190,0.30)' }} />
               <span
-                className="ml-3 font-mono text-[10px] tracking-[0.15em]"
+                className="ml-3 font-mono text-[0.625rem] tracking-[0.15em]"
                 style={{ color: '#3A5AB8' }}
               >
                 terminal — bash
@@ -172,7 +173,10 @@ export default function AuthLayout({
             <LogoWordmark isDark={isDark} size="sm" />
           </Link>
           <div className="hidden lg:block" />
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <A11yMenu />
+            <ThemeToggle />
+          </div>
         </div>
 
         {/* Form */}
@@ -193,7 +197,7 @@ export default function AuthLayout({
         {/* Footer */}
         <div className="px-4 sm:px-8 py-5 text-center">
           <p
-            className="font-mono text-[10px] tracking-[0.2em] uppercase"
+            className="font-mono text-[0.625rem] tracking-[0.2em] uppercase"
             style={{ color: isDark ? 'rgba(26,63,150,0.4)' : 'rgba(26,63,150,0.3)' }}
           >
             RutSeg © 2026

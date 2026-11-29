@@ -58,7 +58,7 @@ export default function AdminModuleDetailPage() {
             </h2>
             <button
               onClick={() => navigate(`/admin/courses/${courseSlug}/${moduleSlug}/new`)}
-              className="btn-neon flex items-center gap-2 px-4 py-2 rounded-xl text-[13px]"
+              className="btn-neon flex items-center gap-2 px-4 py-2 rounded-xl text-[0.8125rem]"
             >
               <IconPlus size={12} />
               Nuevo lab
@@ -66,7 +66,7 @@ export default function AdminModuleDetailPage() {
           </div>
 
           {labs.length === 0 && (
-            <p className="text-[14px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
               Este módulo todavía no tiene laboratorios.
             </p>
           )}
@@ -91,7 +91,7 @@ export default function AdminModuleDetailPage() {
                     </p>
                     <StatusBadge published={lab.isPublished} />
                   </div>
-                  <p className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+                  <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
                     /{lab.slug} · {lab.estimatedMinutes} min · {lab.points} pts
                   </p>
                 </div>
@@ -155,13 +155,13 @@ function EditModuleForm({
       {error && <ErrorBanner message={error} isDark={isDark} />}
 
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
           {saving ? 'Guardando…' : 'Guardar cambios'}
         </button>
         <button
           type="button"
           onClick={onDeleteClick}
-          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-medium"
+          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.8125rem] font-medium"
           style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
         >
           <IconTrash size={13} />

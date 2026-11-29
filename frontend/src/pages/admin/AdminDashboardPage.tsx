@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
     <PageShell isDark={isDark}>
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors mb-6"
+        className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase transition-colors mb-6"
         style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
         onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
         onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#3A5AB8' : '#4A70CC')}
@@ -80,7 +80,7 @@ export default function AdminDashboardPage() {
         Volver
       </button>
 
-      <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
         // panel de administración
       </p>
       <h1 className="font-display mb-8" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -111,7 +111,7 @@ export default function AdminDashboardPage() {
                 {card.title}
               </h2>
             </div>
-            <p className="text-[14px]" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
               {card.description}
             </p>
           </button>

@@ -116,7 +116,7 @@ export default function TrialLabPage() {
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-6 py-12 sm:py-16">
         <p
-          className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4 text-center"
+          className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4 text-center"
           style={{ color: textMuted }}
         >
           // laboratorio de prueba · sin registro
@@ -138,7 +138,7 @@ export default function TrialLabPage() {
               Fundamentos de <span style={{ color: '#2596be' }}>Ciberseguridad</span>
             </h1>
 
-            <div className="space-y-4 text-[15px] leading-relaxed" style={{ color: textSub }}>
+            <div className="space-y-4 text-[0.9375rem] leading-relaxed" style={{ color: textSub }}>
               <p>
                 Así como cierras la puerta de tu casa con llave, la <strong style={{ color: textMain }}>ciberseguridad</strong> es
                 el conjunto de prácticas para proteger tu información y tus cuentas de quienes no deberían tener acceso a ellas.
@@ -154,7 +154,7 @@ export default function TrialLabPage() {
 
             <button
               onClick={() => setStarted(true)}
-              className="btn-neon w-full sm:w-auto mt-8 py-3.5 px-8 text-[15px] font-semibold"
+              className="btn-neon w-full sm:w-auto mt-8 py-3.5 px-8 text-[0.9375rem] font-semibold"
             >
               Comenzar →
             </button>
@@ -166,7 +166,7 @@ export default function TrialLabPage() {
           <div className="animate-fade-up-1">
             {/* Progress */}
             <div className="mb-6">
-              <div className="flex justify-between font-mono text-[10px] tracking-[0.15em] uppercase mb-2" style={{ color: textMuted }}>
+              <div className="flex justify-between font-mono text-[0.625rem] tracking-[0.15em] uppercase mb-2" style={{ color: textMuted }}>
                 <span>Pregunta {step + 1} de {QUESTIONS.length}</span>
                 <span>{score} correcta{score !== 1 ? 's' : ''}</span>
               </div>
@@ -186,7 +186,7 @@ export default function TrialLabPage() {
                 '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
               } as React.CSSProperties}
             >
-              <p className="text-[16px] sm:text-[17px] font-medium leading-snug mb-6" style={{ color: textMain }}>
+              <p className="text-[1rem] sm:text-[1.0625rem] font-medium leading-snug mb-6" style={{ color: textMain }}>
                 {question.question}
               </p>
 
@@ -214,7 +214,7 @@ export default function TrialLabPage() {
                       key={i}
                       disabled={checked}
                       onClick={() => !checked && setSelected(i)}
-                      className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-[14px] transition-all duration-200"
+                      className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-[0.875rem] transition-all duration-200"
                       style={{ background: bg, border: `1px solid ${border}`, color, cursor: checked ? 'default' : 'pointer' }}
                     >
                       <span
@@ -239,10 +239,10 @@ export default function TrialLabPage() {
                     borderLeft: `3px solid ${selected === question.correctIndex ? correctColor : wrongColor}`,
                   }}
                 >
-                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1" style={{ color: textMuted }}>
+                  <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: textMuted }}>
                     {selected === question.correctIndex ? '✓ correcto' : '✗ no del todo'}
                   </p>
-                  <p className="text-[13px] leading-relaxed" style={{ color: textMain }}>{question.explanation}</p>
+                  <p className="text-[0.8125rem] leading-relaxed" style={{ color: textMain }}>{question.explanation}</p>
                 </div>
               )}
 
@@ -251,12 +251,12 @@ export default function TrialLabPage() {
                   <button
                     onClick={handleCheck}
                     disabled={selected === null}
-                    className="btn-neon py-3 px-7 text-[14px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="btn-neon py-3 px-7 text-[0.875rem] font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Verificar
                   </button>
                 ) : (
-                  <button onClick={handleNext} className="btn-neon py-3 px-7 text-[14px] font-semibold">
+                  <button onClick={handleNext} className="btn-neon py-3 px-7 text-[0.875rem] font-semibold">
                     {isLast ? 'Ver resultado →' : 'Siguiente →'}
                   </button>
                 )}
@@ -282,19 +282,19 @@ export default function TrialLabPage() {
               <p className="font-display text-xl" style={{ color: textMain }}>
                 {score === QUESTIONS.length ? '¡Perfecto!' : score >= QUESTIONS.length / 2 ? '¡Bien hecho!' : '¡Buen intento!'}
               </p>
-              <p className="text-[14px]" style={{ color: textSub }}>
+              <p className="text-[0.875rem]" style={{ color: textSub }}>
                 Esto fue solo una muestra. En RutSeg tienes laboratorios completos con terminal simulada, más de 180 actividades
                 interactivas y un ranking para medirte con otros estudiantes.
               </p>
             </div>
 
             <div className="flex flex-col gap-3 pt-2 max-w-xs mx-auto">
-              <Link to="/register" className="btn-neon w-full py-3.5 rounded-xl text-[15px] font-semibold">
+              <Link to="/register" className="btn-neon w-full py-3.5 rounded-xl text-[0.9375rem] font-semibold">
                 Crear cuenta gratis →
               </Link>
               <button
                 onClick={handleRestart}
-                className="w-full py-3 rounded-xl text-[13px] font-mono transition-colors"
+                className="w-full py-3 rounded-xl text-[0.8125rem] font-mono transition-colors"
                 style={{ color: textMuted }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
                 onMouseLeave={e => (e.currentTarget.style.color = textMuted)}

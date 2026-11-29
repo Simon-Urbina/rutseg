@@ -22,7 +22,7 @@ function InputField({
   return (
     <div className="space-y-2">
       <label
-        className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+        className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
         style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
       >
         {label}
@@ -36,7 +36,7 @@ function InputField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           placeholder={placeholder}
-          className="input-terminal w-full text-[15px] px-5 py-3.5"
+          className="input-terminal w-full text-[0.9375rem] px-5 py-3.5"
           style={{
             color: isDark ? '#C8D5EE' : '#0A1545',
             border: `1px solid ${focused ? '#F5C500' : isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.35)'}`,
@@ -71,7 +71,7 @@ function InputField({
         )}
       </div>
       {hint && (
-        <p className="text-[12px] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#4A70CC' }}>
+        <p className="text-[0.75rem] font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#4A70CC' }}>
           {hint}
         </p>
       )}
@@ -171,7 +171,7 @@ export default function RegisterPage() {
       >
         <div className="mb-10">
           <p
-            className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4"
+            className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
             style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
           >
             // verificar correo
@@ -182,7 +182,7 @@ export default function RegisterPage() {
           >
             Código enviado
           </h2>
-          <p className="text-[15px] mt-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+          <p className="text-[0.9375rem] mt-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
             Enviamos un código de 6 dígitos a{' '}
             <span className="font-semibold" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
               {pendingEmail}
@@ -193,7 +193,7 @@ export default function RegisterPage() {
         <form onSubmit={handleVerify} className="space-y-7">
           <div className="space-y-2">
             <label
-              className="block font-mono text-[10px] tracking-[0.18em] uppercase"
+              className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase"
               style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
             >
               Código de verificación
@@ -208,7 +208,7 @@ export default function RegisterPage() {
               onFocus={() => setCodeFocused(true)}
               onBlur={() => setCodeFocused(false)}
               placeholder="000000"
-              className="input-terminal w-full text-center text-[22px] sm:text-[28px] tracking-[0.35em] sm:tracking-[0.5em] px-3 sm:px-5 py-4"
+              className="input-terminal w-full text-center text-[1.375rem] sm:text-[1.75rem] tracking-[0.35em] sm:tracking-[0.5em] px-3 sm:px-5 py-4"
               style={{
                 color: isDark ? '#C8D5EE' : '#0A1545',
                 border: `1px solid ${codeFocused ? '#F5C500' : isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.35)'}`,
@@ -229,14 +229,14 @@ export default function RegisterPage() {
               }}
             >
               <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
-              <p className="text-[14px]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
+              <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
             </div>
           )}
 
           <button
             type="submit"
             disabled={loading || code.length < 6}
-            className="btn-gold w-full py-4 rounded-xl text-[15px] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-gold w-full py-4 rounded-xl text-[0.9375rem] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Verificando</span>
@@ -246,7 +246,7 @@ export default function RegisterPage() {
           </button>
 
           <div className="text-center space-y-2">
-            <p className="text-[14px]" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
               ¿No recibiste el correo?{' '}
               <button
                 type="button"
@@ -258,7 +258,7 @@ export default function RegisterPage() {
                 {resendCooldown > 0 ? `Reenviar en ${resendCooldown}s` : 'Reenviar código'}
               </button>
             </p>
-            <p className="text-[13px]" style={{ color: isDark ? '#3A5AB8' : '#9CA3AF' }}>
+            <p className="text-[0.8125rem]" style={{ color: isDark ? '#3A5AB8' : '#9CA3AF' }}>
               El código expira en 15 minutos.
             </p>
           </div>
@@ -284,7 +284,7 @@ export default function RegisterPage() {
     >
       <div className="mb-10">
         <p
-          className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4"
+          className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
           style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
         >
           // crear cuenta
@@ -295,7 +295,7 @@ export default function RegisterPage() {
         >
           Únete al equipo
         </h2>
-        <p className="text-[15px] mt-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+        <p className="text-[0.9375rem] mt-3" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
           ¿Ya tienes cuenta?{' '}
           <Link
             to="/login"
@@ -355,7 +355,7 @@ export default function RegisterPage() {
               </svg>
             )}
           </button>
-          <p className="text-[13px] leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+          <p className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
             He leído y acepto la{' '}
             <Link
               to="/privacy-policy"
@@ -379,14 +379,14 @@ export default function RegisterPage() {
             }}
           >
             <span className="font-mono text-xs mt-0.5" style={{ color: '#1A3F96' }}>ERR</span>
-            <p className="text-[14px]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
+            <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
           </div>
         )}
 
         <button
           type="submit"
           disabled={loading || !privacyAccepted}
-          className="btn-gold w-full py-4 rounded-xl text-[15px] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-gold w-full py-4 rounded-xl text-[0.9375rem] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Enviando código</span>

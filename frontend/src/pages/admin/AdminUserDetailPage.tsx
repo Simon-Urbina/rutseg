@@ -119,26 +119,26 @@ function EditUserForm({
         options={ROLES}
       />
       {isSelf && (
-        <p className="text-[12px]" style={{ color: '#4A70CC' }}>
+        <p className="text-[0.75rem]" style={{ color: '#4A70CC' }}>
           No puedes quitarte el rol de administrador a ti mismo desde aquí.
         </p>
       )}
 
-      <p className="font-mono text-[12px]" style={{ color: '#4A70CC' }}>
+      <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
         {user.points} pts (automático) · registrado el {new Date(user.createdAt).toLocaleDateString('es-CO')}
       </p>
 
       {error && <ErrorBanner message={error} isDark={isDark} />}
 
       <div className="flex items-center gap-3 flex-wrap">
-        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
           {saving ? 'Guardando…' : 'Guardar cambios'}
         </button>
         {!isSelf && (
           <button
             type="button"
             onClick={onDeleteClick}
-            className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-medium"
+            className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.8125rem] font-medium"
             style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
           >
             <IconTrash size={13} />
@@ -185,17 +185,17 @@ function PasswordForm({ isDark, userId }: { isDark: boolean; userId: string }) {
       <h2 className="font-display" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
         Cambiar contraseña
       </h2>
-      <p className="text-[13px]" style={{ color: '#4A70CC' }}>
+      <p className="text-[0.8125rem]" style={{ color: '#4A70CC' }}>
         Establece una nueva contraseña sin necesidad de conocer la actual.
       </p>
       <AdminInput label="Nueva contraseña" type="password" value={newPassword} onChange={setNewPassword} isDark={isDark} placeholder="Mínimo 8 caracteres" />
       {error && <ErrorBanner message={error} isDark={isDark} />}
       {success && (
-        <p className="text-[13px]" style={{ color: '#52ad70' }}>
+        <p className="text-[0.8125rem]" style={{ color: '#52ad70' }}>
           Contraseña actualizada correctamente.
         </p>
       )}
-      <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+      <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
         {saving ? 'Actualizando…' : 'Actualizar contraseña'}
       </button>
     </form>

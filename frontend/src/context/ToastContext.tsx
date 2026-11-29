@@ -68,10 +68,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 maxWidth: '340px',
               }}
             >
-              <span style={{ fontFamily: 'monospace', fontSize: '13px', color: s.accent, fontWeight: 700, flexShrink: 0 }}>
+              <span style={{ fontFamily: 'monospace', fontSize: '0.8125rem', color: s.accent, fontWeight: 700, flexShrink: 0 }}>
                 {s.icon}
               </span>
-              <p style={{ fontFamily: 'monospace', fontSize: '12px', color: '#C8D5EE', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: '#C8D5EE', margin: 0, lineHeight: 1.4 }}>
                 {t.message}
               </p>
             </div>

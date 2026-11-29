@@ -145,7 +145,7 @@ export default function DashboardPage() {
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <button
               onClick={() => navigate(-1)}
-              className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors mb-6"
+              className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase transition-colors mb-6"
               style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
               onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
               onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#3A5AB8' : '#4A70CC')}
@@ -213,7 +213,7 @@ export default function DashboardPage() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span
-                      className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold"
+                      className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold"
                       style={{ color: accent }}
                     >
                       {kicker}
@@ -374,7 +374,7 @@ export default function DashboardPage() {
             <div className="hud-panel lg:col-span-2 p-8 flex flex-col justify-between">
               <div>
                 <p
-                  className="font-mono text-[10px] tracking-[0.22em] uppercase mb-6 font-semibold"
+                  className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-6 font-semibold"
                   style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
                 >
                   // IDENTIDAD DE ESTUDIANTE
@@ -410,7 +410,7 @@ export default function DashboardPage() {
             <div className="lg:col-span-3">
               <div className="mb-6">
                 <p
-                  className="font-mono text-[10px] tracking-[0.22em] uppercase mb-2 font-semibold"
+                  className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2 font-semibold"
                   style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
                 >
                   // CLASIFICACIÓN
@@ -526,7 +526,7 @@ function SectionHeader({
     <div className="mb-8 flex items-end justify-between gap-4 flex-wrap">
       <div>
         <p
-          className="font-mono text-[10px] tracking-[0.22em] uppercase mb-2 font-semibold"
+          className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2 font-semibold"
           style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
         >
           {kicker}
@@ -543,7 +543,7 @@ function SectionHeader({
       </div>
       {badge && (
         <span
-          className="font-mono text-[11px] tracking-[0.18em] px-3 py-1 rounded border font-semibold uppercase"
+          className="font-mono text-[0.6875rem] tracking-[0.18em] px-3 py-1 rounded border font-semibold uppercase"
           style={{
             color: '#1A3F96',
             background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.06)',
@@ -674,7 +674,7 @@ function Row({
   return (
     <div>
       <p
-        className="font-mono text-[10px] tracking-[0.18em] uppercase mb-1 font-semibold"
+        className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1 font-semibold"
         style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
       >
         {label}

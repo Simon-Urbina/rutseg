@@ -173,10 +173,10 @@ function NewLabForm({
         <AdminInput label="Puntos" type="number" value={points} onChange={setPoints} isDark={isDark} />
       </div>
       {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button type="submit" disabled={loading} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+      <button type="submit" disabled={loading} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
         {loading ? 'Creando…' : 'Crear laboratorio'}
       </button>
-      <p className="text-[13px]" style={{ color: '#4A70CC' }}>
+      <p className="text-[0.8125rem]" style={{ color: '#4A70CC' }}>
         Después de crearlo podrás agregar sus preguntas (mínimo 5) y publicarlo.
       </p>
     </form>
@@ -268,11 +268,11 @@ function EditLabForm({
               setEstimating(false)
             }
           }}
-          className="btn-ghost-light px-4 py-2 rounded-lg text-[13px] disabled:opacity-50"
+          className="btn-ghost-light px-4 py-2 rounded-lg text-[0.8125rem] disabled:opacity-50"
         >
           {estimating ? 'Calculando…' : 'Calcular tiempo'}
         </button>
-        <p className="text-[12px]" style={{ color: '#4A70CC' }}>
+        <p className="text-[0.75rem]" style={{ color: '#4A70CC' }}>
           Usa el contenido guardado y las preguntas actuales (lectura + 0,75 min por pregunta + 3 min por actividad). Luego guarda.
         </p>
       </div>
@@ -280,16 +280,16 @@ function EditLabForm({
       {error && <ErrorBanner message={error} isDark={isDark} />}
 
       <div className="flex items-center gap-3 flex-wrap">
-        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[14px] disabled:opacity-50">
+        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
           {saving ? 'Guardando…' : 'Guardar cambios'}
         </button>
-        <button type="button" onClick={togglePublish} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[14px]">
+        <button type="button" onClick={togglePublish} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[0.875rem]">
           {lab.isPublished ? 'Despublicar' : 'Publicar'}
         </button>
         <button
           type="button"
           onClick={() => setDeleteOpen(true)}
-          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-medium"
+          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.8125rem] font-medium"
           style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
         >
           <IconTrash size={13} />

@@ -31,7 +31,7 @@ function FilterCheckbox({
           </svg>
         )}
       </span>
-      <span className="font-mono text-[12px]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+      <span className="font-mono text-[0.75rem]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
         {label}
       </span>
     </button>
@@ -43,7 +43,7 @@ function FilterGroup({
 }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-4 flex-wrap">
-      <span className="font-mono text-[10px] tracking-[0.16em] uppercase shrink-0 w-24" style={{ color: '#4A70CC' }}>
+      <span className="font-mono text-[0.625rem] tracking-[0.16em] uppercase shrink-0 w-24" style={{ color: '#4A70CC' }}>
         {label}
       </span>
       <div className="flex items-center gap-5 flex-wrap">{children}</div>
@@ -105,7 +105,7 @@ export function CourseFilterPanel({
       {hasActiveCourseFilters(filters) && (
         <button
           onClick={() => onChange(emptyCourseFilters())}
-          className="font-mono text-[11px] uppercase tracking-[0.14em] transition-colors"
+          className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] transition-colors"
           style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
         >
           Limpiar filtros

@@ -113,7 +113,7 @@ export default function PublicProfilePage() {
         {/* Back */}
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+          className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase transition-colors"
           style={{ color: textMuted }}
           onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
           onMouseLeave={e => (e.currentTarget.style.color = textMuted)}
@@ -129,7 +129,7 @@ export default function PublicProfilePage() {
           <div className="flex items-center justify-center py-24 gap-4 flex-col">
             <div className="w-9 h-9 rounded-full border-2 animate-spin"
               style={{ borderColor: '#1A3F96', borderTopColor: 'transparent' }} />
-            <p className="font-mono text-[11px] tracking-[0.2em] uppercase" style={{ color: textMuted }}>
+            <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: textMuted }}>
               Cargando perfil…
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function PublicProfilePage() {
         {!loading && notFound && (
           <div className="text-center py-24 space-y-3">
             <p className="font-display text-3xl" style={{ color: textMain }}>404</p>
-            <p className="font-mono text-[13px]" style={{ color: textMuted }}>
+            <p className="font-mono text-[0.8125rem]" style={{ color: textMuted }}>
               El usuario <span style={{ color: '#2596be' }}>@{username}</span> no existe.
             </p>
           </div>
@@ -149,7 +149,7 @@ export default function PublicProfilePage() {
         {!loading && isPrivate && (
           <div className="text-center py-24 space-y-3">
             <p className="text-4xl" aria-hidden="true">🔒</p>
-            <p className="font-mono text-[13px]" style={{ color: textMuted }}>
+            <p className="font-mono text-[0.8125rem]" style={{ color: textMuted }}>
               <span style={{ color: '#2596be' }}>@{username}</span> tiene su perfil en privado.
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function PublicProfilePage() {
                 className="hud-panel hud-static px-5 py-4 flex flex-wrap items-center justify-between gap-3"
                 style={{ background: cardBg, '--hud-border': cardBorder, '--hud-border-hover': cardBorder } as React.CSSProperties}
               >
-                <p className="text-[13px]" style={{ color: textSub }}>
+                <p className="text-[0.8125rem]" style={{ color: textSub }}>
                   {profile.profilePublic
                     ? 'Así ven tu perfil los demás.'
                     : '🔒 Tu perfil está en privado: solo tú lo ves. Cámbialo desde "Editar perfil" en el Dashboard.'}
@@ -173,7 +173,7 @@ export default function PublicProfilePage() {
                     href={linkedInShareUrl(`${window.location.origin}/s/u/${encodeURIComponent(profile.username)}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[12px] tracking-wide px-4 py-2 rounded-full"
+                    className="font-mono text-[0.75rem] tracking-wide px-4 py-2 rounded-full"
                     style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
                   >
                     Compartir en LinkedIn ↗
@@ -220,7 +220,7 @@ export default function PublicProfilePage() {
                     </h1>
                     {rankStyle && (
                       <span
-                        className="font-mono text-[10px] tracking-[0.2em] px-2 py-1 rounded"
+                        className="font-mono text-[0.625rem] tracking-[0.2em] px-2 py-1 rounded"
                         style={{ color: isDark ? rankStyle.color : rankStyle.textColor, background: rankStyle.color + '18', border: `1px solid ${rankStyle.color}30` }}
                       >
                         {rankStyle.label}
@@ -228,7 +228,7 @@ export default function PublicProfilePage() {
                     )}
                     {profile.league && (
                       <span
-                        className="font-mono text-[10px] tracking-[0.2em] uppercase px-2 py-1 rounded inline-flex items-center gap-1.5"
+                        className="font-mono text-[0.625rem] tracking-[0.2em] uppercase px-2 py-1 rounded inline-flex items-center gap-1.5"
                         style={{ color: textSub, border: `1px solid ${leagueAccent(profile.league.tier)}55`, background: `${leagueAccent(profile.league.tier)}14` }}
                         title={`Liga ${profile.league.name} · ${profile.league.habitat}`}
                       >
@@ -239,12 +239,12 @@ export default function PublicProfilePage() {
                   </div>
 
                   {profile.bio && (
-                    <p className="mt-2 text-[14px] leading-relaxed" style={{ color: textSub }}>
+                    <p className="mt-2 text-[0.875rem] leading-relaxed" style={{ color: textSub }}>
                       {profile.bio}
                     </p>
                   )}
 
-                  <p className="mt-3 font-mono text-[11px] tracking-[0.14em]" style={{ color: textMuted }}>
+                  <p className="mt-3 font-mono text-[0.6875rem] tracking-[0.14em]" style={{ color: textMuted }}>
                     Miembro desde {memberSince}
                   </p>
                 </div>
@@ -277,7 +277,7 @@ export default function PublicProfilePage() {
                     <p className="num-display leading-none" style={{ fontSize: '2rem', color: accent as string }}>
                       {value}
                     </p>
-                    <p className="font-mono text-[10px] tracking-[0.16em] uppercase mt-2" style={{ color: textMuted }}>
+                    <p className="font-mono text-[0.625rem] tracking-[0.16em] uppercase mt-2" style={{ color: textMuted }}>
                       {label}
                     </p>
                   </div>
@@ -295,7 +295,7 @@ export default function PublicProfilePage() {
                   '--hud-border-hover': cardBorder,
                 } as React.CSSProperties}
               >
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+                <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
                   // actividad del último año
                 </p>
                 <ActivityHeatmap today={profile.activity.today} days={profile.activity.days} isDark={isDark} />
@@ -312,14 +312,14 @@ export default function PublicProfilePage() {
                   '--hud-border-hover': cardBorder,
                 } as React.CSSProperties}
               >
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+                <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
                   // insignias
                 </p>
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                   {profile.badges.map(b => (
                     <figure key={b.slug} className="text-center" title={b.description}>
                       <img src={badgeImage(b.slug)} alt="" className="w-20 h-auto mx-auto" />
-                      <figcaption className="text-[11px] mt-1 leading-tight" style={{ color: textSub }}>{b.name}</figcaption>
+                      <figcaption className="text-[0.6875rem] mt-1 leading-tight" style={{ color: textSub }}>{b.name}</figcaption>
                     </figure>
                   ))}
                 </div>
@@ -336,7 +336,7 @@ export default function PublicProfilePage() {
                   '--hud-border-hover': cardBorder,
                 } as React.CSSProperties}
               >
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+                <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
                   // cursos completados
                 </p>
                 <ul className="space-y-3">
@@ -347,8 +347,8 @@ export default function PublicProfilePage() {
                     return (
                       <li key={ct.courseSlug} className="flex flex-wrap items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-[14px] font-medium" style={{ color: textMain }}>🎓 {ct.courseTitle}</p>
-                          <p className="font-mono text-[11px]" style={{ color: textMuted }}>
+                          <p className="text-[0.875rem] font-medium" style={{ color: textMain }}>🎓 {ct.courseTitle}</p>
+                          <p className="font-mono text-[0.6875rem]" style={{ color: textMuted }}>
                             {ct.standardReference ? `${ct.standardReference} · ` : ''}
                             {new Date(ct.issuedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </p>
@@ -356,7 +356,7 @@ export default function PublicProfilePage() {
                         <div className="flex gap-2">
                           <Link
                             to={ct.verifyPath}
-                            className="font-mono text-[11px] px-3 py-1.5 rounded-full"
+                            className="font-mono text-[0.6875rem] px-3 py-1.5 rounded-full"
                             style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
                           >
                             Verificar ✓
@@ -366,7 +366,7 @@ export default function PublicProfilePage() {
                               href={linkedInAddCertificationUrl({ name: ct.courseTitle, issuedAt: ct.issuedAt, certUrl, certId })}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-mono text-[11px] px-3 py-1.5 rounded-full"
+                              className="font-mono text-[0.6875rem] px-3 py-1.5 rounded-full"
                               style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
                             >
                               Añadir a LinkedIn ↗
@@ -377,7 +377,7 @@ export default function PublicProfilePage() {
                               href={linkedInShareUrl(certUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-mono text-[11px] px-3 py-1.5 rounded-full"
+                              className="font-mono text-[0.6875rem] px-3 py-1.5 rounded-full"
                               style={{ border: `1px solid ${cardBorder}`, color: textSub, textDecoration: 'none' }}
                             >
                               Publicar ↗
@@ -400,12 +400,12 @@ export default function PublicProfilePage() {
                 '--hud-border-hover': cardBorder,
               } as React.CSSProperties}
             >
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+              <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
                 // cursos inscritos
               </p>
 
               {profile.enrolledCourses.length === 0 ? (
-                <p className="text-[13px] italic" style={{ color: textMuted }}>
+                <p className="text-[0.8125rem] italic" style={{ color: textMuted }}>
                   Sin cursos inscritos aún.
                 </p>
               ) : (
@@ -414,7 +414,7 @@ export default function PublicProfilePage() {
                     <Link
                       key={c.id}
                       to={`/courses/${c.slug}`}
-                      className="px-4 py-2 rounded-full font-mono text-[12px] tracking-wide transition-all duration-150"
+                      className="px-4 py-2 rounded-full font-mono text-[0.75rem] tracking-wide transition-all duration-150"
                       style={{
                         background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.07)',
                         border: `1px solid ${isDark ? 'rgba(26,63,150,0.28)' : 'rgba(26,63,150,0.18)'}`,

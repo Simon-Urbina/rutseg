@@ -51,7 +51,7 @@ function KpiTile({ isDark, label, value }: { isDark: boolean; label: string; val
         '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
       } as React.CSSProperties}
     >
-      <p className="font-mono text-[10px] tracking-[0.14em] uppercase mb-1" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase mb-1" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
         {label}
       </p>
       <p className="font-display" style={{ fontSize: '1.6rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -96,7 +96,7 @@ export default function AdminAnalyticsPage() {
         <h1 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
           Estadísticas de la plataforma
         </h1>
-        <Link to="/admin/analytics/abandono" className="btn-ghost-light px-4 py-2 rounded-lg text-[13px]">
+        <Link to="/admin/analytics/abandono" className="btn-ghost-light px-4 py-2 rounded-lg text-[0.8125rem]">
           Ver dónde abandonan →
         </Link>
       </div>
@@ -104,7 +104,7 @@ export default function AdminAnalyticsPage() {
       {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
 
       {loading && !data && (
-        <p className="text-[14px]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p>
+        <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>Cargando…</p>
       )}
 
       {data && (
@@ -117,7 +117,7 @@ export default function AdminAnalyticsPage() {
           </div>
 
           <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
-            <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase flex items-center gap-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+            <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase flex items-center gap-2" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
               // actividad en el tiempo
               {loading && <span className="normal-case tracking-normal opacity-70">· actualizando…</span>}
             </h2>
@@ -126,7 +126,7 @@ export default function AdminAnalyticsPage() {
                 <button
                   key={opt.value}
                   onClick={() => setRange(opt.value)}
-                  className={opt.value === range ? 'btn-neon px-4 py-2 rounded-lg text-[13px]' : 'btn-ghost-light px-4 py-2 rounded-lg text-[13px]'}
+                  className={opt.value === range ? 'btn-neon px-4 py-2 rounded-lg text-[0.8125rem]' : 'btn-ghost-light px-4 py-2 rounded-lg text-[0.8125rem]'}
                 >
                   {opt.label}
                 </button>
@@ -141,7 +141,7 @@ export default function AdminAnalyticsPage() {
             <TimeSeriesAreaChart isDark={isDark} title="Comentarios del foro" data={asBucketData(data.timeSeries.forumComments)} dataKey="count" color={VALIDATED_CHART_PALETTE.morado} bucketUnit={bucketUnit} />
           </div>
 
-          <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+          <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
             // estado actual
           </h2>
 

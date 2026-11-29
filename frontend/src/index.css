@@ -110,7 +110,7 @@ html:not(.dark) .hud-panel {
   top: 10px;
   right: 14px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
@@ -439,4 +439,14 @@ html:not(.dark) .tech-terminal {
 }
 @media (prefers-reduced-motion: reduce) {
   .badge-pop, .badge-emblem-in { animation: none; }
+}
+
+/* "Reducir animaciones" (menú Aa o prefers-reduced-motion del sistema): sin animaciones ni transiciones */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

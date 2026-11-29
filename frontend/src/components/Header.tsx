@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { LogoWordmark } from './Logo'
 import ThemeToggle from './ThemeToggle'
+import A11yMenu from './A11yMenu'
 import PixelHeart from './PixelHeart'
 
 function AvatarCircle({ avatarImage, isDark, size = 28 }: { avatarImage: string | null; isDark: boolean; size?: number }) {
@@ -70,7 +71,7 @@ export default function Header() {
           {user && (
             <Link
               to="/ligas"
-              className={`nav-link text-[14px] tracking-wide font-medium transition-colors ${
+              className={`nav-link text-[0.875rem] tracking-wide font-medium transition-colors ${
                 isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
               }`}
             >
@@ -79,7 +80,7 @@ export default function Header() {
           )}
           <Link
             to="/forum"
-            className={`nav-link text-[14px] tracking-wide font-medium transition-colors ${
+            className={`nav-link text-[0.875rem] tracking-wide font-medium transition-colors ${
               isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
             }`}
           >
@@ -88,7 +89,7 @@ export default function Header() {
 
           <Link
             to="/donar"
-            className={`nav-link flex items-center gap-1.5 text-[14px] tracking-wide font-medium transition-colors ${
+            className={`nav-link flex items-center gap-1.5 text-[0.875rem] tracking-wide font-medium transition-colors ${
               isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
             }`}
           >
@@ -99,7 +100,7 @@ export default function Header() {
           {user?.role === 'admin' && (
             <Link
               to="/admin"
-              className={`nav-link text-[14px] tracking-wide font-medium transition-colors ${
+              className={`nav-link text-[0.875rem] tracking-wide font-medium transition-colors ${
                 isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
               }`}
             >
@@ -107,6 +108,7 @@ export default function Header() {
             </Link>
           )}
 
+          <A11yMenu />
           <ThemeToggle />
 
           {user ? (
@@ -121,7 +123,7 @@ export default function Header() {
               >
                 <AvatarCircle avatarImage={avatarImage} isDark={isDark} />
                 <span
-                  className="font-mono text-[13px] font-semibold"
+                  className="font-mono text-[0.8125rem] font-semibold"
                   style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
                 >
                   {user.username}
@@ -130,7 +132,7 @@ export default function Header() {
 
               <button
                 onClick={handleLogout}
-                className={`text-[14px] font-medium transition-colors ${
+                className={`text-[0.875rem] font-medium transition-colors ${
                   isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
                 }`}
               >
@@ -141,7 +143,7 @@ export default function Header() {
             <div className="flex items-center gap-4">
               <Link
                 to="/login"
-                className={`nav-link text-[14px] tracking-wide font-medium transition-colors ${
+                className={`nav-link text-[0.875rem] tracking-wide font-medium transition-colors ${
                   isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
                 }`}
               >
@@ -150,7 +152,7 @@ export default function Header() {
 
               <Link
                 to="/register"
-                className="btn-neon text-[14px] px-5 py-2.5 font-semibold"
+                className="btn-neon text-[0.875rem] px-5 py-2.5 font-semibold"
                 style={{ borderRadius: '9999px' }}
               >
                 Registrarse
@@ -161,6 +163,7 @@ export default function Header() {
 
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-3">
+          <A11yMenu />
           <ThemeToggle />
           <button
             onClick={() => setMenuOpen(o => !o)}
@@ -199,7 +202,7 @@ export default function Header() {
               <Link
                 to="/dashboard"
                 onClick={() => setMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 font-mono text-[13px] px-4 py-2 rounded-full border transition-colors hover:brightness-110"
+                className="w-full flex items-center justify-center gap-2 font-mono text-[0.8125rem] px-4 py-2 rounded-full border transition-colors hover:brightness-110"
                 style={{
                   background: isDark ? 'rgba(26,63,150,0.10)' : 'rgba(26,63,150,0.05)',
                   borderColor: isDark ? 'rgba(26,63,150,0.20)' : 'rgba(26,63,150,0.20)',
@@ -212,7 +215,7 @@ export default function Header() {
               <Link
                 to="/ligas"
                 onClick={() => setMenuOpen(false)}
-                className={`block w-full text-center px-4 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                className={`block w-full text-center px-4 py-2.5 rounded-full text-[0.875rem] font-medium transition-all ${
                   isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                 }`}
               >
@@ -221,7 +224,7 @@ export default function Header() {
               <Link
                 to="/forum"
                 onClick={() => setMenuOpen(false)}
-                className={`block w-full text-center px-4 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                className={`block w-full text-center px-4 py-2.5 rounded-full text-[0.875rem] font-medium transition-all ${
                   isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                 }`}
               >
@@ -230,7 +233,7 @@ export default function Header() {
               <Link
                 to="/donar"
                 onClick={() => setMenuOpen(false)}
-                className={`flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                className={`flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[0.875rem] font-medium transition-all ${
                   isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                 }`}
               >
@@ -241,7 +244,7 @@ export default function Header() {
                 <Link
                   to="/admin"
                   onClick={() => setMenuOpen(false)}
-                  className={`block w-full text-center px-4 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                  className={`block w-full text-center px-4 py-2.5 rounded-full text-[0.875rem] font-medium transition-all ${
                     isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                   }`}
                 >
@@ -250,7 +253,7 @@ export default function Header() {
               )}
               <button
                 onClick={handleLogout}
-                className={`w-full px-4 py-2.5 text-[14px] font-medium rounded-full ${
+                className={`w-full px-4 py-2.5 text-[0.875rem] font-medium rounded-full ${
                   isDark ? 'text-violet-300 bg-white/5' : 'text-rosewood-700 bg-black/5'
                 }`}
               >
@@ -262,7 +265,7 @@ export default function Header() {
               <Link
                 to="/forum"
                 onClick={() => setMenuOpen(false)}
-                className={`block w-full text-center px-4 py-2.5 rounded-full text-[14px] font-medium ${
+                className={`block w-full text-center px-4 py-2.5 rounded-full text-[0.875rem] font-medium ${
                   isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                 }`}
               >
@@ -271,7 +274,7 @@ export default function Header() {
               <Link
                 to="/donar"
                 onClick={() => setMenuOpen(false)}
-                className={`flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                className={`flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-full text-[0.875rem] font-medium transition-all ${
                   isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                 }`}
               >
@@ -281,7 +284,7 @@ export default function Header() {
               <Link
                 to="/login"
                 onClick={() => setMenuOpen(false)}
-                className={`block w-full text-center px-4 py-2.5 rounded-full text-[14px] font-medium ${
+                className={`block w-full text-center px-4 py-2.5 rounded-full text-[0.875rem] font-medium ${
                   isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
                 }`}
               >
@@ -290,7 +293,7 @@ export default function Header() {
               <Link
                 to="/register"
                 onClick={() => setMenuOpen(false)}
-                className="btn-neon block w-full text-center text-[14px] py-2.5"
+                className="btn-neon block w-full text-center text-[0.875rem] py-2.5"
                 style={{ borderRadius: '9999px' }}
               >
                 Registrarse

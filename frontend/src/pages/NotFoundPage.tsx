@@ -78,13 +78,13 @@ export default function NotFoundPage() {
             </p>
 
             <div className="flex flex-wrap gap-4 animate-fade-up-5">
-              <Link to="/" className="btn-neon px-6 py-3 rounded-xl text-[14px] font-semibold">
+              <Link to="/" className="btn-neon px-6 py-3 rounded-xl text-[0.875rem] font-semibold">
                 ← Volver al inicio
               </Link>
               {token && (
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl text-[14px] font-medium transition-all"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl text-[0.875rem] font-medium transition-all"
                   style={{
                     color: isDark ? '#7B9FE8' : '#1A3F96',
                     background: isDark ? 'rgba(26,63,150,0.08)' : 'rgba(26,63,150,0.06)',

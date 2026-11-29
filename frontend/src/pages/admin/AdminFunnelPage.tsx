@@ -48,18 +48,18 @@ function KpiTile({ isDark, label, value, hint }: { isDark: boolean; label: strin
         '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
       } as React.CSSProperties}
     >
-      <p className="font-mono text-[10px] tracking-[0.14em] uppercase mb-1" style={{ color: c.muted }}>{label}</p>
+      <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase mb-1" style={{ color: c.muted }}>{label}</p>
       <p className="font-display" style={{ fontSize: '1.6rem', color: c.text }}>
         {typeof value === 'number' ? value.toLocaleString('es-CO') : value}
       </p>
-      {hint && <p className="text-[11px] mt-1" style={{ color: c.muted }}>{hint}</p>}
+      {hint && <p className="text-[0.6875rem] mt-1" style={{ color: c.muted }}>{hint}</p>}
     </div>
   )
 }
 
 function SectionTitle({ isDark, children }: { isDark: boolean; children: React.ReactNode }) {
   return (
-    <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase mb-4 mt-12" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+    <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4 mt-12" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
       {children}
     </h2>
   )
@@ -72,11 +72,11 @@ function Table({ isDark, head, children }: { isDark: boolean; head: string[]; ch
       background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
       '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
     } as React.CSSProperties}>
-      <table className="w-full text-[13px]" style={{ color: c.text }}>
+      <table className="w-full text-[0.8125rem]" style={{ color: c.text }}>
         <thead>
           <tr>
             {head.map((h, i) => (
-              <th key={h} className={`font-mono text-[10px] tracking-[0.12em] uppercase px-4 py-3 ${i === 0 ? 'text-left' : 'text-right'}`}
+              <th key={h} className={`font-mono text-[0.625rem] tracking-[0.12em] uppercase px-4 py-3 ${i === 0 ? 'text-left' : 'text-right'}`}
                 style={{ color: c.label, borderBottom: `1px solid ${c.rowBorder}` }}>
                 {h}
               </th>
@@ -133,14 +133,14 @@ export default function AdminFunnelPage() {
       <h1 className="font-display mt-6 mb-2" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: c.text }}>
         ¿Dónde abandonan los estudiantes?
       </h1>
-      <p className="text-[14px] mb-8 max-w-3xl" style={{ color: c.muted, lineHeight: 1.6 }}>
+      <p className="text-[0.875rem] mb-8 max-w-3xl" style={{ color: c.muted, lineHeight: 1.6 }}>
         Cada estudiante queda en un estado por curso: <strong>completó</strong> (certificado o 100 %), <strong>activo</strong>,{' '}
         <strong>inactivo</strong> (inscrito, sin actividad en {days} días) o <strong>abandonó</strong> (ya no está inscrito).
         "Se quedó en" es el primer laboratorio que no ha completado.
       </p>
 
       {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
-      {!summary && !error && <p className="text-[14px]" style={{ color: c.muted }}>Cargando…</p>}
+      {!summary && !error && <p className="text-[0.875rem]" style={{ color: c.muted }}>Cargando…</p>}
 
       {summary && t && (
         <>
@@ -234,9 +234,9 @@ export default function AdminFunnelPage() {
               return (
                 <tr key={l.laboratoryId} style={{ borderBottom: `1px solid ${c.rowBorder}` }}>
                   <td className="px-4 py-2.5">
-                    <span className="font-mono text-[11px] mr-2" style={{ color: c.muted }}>L{l.step}</span>
+                    <span className="font-mono text-[0.6875rem] mr-2" style={{ color: c.muted }}>L{l.step}</span>
                     {l.title}
-                    <span className="block text-[11px]" style={{ color: c.muted }}>{l.moduleTitle}</span>
+                    <span className="block text-[0.6875rem]" style={{ color: c.muted }}>{l.moduleTitle}</span>
                   </td>
                   <td className="px-4 py-2.5 text-right">{l.started}</td>
                   <td className="px-4 py-2.5 text-right">{l.completed}</td>
@@ -250,20 +250,20 @@ export default function AdminFunnelPage() {
               )
             })}
           </Table>
-          <p className="text-[11px] mt-2" style={{ color: c.muted }}>
+          <p className="text-[0.6875rem] mt-2" style={{ color: c.muted }}>
             "Se quedaron aquí" = activos / inactivos / abandonaron. Las aperturas de labs se registran desde nov. 2026;
             antes, "empezaron" se calcula con envíos de quiz y uso de la terminal.
           </p>
 
           <SectionTitle isDark={isDark}>// preguntas que más fallan</SectionTitle>
           {detail.questions.length === 0 ? (
-            <p className="text-[13px]" style={{ color: c.muted }}>Todavía no hay respuestas incorrectas en este curso.</p>
+            <p className="text-[0.8125rem]" style={{ color: c.muted }}>Todavía no hay respuestas incorrectas en este curso.</p>
           ) : (
             <Table isDark={isDark} head={['Pregunta', 'Lab', 'Respuestas', 'Incorrectas', '% error']}>
               {detail.questions.map(q => (
                 <tr key={q.questionId} style={{ borderBottom: `1px solid ${c.rowBorder}` }}>
                   <td className="px-4 py-2.5 max-w-md">
-                    <span className="font-mono text-[11px] mr-2" style={{ color: c.muted }}>
+                    <span className="font-mono text-[0.6875rem] mr-2" style={{ color: c.muted }}>
                       P{q.questionOrder}{q.questionType === 'activity_response' ? ' · terminal' : ''}
                     </span>
                     {q.questionText}
@@ -279,7 +279,7 @@ export default function AdminFunnelPage() {
 
           <SectionTitle isDark={isDark}>// actividades de terminal</SectionTitle>
           {detail.activities.length === 0 ? (
-            <p className="text-[13px]" style={{ color: c.muted }}>Este curso no tiene actividades de terminal.</p>
+            <p className="text-[0.8125rem]" style={{ color: c.muted }}>Este curso no tiene actividades de terminal.</p>
           ) : (
             <Table isDark={isDark} head={['Actividad', 'Lab', 'Lo intentaron', 'Lo lograron', 'Éxito', 'Acciones / usuario']}>
               {detail.activities.map(a => (

@@ -183,7 +183,7 @@ export default function CoursePage() {
           {/* Back */}
           <button
             onClick={() => navigate('/dashboard')}
-            className="flex items-center gap-2 mb-8 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors"
+            className="flex items-center gap-2 mb-8 font-mono text-[0.6875rem] tracking-[0.2em] uppercase transition-colors"
             style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = isDark ? diff.color : diff.textColor }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#3A5AB8' : '#4A70CC' }}
@@ -197,14 +197,14 @@ export default function CoursePage() {
           {/* Badges */}
           <div className="flex items-center gap-3 mb-5 animate-fade-up-1">
             <span
-              className="font-mono text-[10px] tracking-[0.22em] px-3 py-1.5 rounded"
+              className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded"
               style={{ color: isDark ? diff.color : diff.textColor, background: `${diff.color}12`, border: `1px solid ${diff.color}30` }}
             >
               {diff.label}
             </span>
             {course.isEnrolled && (
               <span
-                className="font-mono text-[10px] tracking-[0.22em] px-3 py-1.5 rounded flex items-center gap-1.5"
+                className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded flex items-center gap-1.5"
                 style={{ color: '#52ad70', background: 'rgba(82,173,112,0.08)', border: '1px solid rgba(82,173,112,0.25)' }}
               >
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -215,7 +215,7 @@ export default function CoursePage() {
             )}
             {course.standardReference && (
               <span
-                className="font-mono text-[10px] tracking-[0.22em] px-3 py-1.5 rounded"
+                className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded"
                 style={{ color: isDark ? '#7B9FE8' : '#1A3F96', background: 'rgba(37,150,190,0.08)', border: '1px solid rgba(37,150,190,0.25)' }}
                 title={course.standardReference.startsWith('OWASP') ? 'Versión del estándar en la que se basa el contenido' : 'Dónde encaja este curso en la ruta'}
               >
@@ -253,10 +253,10 @@ export default function CoursePage() {
           {course.isEnrolled && total > 0 && (
             <div className="mt-8 max-w-sm animate-fade-up-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: isDark ? diff.color : diff.textColor }}>
+                <span className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? diff.color : diff.textColor }}>
                   Tu progreso
                 </span>
-                <span className="font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                   <span className="num-display" style={{ fontSize: '0.85rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     {completed}
                   </span>
@@ -282,15 +282,15 @@ export default function CoursePage() {
               <button
                 onClick={handleDownloadCertificate}
                 disabled={downloadingCert}
-                className="btn-gold text-[14px] disabled:opacity-60 disabled:cursor-wait"
+                className="btn-gold text-[0.875rem] disabled:opacity-60 disabled:cursor-wait"
               >
                 {downloadingCert ? 'Generando…' : 'Descargar certificado'}
               </button>
-              <p className="mt-2.5 text-[12px] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+              <p className="mt-2.5 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                 Pon tu nombre completo real en tu perfil para un certificado más profesional.
               </p>
               {user && (
-                <p className="mt-1 text-[12px] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                <p className="mt-1 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
                   ¿Lo quieres en LinkedIn?{' '}
                   <Link to={`/u/${user.username}`} className="underline hover:no-underline">
                     Añádelo desde tu perfil público
@@ -373,7 +373,7 @@ function ModuleSection({
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <p
-                className="font-mono text-[12px] tracking-[0.22em] uppercase mb-3"
+                className="font-mono text-[0.75rem] tracking-[0.22em] uppercase mb-3"
                 style={{ color: isDark ? diff.color : diff.textColor }}
               >
                 // módulo {String(modIdx + 1).padStart(2, '0')}
@@ -389,7 +389,7 @@ function ModuleSection({
                 {mod.title}
               </h2>
               {mod.description && (
-                <p className="text-[13px] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.6 }}>
+                <p className="text-[0.8125rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.6 }}>
                   {mod.description}
                 </p>
               )}
@@ -421,7 +421,7 @@ function ModuleSection({
         ? <LabsSkeleton isDark={isDark} />
         : mod.labs.length === 0
         ? (
-          <p className="py-8 text-center font-mono text-[11px] tracking-[0.22em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#9BADD0' }}>
+          <p className="py-8 text-center font-mono text-[0.6875rem] tracking-[0.22em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#9BADD0' }}>
             // sin laboratorios publicados
           </p>
         )
@@ -544,7 +544,7 @@ function LabRow({ lab, status, isLeft, isDark, onClick }: {
         <span
           className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full num-display"
           style={{
-            width: 20, height: 20, fontSize: '9px', lineHeight: 1,
+            width: 20, height: 20, fontSize: '0.5625rem', lineHeight: 1,
             background: isDark ? '#060D1F' : '#EEF3FC',
             border: `1px solid ${border}`,
             color: fg,
@@ -621,39 +621,39 @@ function LabCard({ lab, status, fg, isDark, clickable, hovered, onHover, onClick
         transition: 'transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease',
       }}
     >
-      <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: fg }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: fg }}>
         {statusLabel}
       </p>
 
       <p
         className="font-display leading-snug mb-3"
-        style={{ fontSize: '15px', color: isDark ? '#C8D5EE' : '#0A1545' }}
+        style={{ fontSize: '0.9375rem', color: isDark ? '#C8D5EE' : '#0A1545' }}
       >
         {lab.title}
       </p>
 
       <div className="flex items-center gap-4">
-        <span className="flex items-center gap-1.5 font-mono text-[11px]" style={{ color: isDark ? '#F5C500' : '#998000' }}>
+        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#F5C500' : '#998000' }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
-          <span className="num-display" style={{ fontSize: '11px' }}>{lab.points}</span> pts
+          <span className="num-display" style={{ fontSize: '0.6875rem' }}>{lab.points}</span> pts
         </span>
-        <span className="flex items-center gap-1.5 font-mono text-[11px]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
           </svg>
-          <span className="num-display" style={{ fontSize: '11px' }}>{lab.estimatedMinutes}</span> min
+          <span className="num-display" style={{ fontSize: '0.6875rem' }}>{lab.estimatedMinutes}</span> min
         </span>
       </div>
 
       {isCompleted && lab.progress && (
         <div className="mt-2.5 pt-2.5" style={{ borderTop: '1px solid rgba(82,173,112,0.14)' }}>
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] tracking-wider" style={{ color: 'rgba(82,173,112,0.65)' }}>
+            <span className="font-mono text-[0.5625rem] tracking-wider" style={{ color: 'rgba(82,173,112,0.65)' }}>
               MEJOR PUNTAJE
             </span>
-            <span className="num-display" style={{ fontSize: '11px', color: '#52ad70' }}>
+            <span className="num-display" style={{ fontSize: '0.6875rem', color: '#52ad70' }}>
               {lab.progress.bestScorePercent.toFixed(0)}%
             </span>
           </div>
@@ -703,7 +703,7 @@ function HeroStat({ label, value, accent, isDark }: { label: string; value: stri
       <p className="num-display" style={{ fontSize: '1.65rem', lineHeight: 1, color: isDark ? '#C8D5EE' : '#0A1545' }}>
         {value}
       </p>
-      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mt-1" style={{ color: accent }}>
+      <p className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mt-1" style={{ color: accent }}>
         {label}
       </p>
     </div>
@@ -721,7 +721,7 @@ function StatusPill({
 }) {
   return (
     <div
-      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[9px] tracking-[0.18em] uppercase"
+      className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[0.5625rem] tracking-[0.18em] uppercase"
       style={{ color, background: bg, border: `1px solid ${border}` }}
     >
       {children}
@@ -746,7 +746,7 @@ function LabsSkeleton({ isDark }: { isDark: boolean }) {
 function EmptyModules({ isDark }: { isDark: boolean }) {
   return (
     <div className="py-24 text-center">
-      <p className="font-mono text-[10px] tracking-[0.28em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+      <p className="font-mono text-[0.625rem] tracking-[0.28em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
         // sin módulos
       </p>
       <p className="font-display text-xl" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
@@ -769,7 +769,7 @@ function Spinner({ isDark }: { isDark: boolean }) {
             />
           ))}
         </div>
-        <p className="font-mono text-[10px] tracking-[0.25em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.25em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
           Cargando curso…
         </p>
       </div>
@@ -781,11 +781,11 @@ function ErrorScreen({ isDark, message, onBack }: { isDark: boolean; message: st
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <div className="text-center max-w-sm px-6">
-        <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-3" style={{ color: '#1A3F96' }}>Error</p>
+        <p className="font-mono text-[0.625rem] tracking-[0.25em] uppercase mb-3" style={{ color: '#1A3F96' }}>Error</p>
         <p className="font-display text-xl mb-8" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
           {message ?? 'Curso no encontrado.'}
         </p>
-        <button onClick={onBack} className="btn-neon px-6 py-3 rounded-xl text-[14px] font-semibold">
+        <button onClick={onBack} className="btn-neon px-6 py-3 rounded-xl text-[0.875rem] font-semibold">
           ← Volver al dashboard
         </button>
       </div>

@@ -29,7 +29,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown, código y spoilers |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
-| 11 | Frontend claro y accesible (§11) | ⬜ Pendiente | Auditoría y sistema de diseño (con el logo nuevo) |
+| 11 | Frontend claro y accesible (§11) | 🟡 Empezado | Teclado, contraste, lectores de pantalla y el rediseño |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
@@ -349,7 +349,7 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
   - En ambas: quitar lo que se ve hecho por IA (degradados y brillos genéricos, emojis decorativos, tarjetas todas iguales, textos con tono de anuncio), un objetivo principal por pantalla y que siempre se vea dónde está el estudiante (curso → módulo → lab). La identidad propia sale de la fauna de las insignias y del logo nuevo (§9: azules `#1E5FD9`, `#012263` y `#04BCE1`, amarillo `#FDC010`).
 
 ### Visión
-- [ ] **Tamaño de letra ajustable** (A−, A, A+, A++). ⭐ Escalar el tamaño de letra base de la página (todo en `rem`), guardado en el navegador y en el perfil; que aguante el zoom al 200 % sin desplazarse de lado.
+- [ ] Guardar el tamaño de letra y "reducir animaciones" también en el perfil (hoy solo en el navegador), y probar el zoom del navegador al 200 % sin desplazamiento lateral.
 - [ ] **Daltonismo.** ⭐ Nunca solo el color para transmitir algo (correcto/incorrecto, estado de un lab, gráficas): siempre ícono o texto, y una paleta segura para daltónicos (Okabe-Ito) en las gráficas. Probar con simuladores de protanopia, deuteranopia y tritanopia.
 - [ ] **Contraste** de 4,5:1 en texto (3:1 en texto grande e íconos) en los dos temas, más un modo de alto contraste.
 - [ ] **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): HTML semántico, encabezados en orden, texto alternativo en imágenes e insignias, etiqueta en cada botón de ícono, y resultados de actividades y de Uchi anunciados con `aria-live`.
@@ -359,9 +359,7 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [ ] **Todo con teclado:** foco visible, "saltar al contenido", orden lógico y alternativa con teclado para arrastrar (ordenar, clasificar) y para la terminal.
 - [ ] Objetivos táctiles de al menos 44 × 44 px; nada que exija gestos precisos.
 - [ ] Subtítulos en todo video; nada que dependa solo de un sonido.
-- [ ] Respetar `prefers-reduced-motion` (confeti, animaciones de racha y liga) y un interruptor para apagar animaciones.
 - [ ] Lenguaje claro, sin límites de tiempo y errores que digan cómo arreglarse.
-- [ ] **Guardar las respuestas de opción múltiple sin enviar** (hoy se pierden si sales del lab antes de enviar; las actividades sí se guardan). Opciones: ⭐ **A.** en el navegador (`localStorage`) por lab; **B.** en el servidor como borrador, para seguir desde otro dispositivo.
 
 ### Verificación
 - [ ] Lighthouse, axe y WAVE, y prueba a mano con teclado y con NVDA.
@@ -372,6 +370,9 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 <summary>Hecho (2026-11-28)</summary>
 
 - [x] **Textos que no eran ciertos:** la tarjeta "Entornos de ejecución aislados" (contenedores en la nube) pasó a "Todo en el navegador" (actividades simuladas, sin instalar nada); "acceso directo a terminales y sistemas vulnerables" → "terminales y sistemas vulnerables simulados"; en la demo, "terminal real, más de 50 ejercicios" → "terminal simulada, más de 180 actividades interactivas" y "laboratorios reales" → "laboratorios prácticos".
+- [x] **Tamaño de letra ajustable** (A− 87,5 %, A 100 %, A+ 115 %, A++ 130 %) desde el botón **Aa** del encabezado y de las pantallas de acceso; todo el texto pasó de `px` a `rem` (596 clases y 17 estilos) para que escale. Se guarda en el navegador (`lib/a11y.ts`).
+- [x] **Reducir animaciones**: sigue `prefers-reduced-motion` del sistema hasta que la persona elija en el menú **Aa**; apaga animaciones y transiciones (`html.reduce-motion`) y los destellos.
+- [x] **Respuestas de opción múltiple sin enviar** (opción A): se guardan en el navegador por lab, con su revisión, y vuelven al regresar; se borran al enviar o reintentar y vencen a los 14 días.
 </details>
 
 ---

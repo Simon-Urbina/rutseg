@@ -68,7 +68,7 @@ export default function ResetPasswordPage() {
       subheadline="Elige una contraseña segura de al menos 8 caracteres."
     >
       <div className="mb-10">
-        <p className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4" style={{ color: textSub }}>
+        <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: textSub }}>
           // restablecer acceso
         </p>
         <h2 className="font-display" style={{ fontSize: 'clamp(1.6rem, 7vw, 2.25rem)', lineHeight: 1.15, color: textMain }}>
@@ -84,8 +84,8 @@ export default function ResetPasswordPage() {
             '--hud-border-hover': 'rgba(248,113,113,0.35)',
           } as React.CSSProperties}>
           <p className="font-display text-xl" style={{ color: '#f87171' }}>Enlace inválido</p>
-          <p className="text-[14px]" style={{ color: textMuted }}>Este enlace no es válido. Solicita uno nuevo.</p>
-          <Link to="/forgot-password" className="inline-block mt-2 font-mono text-[12px] tracking-wide hover:underline" style={{ color: textMuted }}>
+          <p className="text-[0.875rem]" style={{ color: textMuted }}>Este enlace no es válido. Solicita uno nuevo.</p>
+          <Link to="/forgot-password" className="inline-block mt-2 font-mono text-[0.75rem] tracking-wide hover:underline" style={{ color: textMuted }}>
             → Solicitar nuevo enlace
           </Link>
         </div>
@@ -102,8 +102,8 @@ export default function ResetPasswordPage() {
             </svg>
           </div>
           <p className="font-display text-xl" style={{ color: textMain }}>Contraseña actualizada</p>
-          <p className="text-[14px]" style={{ color: textMuted }}>Ya puedes iniciar sesión con tu nueva contraseña.</p>
-          <button onClick={() => navigate('/login')} className="btn-neon px-8 py-3 rounded-xl text-[14px] font-semibold mt-2">
+          <p className="text-[0.875rem]" style={{ color: textMuted }}>Ya puedes iniciar sesión con tu nueva contraseña.</p>
+          <button onClick={() => navigate('/login')} className="btn-neon px-8 py-3 rounded-xl text-[0.875rem] font-semibold mt-2">
             Ir al login
           </button>
         </div>
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
         <form onSubmit={handleSubmit} className="space-y-7">
           {/* New password */}
           <div className="space-y-2">
-            <label className="block font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: textSub }}>
+            <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: textSub }}>
               Nueva contraseña
             </label>
             <div className="relative">
@@ -123,7 +123,7 @@ export default function ResetPasswordPage() {
                 onFocus={() => setFocusPw(true)}
                 onBlur={() => setFocusPw(false)}
                 placeholder="mín. 8 caracteres"
-                className="input-terminal w-full text-[15px] px-5 py-3.5 pr-11"
+                className="input-terminal w-full text-[0.9375rem] px-5 py-3.5 pr-11"
                 style={{ color: textMain, border: `1px solid ${focusPw ? focusColor : borderIdle}`, borderRadius: '2px', transition: 'border-color 0.2s ease' }}
               />
               <button type="button" onClick={() => setShowPw(s => !s)} tabIndex={-1}
@@ -136,7 +136,7 @@ export default function ResetPasswordPage() {
 
           {/* Confirm password */}
           <div className="space-y-2">
-            <label className="block font-mono text-[10px] tracking-[0.18em] uppercase" style={{ color: textSub }}>
+            <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: textSub }}>
               Confirmar contraseña
             </label>
             <div className="relative">
@@ -148,7 +148,7 @@ export default function ResetPasswordPage() {
                 onFocus={() => setFocusCf(true)}
                 onBlur={() => setFocusCf(false)}
                 placeholder="repite la contraseña"
-                className="input-terminal w-full text-[15px] px-5 py-3.5 pr-11"
+                className="input-terminal w-full text-[0.9375rem] px-5 py-3.5 pr-11"
                 style={{ color: textMain, border: `1px solid ${focusCf ? focusColor : borderIdle}`, borderRadius: '2px', transition: 'border-color 0.2s ease' }}
               />
               <button type="button" onClick={() => setShowCf(s => !s)} tabIndex={-1}
@@ -163,12 +163,12 @@ export default function ResetPasswordPage() {
             <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
               style={{ background: isDark ? 'rgba(6,13,31,0.6)' : '#eef0f8', border: '1px solid rgba(26,63,150,0.25)', borderLeft: '3px solid #f87171' }}>
               <span className="font-mono text-xs mt-0.5" style={{ color: '#f87171' }}>ERR</span>
-              <p className="text-[14px]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
+              <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
             </div>
           )}
 
           <button type="submit" disabled={loading}
-            className="btn-neon w-full py-4 rounded-xl text-[15px] disabled:opacity-50 disabled:cursor-not-allowed">
+            className="btn-neon w-full py-4 rounded-xl text-[0.9375rem] disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? <span className="font-mono text-xs tracking-[0.15em] cursor-blink">Actualizando</span> : 'Restablecer contraseña'}
           </button>
         </form>

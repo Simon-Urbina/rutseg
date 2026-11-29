@@ -108,7 +108,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
 
       {!loading && !error && rows.length > 0 && (
         <p
-          className="font-mono text-[10px] tracking-[0.18em] uppercase px-1 pb-1"
+          className="font-mono text-[0.625rem] tracking-[0.18em] uppercase px-1 pb-1"
           style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
         >
           // clic en cualquier hacker para ver su perfil
@@ -173,7 +173,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                   </p>
                   {label && (
                     <span
-                      className="font-mono text-[9px] tracking-[0.18em] px-1.5 py-0.5 rounded"
+                      className="font-mono text-[0.5625rem] tracking-[0.18em] px-1.5 py-0.5 rounded"
                       style={{ color: textAccent, background: `${accent}15`, border: `1px solid ${accent}30` }}
                     >
                       {label}
@@ -181,7 +181,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                   )}
                   {user?.username === row.username && (
                     <span
-                      className="font-mono text-[9px] tracking-[0.18em] px-1.5 py-0.5 rounded"
+                      className="font-mono text-[0.5625rem] tracking-[0.18em] px-1.5 py-0.5 rounded"
                       style={{ color: '#2596be', background: 'rgba(37,150,190,0.12)', border: '1px solid rgba(37,150,190,0.30)' }}
                     >
                       TÚ
@@ -220,7 +220,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                   {row.points.toLocaleString('es-CO')}
                 </p>
                 <p
-                  className="font-mono text-[10px] tracking-[0.18em] uppercase mt-1"
+                  className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mt-1"
                   style={{ color: textAccent }}
                 >
                   pts
@@ -236,7 +236,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
         <>
           <div className="flex items-center gap-3 py-1">
             <div className="flex-1 h-px" style={{ background: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.10)' }} />
-            <span className="font-mono text-[9px] tracking-[0.18em]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>···</span>
+            <span className="font-mono text-[0.5625rem] tracking-[0.18em]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>···</span>
             <div className="flex-1 h-px" style={{ background: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.10)' }} />
           </div>
           <Link
@@ -260,7 +260,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                   <p className="font-display truncate" style={{ fontSize: '1.15rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                     {selfProfile.username}
                   </p>
-                  <span className="font-mono text-[9px] tracking-[0.18em] px-1.5 py-0.5 rounded"
+                  <span className="font-mono text-[0.5625rem] tracking-[0.18em] px-1.5 py-0.5 rounded"
                     style={{ color: '#2596be', background: 'rgba(37,150,190,0.12)', border: '1px solid rgba(37,150,190,0.30)' }}>
                     TÚ
                   </span>
@@ -276,7 +276,7 @@ export default function Ranking({ limit = 5, selfProfile }: { limit?: number; se
                 <p className="num-display leading-none" style={{ fontSize: '1.5rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
                   {selfProfile.points.toLocaleString('es-CO')}
                 </p>
-                <p className="font-mono text-[10px] tracking-[0.18em] uppercase mt-1" style={{ color: '#2596be' }}>pts</p>
+                <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mt-1" style={{ color: '#2596be' }}>pts</p>
               </div>
             </div>
           </Link>

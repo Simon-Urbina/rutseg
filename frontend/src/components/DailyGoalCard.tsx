@@ -86,7 +86,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
   const protectedCell = isDark ? 'rgba(143,179,255,0.28)' : 'rgba(26,63,150,0.22)'
 
   if (error && !data) {
-    return <p className="text-[13px]" style={{ color: muted }}>No se pudo cargar tu racha: {error}</p>
+    return <p className="text-[0.8125rem]" style={{ color: muted }}>No se pudo cargar tu racha: {error}</p>
   }
 
   const today = data?.today
@@ -109,7 +109,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Racha */}
         <div>
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: flame }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: flame }}>
             Racha
           </p>
           <div className="flex items-center gap-3">
@@ -121,9 +121,9 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
               {streak?.current === 1 ? 'día' : 'días'}
             </span>
           </div>
-          <p className="text-[13px] mt-3" style={{ color: muted }}>{streakHint}</p>
+          <p className="text-[0.8125rem] mt-3" style={{ color: muted }}>{streakHint}</p>
           {streak && (
-            <p className="font-mono text-[11px] mt-1" style={{ color: kicker }}>
+            <p className="font-mono text-[0.6875rem] mt-1" style={{ color: kicker }}>
               Récord: {streak.longest} {streak.longest === 1 ? 'día' : 'días'}
             </p>
           )}
@@ -135,7 +135,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
               {Array.from({ length: streak.maxFreezes }, (_, i) => (
                 <ShieldIcon key={i} color={shield} filled={i < streak.freezes} />
               ))}
-              <span className="text-[12px] ml-1" style={{ color: muted }}>
+              <span className="text-[0.75rem] ml-1" style={{ color: muted }}>
                 {streak.freezes === 0
                   ? `Protector de racha: gana uno cada ${streak.freezeEvery} días seguidos`
                   : `${streak.freezes} ${streak.freezes === 1 ? 'protector guardado' : 'protectores guardados'}`}
@@ -145,7 +145,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
           {data?.league && (
             <Link
               to="/ligas"
-              className="inline-flex items-center gap-2 mt-4 text-[13px] font-medium hover:underline"
+              className="inline-flex items-center gap-2 mt-4 text-[0.8125rem] font-medium hover:underline"
               style={{ color: text }}
             >
               <span className="w-2.5 h-2.5 rounded-full" style={{ background: leagueAccent(data.league.tier) }} aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
 
         {/* Meta de hoy */}
         <div>
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: cian }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: cian }}>
             Meta de hoy
           </p>
           <p className="num-display text-3xl font-bold leading-none" style={{ color: text }}>
@@ -174,11 +174,11 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
           >
             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: cian }} />
           </div>
-          <p className="text-[13px] mt-2" style={{ color: muted }}>
+          <p className="text-[0.8125rem] mt-2" style={{ color: muted }}>
             {!today ? '' : today.goalMet ? '¡Meta cumplida! 🎯' : `Te faltan ${goal - today.xp} XP.`}
           </p>
           {data && (
-            <p className="text-[11px] mt-1" style={{ color: kicker }}>
+            <p className="text-[0.6875rem] mt-1" style={{ color: kicker }}>
               +{data.xpRules.quiz} quiz · +{data.xpRules.activity} actividad de terminal · +{data.xpRules.labCompleted} lab aprobado
             </p>
           )}
@@ -190,13 +190,13 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
                 onClick={() => changeGoal(option)}
                 disabled={!data || savingGoal !== null}
                 aria-pressed={option === goal}
-                className={`${option === goal ? 'btn-neon' : 'btn-ghost-light'} px-3 py-1.5 rounded-lg text-[12px] disabled:opacity-60`}
+                className={`${option === goal ? 'btn-neon' : 'btn-ghost-light'} px-3 py-1.5 rounded-lg text-[0.75rem] disabled:opacity-60`}
                 title={`${option} XP por día`}
               >
                 {savingGoal === option ? '…' : (
                   <>
                     {GOAL_LABELS[option] ?? ''}
-                    <span className="block font-mono text-[11px] opacity-80">{option} XP</span>
+                    <span className="block font-mono text-[0.6875rem] opacity-80">{option} XP</span>
                   </>
                 )}
               </button>
@@ -206,7 +206,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
 
         {/* Últimas 4 semanas */}
         <div>
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: kicker }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: kicker }}>
             Últimas 4 semanas
           </p>
           <div className="grid grid-cols-7 gap-1.5 max-w-[240px]">
@@ -228,7 +228,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
               )
             })}
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[11px]" style={{ color: muted }}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[0.6875rem]" style={{ color: muted }}>
             <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: emptyCell }} />Sin actividad</span>
             <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: practicedCell }} />Practicaste</span>
             <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: cian }} />Meta</span>

@@ -102,7 +102,7 @@ export default function BadgeCelebration() {
         style={{ background: isDark ? '#0B1633' : '#ffffff' }}
       >
         {queue.length > 1 && (
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: muted }}>
+          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: muted }}>
             {index + 1} de {queue.length}
           </p>
         )}
@@ -115,25 +115,25 @@ export default function BadgeCelebration() {
           />
         </Sparkles>
         <h2 id="badge-celebration-title" className="font-display text-2xl mt-4" style={{ color: text }}>{title}</h2>
-        <p className="text-[15px] font-semibold mt-2" style={{ color: text }}>{current.name}</p>
-        <p className="text-[13px] mt-1" style={{ color: muted, lineHeight: 1.5 }}>{current.description}</p>
+        <p className="text-[0.9375rem] font-semibold mt-2" style={{ color: text }}>{current.name}</p>
+        <p className="text-[0.8125rem] mt-1" style={{ color: muted, lineHeight: 1.5 }}>{current.description}</p>
         {isLeague && current.nextLeague && (
-          <p className="text-[12px] mt-2" style={{ color: muted }}>
+          <p className="text-[0.75rem] mt-2" style={{ color: muted }}>
             Esta semana compites en {current.nextLeague.habitat}.
           </p>
         )}
         <div className="flex gap-3 justify-center mt-6">
           {isLast ? (
             <>
-              <Link to="/ligas" onClick={finish} className="btn-ghost-light px-4 py-2 rounded-xl text-[13px]">
+              <Link to="/ligas" onClick={finish} className="btn-ghost-light px-4 py-2 rounded-xl text-[0.8125rem]">
                 Ver mis insignias
               </Link>
-              <button ref={closeRef} type="button" onClick={finish} className="btn-neon px-5 py-2 rounded-xl text-[13px] font-semibold">
+              <button ref={closeRef} type="button" onClick={finish} className="btn-neon px-5 py-2 rounded-xl text-[0.8125rem] font-semibold">
                 ¡A seguir!
               </button>
             </>
           ) : (
-            <button ref={closeRef} type="button" onClick={() => setIndex(i => i + 1)} className="btn-neon px-5 py-2 rounded-xl text-[13px] font-semibold">
+            <button ref={closeRef} type="button" onClick={() => setIndex(i => i + 1)} className="btn-neon px-5 py-2 rounded-xl text-[0.8125rem] font-semibold">
               Siguiente
             </button>
           )}

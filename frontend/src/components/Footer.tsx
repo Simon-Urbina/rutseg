@@ -79,7 +79,7 @@ export default function Footer() {
             </Link>
 
             <p
-              className="text-[14px] font-light max-w-sm leading-relaxed mb-6"
+              className="text-[0.875rem] font-light max-w-sm leading-relaxed mb-6"
               style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
             >
               La plataforma independiente de laboratorios prácticos en ciberseguridad.
@@ -121,7 +121,7 @@ export default function Footer() {
             {FOOTER_COLUMNS.map(({ label, links }) => (
               <div key={label}>
                 <p
-                  className="font-mono text-[10px] tracking-[0.22em] uppercase mb-4 font-semibold"
+                  className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4 font-semibold"
                   style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
                 >
                   // {label.toLowerCase()}
@@ -134,7 +134,7 @@ export default function Footer() {
                           href={link.to}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="nav-link text-[14px] inline-block transition-colors"
+                          className="nav-link text-[0.875rem] inline-block transition-colors"
                           style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
                         >
                           {link.label}
@@ -142,7 +142,7 @@ export default function Footer() {
                       ) : (
                         <Link
                           to={link.to}
-                          className="nav-link text-[14px] inline-block transition-colors"
+                          className="nav-link text-[0.875rem] inline-block transition-colors"
                           style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
                         >
                           {link.label}
@@ -158,7 +158,7 @@ export default function Footer() {
 
         {/* Bottom row */}
         <div
-          className="pt-6 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] uppercase"
+          className="pt-6 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[0.625rem] tracking-[0.2em] uppercase"
           style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)', color: isDark ? '#3A5AB8' : '#1A3F96' }}
         >
           <p>RutSeg © 2026 — Simón Jacobo Urbina Martínez</p>
