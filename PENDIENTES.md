@@ -327,7 +327,7 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
 ### Atraer gente nueva
-- [ ] **Search Console:** sitio verificado y `sitemap.xml` enviado el 2026-11-29 (salió "No se ha podido obtener", normal en una propiedad recién creada; el archivo y `/aprende/...` sí responden bien en producción). Revisar en unos días que el estado pase a "Correcto" con 118 URLs; si sigue en error después de una semana, borrarlo y volver a enviarlo.
+- [ ] **Search Console:** sitio verificado y `sitemap.xml` leído **correctamente** (2026-11-29). Falta pedir la indexación de las páginas clave con **Inspección de URLs** → "Solicitar indexación": `https://rutseg.vercel.app/`, `https://rutseg.vercel.app/aprende` y, si queda cupo, 2–3 cursos (`/aprende/fundamentos-ciberseguridad`, `/aprende/owasp-a05-inyeccion`…). El 2026-11-29 Google respondió "has superado tu cuota diaria": no es un error del sitio, es el límite de solicitudes por día de esa herramienta (unas 10 por propiedad); se renueva al día siguiente. No hace falta pedirlo para las 110 páginas: el sitemap ya las da a conocer, esto solo adelanta las primeras. En 1–2 semanas, revisar **Páginas** (indexadas vs. no indexadas) y **Rendimiento** (búsquedas que traen gente).
 - [ ] **Glosario público** (`/aprende/glosario`) con definiciones cortas de los ~80 términos que marcan los labs, enlazado a ellos (se dejó para después).
 - [ ] Poner el laboratorio de prueba (`/demo`) como enlace principal en redes.
 - [ ] Programa de referidos (XP o insignia por invitar).
