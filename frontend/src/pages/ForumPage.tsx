@@ -1,10 +1,29 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+
+// El Markdown del foro (con resaltado de código) se carga aparte, solo al abrir el foro
+const ForumMarkdown = lazy(() => import('../components/ForumMarkdown'))
+
+function CommentBody({ content, isDeleted, isDark, small }: { content: string; isDeleted: boolean; isDark: boolean; small?: boolean }) {
+  const style = {
+    color: isDeleted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#8BAAD8' : '#1E2A4A'),
+    fontStyle: isDeleted ? 'italic' : 'normal',
+  } as const
+  const cls = `${small ? 'text-[0.8125rem]' : 'text-[0.875rem]'} leading-relaxed break-words`
+  if (isDeleted) return <p className={cls} style={style}>{content}</p>
+  return (
+    <div className={cls} style={style}>
+      <Suspense fallback={<p className="whitespace-pre-wrap">{content}</p>}>
+        <ForumMarkdown content={content} isDark={isDark} />
+      </Suspense>
+    </div>
+  )
+}
 
 interface Author {
   username: string
@@ -182,15 +201,7 @@ function CommentCard({
                 )}
               </div>
             </div>
-            <p
-              className="text-[0.875rem] leading-relaxed break-words"
-              style={{
-                color: comment.isDeleted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#8BAAD8' : '#1E2A4A'),
-                fontStyle: comment.isDeleted ? 'italic' : 'normal',
-              }}
-            >
-              {comment.content}
-            </p>
+            <CommentBody content={comment.content} isDeleted={comment.isDeleted} isDark={isDark} />
             {deleteError && (
               <p className="font-mono text-[0.6875rem] mt-1" style={{ color: '#e05c5c' }}>{deleteError}</p>
             )}
@@ -245,15 +256,7 @@ function CommentCard({
                     )}
                   </div>
                 </div>
-                <p
-                  className="text-[0.8125rem] leading-relaxed break-words"
-                  style={{
-                    color: reply.isDeleted ? (isDark ? '#3A5AB8' : '#4A70CC') : (isDark ? '#8BAAD8' : '#1E2A4A'),
-                    fontStyle: reply.isDeleted ? 'italic' : 'normal',
-                  }}
-                >
-                  {reply.content}
-                </p>
+                <CommentBody content={reply.content} isDeleted={reply.isDeleted} isDark={isDark} small />
               </div>
             </div>
           ))}
@@ -420,7 +423,7 @@ export default function ForumPage() {
               />
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-                  {newComment.length}/2000
+                  {newComment.length}/2000 · Markdown: **negrita**, `código`, bloques con ``` y ||spoiler|| para no regalar respuestas
                 </span>
                 <button
                   type="submit"

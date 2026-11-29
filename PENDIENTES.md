@@ -26,7 +26,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
 | 6 | Analíticas (§6) | 🟡 Base y retención | Eventos que faltan |
 | 7 | OWASP visible (§7) | 🟡 Casi | "Qué cambió de 2021 a 2025" |
-| 8 | Foro (§8) | ⬜ Pendiente | Markdown, código y spoilers |
+| 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
 | 11 | Frontend claro y accesible (§11) | 🟡 Empezado | Teclado, contraste, lectores de pantalla y el rediseño |
@@ -44,7 +44,8 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
   - ⭐ **A. Reactivar Railway** (plan Hobby, de pago mensual): no cambia nada del código ni de la configuración (`backend/railway.json`, `chatbot/railway.json`). Lo más rápido.
   - **B. Otro proveedor con capa gratuita** (Render, Koyeb, Fly.io): gratis o más barato, pero los servicios gratuitos se duermen y la primera petición tarda; hay que mover variables y dominios.
   - **C. Backend en Vercel Functions** (Hono corre ahí) y solo el chatbot en un servidor: un proveedor menos, pero hay que adaptar el backend (Bun, tareas largas como el PDF del certificado) y probarlo bien.
-- [ ] Push a `main` de los 4 commits locales del 2026-11-28 en la noche (recuperación de Uchi, heatmap del perfil, logros de horario y PENDIENTES). Lo anterior —insignias, logo, tarjetas, Ligas, textos y §7— ya está en `main`. El heatmap necesita además el backend nuevo en Railway para salir; el widget de Uchi es compatible con el chatbot viejo.
+- [ ] Push a `main` de los commits locales del 2026-11-28 en la noche (Uchi, heatmap, logros de horario, políticas, accesibilidad, barra de progreso, retención, foro con Markdown y lo que siga). Lo anterior —insignias, logo, tarjetas, Ligas, textos y §7— ya está en `main`. El heatmap y la retención necesitan además el backend nuevo en Railway; el widget de Uchi es compatible con el chatbot viejo.
+- [ ] **`bun install` en `frontend/`** en tu computador: el foro trae 4 dependencias nuevas (`react-markdown`, `rehype-sanitize`, `rehype-highlight`, `highlight.js`); `bun.lock` ya está al día, así que Vercel las instala solo.
 - [ ] **Correo que no venza:** si el proyecto de Google Cloud sigue en modo "Testing", el `GMAIL_REFRESH_TOKEN` vence cada 7 días y dejan de llegar los códigos de registro y de recuperación (ver `docs/Documentacion/Documentacion-Backend.md`). Opciones:
   - ⭐ **A.** Pasar la app de OAuth a producción y pedir a Google la verificación del permiso `gmail.send`: se conserva el envío actual, pero la verificación puede tardar.
   - **B.** Un servicio de correo transaccional (Resend, Brevo…) con un dominio propio y DKIM: más confiable, pero hay que comprar y configurar el dominio.
@@ -290,13 +291,17 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y borrado propio. Orden recomendado: Markdown y código → spoilers → moderación → categorías → votos → imágenes.
 
-- [ ] **Markdown y bloques de código** con resaltado (clave en un foro de ciberseguridad). Opciones: ⭐ **A.** `react-markdown` con `rehype-sanitize` y un resaltador liviano en el navegador; **B.** convertir a HTML saneado en el servidor y guardar ambos.
-- [ ] **Spoilers** para no regalar soluciones de labs. ⭐ Una sintaxis propia (`||texto||`) que se muestra oculta hasta hacer clic.
 - [ ] **Moderación:** reportar, ocultar y banear, y límite de publicaciones por minuto.
 - [ ] **Categorías** por curso y lab, y búsqueda. Opciones: ⭐ **A.** una etiqueta opcional de curso/lab en cada hilo, con filtro; **B.** un foro separado por curso.
 - [ ] **Votos y "respuesta aceptada"**, reacciones y menciones (`@usuario`) con notificaciones.
 - [ ] **Imágenes.** Opciones: ⭐ **A.** Supabase Storage, validando el tipo por los bytes, con límite de tamaño, sin metadatos EXIF y re-codificadas en el backend; **B.** un servicio externo de imágenes (como Cloudinary), que hace las transformaciones pero suma un tercero.
 - [ ] Revisar si hace falta más anidación o más de 2000 caracteres.
+
+<details>
+<summary>Hecho (2026-11-28)</summary>
+
+- [x] **Markdown, código y spoilers** (opción A): `ForumMarkdown.tsx` con `react-markdown` + `rehype-sanitize` (sin HTML crudo, sin imágenes, enlaces solo http/https/mailto, `rel="nofollow ugc"`) y `rehype-highlight` con 11 lenguajes (bash, python, JS/TS, SQL, JSON, HTML, HTTP, PHP, PowerShell, C); `||spoiler||` oculto hasta hacer clic. Se carga aparte, solo en el foro. Probado contra `<script>`, `<img onerror>` y `javascript:`.
+</details>
 
 ---
 

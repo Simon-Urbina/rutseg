@@ -450,3 +450,36 @@ html.reduce-motion *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ── Foro: Markdown, código resaltado y spoilers (ForumMarkdown) ── */
+.forum-md > * + * { margin-top: 0.5rem; }
+.forum-md a { color: #2596be; text-decoration: underline; text-underline-offset: 2px; }
+.forum-md ul { list-style: disc; padding-left: 1.25rem; }
+.forum-md ol { list-style: decimal; padding-left: 1.25rem; }
+.forum-md blockquote { border-left: 3px solid rgba(37,150,190,0.5); padding-left: 0.75rem; opacity: 0.9; }
+.forum-md code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; padding: 0.1em 0.35em; border-radius: 4px; }
+.forum-md pre { padding: 0.75rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8125rem; line-height: 1.55; }
+.forum-md pre code { padding: 0; background: transparent; font-size: inherit; }
+.forum-md-dark code { background: rgba(123,159,232,0.12); color: #C8D5EE; }
+.forum-md-dark pre { background: #050B1A; border: 1px solid rgba(26,63,150,0.35); }
+.forum-md-light code { background: rgba(26,63,150,0.08); color: #0A1545; }
+.forum-md-light pre { background: #F4F7FD; border: 1px solid rgba(26,63,150,0.16); }
+/* Resaltado (clases de highlight.js); colores con contraste en los dos temas */
+.forum-md-dark .hljs-keyword, .forum-md-dark .hljs-built_in, .forum-md-dark .hljs-selector-tag { color: #7FB4FF; }
+.forum-md-dark .hljs-string, .forum-md-dark .hljs-attr, .forum-md-dark .hljs-attribute { color: #8BD8A6; }
+.forum-md-dark .hljs-comment { color: #7B8BB0; font-style: italic; }
+.forum-md-dark .hljs-number, .forum-md-dark .hljs-literal { color: #F5C26B; }
+.forum-md-dark .hljs-title, .forum-md-dark .hljs-section, .forum-md-dark .hljs-name { color: #5FD3F5; }
+.forum-md-dark .hljs-variable, .forum-md-dark .hljs-meta { color: #E6A0F5; }
+.forum-md-light .hljs-keyword, .forum-md-light .hljs-built_in, .forum-md-light .hljs-selector-tag { color: #1D4ED8; }
+.forum-md-light .hljs-string, .forum-md-light .hljs-attr, .forum-md-light .hljs-attribute { color: #166534; }
+.forum-md-light .hljs-comment { color: #5B6478; font-style: italic; }
+.forum-md-light .hljs-number, .forum-md-light .hljs-literal { color: #9A3412; }
+.forum-md-light .hljs-title, .forum-md-light .hljs-section, .forum-md-light .hljs-name { color: #0E7490; }
+.forum-md-light .hljs-variable, .forum-md-light .hljs-meta { color: #7E22CE; }
+/* Spoiler: oculto hasta hacer clic (también con teclado) */
+.forum-spoiler { border-radius: 4px; padding: 0 0.25em; font: inherit; text-align: left; cursor: pointer; }
+.forum-md-dark .forum-spoiler { background: #3A5AB8; color: transparent; }
+.forum-md-light .forum-spoiler { background: #4A70CC; color: transparent; }
+.forum-spoiler.is-shown { background: transparent !important; color: inherit !important; cursor: text; }
+.forum-spoiler:not(.is-shown) * { visibility: hidden; }
