@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooks firmados: el pago que nadie hizo | OWASP A08: Fallos de Integridad de Software y Datos · RutSeg</title>
+<meta name="description" content="Aprende qué es un webhook, por qué un endpoint que lo recibe sin verificar permite marcar pagos como aprobados, cómo se verifica una firma HMAC…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/webhooks-firmados">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Webhooks firmados: el pago que nadie hizo | OWASP A08: Fallos de Integridad de Software y Datos · RutSeg">
+<meta property="og:description" content="Aprende qué es un webhook, por qué un endpoint que lo recibe sin verificar permite marcar pagos como aprobados, cómo se verifica una firma HMAC…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/webhooks-firmados">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Webhooks firmados: el pago que nadie hizo","description":"Al terminar sabrás qué es un webhook, por qué un endpoint que lo recibe sin verificar permite marcar pagos como aprobados, cómo se verifica una firma HMAC correctamente y cómo se evitan las repeticiones (replay).","url":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/webhooks-firmados","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Avanzado","timeRequired":"PT13M","teaches":["El problema","La firma del webhook","Repeticiones e idempotencia","Y una regla más: consultar"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A08: Fallos de Integridad de Software y Datos","url":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A08: Fallos de Integridad de Software y Datos","item":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software"},{"@type":"ListItem","position":3,"name":"Webhooks firmados: el pago que nadie hizo","item":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/webhooks-firmados"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a08-integridad-software">OWASP A08: Fallos de Integridad de Software y Datos</a> › <span aria-current="page">Webhooks firmados: el pago que nadie hizo</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A08 · Datos que no deben cambiar en el camino</p>
+  <h1>Webhooks firmados: el pago que nadie hizo</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Avanzado</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Análisis de logs</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué es un webhook, por qué un endpoint que lo recibe sin verificar permite marcar pagos como aprobados, cómo se verifica una firma HMAC correctamente y cómo se evitan las repeticiones (replay).</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>El problema</li><li>La firma del webhook</li><li>Repeticiones e idempotencia</li><li>Y una regla más: consultar</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">El problema</h2>
+    <p>Si el Campus cree cualquier petición que llegue a esa URL, un atacante crea un pedido, <strong>no paga</strong> y envía él mismo el aviso de "APROBADO". El certificado sale sin que nadie haya pagado.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Un webhook es una petición de un desconocido hasta que su firma demuestre lo contrario. Sin firma válida, no hay pago.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>La firma del webhook</em>, <em>Repeticiones e idempotencia</em>, <em>Y una regla más: consultar</em>, practicas con análisis de logs, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a08-integridad-software/datos-firmados/webhooks-firmados">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a08-integridad-software/datos-firmados-en-cookies"><span>← Anterior</span>Datos en manos del cliente: cookies, campos ocultos y firmas</a><a rel="next" class="sig" href="/aprende/owasp-a08-integridad-software/que-es-la-deserializacion-insegura"><span>Siguiente →</span>Deserialización insegura: cuando leer un dato ejecuta código</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

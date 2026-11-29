@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM | OWASP A06: Diseño Inseguro · RutSeg</title>
+<meta name="description" content="Aprende dónde entra la seguridad en cada fase del desarrollo, qué son los casos de mal uso, por qué un camino pavimentado de componentes seguros evita…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/patrones-de-diseno-seguro-y-sdl">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM | OWASP A06: Diseño Inseguro · RutSeg">
+<meta property="og:description" content="Aprende dónde entra la seguridad en cada fase del desarrollo, qué son los casos de mal uso, por qué un camino pavimentado de componentes seguros evita…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/patrones-de-diseno-seguro-y-sdl">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM","description":"Al terminar sabrás dónde entra la seguridad en cada fase del desarrollo, qué son los casos de mal uso, por qué un camino pavimentado de componentes seguros evita fallos de diseño repetidos y para qué sirven ASVS y SAMM.","url":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/patrones-de-diseno-seguro-y-sdl","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Avanzado","timeRequired":"PT14M","teaches":["Seguridad en cada fase","Casos de uso y casos de mal uso","Camino pavimentado (*paved road*)","Patrones de diseño seguro","Medir la madurez: OWASP SAMM"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A06: Diseño Inseguro","url":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A06: Diseño Inseguro","item":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro"},{"@type":"ListItem","position":3,"name":"Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM","item":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/patrones-de-diseno-seguro-y-sdl"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a06-diseno-inseguro">OWASP A06: Diseño Inseguro</a> › <span aria-current="page">Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A06 · Principios y ciclo de vida del diseño seguro</p>
+  <h1>Diseño seguro en el ciclo de vida: requisitos, patrones y SAMM</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Avanzado</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Ordenar pasos</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás dónde entra la seguridad en cada fase del desarrollo, qué son los casos de mal uso, por qué un camino pavimentado de componentes seguros evita fallos de diseño repetidos y para qué sirven ASVS y SAMM.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Seguridad en cada fase</li><li>Casos de uso y casos de mal uso</li><li>Camino pavimentado (*paved road*)</li><li>Patrones de diseño seguro</li><li>Medir la madurez: OWASP SAMM</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Seguridad en cada fase</h2>
+    <table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Qué se hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requisitos</strong></td>
+<td>Requisitos de seguridad explícitos (con <strong>OWASP ASVS</strong> como lista) y casos de mal uso</td>
+</tr>
+<tr>
+<td><strong>Diseño</strong></td>
+<td>Modelado de amenazas y uso de patrones probados</td>
+</tr>
+<tr>
+<td><strong>Implementación</strong></td>
+<td>Componentes del camino pavimentado, revisión de código, análisis estático</td>
+</tr>
+<tr>
+<td><strong>Pruebas</strong></td>
+<td>Pruebas de los casos de mal uso, pruebas dinámicas</td>
+</tr>
+<tr>
+<td><strong>Despliegue y operación</strong></td>
+<td>Configuración endurecida, registros, alertas, respuesta a incidentes</td>
+</tr>
+</tbody>
+</table>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>El diseño inseguro se previene con proceso: requisitos y casos de mal uso, modelado de amenazas, componentes seguros por defecto y una forma de medir si el equipo mejora.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Casos de uso y casos de mal uso</em>, <em>Camino pavimentado (*paved road*)</em>, <em>Patrones de diseño seguro</em>, <em>Medir la madurez: OWASP SAMM</em>, practicas con ordenar pasos, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a06-diseno-inseguro/principios-de-diseno-seguro/patrones-de-diseno-seguro-y-sdl">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a06-diseno-inseguro/fail-secure-y-defensa-en-profundidad"><span>← Anterior</span>Fallar de forma segura y defensa en profundidad</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

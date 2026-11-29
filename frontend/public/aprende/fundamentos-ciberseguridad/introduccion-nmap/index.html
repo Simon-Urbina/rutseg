@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nmap: qué puertos y servicios expone un equipo | Fundamentos de Ciberseguridad · RutSeg</title>
+<meta name="description" content="Aprende escanear un equipo con Nmap, leer su salida y decidir cuáles de los servicios expuestos son un riesgo.">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/introduccion-nmap">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nmap: qué puertos y servicios expone un equipo | Fundamentos de Ciberseguridad · RutSeg">
+<meta property="og:description" content="Aprende escanear un equipo con Nmap, leer su salida y decidir cuáles de los servicios expuestos son un riesgo.">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/introduccion-nmap">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Nmap: qué puertos y servicios expone un equipo","description":"Al terminar sabrás escanear un equipo con Nmap, leer su salida y decidir cuáles de los servicios expuestos son un riesgo.","url":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/introduccion-nmap","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT13M","teaches":["Qué hace Nmap","Los comandos que más usarás","Cómo se lee la salida","Errores comunes"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"Fundamentos de Ciberseguridad","url":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"Fundamentos de Ciberseguridad","item":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad"},{"@type":"ListItem","position":3,"name":"Nmap: qué puertos y servicios expone un equipo","item":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/introduccion-nmap"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/fundamentos-ciberseguridad">Fundamentos de Ciberseguridad</a> › <span aria-current="page">Nmap: qué puertos y servicios expone un equipo</span></nav>
+<article class="lab">
+  <p class="ceja">Punto de partida · Reconocimiento y escaneo</p>
+  <h1>Nmap: qué puertos y servicios expone un equipo</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Terminal</li><li>Análisis de logs</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás escanear un equipo con Nmap, leer su salida y decidir cuáles de los servicios expuestos son un riesgo.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Qué hace Nmap</li><li>Los comandos que más usarás</li><li>Cómo se lee la salida</li><li>Errores comunes</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Qué hace Nmap</h2>
+    <p>Nmap envía paquetes a cada puerto y mira cómo responde el equipo. Según la respuesta, clasifica el puerto:</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td>Hay un servicio escuchando y aceptó la conexión</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>El equipo responde, pero nada escucha en ese puerto</td>
+</tr>
+<tr>
+<td><code>filtered</code></td>
+<td>No hubo respuesta: un firewall está bloqueando el paso</td>
+</tr>
+</tbody>
+</table>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Nmap responde qué está abierto y qué corre ahí. El trabajo del auditor empieza después: decidir qué de eso sobra.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Los comandos que más usarás</em>, <em>Cómo se lee la salida</em>, <em>Errores comunes</em>, practicas con terminal, análisis de logs y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/fundamentos-ciberseguridad/reconocimiento-escaneo/introduccion-nmap">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/fundamentos-ciberseguridad/linux-permisos-procesos"><span>← Anterior</span>Linux para seguridad: permisos y procesos</a><a rel="next" class="sig" href="/aprende/fundamentos-ciberseguridad/reconocimiento-web"><span>Siguiente →</span>Gobuster: descubrir rutas ocultas</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

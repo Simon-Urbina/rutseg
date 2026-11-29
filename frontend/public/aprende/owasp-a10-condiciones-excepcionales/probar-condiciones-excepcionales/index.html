@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas | OWASP A10: Manejo Inadecuado de Condiciones Excepcionales · RutSeg</title>
+<meta name="description" content="Aprende cómo se prueba que una aplicación maneja bien lo inesperado: con pruebas negativas, con fuzzing (miles de entradas generadas automáticamente) y con…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas | OWASP A10: Manejo Inadecuado de Condiciones Excepcionales · RutSeg">
+<meta property="og:description" content="Aprende cómo se prueba que una aplicación maneja bien lo inesperado: con pruebas negativas, con fuzzing (miles de entradas generadas automáticamente) y con…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas","description":"Al terminar sabrás cómo se prueba que una aplicación maneja bien lo inesperado: con pruebas negativas, con fuzzing (miles de entradas generadas automáticamente) y con inyección de fallas (romper a propósito las dependencias en un entorno de pruebas).","url":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT13M","teaches":["Las pruebas de siempre no bastan","Pruebas negativas","Fuzzing","Inyección de fallas","Siempre en entornos propios"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A10: Manejo Inadecuado de Condiciones Excepcionales","url":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A10: Manejo Inadecuado de Condiciones Excepcionales","item":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales"},{"@type":"ListItem","position":3,"name":"Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas","item":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a10-condiciones-excepcionales">OWASP A10: Manejo Inadecuado de Condiciones Excepcionales</a> › <span aria-current="page">Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A10 · Manejo centralizado y pruebas</p>
+  <h1>Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Análisis de logs</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás cómo se prueba que una aplicación maneja bien lo inesperado: con pruebas negativas, con fuzzing (miles de entradas generadas automáticamente) y con inyección de fallas (romper a propósito las dependencias en un entorno de pruebas).</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Las pruebas de siempre no bastan</li><li>Pruebas negativas</li><li>Fuzzing</li><li>Inyección de fallas</li><li>Siempre en entornos propios</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Las pruebas de siempre no bastan</h2>
+    <p>La mayoría de las pruebas comprueban el <strong>camino feliz</strong>: datos correctos, servicios disponibles. Los fallos de A10 viven en el resto: datos vacíos, enormes, de otro tipo; servicios lentos o caídos.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Lo inesperado se puede ensayar. Pruebas negativas para lo conocido, fuzzing para lo que nadie imaginó, y fallas inyectadas para saber cómo se comporta el sistema cuando algo de lo que depende se cae.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Pruebas negativas</em>, <em>Fuzzing</em>, <em>Inyección de fallas</em>, <em>Siempre en entornos propios</em>, practicas con análisis de logs, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a10-condiciones-excepcionales/manejo-centralizado-y-pruebas/probar-condiciones-excepcionales">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real"><span>← Anterior</span>Manejo centralizado de errores, y el error que parecía CORS</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

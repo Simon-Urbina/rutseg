@@ -205,6 +205,15 @@ python3 export_uchi.py          # escribe chatbot/knowledge/labs.json
 python3 export_uchi.py --check  # falla si no está al día (también lo revisa tests/test_knowledge.py)
 ```
 
+Y las páginas públicas para buscadores (SEO): `/aprende` (todos los cursos), `/aprende/<curso>` (temario) y `/aprende/<curso>/<lab>` (objetivo, temas, la primera sección de teoría y la idea clave, con un llamado a crear cuenta). Son HTML estático en `frontend/public/aprende/`, con sus datos estructurados (`Course`, `LearningResource`, `BreadcrumbList`), más `sitemap.xml` y `robots.txt`. Nunca llevan preguntas, actividades ni soluciones:
+
+```bash
+python3 build_seo.py          # escribe frontend/public/aprende/, sitemap.xml y robots.txt
+python3 build_seo.py --check  # falla si algo no está al día
+```
+
+Los estilos de esas páginas están en `frontend/public/aprende/aprende.css` (se edita a mano; el generador no lo toca).
+
 ### Escribir o cambiar un curso
 
 Reglas que salieron de la remodelación (8 tandas, noviembre de 2026):
@@ -659,7 +668,17 @@ API_URL=https://tu-backend.up.railway.app   # para la función api/share.ts (tar
 
 > **Login social:** en Google Cloud Console (Credentials → tu OAuth Client) agrega `https://rutseg.vercel.app` y `http://localhost:5173` en "Authorized JavaScript origins". Login con Microsoft pendiente de agregar (ver nota en la sección de variables de entorno del backend).
 
-El archivo `frontend/vercel.json` configura el enrutamiento SPA — todas las rutas se redirigen a `index.html` para que React Router funcione correctamente al acceder directamente a una URL (ej: `/reset-password`, `/dashboard`).
+El archivo `frontend/vercel.json` configura el enrutamiento SPA — todas las rutas se redirigen a `index.html` para que React Router funcione correctamente al acceder directamente a una URL (ej: `/reset-password`, `/dashboard`). Antes van las reglas de `/aprende/**`, que apuntan a las páginas estáticas de `build_seo.py`. Si se llega a una de ellas desde la SPA (un enlace de React o de Uchi), la ruta `/aprende/*` de `App.tsx` recarga la página para que Vercel entregue el archivo.
+
+**Landing prerenderizada (SEO).** El build mete en el `#root` de `index.html` la captura de la landing ya renderizada (`frontend/prerender/landing.html`, plugin `prerenderLanding` en `vite.config.ts`), para que los buscadores lean su texto sin ejecutar JavaScript; React la reemplaza al montar, y un script en línea la borra antes de pintarse si la ruta no es `/`, si el tema es claro o si hay sesión. La captura se versiona y se rehace cuando cambian la landing, el navbar, el footer o las cifras:
+
+```bash
+cd frontend
+bun run build && bunx vite preview --port 4173
+# en otra terminal (pip install playwright && playwright install chromium)
+python scripts/prerender_landing.py --usuarios 23 --puntos 23850
+bun run build   # el build siguiente ya la incluye
+```
 
 ---
 

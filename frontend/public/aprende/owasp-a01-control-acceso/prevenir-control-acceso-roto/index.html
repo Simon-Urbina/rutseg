@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prevenir el control de acceso roto: diseño y pruebas | OWASP A01: Control de Acceso Roto · RutSeg</title>
+<meta name="description" content="Aprende cómo se construye un control de acceso que no dependa de la memoria de nadie: centralizado, que niega por defecto, que revisa la propiedad y que se…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/prevenir-control-acceso-roto">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prevenir el control de acceso roto: diseño y pruebas | OWASP A01: Control de Acceso Roto · RutSeg">
+<meta property="og:description" content="Aprende cómo se construye un control de acceso que no dependa de la memoria de nadie: centralizado, que niega por defecto, que revisa la propiedad y que se…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/prevenir-control-acceso-roto">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Prevenir el control de acceso roto: diseño y pruebas","description":"Al terminar sabrás cómo se construye un control de acceso que no dependa de la memoria de nadie: centralizado, que niega por defecto, que revisa la propiedad y que se prueba igual que cualquier otra función.","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/prevenir-control-acceso-roto","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT13M","teaches":["Las medidas, en orden de impacto","Probar la autorización"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A01: Control de Acceso Roto","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A01: Control de Acceso Roto","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"},{"@type":"ListItem","position":3,"name":"Prevenir el control de acceso roto: diseño y pruebas","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/prevenir-control-acceso-roto"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a01-control-acceso">OWASP A01: Control de Acceso Roto</a> › <span aria-current="page">Prevenir el control de acceso roto: diseño y pruebas</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A01 · Fallas de control de acceso y cómo prevenirlas</p>
+  <h1>Prevenir el control de acceso roto: diseño y pruebas</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Ordenar pasos</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás cómo se construye un control de acceso que no dependa de la memoria de nadie: centralizado, que niega por defecto, que revisa la propiedad y que se prueba igual que cualquier otra función.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Las medidas, en orden de impacto</li><li>Probar la autorización</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Las medidas, en orden de impacto</h2>
+    <ol>
+<li><strong>Un único punto de autorización.</strong> Un <em>middleware</em> o módulo que todas las rutas usan. Las reglas viven en un solo archivo, legible y revisable.</li>
+<li><strong>Denegar por defecto.</strong> Las rutas nuevas nacen cerradas. Mejor aún: que el framework falle si una ruta no declara su permiso.</li>
+<li><strong>Propiedad en la consulta.</strong> <code>WHERE id = ? AND usuario_id = ?</code>, como viste con el IDOR.</li>
+<li><strong>Datos sensibles fuera del cliente.</strong> El rol sale de la base de datos o de un token verificado; los campos editables son una lista blanca.</li>
+<li><strong>Sesiones y tokens con fecha de vencimiento.</strong> Tokens cortos; al cerrar sesión o cambiar el rol, las sesiones viejas dejan de servir.</li>
+<li><strong>CORS mínimo.</strong> Solo los orígenes propios; nunca <code>*</code> con credenciales.</li>
+<li><strong>Registrar y alertar.</strong> Los 403 repetidos de una misma cuenta o IP son una señal (como el registro del lab anterior).</li>
+<li><strong>Límite de peticiones</strong> en endpoints que se pueden enumerar.</li>
+</ol>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>El control de acceso no es un if que alguien recuerda poner: es un diseño (centralizado, cerrado por defecto) más una red de pruebas que avisa cuando algo se sale de la regla.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Probar la autorización</em>, practicas con ordenar pasos, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a01-control-acceso/escalada-privilegios-bypass/prevenir-control-acceso-roto">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a01-control-acceso/bypass-controles-prevencion"><span>← Anterior</span>Bypass de controles: métodos, rutas y cabeceras</a><a rel="next" class="sig" href="/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery"><span>Siguiente →</span>SSRF: cuando el servidor hace la petición por ti</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

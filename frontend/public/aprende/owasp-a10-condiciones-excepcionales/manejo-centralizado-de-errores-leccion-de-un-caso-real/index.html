@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manejo centralizado de errores, y el error que parecía CORS | OWASP A10: Manejo Inadecuado de Condiciones Excepcionales · RutSeg</title>
+<meta name="description" content="Aprende por qué conviene un manejador central de errores, qué tipos de error distinguir, cómo debe responder ante lo inesperado y qué enseña un caso real en…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manejo centralizado de errores, y el error que parecía CORS | OWASP A10: Manejo Inadecuado de Condiciones Excepcionales · RutSeg">
+<meta property="og:description" content="Aprende por qué conviene un manejador central de errores, qué tipos de error distinguir, cómo debe responder ante lo inesperado y qué enseña un caso real en…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Manejo centralizado de errores, y el error que parecía CORS","description":"Al terminar sabrás por qué conviene un manejador central de errores, qué tipos de error distinguir, cómo debe responder ante lo inesperado y qué enseña un caso real en el que el mensaje de error apuntaba a la causa equivocada.","url":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT14M","teaches":["Un solo lugar para lo inesperado","Tipos de error","El caso real","La lección"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A10: Manejo Inadecuado de Condiciones Excepcionales","url":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A10: Manejo Inadecuado de Condiciones Excepcionales","item":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales"},{"@type":"ListItem","position":3,"name":"Manejo centralizado de errores, y el error que parecía CORS","item":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a10-condiciones-excepcionales">OWASP A10: Manejo Inadecuado de Condiciones Excepcionales</a> › <span aria-current="page">Manejo centralizado de errores, y el error que parecía CORS</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A10 · Manejo centralizado y pruebas</p>
+  <h1>Manejo centralizado de errores, y el error que parecía CORS</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Ordenar pasos</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás por qué conviene un manejador central de errores, qué tipos de error distinguir, cómo debe responder ante lo inesperado y qué enseña un caso real en el que el mensaje de error apuntaba a la causa equivocada.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Un solo lugar para lo inesperado</li><li>Tipos de error</li><li>El caso real</li><li>La lección</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Un solo lugar para lo inesperado</h2>
+    <p>Si cada endpoint maneja los errores a su manera, unos devuelven trazas, otros se cuelgan y otros responden 200 con un error adentro. Un <strong>manejador central</strong> (middleware o <code>errorhandler</code> global) garantiza que <strong>toda</strong> excepción no prevista:</p>
+<ol>
+<li>Se <strong>registra</strong> completa, con el request id.</li>
+<li>Recibe una respuesta <strong>genérica</strong> y un código HTTP correcto.</li>
+<li>Lleva las <strong>mismas cabeceras</strong> que una respuesta normal (CORS, seguridad), para que el navegador la pueda leer.</li>
+<li>Cuenta para una <strong>alerta</strong> si la tasa de errores sube.</li>
+</ol>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Toda excepción imprevista pasa por un mismo lugar que la registra, responde genérico y legible, y avisa si se repite. Y antes de arreglar un error, se verifica su causa.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Tipos de error</em>, <em>El caso real</em>, <em>La lección</em>, practicas con ordenar pasos, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a10-condiciones-excepcionales/manejo-centralizado-y-pruebas/manejo-centralizado-de-errores-leccion-de-un-caso-real">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a10-condiciones-excepcionales/transacciones-y-estados-a-medias"><span>← Anterior</span>Transacciones y estados a medias</a><a rel="next" class="sig" href="/aprende/owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales"><span>Siguiente →</span>Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

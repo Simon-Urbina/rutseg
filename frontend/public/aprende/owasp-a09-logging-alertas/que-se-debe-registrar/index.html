@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué registrar: eventos que cuentan la historia | OWASP A09: Fallos de Registro y Alertas de Seguridad · RutSeg</title>
+<meta name="description" content="Aprende qué eventos de seguridad debe registrar una aplicación, qué datos lleva cada registro para que sirva en una investigación y para qué sirve un…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/que-se-debe-registrar">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qué registrar: eventos que cuentan la historia | OWASP A09: Fallos de Registro y Alertas de Seguridad · RutSeg">
+<meta property="og:description" content="Aprende qué eventos de seguridad debe registrar una aplicación, qué datos lleva cada registro para que sirva en una investigación y para qué sirve un…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/que-se-debe-registrar">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Qué registrar: eventos que cuentan la historia","description":"Al terminar sabrás qué eventos de seguridad debe registrar una aplicación, qué datos lleva cada registro para que sirva en una investigación y para qué sirve un identificador de correlación. Es la base de A09 del OWASP Top 10:2025: fallos de registro y alertas.","url":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/que-se-debe-registrar","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT13M","teaches":["Por qué importa","Qué eventos registrar","Qué lleva cada registro","El identificador de correlación"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A09: Fallos de Registro y Alertas de Seguridad","url":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A09: Fallos de Registro y Alertas de Seguridad","item":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas"},{"@type":"ListItem","position":3,"name":"Qué registrar: eventos que cuentan la historia","item":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/que-se-debe-registrar"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a09-logging-alertas">OWASP A09: Fallos de Registro y Alertas de Seguridad</a> › <span aria-current="page">Qué registrar: eventos que cuentan la historia</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A09 · Qué registrar y cómo</p>
+  <h1>Qué registrar: eventos que cuentan la historia</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Clasificar</li><li>Análisis de logs</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué eventos de seguridad debe registrar una aplicación, qué datos lleva cada registro para que sirva en una investigación y para qué sirve un identificador de correlación. Es la base de A09 del OWASP Top 10:2025: fallos de registro y alertas.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Por qué importa</li><li>Qué eventos registrar</li><li>Qué lleva cada registro</li><li>El identificador de correlación</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Por qué importa</h2>
+    <p>Sin registros útiles no se puede <strong>detectar</strong> un ataque mientras ocurre, ni <strong>investigar</strong> después qué pasó, ni <strong>probar</strong> quién hizo qué. Los informes de incidentes repiten lo mismo año tras año: los ataques que más daño hacen son los que pasan meses sin que nadie los vea.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Un buen registro responde quién, qué, cuándo, desde dónde y con qué resultado, y se puede unir con los demás por un identificador común.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Qué eventos registrar</em>, <em>Qué lleva cada registro</em>, <em>El identificador de correlación</em>, practicas con clasificar, análisis de logs y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a09-logging-alertas/por-que-importa-el-logging/que-se-debe-registrar">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="next" class="sig" href="/aprende/owasp-a09-logging-alertas/datos-sensibles-y-formato-de-logs"><span>Siguiente →</span>Datos sensibles y formato de los registros</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

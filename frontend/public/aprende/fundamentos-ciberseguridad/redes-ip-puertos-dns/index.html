@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redes en 10 minutos: IP, puertos y DNS | Fundamentos de Ciberseguridad · RutSeg</title>
+<meta name="description" content="Aprende qué es una dirección IP, qué es un puerto, qué hace el DNS y qué pasa en la red cuando abres una página.">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/redes-ip-puertos-dns">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redes en 10 minutos: IP, puertos y DNS | Fundamentos de Ciberseguridad · RutSeg">
+<meta property="og:description" content="Aprende qué es una dirección IP, qué es un puerto, qué hace el DNS y qué pasa en la red cuando abres una página.">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/redes-ip-puertos-dns">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Redes en 10 minutos: IP, puertos y DNS","description":"Al terminar sabrás qué es una dirección IP, qué es un puerto, qué hace el DNS y qué pasa en la red cuando abres una página.","url":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/redes-ip-puertos-dns","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT10M","teaches":["Direcciones: la IP","Puertas: los puertos","Nombres: el DNS","Lo que pasa al abrir una página"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"Fundamentos de Ciberseguridad","url":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"Fundamentos de Ciberseguridad","item":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad"},{"@type":"ListItem","position":3,"name":"Redes en 10 minutos: IP, puertos y DNS","item":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/redes-ip-puertos-dns"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/fundamentos-ciberseguridad">Fundamentos de Ciberseguridad</a> › <span aria-current="page">Redes en 10 minutos: IP, puertos y DNS</span></nav>
+<article class="lab">
+  <p class="ceja">Punto de partida · Antes de empezar: ética, la web y la red</p>
+  <h1>Redes en 10 minutos: IP, puertos y DNS</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 10 min</li>
+    <li>6 preguntas</li>
+    <li>Ordenar pasos</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué es una dirección IP, qué es un puerto, qué hace el DNS y qué pasa en la red cuando abres una página.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Direcciones: la IP</li><li>Puertas: los puertos</li><li>Nombres: el DNS</li><li>Lo que pasa al abrir una página</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Direcciones: la IP</h2>
+    <p>Cada equipo conectado a una red tiene una <strong>dirección IP</strong>, como <code>10.10.10.1</code>. Es su número de casa. Algunas direcciones son <strong>privadas</strong> y solo existen dentro de una red local:</p>
+<ul>
+<li><code>10.0.0.0</code> a <code>10.255.255.255</code></li>
+<li><code>172.16.0.0</code> a <code>172.31.255.255</code></li>
+<li><code>192.168.0.0</code> a <code>192.168.255.255</code></li>
+</ul>
+<p>Por eso tu computador en la universidad puede ser <code>192.168.1.25</code> y el de tu casa también: son redes distintas.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>IP para encontrar el equipo, puerto para encontrar el servicio, DNS para traducir nombres. Reconocer un sistema es averiguar qué IP, qué puertos y qué servicios tiene: eso harás con Nmap en el siguiente módulo.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Puertas: los puertos</em>, <em>Nombres: el DNS</em>, <em>Lo que pasa al abrir una página</em>, practicas con ordenar pasos y respondes un quiz de 6 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/fundamentos-ciberseguridad/bases-etica-web-redes/redes-ip-puertos-dns">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/fundamentos-ciberseguridad/http-en-10-minutos"><span>← Anterior</span>Cómo habla la web: HTTP</a><a rel="next" class="sig" href="/aprende/fundamentos-ciberseguridad/linux-permisos-procesos"><span>Siguiente →</span>Linux para seguridad: permisos y procesos</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

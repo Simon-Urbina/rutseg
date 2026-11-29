@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inyección en registros y registros que se pueden borrar | OWASP A09: Fallos de Registro y Alertas de Seguridad · RutSeg</title>
+<meta name="description" content="Aprende cómo un atacante puede falsificar líneas en un registro con saltos de línea, por qué un registro también puede ser un vector de ataque (el caso…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/inyeccion-en-logs-y-manipulacion">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inyección en registros y registros que se pueden borrar | OWASP A09: Fallos de Registro y Alertas de Seguridad · RutSeg">
+<meta property="og:description" content="Aprende cómo un atacante puede falsificar líneas en un registro con saltos de línea, por qué un registro también puede ser un vector de ataque (el caso…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/inyeccion-en-logs-y-manipulacion">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Inyección en registros y registros que se pueden borrar","description":"Al terminar sabrás cómo un atacante puede falsificar líneas en un registro con saltos de línea, por qué un registro también puede ser un vector de ataque (el caso Log4Shell) y cómo proteger los registros para que nadie los altere ni los borre.","url":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/inyeccion-en-logs-y-manipulacion","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT14M","teaches":["Falsificar líneas (CRLF injection)","Cuando el registro ejecuta: Log4Shell","Defensas","Que nadie borre la evidencia"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A09: Fallos de Registro y Alertas de Seguridad","url":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A09: Fallos de Registro y Alertas de Seguridad","item":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas"},{"@type":"ListItem","position":3,"name":"Inyección en registros y registros que se pueden borrar","item":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas/inyeccion-en-logs-y-manipulacion"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a09-logging-alertas">OWASP A09: Fallos de Registro y Alertas de Seguridad</a> › <span aria-current="page">Inyección en registros y registros que se pueden borrar</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A09 · Detectar ataques en los registros</p>
+  <h1>Inyección en registros y registros que se pueden borrar</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Editor de peticiones</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás cómo un atacante puede falsificar líneas en un registro con saltos de línea, por qué un registro también puede ser un vector de ataque (el caso Log4Shell) y cómo proteger los registros para que nadie los altere ni los borre.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Falsificar líneas (CRLF injection)</li><li>Cuando el registro ejecuta: Log4Shell</li><li>Defensas</li><li>Que nadie borre la evidencia</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Falsificar líneas (CRLF injection)</h2>
+    <p>Si el código escribe <code>"Login fallido usuario=" + usuario</code> y el usuario escribe:</p>
+<pre><code>ana%0a2026-11-28T03:00:00Z INFO Login exitoso usuario=admin
+</code></pre>
+<p><code>%0a</code> es un <strong>salto de línea</strong>. En el registro aparecen <strong>dos</strong> líneas, y la segunda parece un evento legítimo que nunca ocurrió. Así se puede:</p>
+<ul>
+<li>Esconder un ataque entre líneas falsas.</li>
+<li>Culpar a otro usuario de una acción.</li>
+<li>Romper las herramientas que leen el registro línea por línea.</li>
+</ul>
+<p>Si el visor web muestra el registro sin codificar, un <code>&lt;script&gt;</code> en el usuario se vuelve además un <strong>XSS</strong> contra el equipo de soporte.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>El dato del usuario no debe poder crear líneas, ni ejecutarse, dentro del registro. Y el registro vive donde el atacante no lo pueda borrar.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Cuando el registro ejecuta: Log4Shell</em>, <em>Defensas</em>, <em>Que nadie borre la evidencia</em>, practicas con editor de peticiones, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a09-logging-alertas/detectar-ataques-en-los-registros/inyeccion-en-logs-y-manipulacion">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a09-logging-alertas/detectando-ataques-leyendo-logs"><span>← Anterior</span>Detectar ataques leyendo los registros de acceso</a><a rel="next" class="sig" href="/aprende/owasp-a09-logging-alertas/alertas-efectivas-y-honeytokens"><span>Siguiente →</span>Alertas que alguien atiende, y trampas que nadie debería tocar</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSRF: cuando el servidor hace la petición por ti | OWASP A01: Control de Acceso Roto · RutSeg</title>
+<meta name="description" content="Aprende qué es un SSRF (Server-Side Request Forgery), por qué el OWASP Top 10:2025 lo incluye dentro de A01, a qué destinos apunta un atacante y por qué los…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SSRF: cuando el servidor hace la petición por ti | OWASP A01: Control de Acceso Roto · RutSeg">
+<meta property="og:description" content="Aprende qué es un SSRF (Server-Side Request Forgery), por qué el OWASP Top 10:2025 lo incluye dentro de A01, a qué destinos apunta un atacante y por qué los…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SSRF: cuando el servidor hace la petición por ti","description":"Al terminar sabrás qué es un SSRF (Server-Side Request Forgery), por qué el OWASP Top 10:2025 lo incluye dentro de A01, a qué destinos apunta un atacante y por qué los filtros por texto no lo detienen.","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT14M","teaches":["Qué es SSRF","¿Por qué está en A01?","¿A dónde apunta un atacante?","Por qué los filtros por texto fallan"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A01: Control de Acceso Roto","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A01: Control de Acceso Roto","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"},{"@type":"ListItem","position":3,"name":"SSRF: cuando el servidor hace la petición por ti","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a01-control-acceso">OWASP A01: Control de Acceso Roto</a> › <span aria-current="page">SSRF: cuando el servidor hace la petición por ti</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A01 · SSRF: cuando el servidor hace la petición por ti</p>
+  <h1>SSRF: cuando el servidor hace la petición por ti</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Terminal</li><li>Editor de peticiones</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué es un SSRF (Server-Side Request Forgery), por qué el OWASP Top 10:2025 lo incluye dentro de A01, a qué destinos apunta un atacante y por qué los filtros por texto no lo detienen.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Qué es SSRF</li><li>¿Por qué está en A01?</li><li>¿A dónde apunta un atacante?</li><li>Por qué los filtros por texto fallan</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Qué es SSRF</h2>
+    <p>Un SSRF ocurre cuando la aplicación hace una petición a una URL que <strong>elige el usuario</strong>. El atacante no puede llegar a la red interna desde afuera… pero el servidor sí. Entonces le pide al servidor que vaya por él.</p>
+<p>Aparece en funciones muy comunes: importar una foto desde una URL, vistas previas de enlaces, <em>webhooks</em>, generadores de PDF a partir de una página.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>En un SSRF, el atacante toma prestados la red y los permisos del servidor. Ningún filtro sobre el texto de la URL lo detiene: hay que controlar a dónde se conecta de verdad.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>¿Por qué está en A01?</em>, <em>¿A dónde apunta un atacante?</em>, <em>Por qué los filtros por texto fallan</em>, practicas con terminal, editor de peticiones y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a01-control-acceso/ssrf-peticiones-del-servidor/ssrf-server-side-request-forgery">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a01-control-acceso/prevenir-control-acceso-roto"><span>← Anterior</span>Prevenir el control de acceso roto: diseño y pruebas</a><a rel="next" class="sig" href="/aprende/owasp-a01-control-acceso/ssrf-defensa"><span>Siguiente →</span>Defenderse de SSRF: listas blancas, IPs privadas y la nube</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

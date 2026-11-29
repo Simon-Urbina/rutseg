@@ -52,6 +52,7 @@ Rutas fijas:
 - /register — Crear cuenta
 - /forgot-password — Recuperar contraseña
 - /u/<username> — Perfil público de un usuario (usa el username exacto; si es el usuario en sesión, usa el suyo del contexto)
+- /aprende — Catálogo público de cursos (sin login): temario de cada curso y un adelanto de cada lab. Úsalo para alguien que aún no tiene cuenta y quiere ver qué hay
 - /demo — Laboratorio de prueba público (sin registro, sin login) — buena opción para invitar a alguien que aún no tiene cuenta a probar RutSeg
 
 Rutas de cursos: las del índice de cursos de arriba (/courses/<slug>, el slug exacto).
@@ -103,6 +104,7 @@ RUTAS = [
     (r"/donar/gracias", "/donar/gracias", "el resultado de su donación"),
     (r"/about", "/about", "Acerca de"),
     (r"/demo", "/demo", "el laboratorio de prueba"),
+    (r"/aprende(?:/.*)?", "/aprende/*", "el catálogo público de cursos"),
     (r"/privacy-policy", "/privacy-policy", "la Política de privacidad"),
     (r"/terms-of-use", "/terms-of-use", "los Términos de uso"),
     (r"/login", "/login", "Iniciar sesión"),

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardar contraseñas: sal, lentitud y Argon2id | OWASP A04: Fallos Criptográficos · RutSeg</title>
+<meta name="description" content="Aprende por qué MD5 o SHA-256 no sirven para contraseñas, qué hacen la sal y un algoritmo lento, qué usar hoy (Argon2id, bcrypt, scrypt) y cómo migrar…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a04-fallos-criptograficos/almacenamiento-seguro-de-contrasenas">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guardar contraseñas: sal, lentitud y Argon2id | OWASP A04: Fallos Criptográficos · RutSeg">
+<meta property="og:description" content="Aprende por qué MD5 o SHA-256 no sirven para contraseñas, qué hacen la sal y un algoritmo lento, qué usar hoy (Argon2id, bcrypt, scrypt) y cómo migrar…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a04-fallos-criptograficos/almacenamiento-seguro-de-contrasenas">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Guardar contraseñas: sal, lentitud y Argon2id","description":"Al terminar sabrás por qué MD5 o SHA-256 no sirven para contraseñas, qué hacen la sal y un algoritmo lento, qué usar hoy (Argon2id, bcrypt, scrypt) y cómo migrar contraseñas viejas sin pedirle a todos que las cambien.","url":"https://rutseg.vercel.app/aprende/owasp-a04-fallos-criptograficos/almacenamiento-seguro-de-contrasenas","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT13M","teaches":["Por qué un hash rápido no sirve","La sal","La lentitud","Migrar sin molestar"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A04: Fallos Criptográficos","url":"https://rutseg.vercel.app/aprende/owasp-a04-fallos-criptograficos"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A04: Fallos Criptográficos","item":"https://rutseg.vercel.app/aprende/owasp-a04-fallos-criptograficos"},{"@type":"ListItem","position":3,"name":"Guardar contraseñas: sal, lentitud y Argon2id","item":"https://rutseg.vercel.app/aprende/owasp-a04-fallos-criptograficos/almacenamiento-seguro-de-contrasenas"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a04-fallos-criptograficos">OWASP A04: Fallos Criptográficos</a> › <span aria-current="page">Guardar contraseñas: sal, lentitud y Argon2id</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A04 · Cifrado, hashing y datos guardados</p>
+  <h1>Guardar contraseñas: sal, lentitud y Argon2id</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Análisis de logs</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás por qué MD5 o SHA-256 no sirven para contraseñas, qué hacen la sal y un algoritmo lento, qué usar hoy (Argon2id, bcrypt, scrypt) y cómo migrar contraseñas viejas sin pedirle a todos que las cambien.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Por qué un hash rápido no sirve</li><li>La sal</li><li>La lentitud</li><li>Migrar sin molestar</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Por qué un hash rápido no sirve</h2>
+    <p>MD5 y SHA-256 están hechos para ser <strong>rápidos</strong>. Una tarjeta gráfica calcula miles de millones por segundo. Con eso:</p>
+<ul>
+<li><strong>Diccionarios</strong>: se hashean millones de contraseñas comunes y se comparan.</li>
+<li><strong>Tablas precalculadas</strong> (<em>rainbow tables</em>): los hashes de claves comunes ya están calculados y publicados.</li>
+<li><strong>Hashes repetidos</strong>: sin sal, dos usuarios con la misma clave tienen el mismo hash. Si descubres una, descubres todas.</li>
+</ul>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Para contraseñas: sal única + algoritmo lento (Argon2id). Nunca MD5 ni SHA &quot;a secas&quot;.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>La sal</em>, <em>La lentitud</em>, <em>Migrar sin molestar</em>, practicas con análisis de logs, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a04-fallos-criptograficos/fundamentos-cifrado-hashing/almacenamiento-seguro-de-contrasenas">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a04-fallos-criptograficos/cifrado-simetrico-asimetrico-y-hashing"><span>← Anterior</span>Codificar, cifrar y hashear: tres cosas distintas</a><a rel="next" class="sig" href="/aprende/owasp-a04-fallos-criptograficos/datos-en-reposo-y-modos-de-cifrado"><span>Siguiente →</span>Datos guardados: qué cifrar y con qué modo</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

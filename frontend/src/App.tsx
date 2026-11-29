@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -37,6 +37,22 @@ import UnsubscribePage from './pages/UnsubscribePage'
 import AdminFunnelPage from './pages/admin/AdminFunnelPage'
 import LeaguePage from './pages/LeaguePage'
 import BadgeCelebration from './components/BadgeCelebration'
+
+// /aprende/** son HTML estáticos (build_seo.py). Si un enlace de la SPA o de Uchi lleva
+// ahí, se recarga una vez para que el servidor entregue el archivo; si aun así cae en la
+// SPA (p. ej. en desarrollo), se muestra el 404 en vez de recargar sin fin.
+function StaticPageRedirect() {
+  const { pathname } = useLocation()
+  const clave = `static-reload:${pathname}`
+  // Recargó hace menos de 10 s y volvió a caer aquí: el archivo no existe
+  const [yaIntentado] = useState(() => Date.now() - Number(sessionStorage.getItem(clave) ?? 0) < 10_000)
+  useEffect(() => {
+    if (yaIntentado) return
+    sessionStorage.setItem(clave, String(Date.now()))
+    window.location.replace(pathname)
+  }, [clave, pathname, yaIntentado])
+  return yaIntentado ? <NotFoundPage /> : null
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -150,6 +166,9 @@ function AppShell() {
 
         {/* Terms of use */}
         <Route path="/terms-of-use" element={<TermsOfUsePage />} />
+
+        {/* Páginas públicas estáticas (SEO): si se llega por la SPA, se recargan desde el servidor */}
+        <Route path="/aprende/*" element={<StaticPageRedirect />} />
 
         {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />

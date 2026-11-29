@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Límites, flujos y condiciones de carrera | OWASP A06: Diseño Inseguro · RutSeg</title>
+<meta name="description" content="Aprende detectar tres abusos de diseño que no se ven en una sola petición: saltarse pasos de un flujo, abusar de acciones sin límite (bots, reventa…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/limites-flujos-y-condiciones-de-carrera">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Límites, flujos y condiciones de carrera | OWASP A06: Diseño Inseguro · RutSeg">
+<meta property="og:description" content="Aprende detectar tres abusos de diseño que no se ven en una sola petición: saltarse pasos de un flujo, abusar de acciones sin límite (bots, reventa…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/limites-flujos-y-condiciones-de-carrera">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Límites, flujos y condiciones de carrera","description":"Al terminar sabrás detectar tres abusos de diseño que no se ven en una sola petición: saltarse pasos de un flujo, abusar de acciones sin límite (bots, reventa, enumeración) y explotar condiciones de carrera enviando peticiones al mismo tiempo.","url":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/limites-flujos-y-condiciones-de-carrera","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Avanzado","timeRequired":"PT13M","teaches":["Flujos de varios pasos","Acciones sin límite","Condiciones de carrera"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A06: Diseño Inseguro","url":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A06: Diseño Inseguro","item":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro"},{"@type":"ListItem","position":3,"name":"Límites, flujos y condiciones de carrera","item":"https://rutseg.vercel.app/aprende/owasp-a06-diseno-inseguro/limites-flujos-y-condiciones-de-carrera"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a06-diseno-inseguro">OWASP A06: Diseño Inseguro</a> › <span aria-current="page">Límites, flujos y condiciones de carrera</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A06 · Lógica de negocio y abuso de flujos</p>
+  <h1>Límites, flujos y condiciones de carrera</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Avanzado</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Análisis de logs</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás detectar tres abusos de diseño que no se ven en una sola petición: saltarse pasos de un flujo, abusar de acciones sin límite (bots, reventa, enumeración) y explotar condiciones de carrera enviando peticiones al mismo tiempo.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Flujos de varios pasos</li><li>Acciones sin límite</li><li>Condiciones de carrera</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Flujos de varios pasos</h2>
+    <p>Un pedido es <em>carrito → pago → confirmación</em>. Si el endpoint de confirmación no revisa que el pago <strong>ocurrió y se aprobó</strong>, se puede llamar directo. Cada paso debe comprobar en el servidor el <strong>estado</strong> del proceso, no confiar en que el usuario llegó por el camino normal.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Una petición a la vez puede verse bien; el abuso aparece con muchas o al mismo tiempo. Cada paso valida el estado, cada acción valiosa tiene límite y cada cambio crítico es atómico.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Acciones sin límite</em>, <em>Condiciones de carrera</em>, practicas con análisis de logs, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a06-diseno-inseguro/logica-de-negocio/limites-flujos-y-condiciones-de-carrera">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a06-diseno-inseguro/logica-de-negocio-rota"><span>← Anterior</span>Lógica de negocio rota: reglas que nadie escribió</a><a rel="next" class="sig" href="/aprende/owasp-a06-diseno-inseguro/fail-secure-y-defensa-en-profundidad"><span>Siguiente →</span>Fallar de forma segura y defensa en profundidad</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

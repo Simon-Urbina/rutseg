@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWASP A10: Manejo Inadecuado de Condiciones Excepcionales: curso gratis · RutSeg</title>
+<meta name="description" content="La vulnerabilidad #10 del OWASP Top 10:2025, nueva en esta edición: lo que hace el sistema cuando algo sale mal. Corriges errores tragados que regalan…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OWASP A10: Manejo Inadecuado de Condiciones Excepcionales: curso gratis · RutSeg">
+<meta property="og:description" content="La vulnerabilidad #10 del OWASP Top 10:2025, nueva en esta edición: lo que hace el sistema cuando algo sale mal. Corriges errores tragados que regalan…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"OWASP A10: Manejo Inadecuado de Condiciones Excepcionales","description":"La vulnerabilidad #10 del OWASP Top 10:2025, nueva en esta edición: lo que hace el sistema cuando algo sale mal. Corriges errores tragados que regalan cursos; cierras los mensajes de error que cuentan demasiado; pones límites y tiempos de espera para que una petición no agote los recursos de…","url":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales","inLanguage":"es","isAccessibleForFree":true,"educationalLevel":"Intermedio","provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"offers":{"@type":"Offer","category":"Free","price":0,"priceCurrency":"COP"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT79M"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A10: Manejo Inadecuado de Condiciones Excepcionales","item":"https://rutseg.vercel.app/aprende/owasp-a10-condiciones-excepcionales"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <span aria-current="page">OWASP A10: Manejo Inadecuado de Condiciones Excepcionales</span></nav>
+<header class="cabeza">
+  <p class="ceja">OWASP Top 10:2025 · A10</p>
+  <h1>OWASP A10: Manejo Inadecuado de Condiciones Excepcionales</h1>
+  <ul class="datos" aria-label="Datos del curso">
+    <li>Intermedio</li>
+    <li>3 módulos</li><li>6 labs</li><li>≈ 1.3 h</li><li>Certificado gratis</li>
+  </ul>
+  <p class="objetivo">La vulnerabilidad #10 del OWASP Top 10:2025, nueva en esta edición: lo que hace el sistema cuando algo sale mal. Corriges errores tragados que regalan cursos; cierras los mensajes de error que cuentan demasiado; pones límites y tiempos de espera para que una petición no agote los recursos de todos; evitas cobros sin inscripción con transacciones e idempotencia; centralizas el manejo de errores con un caso real; y pruebas lo inesperado con pruebas negativas, fuzzing e inyección de fallas.</p>
+</header>
+<section class="modulo" aria-labelledby="m1"><p class="ceja">Módulo 1</p><h2 id="m1">Excepciones y mensajes de error</h2><p>Qué agrupa A10, las formas de manejar mal un error (no manejarlo, tragárselo, fallar abierto, contar de más) y cómo separar lo que ve el usuario de lo que va al registro.</p><ol class="labs"><li><a href="/aprende/owasp-a10-condiciones-excepcionales/que-es-un-manejo-inadecuado-de-excepciones">Condiciones excepcionales: cuando lo inesperado decide por ti</a><span>Sabrás qué agrupa A10 del OWASP Top 10:2025 (manejo inadecuado de condiciones excepcionales), reconocerás las formas típicas de manejar mal un error y sabrás qué principios aplicar para que lo inesperado no termine en un agujero de seguridad.</span></li><li><a href="/aprende/owasp-a10-condiciones-excepcionales/mensajes-de-error-que-filtran-informacion">Mensajes de error que cuentan demasiado</a><span>Sabrás qué información interna filtra un mensaje de error detallado, por qué le sirve a un atacante, y cómo separar lo que ve el usuario (genérico, con un identificador) de lo que va al registro (todo el detalle).</span></li></ol></section><section class="modulo" aria-labelledby="m2"><p class="ceja">Módulo 2</p><h2 id="m2">Recursos y estados a medias</h2><p>Límites y tiempos de espera para que una petición no agote los recursos de todos; y transacciones, idempotencia y compensaciones para que un fallo no deje cobros sin servicio.</p><ol class="labs"><li><a href="/aprende/owasp-a10-condiciones-excepcionales/agotamiento-de-recursos-y-condiciones-de-carrera">Agotamiento de recursos: límites y tiempos de espera</a><span>Sabrás qué recursos de un servidor se pueden agotar (memoria, CPU, conexiones, disco), cómo una sola petición sin límites puede tumbar el servicio para todos, y qué límites y tiempos de espera ponerle a cada cosa.</span></li><li><a href="/aprende/owasp-a10-condiciones-excepcionales/transacciones-y-estados-a-medias">Transacciones y estados a medias</a><span>Sabrás por qué una operación de varios pasos que falla en la mitad puede dejar el sistema en un estado inconsistente (cobrado pero sin inscribir, puntos que desaparecen), y cómo evitarlo con transacciones, idempotencia, compensaciones y limpieza de recursos.</span></li></ol></section><section class="modulo" aria-labelledby="m3"><p class="ceja">Módulo 3</p><h2 id="m3">Manejo centralizado y pruebas</h2><p>Un manejador central que registra, responde genérico y legible y alerta; el caso real del error que parecía CORS; y cómo probar lo inesperado con pruebas negativas, fuzzing e inyección de fallas.</p><ol class="labs"><li><a href="/aprende/owasp-a10-condiciones-excepcionales/manejo-centralizado-de-errores-leccion-de-un-caso-real">Manejo centralizado de errores, y el error que parecía CORS</a><span>Sabrás por qué conviene un manejador central de errores, qué tipos de error distinguir, cómo debe responder ante lo inesperado y qué enseña un caso real en el que el mensaje de error apuntaba a la causa equivocada.</span></li><li><a href="/aprende/owasp-a10-condiciones-excepcionales/probar-condiciones-excepcionales">Probar lo inesperado: pruebas negativas, fuzzing e inyección de fallas</a><span>Sabrás cómo se prueba que una aplicación maneja bien lo inesperado: con pruebas negativas, con fuzzing (miles de entradas generadas automáticamente) y con inyección de fallas (romper a propósito las dependencias en un entorno de pruebas).</span></li></ol></section>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Haz este curso gratis</h2>
+  <p>Cada lab trae teoría corta, actividades en una terminal y herramientas simuladas, y un quiz. Al terminar el curso recibes un certificado verificable.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a10-condiciones-excepcionales">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué es una inyección: cuando un dato se vuelve código | OWASP A05: Inyección · RutSeg</title>
+<meta name="description" content="Al terminar entenderás la idea que une a todas las inyecciones (SQL, comandos, XSS, LDAP, NoSQL, plantillas), sabrás reconocer dónde un dato del usuario…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/que-es-una-inyeccion">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qué es una inyección: cuando un dato se vuelve código | OWASP A05: Inyección · RutSeg">
+<meta property="og:description" content="Al terminar entenderás la idea que une a todas las inyecciones (SQL, comandos, XSS, LDAP, NoSQL, plantillas), sabrás reconocer dónde un dato del usuario…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/que-es-una-inyeccion">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Qué es una inyección: cuando un dato se vuelve código","description":"Al terminar entenderás la idea que une a todas las inyecciones (SQL, comandos, XSS, LDAP, NoSQL, plantillas), sabrás reconocer dónde un dato del usuario llega a un intérprete y cómo se detecta un punto de inyección con una prueba mínima.","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/que-es-una-inyeccion","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT14M","teaches":["La idea de fondo","Intérpretes y sus inyecciones","Cómo se detecta","Por qué sigue en el Top 10"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A05: Inyección","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A05: Inyección","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"},{"@type":"ListItem","position":3,"name":"Qué es una inyección: cuando un dato se vuelve código","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/que-es-una-inyeccion"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a05-inyeccion">OWASP A05: Inyección</a> › <span aria-current="page">Qué es una inyección: cuando un dato se vuelve código</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A05 · Inyección SQL</p>
+  <h1>Qué es una inyección: cuando un dato se vuelve código</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Clasificar</li><li>Editor de peticiones</li>
+  </ul>
+  <p class="objetivo">Al terminar entenderás la idea que une a todas las inyecciones (SQL, comandos, XSS, LDAP, NoSQL, plantillas), sabrás reconocer dónde un dato del usuario llega a un intérprete y cómo se detecta un punto de inyección con una prueba mínima.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>La idea de fondo</li><li>Intérpretes y sus inyecciones</li><li>Cómo se detecta</li><li>Por qué sigue en el Top 10</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">La idea de fondo</h2>
+    <p>Una aplicación arma instrucciones para otros programas: consultas para la base de datos, comandos para el sistema operativo, HTML para el navegador, filtros para el directorio LDAP. Esos programas son <strong>intérpretes</strong>: leen un texto y deciden qué parte es instrucción y qué parte es dato.</p>
+<p>Hay <strong>inyección</strong> cuando un dato del usuario se pega en ese texto sin separarlo de las instrucciones, y el usuario logra que el intérprete lea su dato <strong>como código</strong>.</p>
+<pre><code class="language-python"># El dato del usuario termina siendo parte de la instrucción
+consulta = &quot;SELECT titulo FROM cursos WHERE titulo LIKE '%&quot; + buscar + &quot;%'&quot;
+</code></pre>
+<p>Si <code>buscar</code> es <code>redes</code>, todo bien. Si es <code>redes'</code>, la comilla cierra el texto antes de tiempo y la consulta queda mal formada: el intérprete <strong>obedeció</strong> a la comilla del usuario.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Toda inyección es lo mismo: un dato que el intérprete termina leyendo como instrucción. La defensa también es la misma: mantener el dato separado del código.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Intérpretes y sus inyecciones</em>, <em>Cómo se detecta</em>, <em>Por qué sigue en el Top 10</em>, practicas con clasificar, editor de peticiones y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a05-inyeccion/inyeccion-sql/que-es-una-inyeccion">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="next" class="sig" href="/aprende/owasp-a05-inyeccion/sql-injection-basico"><span>Siguiente →</span>SQL injection: del login saltado a la extracción con UNION</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

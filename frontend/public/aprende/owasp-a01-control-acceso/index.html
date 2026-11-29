@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWASP A01: Control de Acceso Roto: curso gratis · RutSeg</title>
+<meta name="description" content="La vulnerabilidad #1 del OWASP Top 10:2025. Distingues autenticación de autorización y diseñas una política de permisos que niega por defecto; encuentras y…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OWASP A01: Control de Acceso Roto: curso gratis · RutSeg">
+<meta property="og:description" content="La vulnerabilidad #1 del OWASP Top 10:2025. Distingues autenticación de autorización y diseñas una política de permisos que niega por defecto; encuentras y…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"OWASP A01: Control de Acceso Roto","description":"La vulnerabilidad #1 del OWASP Top 10:2025. Distingues autenticación de autorización y diseñas una política de permisos que niega por defecto; encuentras y corriges IDOR, escalada vertical por asignación masiva y tokens, y bypass por método, ruta y cabeceras; y entiendes SSRF, que en 2025 pasó a…","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso","inLanguage":"es","isAccessibleForFree":true,"educationalLevel":"Intermedio","provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"offers":{"@type":"Offer","category":"Free","price":0,"priceCurrency":"COP"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT115M"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A01: Control de Acceso Roto","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <span aria-current="page">OWASP A01: Control de Acceso Roto</span></nav>
+<header class="cabeza">
+  <p class="ceja">OWASP Top 10:2025 · A01</p>
+  <h1>OWASP A01: Control de Acceso Roto</h1>
+  <ul class="datos" aria-label="Datos del curso">
+    <li>Intermedio</li>
+    <li>3 módulos</li><li>9 labs</li><li>≈ 1.9 h</li><li>Certificado gratis</li>
+  </ul>
+  <p class="objetivo">La vulnerabilidad #1 del OWASP Top 10:2025. Distingues autenticación de autorización y diseñas una política de permisos que niega por defecto; encuentras y corriges IDOR, escalada vertical por asignación masiva y tokens, y bypass por método, ruta y cabeceras; y entiendes SSRF, que en 2025 pasó a esta categoría, con su defensa en capas. Con peticiones HTTP, revisión de código, registros y terminal en el Campus RutSeg simulado.</p>
+</header>
+<section class="modulo" aria-labelledby="m1"><p class="ceja">Módulo 1</p><h2 id="m1">Fundamentos del control de acceso</h2><p>Qué es autorizar, por qué la decisión se toma en el servidor y cómo se organiza una política de permisos que niega por defecto.</p><ol class="labs"><li><a href="/aprende/owasp-a01-control-acceso/que-cambio-del-2021-al-2025">Del Top 10:2021 al 2025: qué cambió</a><span>Sabrás leer material escrito con el OWASP Top 10:2021 y ubicar cada riesgo en la lista de 2025: cuáles son nuevos, cuáles se movieron y cuáles cambiaron de nombre o de alcance.</span></li><li><a href="/aprende/owasp-a01-control-acceso/autenticacion-vs-autorizacion">Autenticación vs. autorización: la diferencia crítica</a><span>Al terminar distinguirás autenticación de autorización, sabrás por qué el control de acceso tiene que vivir en el servidor y comprobarás en un caso simulado qué pasa cuando solo se esconde un botón.</span></li><li><a href="/aprende/owasp-a01-control-acceso/modelos-y-politicas-de-acceso">Modelos de acceso: roles, atributos y denegar por defecto</a><span>Al terminar conocerás los modelos de control de acceso más usados, sabrás leer una matriz de permisos y aplicarás dos principios que evitan la mayoría de errores: denegar por defecto y mínimo privilegio.</span></li></ol></section><section class="modulo" aria-labelledby="m2"><p class="ceja">Módulo 2</p><h2 id="m2">Fallas de control de acceso y cómo prevenirlas</h2><p>IDOR, escalada vertical por asignación masiva y tokens, bypass por método, ruta y cabeceras, y el diseño y las pruebas que los evitan.</p><ol class="labs"><li><a href="/aprende/owasp-a01-control-acceso/idor-referencias-directas">IDOR: cambiar un número y ver lo de otro</a><span>Sabrás reconocer un IDOR (Insecure Direct Object Reference), lo comprobarás en una API simulada y sabrás corregirlo en el código.</span></li><li><a href="/aprende/owasp-a01-control-acceso/escalada-horizontal-vertical">Escalada vertical: de estudiante a administrador</a><span>Al terminar distinguirás la escalada horizontal de la vertical, reconocerás la asignación masiva (mass assignment) y sabrás por qué un token JWT no se puede confiar si no se verifica su firma.</span></li><li><a href="/aprende/owasp-a01-control-acceso/bypass-controles-prevencion">Bypass de controles: métodos, rutas y cabeceras</a><span>Al terminar reconocerás las formas más comunes de saltarse un control de acceso mal ubicado (por método, por ruta y por cabeceras), las identificarás en un registro y sabrás por qué todas tienen la misma causa.</span></li><li><a href="/aprende/owasp-a01-control-acceso/prevenir-control-acceso-roto">Prevenir el control de acceso roto: diseño y pruebas</a><span>Sabrás cómo se construye un control de acceso que no dependa de la memoria de nadie: centralizado, que niega por defecto, que revisa la propiedad y que se prueba igual que cualquier otra función.</span></li></ol></section><section class="modulo" aria-labelledby="m3"><p class="ceja">Módulo 3</p><h2 id="m3">SSRF: cuando el servidor hace la petición por ti</h2><p>Cómo un atacante usa la red y los permisos del servidor (incluida la metadata de la nube) y cómo se arma una defensa en capas.</p><ol class="labs"><li><a href="/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery">SSRF: cuando el servidor hace la petición por ti</a><span>Sabrás qué es un SSRF (Server-Side Request Forgery), por qué el OWASP Top 10:2025 lo incluye dentro de A01, a qué destinos apunta un atacante y por qué los filtros por texto no lo detienen.</span></li><li><a href="/aprende/owasp-a01-control-acceso/ssrf-defensa">Defenderse de SSRF: listas blancas, IPs privadas y la nube</a><span>Sabrás armar una defensa contra SSRF en capas: qué URL aceptar, cómo validar la IP real a la que se conecta el servidor, qué hacer con las redirecciones y qué protege la red y la nube aunque el código falle.</span></li></ol></section>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Haz este curso gratis</h2>
+  <p>Cada lab trae teoría corta, actividades en una terminal y herramientas simuladas, y un quiz. Al terminar el curso recibes un certificado verificable.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a01-control-acceso">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

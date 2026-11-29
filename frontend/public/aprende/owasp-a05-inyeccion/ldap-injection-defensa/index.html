@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDAP, NoSQL y plantillas: otras inyecciones | OWASP A05: Inyección · RutSeg</title>
+<meta name="description" content="Al terminar reconocerás tres inyecciones menos conocidas pero frecuentes: en filtros LDAP, en consultas NoSQL (MongoDB) y en motores de plantillas (SSTI), y…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/ldap-injection-defensa">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LDAP, NoSQL y plantillas: otras inyecciones | OWASP A05: Inyección · RutSeg">
+<meta property="og:description" content="Al terminar reconocerás tres inyecciones menos conocidas pero frecuentes: en filtros LDAP, en consultas NoSQL (MongoDB) y en motores de plantillas (SSTI), y…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/ldap-injection-defensa">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"LDAP, NoSQL y plantillas: otras inyecciones","description":"Al terminar reconocerás tres inyecciones menos conocidas pero frecuentes: en filtros LDAP, en consultas NoSQL (MongoDB) y en motores de plantillas (SSTI), y sabrás qué tienen en común con la SQL injection.","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/ldap-injection-defensa","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT14M","teaches":["LDAP injection","NoSQL injection","Inyección en plantillas (SSTI)","Lo que se repite"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A05: Inyección","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A05: Inyección","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"},{"@type":"ListItem","position":3,"name":"LDAP, NoSQL y plantillas: otras inyecciones","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/ldap-injection-defensa"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a05-inyeccion">OWASP A05: Inyección</a> › <span aria-current="page">LDAP, NoSQL y plantillas: otras inyecciones</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A05 · Comandos del sistema y otros intérpretes</p>
+  <h1>LDAP, NoSQL y plantillas: otras inyecciones</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Editor de peticiones</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar reconocerás tres inyecciones menos conocidas pero frecuentes: en filtros LDAP, en consultas NoSQL (MongoDB) y en motores de plantillas (SSTI), y sabrás qué tienen en común con la SQL injection.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>LDAP injection</li><li>NoSQL injection</li><li>Inyección en plantillas (SSTI)</li><li>Lo que se repite</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">LDAP injection</h2>
+    <p>El directorio institucional se consulta con filtros como:</p>
+<pre><code>(&amp;(uid=ana)(userPassword=clave))
+</code></pre>
+<p>Si el código pega el usuario sin escapar, el atacante usa los caracteres del filtro: <code>*</code> (cualquier valor) y <code>(</code> <code>)</code>.</p>
+<pre><code>usuario: *)(uid=*))(|(uid=*
+filtro:  (&amp;(uid=*)(uid=*))(|(uid=*)(userPassword=...))
+</code></pre>
+<p>El filtro queda reescrito y la condición de la clave pierde efecto. La defensa: <strong>escapar</strong> los caracteres especiales de LDAP (<code>*</code> <code>(</code> <code>)</code> <code>\</code> y el carácter nulo) con la función de la librería, y validar el formato del usuario.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Cambia el intérprete, no el error: el dato del usuario termina dentro de la instrucción. Y la corrección siempre lo deja afuera, como valor.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>NoSQL injection</em>, <em>Inyección en plantillas (SSTI)</em>, <em>Lo que se repite</em>, practicas con editor de peticiones, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a05-inyeccion/comandos-y-otros-interpretes/ldap-injection-defensa">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a05-inyeccion/command-injection"><span>← Anterior</span>Inyección de comandos: del ping a la shell del servidor</a><a rel="next" class="sig" href="/aprende/owasp-a05-inyeccion/xss-cross-site-scripting"><span>Siguiente →</span>XSS: cuando el navegador ejecuta lo que escribió otro</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

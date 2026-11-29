@@ -6,7 +6,7 @@ const FOOTER_COLUMNS = [
   {
     label: 'Plataforma',
     links: [
-      { label: 'Cursos', to: '/dashboard' },
+      { label: 'Cursos', to: '/aprende', page: true },
       { label: 'Dashboard', to: '/dashboard' },
       { label: 'Foro', to: '/forum' },
     ],
@@ -129,7 +129,16 @@ export default function Footer() {
                 <ul className="space-y-2.5">
                   {links.map(link => (
                     <li key={link.label}>
-                      {'external' in link && link.external ? (
+                      {'page' in link && link.page ? (
+                        // Páginas estáticas (/aprende): fuera de la SPA, carga completa
+                        <a
+                          href={link.to}
+                          className="nav-link text-[0.875rem] inline-block transition-colors"
+                          style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
+                        >
+                          {link.label}
+                        </a>
+                      ) : 'external' in link && link.external ? (
                         <a
                           href={link.to}
                           target="_blank"

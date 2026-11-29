@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens, &quot;recordarme&quot; y expiración | OWASP A07: Fallos de Autenticación · RutSeg</title>
+<meta name="description" content="Aprende qué cambia cuando la sesión es un token (JWT) en vez de un identificador en el servidor, dónde guardarlo, por qué necesita vencer pronto, cómo…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tokens, &quot;recordarme&quot; y expiración | OWASP A07: Fallos de Autenticación · RutSeg">
+<meta property="og:description" content="Aprende qué cambia cuando la sesión es un token (JWT) en vez de un identificador en el servidor, dónde guardarlo, por qué necesita vencer pronto, cómo…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Tokens, \"recordarme\" y expiración","description":"Al terminar sabrás qué cambia cuando la sesión es un token (JWT) en vez de un identificador en el servidor, dónde guardarlo, por qué necesita vencer pronto, cómo funcionan los tokens de renovación y cómo se hace bien la opción \"recordarme\".","url":"https://rutseg.vercel.app/aprende/owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT14M","teaches":["Sesión en el servidor vs. token","Vencimiento y renovación","Dónde guardarlo","\"Recordarme\""],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A07: Fallos de Autenticación","url":"https://rutseg.vercel.app/aprende/owasp-a07-fallos-autenticacion"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A07: Fallos de Autenticación","item":"https://rutseg.vercel.app/aprende/owasp-a07-fallos-autenticacion"},{"@type":"ListItem","position":3,"name":"Tokens, \"recordarme\" y expiración","item":"https://rutseg.vercel.app/aprende/owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a07-fallos-autenticacion">OWASP A07: Fallos de Autenticación</a> › <span aria-current="page">Tokens, &quot;recordarme&quot; y expiración</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A07 · Sesiones y tokens</p>
+  <h1>Tokens, &quot;recordarme&quot; y expiración</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Terminal</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué cambia cuando la sesión es un token (JWT) en vez de un identificador en el servidor, dónde guardarlo, por qué necesita vencer pronto, cómo funcionan los tokens de renovación y cómo se hace bien la opción &quot;recordarme&quot;.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Sesión en el servidor vs. token</li><li>Vencimiento y renovación</li><li>Dónde guardarlo</li><li>&quot;Recordarme&quot;</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Sesión en el servidor vs. token</h2>
+    <table>
+<thead>
+<tr>
+<th></th>
+<th>Sesión en el servidor</th>
+<th>Token autocontenido (JWT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué viaja</td>
+<td>Un identificador aleatorio</td>
+<td>Los datos (usuario, rol, vencimiento) firmados</td>
+</tr>
+<tr>
+<td>Dónde está el estado</td>
+<td>En el servidor</td>
+<td>En el token</td>
+</tr>
+<tr>
+<td>Revocar</td>
+<td>Borrar la sesión</td>
+<td>Difícil: el token es válido hasta que <strong>vence</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Un JWT se puede leer (el contenido solo está codificado en base64url, no cifrado) pero no modificar sin la clave, porque va <strong>firmado</strong>. Como el servidor no guarda nada, un token sin <code>exp</code> (vencimiento) sirve <strong>para siempre</strong>: ni cambiar la contraseña lo invalida.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Un token que no vence no se puede quitar. Accesos cortos, renovaciones revocables y rotadas, y nada de secretos de sesión en localStorage.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Vencimiento y renovación</em>, <em>Dónde guardarlo</em>, <em>&quot;Recordarme&quot;</em>, practicas con terminal, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a07-fallos-autenticacion/sesiones-y-tokens/tokens-recordarme-y-expiracion">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a07-fallos-autenticacion/sesiones-fixation-y-cookie"><span>← Anterior</span>Sesiones: identificador, fixation, cookies y cierre de sesión</a><a rel="next" class="sig" href="/aprende/owasp-a07-fallos-autenticacion/mfa-recuperacion-y-monitoreo"><span>Siguiente →</span>MFA: factores, fatiga, bypass y códigos de recuperación</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

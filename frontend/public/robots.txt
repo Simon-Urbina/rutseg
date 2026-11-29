@@ -1,0 +1,13 @@
+# Generado por backend/database/content/build_seo.py
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /courses/
+Disallow: /bienvenida
+Disallow: /baja
+Disallow: /reset-password
+Disallow: /verify/
+Disallow: /api/
+
+Sitemap: https://rutseg.vercel.app/sitemap.xml

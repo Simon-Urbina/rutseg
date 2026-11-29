@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criptografía asimétrica: llaves públicas y firmas | Seguridad en Redes y Criptografía · RutSeg</title>
+<meta name="description" content="Aprende qué llave se usa para cifrar, descifrar, firmar y verificar, por qué en la práctica se combina con el cifrado simétrico y qué hace un certificado.">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/redes-criptografia/cifrado-asimetrico-firmas">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Criptografía asimétrica: llaves públicas y firmas | Seguridad en Redes y Criptografía · RutSeg">
+<meta property="og:description" content="Aprende qué llave se usa para cifrar, descifrar, firmar y verificar, por qué en la práctica se combina con el cifrado simétrico y qué hace un certificado.">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/redes-criptografia/cifrado-asimetrico-firmas">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Criptografía asimétrica: llaves públicas y firmas","description":"Al terminar sabrás qué llave se usa para cifrar, descifrar, firmar y verificar, por qué en la práctica se combina con el cifrado simétrico y qué hace un certificado.","url":"https://rutseg.vercel.app/aprende/redes-criptografia/cifrado-asimetrico-firmas","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT13M","teaches":["Un par de llaves","Las dos operaciones","Cifrado híbrido","Certificados","Firmar y verificar con OpenSSL","Lo que viene"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"Seguridad en Redes y Criptografía","url":"https://rutseg.vercel.app/aprende/redes-criptografia"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"Seguridad en Redes y Criptografía","item":"https://rutseg.vercel.app/aprende/redes-criptografia"},{"@type":"ListItem","position":3,"name":"Criptografía asimétrica: llaves públicas y firmas","item":"https://rutseg.vercel.app/aprende/redes-criptografia/cifrado-asimetrico-firmas"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/redes-criptografia">Seguridad en Redes y Criptografía</a> › <span aria-current="page">Criptografía asimétrica: llaves públicas y firmas</span></nav>
+<article class="lab">
+  <p class="ceja">Complementario · Criptografía aplicada</p>
+  <h1>Criptografía asimétrica: llaves públicas y firmas</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Clasificar</li><li>Terminal</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué llave se usa para cifrar, descifrar, firmar y verificar, por qué en la práctica se combina con el cifrado simétrico y qué hace un certificado.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Un par de llaves</li><li>Las dos operaciones</li><li>Cifrado híbrido</li><li>Certificados</li><li>Firmar y verificar con OpenSSL</li><li>Lo que viene</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Un par de llaves</h2>
+    <p>En la criptografía <strong>asimétrica</strong> cada persona tiene dos llaves que van juntas:</p>
+<ul>
+<li>La <strong>pública</strong>, que se comparte con cualquiera.</li>
+<li>La <strong>privada</strong>, que nunca sale de su dueño.</li>
+</ul>
+<p>Lo que hace una, solo lo deshace la otra. Los algoritmos más usados son <strong>RSA</strong> (claves de 2048 bits o más) y los de <strong>curvas elípticas</strong> como ECDSA y Ed25519, que logran la misma seguridad con llaves mucho más cortas.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Se cifra con la pública del destinatario y se firma con la privada propia. La llave privada nunca se comparte, y un certificado es lo que une una llave pública con un nombre.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Las dos operaciones</em>, <em>Cifrado híbrido</em>, <em>Certificados</em>, <em>Firmar y verificar con OpenSSL</em> y más, practicas con clasificar, terminal y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/redes-criptografia/criptografia-aplicada/cifrado-asimetrico-firmas">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/redes-criptografia/cifrado-simetrico-openssl"><span>← Anterior</span>Cifrado simétrico: AES y sus modos</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

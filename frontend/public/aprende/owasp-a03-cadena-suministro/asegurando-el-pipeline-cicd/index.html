@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asegurar el pipeline de CI/CD | OWASP A03: Fallos en la Cadena de Suministro de Software · RutSeg</title>
+<meta name="description" content="Aprende por qué el pipeline de CI/CD es parte de la cadena de suministro, qué configuraciones lo exponen (permisos de más, actions sin fijar, código de…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a03-cadena-suministro/asegurando-el-pipeline-cicd">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asegurar el pipeline de CI/CD | OWASP A03: Fallos en la Cadena de Suministro de Software · RutSeg">
+<meta property="og:description" content="Aprende por qué el pipeline de CI/CD es parte de la cadena de suministro, qué configuraciones lo exponen (permisos de más, actions sin fijar, código de…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a03-cadena-suministro/asegurando-el-pipeline-cicd">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Asegurar el pipeline de CI/CD","description":"Al terminar sabrás por qué el pipeline de CI/CD es parte de la cadena de suministro, qué configuraciones lo exponen (permisos de más, actions sin fijar, código de terceros con secretos) y cómo endurecerlo.","url":"https://rutseg.vercel.app/aprende/owasp-a03-cadena-suministro/asegurando-el-pipeline-cicd","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Avanzado","timeRequired":"PT13M","teaches":["Por qué el pipeline es un blanco","Lo que hay que proteger","La trampa de `pull_request_target`","Firmar y revisar"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A03: Fallos en la Cadena de Suministro de Software","url":"https://rutseg.vercel.app/aprende/owasp-a03-cadena-suministro"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A03: Fallos en la Cadena de Suministro de Software","item":"https://rutseg.vercel.app/aprende/owasp-a03-cadena-suministro"},{"@type":"ListItem","position":3,"name":"Asegurar el pipeline de CI/CD","item":"https://rutseg.vercel.app/aprende/owasp-a03-cadena-suministro/asegurando-el-pipeline-cicd"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a03-cadena-suministro">OWASP A03: Fallos en la Cadena de Suministro de Software</a> › <span aria-current="page">Asegurar el pipeline de CI/CD</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A03 · El pipeline y la integridad de lo que se publica</p>
+  <h1>Asegurar el pipeline de CI/CD</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Avanzado</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Revisión de código</li><li>Ordenar pasos</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás por qué el pipeline de CI/CD es parte de la cadena de suministro, qué configuraciones lo exponen (permisos de más, actions sin fijar, código de terceros con secretos) y cómo endurecerlo.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Por qué el pipeline es un blanco</li><li>Lo que hay que proteger</li><li>La trampa de <code>pull_request_target</code></li><li>Firmar y revisar</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Por qué el pipeline es un blanco</h2>
+    <p>Quien controla el pipeline controla <strong>lo que se despliega</strong>, sin tocar el código revisado (así fue SolarWinds). Y el pipeline guarda los secretos más valiosos del proyecto.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>El pipeline merece la misma o más seguridad que lo que despliega: permisos mínimos, dependencias fijadas, secretos donde hacen falta y nada de código ajeno con llaves de la casa.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Lo que hay que proteger</em>, <em>La trampa de <code>pull_request_target</code></em>, <em>Firmar y revisar</em>, practicas con revisión de código, ordenar pasos y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a03-cadena-suministro/endurecimiento-del-pipeline/asegurando-el-pipeline-cicd">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a03-cadena-suministro/paquetes-maliciosos-y-typosquatting"><span>← Anterior</span>Paquetes maliciosos: typosquatting, confusión de dependencias y scripts de instalación</a><a rel="next" class="sig" href="/aprende/owasp-a03-cadena-suministro/verificacion-de-integridad-y-despliegues-escalonados"><span>Siguiente →</span>Verificar lo que se instala y desplegar por etapas</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

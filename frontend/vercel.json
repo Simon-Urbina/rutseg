@@ -2,6 +2,9 @@
   "rewrites": [
     { "source": "/s/u/:username", "destination": "/api/share?type=u&username=:username" },
     { "source": "/s/c/:username/:slug/:code", "destination": "/api/share?type=c&username=:username&slug=:slug&code=:code" },
+    { "source": "/aprende", "destination": "/aprende/index.html" },
+    { "source": "/aprende/:curso", "destination": "/aprende/:curso/index.html" },
+    { "source": "/aprende/:curso/:lab", "destination": "/aprende/:curso/:lab/index.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

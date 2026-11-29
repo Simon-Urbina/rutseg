@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo habla la web: HTTP | Fundamentos de Ciberseguridad · RutSeg</title>
+<meta name="description" content="Al terminar podrás leer una petición y una respuesta HTTP, y entenderás por qué las cookies son la llave de una sesión.">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/http-en-10-minutos">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cómo habla la web: HTTP | Fundamentos de Ciberseguridad · RutSeg">
+<meta property="og:description" content="Al terminar podrás leer una petición y una respuesta HTTP, y entenderás por qué las cookies son la llave de una sesión.">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/http-en-10-minutos">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cómo habla la web: HTTP","description":"Al terminar podrás leer una petición y una respuesta HTTP, y entenderás por qué las cookies son la llave de una sesión.","url":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/http-en-10-minutos","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT10M","teaches":["Todo es una conversación","La petición","La respuesta","HTTP no tiene memoria"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"Fundamentos de Ciberseguridad","url":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"Fundamentos de Ciberseguridad","item":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad"},{"@type":"ListItem","position":3,"name":"Cómo habla la web: HTTP","item":"https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/http-en-10-minutos"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/fundamentos-ciberseguridad">Fundamentos de Ciberseguridad</a> › <span aria-current="page">Cómo habla la web: HTTP</span></nav>
+<article class="lab">
+  <p class="ceja">Punto de partida · Antes de empezar: ética, la web y la red</p>
+  <h1>Cómo habla la web: HTTP</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 10 min</li>
+    <li>6 preguntas</li>
+    <li>Editor de peticiones</li>
+  </ul>
+  <p class="objetivo">Al terminar podrás leer una petición y una respuesta HTTP, y entenderás por qué las cookies son la llave de una sesión.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Todo es una conversación</li><li>La petición</li><li>La respuesta</li><li>HTTP no tiene memoria</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Todo es una conversación</h2>
+    <p>Cuando abres <strong>campus.rutseg.lab</strong> en el navegador, tu computador le escribe una carta al servidor y el servidor le contesta. Esa carta sigue un formato llamado <strong>HTTP</strong>. Casi todos los ataques web que verás en RutSeg consisten en escribir esa carta de una forma que el servidor no esperaba.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Una petición tiene método, ruta, cabeceras y cuerpo, y la respuesta trae un código de estado. Quien controla la petición puede cambiar cualquiera de esas partes: el servidor nunca debe confiar en lo que llega.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>La petición</em>, <em>La respuesta</em>, <em>HTTP no tiene memoria</em>, practicas con editor de peticiones y respondes un quiz de 6 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/fundamentos-ciberseguridad/bases-etica-web-redes/http-en-10-minutos">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/fundamentos-ciberseguridad/etica-y-ley"><span>← Anterior</span>Hacking ético: qué se puede hacer y qué no</a><a rel="next" class="sig" href="/aprende/fundamentos-ciberseguridad/redes-ip-puertos-dns"><span>Siguiente →</span>Redes en 10 minutos: IP, puertos y DNS</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

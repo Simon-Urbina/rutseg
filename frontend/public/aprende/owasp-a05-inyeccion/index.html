@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWASP A05: Inyección: curso gratis · RutSeg</title>
+<meta name="description" content="La vulnerabilidad #5 del OWASP Top 10:2025. Entiendes la idea que une a todas las inyecciones; saltas un login y extraes datos con SQL injection, también a…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OWASP A05: Inyección: curso gratis · RutSeg">
+<meta property="og:description" content="La vulnerabilidad #5 del OWASP Top 10:2025. Entiendes la idea que une a todas las inyecciones; saltas un login y extraes datos con SQL injection, también a…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"OWASP A05: Inyección","description":"La vulnerabilidad #5 del OWASP Top 10:2025. Entiendes la idea que une a todas las inyecciones; saltas un login y extraes datos con SQL injection, también a ciegas y con sqlmap; ejecutas comandos en un servidor desde un ping; reconoces inyecciones en LDAP, MongoDB y plantillas; pruebas y corriges…","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion","inLanguage":"es","isAccessibleForFree":true,"educationalLevel":"Intermedio","provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"offers":{"@type":"Offer","category":"Free","price":0,"priceCurrency":"COP"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT95M"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A05: Inyección","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <span aria-current="page">OWASP A05: Inyección</span></nav>
+<header class="cabeza">
+  <p class="ceja">OWASP Top 10:2025 · A05</p>
+  <h1>OWASP A05: Inyección</h1>
+  <ul class="datos" aria-label="Datos del curso">
+    <li>Intermedio</li>
+    <li>3 módulos</li><li>7 labs</li><li>≈ 1.6 h</li><li>Certificado gratis</li>
+  </ul>
+  <p class="objetivo">La vulnerabilidad #5 del OWASP Top 10:2025. Entiendes la idea que une a todas las inyecciones; saltas un login y extraes datos con SQL injection, también a ciegas y con sqlmap; ejecutas comandos en un servidor desde un ping; reconoces inyecciones en LDAP, MongoDB y plantillas; pruebas y corriges un XSS; y armas una defensa por capas: consultas parametrizadas, argumentos sin shell, codificación de salida y lista blanca.</p>
+</header>
+<section class="modulo" aria-labelledby="m1"><p class="ceja">Módulo 1</p><h2 id="m1">Inyección SQL</h2><p>La idea que une a todas las inyecciones y la más conocida de ellas: saltar un login, extraer datos con UNION y a ciegas, y corregirlo con consultas parametrizadas.</p><ol class="labs"><li><a href="/aprende/owasp-a05-inyeccion/que-es-una-inyeccion">Qué es una inyección: cuando un dato se vuelve código</a><span>Al terminar entenderás la idea que une a todas las inyecciones (SQL, comandos, XSS, LDAP, NoSQL, plantillas), sabrás reconocer dónde un dato del usuario llega a un intérprete y cómo se detecta un punto de inyección con una prueba mínima.</span></li><li><a href="/aprende/owasp-a05-inyeccion/sql-injection-basico">SQL injection: del login saltado a la extracción con UNION</a><span>Sabrás cómo una comilla y un comentario saltan un inicio de sesión, cómo UNION SELECT saca datos de otras tablas y por qué la consulta parametrizada corrige las dos cosas de raíz.</span></li><li><a href="/aprende/owasp-a05-inyeccion/sqli-ciega-y-sqlmap">SQL injection ciega: sacar datos sin verlos, y sqlmap</a><span>Sabrás cómo se extraen datos cuando la aplicación no muestra el resultado de la consulta (inyección ciega por respuesta y por tiempo), cómo automatiza eso sqlmap y por qué ocultar los errores no corrige nada.</span></li></ol></section><section class="modulo" aria-labelledby="m2"><p class="ceja">Módulo 2</p><h2 id="m2">Comandos del sistema y otros intérpretes</h2><p>Inyección de comandos en la shell del servidor, y las inyecciones en LDAP, MongoDB y motores de plantillas: mismo error, distinta sintaxis.</p><ol class="labs"><li><a href="/aprende/owasp-a05-inyeccion/command-injection">Inyección de comandos: del ping a la shell del servidor</a><span>Sabrás cómo una función que llama a un comando del sistema se convierte en ejecución remota de código, qué operadores de la shell lo permiten, cómo se detecta cuando no hay salida visible y cómo se corrige sin pasar por la shell.</span></li><li><a href="/aprende/owasp-a05-inyeccion/ldap-injection-defensa">LDAP, NoSQL y plantillas: otras inyecciones</a><span>Al terminar reconocerás tres inyecciones menos conocidas pero frecuentes: en filtros LDAP, en consultas NoSQL (MongoDB) y en motores de plantillas (SSTI), y sabrás qué tienen en común con la SQL injection.</span></li></ol></section><section class="modulo" aria-labelledby="m3"><p class="ceja">Módulo 3</p><h2 id="m3">XSS y defensa contra inyecciones</h2><p>Cross-Site Scripting reflejado, almacenado y en el DOM, y una estrategia completa: defensa principal por intérprete, lista blanca y capas que limitan el daño.</p><ol class="labs"><li><a href="/aprende/owasp-a05-inyeccion/xss-cross-site-scripting">XSS: cuando el navegador ejecuta lo que escribió otro</a><span>Al terminar distinguirás XSS reflejado, almacenado y basado en el DOM, entenderás por qué XSS ataca a los usuarios y no al servidor, y sabrás cómo se corrige con codificación de salida, textContent y cabeceras como CSP.</span></li><li><a href="/aprende/owasp-a05-inyeccion/defensa-contra-inyecciones">Defensa contra inyecciones: una estrategia por capas</a><span>Sabrás elegir la defensa principal para cada tipo de inyección, qué hacer en los casos donde no se puede parametrizar (nombres de columnas, ORDER BY), y qué capas extra (mínimo privilegio, CSP, WAF) limitan el daño cuando algo falla.</span></li></ol></section>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Haz este curso gratis</h2>
+  <p>Cada lab trae teoría corta, actividades en una terminal y herramientas simuladas, y un quiz. Al terminar el curso recibes un certificado verificable.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a05-inyeccion">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

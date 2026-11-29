@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuentas por defecto y paneles expuestos | OWASP A02: Configuración de Seguridad · RutSeg</title>
+<meta name="description" content="Aprende por qué las cuentas por defecto y los paneles de administración expuestos son tan peligrosos, cómo un servidor revela su software y versión, y qué…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a02-configuracion/cuentas-por-defecto-y-exposicion">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuentas por defecto y paneles expuestos | OWASP A02: Configuración de Seguridad · RutSeg">
+<meta property="og:description" content="Aprende por qué las cuentas por defecto y los paneles de administración expuestos son tan peligrosos, cómo un servidor revela su software y versión, y qué…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a02-configuracion/cuentas-por-defecto-y-exposicion">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cuentas por defecto y paneles expuestos","description":"Al terminar sabrás por qué las cuentas por defecto y los paneles de administración expuestos son tan peligrosos, cómo un servidor revela su software y versión, y qué se cambia antes de publicar cualquier servicio.","url":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion/cuentas-por-defecto-y-exposicion","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT13M","teaches":["Cuentas que nadie cambió","Paneles a la vista","El servidor se presenta solo","Antes de publicar un servicio"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A02: Configuración de Seguridad","url":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A02: Configuración de Seguridad","item":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion"},{"@type":"ListItem","position":3,"name":"Cuentas por defecto y paneles expuestos","item":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion/cuentas-por-defecto-y-exposicion"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a02-configuracion">OWASP A02: Configuración de Seguridad</a> › <span aria-current="page">Cuentas por defecto y paneles expuestos</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A02 · Fundamentos de la configuración segura</p>
+  <h1>Cuentas por defecto y paneles expuestos</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Terminal</li><li>Editor de peticiones</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás por qué las cuentas por defecto y los paneles de administración expuestos son tan peligrosos, cómo un servidor revela su software y versión, y qué se cambia antes de publicar cualquier servicio.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Cuentas que nadie cambió</li><li>Paneles a la vista</li><li>El servidor se presenta solo</li><li>Antes de publicar un servicio</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Cuentas que nadie cambió</h2>
+    <p>Muchos productos traen una cuenta lista para el primer día, pensada para configurarse y cambiarse. El problema aparece cuando nadie la cambia:</p>
+<table>
+<thead>
+<tr>
+<th>Producto (genérico)</th>
+<th>Cuenta típica de fábrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router o cámara IP</td>
+<td><code>admin</code> / <code>admin</code></td>
+</tr>
+<tr>
+<td>Panel de base de datos</td>
+<td><code>root</code> / <em>(vacía)</em></td>
+</tr>
+<tr>
+<td>Servidor de aplicaciones</td>
+<td><code>manager</code> / <code>manager</code></td>
+</tr>
+</tbody>
+</table>
+<p>No hace falta adivinar: esas combinaciones están en el <strong>manual del fabricante</strong>, público en internet.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>La cuenta por defecto es la contraseña más fácil del mundo: la publicó el fabricante. Se cambia antes de encender el servicio, no después.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Paneles a la vista</em>, <em>El servidor se presenta solo</em>, <em>Antes de publicar un servicio</em>, practicas con terminal, editor de peticiones y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a02-configuracion/fundamentos-configuracion-segura/cuentas-por-defecto-y-exposicion">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a02-configuracion/que-es-configuracion-insegura"><span>← Anterior</span>Qué es una configuración insegura</a><a rel="next" class="sig" href="/aprende/owasp-a02-configuracion/archivos-y-errores-expuestos"><span>Siguiente →</span>Archivos olvidados, listado de carpetas y errores detallados</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

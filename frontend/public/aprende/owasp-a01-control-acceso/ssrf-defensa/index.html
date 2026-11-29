@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defenderse de SSRF: listas blancas, IPs privadas y la nube | OWASP A01: Control de Acceso Roto · RutSeg</title>
+<meta name="description" content="Aprende armar una defensa contra SSRF en capas: qué URL aceptar, cómo validar la IP real a la que se conecta el servidor, qué hacer con las redirecciones y…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-defensa">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Defenderse de SSRF: listas blancas, IPs privadas y la nube | OWASP A01: Control de Acceso Roto · RutSeg">
+<meta property="og:description" content="Aprende armar una defensa contra SSRF en capas: qué URL aceptar, cómo validar la IP real a la que se conecta el servidor, qué hacer con las redirecciones y…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-defensa">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Defenderse de SSRF: listas blancas, IPs privadas y la nube","description":"Al terminar sabrás armar una defensa contra SSRF en capas: qué URL aceptar, cómo validar la IP real a la que se conecta el servidor, qué hacer con las redirecciones y qué protege la red y la nube aunque el código falle.","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-defensa","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT14M","teaches":["Capa 1: decidir qué se acepta","Capa 2: validar a dónde se conecta de verdad","Capa 3: redirecciones","Capa 4: la red y la nube","Capa 5: la respuesta"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A01: Control de Acceso Roto","url":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A01: Control de Acceso Roto","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso"},{"@type":"ListItem","position":3,"name":"Defenderse de SSRF: listas blancas, IPs privadas y la nube","item":"https://rutseg.vercel.app/aprende/owasp-a01-control-acceso/ssrf-defensa"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a01-control-acceso">OWASP A01: Control de Acceso Roto</a> › <span aria-current="page">Defenderse de SSRF: listas blancas, IPs privadas y la nube</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A01 · SSRF: cuando el servidor hace la petición por ti</p>
+  <h1>Defenderse de SSRF: listas blancas, IPs privadas y la nube</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 14 min</li>
+    <li>7 preguntas</li>
+    <li>Clasificar</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás armar una defensa contra SSRF en capas: qué URL aceptar, cómo validar la IP real a la que se conecta el servidor, qué hacer con las redirecciones y qué protege la red y la nube aunque el código falle.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Capa 1: decidir qué se acepta</li><li>Capa 2: validar a dónde se conecta de verdad</li><li>Capa 3: redirecciones</li><li>Capa 4: la red y la nube</li><li>Capa 5: la respuesta</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Capa 1: decidir qué se acepta</h2>
+    <ul>
+<li><strong>Esquema</strong>: solo <code>https</code>. Nada de <code>http</code>, <code>file://</code>, <code>gopher://</code> ni <code>ftp://</code>.</li>
+<li><strong>Dominio exacto</strong> en una <strong>lista blanca</strong>: <code>partes.hostname == "owasp.org"</code> o que termine en <code>".owasp.org"</code>. Nunca "que contenga".</li>
+<li>Si la función no necesita URLs arbitrarias, <strong>no las aceptes</strong>: un ID de video o de repositorio es más seguro que una URL completa.</li>
+</ul>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Contra SSRF no hay un solo filtro mágico: lista blanca exacta, IP final validada, sin redirecciones a ciegas y una red que, por si acaso, no deja salir hacia adentro.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Capa 2: validar a dónde se conecta de verdad</em>, <em>Capa 3: redirecciones</em>, <em>Capa 4: la red y la nube</em>, <em>Capa 5: la respuesta</em>, practicas con clasificar, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a01-control-acceso/ssrf-peticiones-del-servidor/ssrf-defensa">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a01-control-acceso/ssrf-server-side-request-forgery"><span>← Anterior</span>SSRF: cuando el servidor hace la petición por ti</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

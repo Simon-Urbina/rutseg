@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL injection ciega: sacar datos sin verlos, y sqlmap | OWASP A05: Inyección · RutSeg</title>
+<meta name="description" content="Aprende cómo se extraen datos cuando la aplicación no muestra el resultado de la consulta (inyección ciega por respuesta y por tiempo), cómo automatiza eso…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/sqli-ciega-y-sqlmap">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL injection ciega: sacar datos sin verlos, y sqlmap | OWASP A05: Inyección · RutSeg">
+<meta property="og:description" content="Aprende cómo se extraen datos cuando la aplicación no muestra el resultado de la consulta (inyección ciega por respuesta y por tiempo), cómo automatiza eso…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/sqli-ciega-y-sqlmap">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SQL injection ciega: sacar datos sin verlos, y sqlmap","description":"Al terminar sabrás cómo se extraen datos cuando la aplicación no muestra el resultado de la consulta (inyección ciega por respuesta y por tiempo), cómo automatiza eso sqlmap y por qué ocultar los errores no corrige nada.","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/sqli-ciega-y-sqlmap","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Intermedio","timeRequired":"PT13M","teaches":["Ciega por respuesta (boolean-based)","Ciega por tiempo (time-based)","sqlmap","Lo que no es una corrección"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A05: Inyección","url":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A05: Inyección","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion"},{"@type":"ListItem","position":3,"name":"SQL injection ciega: sacar datos sin verlos, y sqlmap","item":"https://rutseg.vercel.app/aprende/owasp-a05-inyeccion/sqli-ciega-y-sqlmap"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a05-inyeccion">OWASP A05: Inyección</a> › <span aria-current="page">SQL injection ciega: sacar datos sin verlos, y sqlmap</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A05 · Inyección SQL</p>
+  <h1>SQL injection ciega: sacar datos sin verlos, y sqlmap</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Intermedio</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Análisis de logs</li><li>Terminal</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás cómo se extraen datos cuando la aplicación no muestra el resultado de la consulta (inyección ciega por respuesta y por tiempo), cómo automatiza eso sqlmap y por qué ocultar los errores no corrige nada.</p>
+  <p class="aviso"><strong>Uso ético.</strong> Las técnicas de este lab solo se practican en sistemas propios o con autorización por escrito. En Colombia, el acceso abusivo a un sistema es delito (Ley 1273 de 2009). En RutSeg todo pasa en un entorno simulado.</p>
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Ciega por respuesta (boolean-based)</li><li>Ciega por tiempo (time-based)</li><li>sqlmap</li><li>Lo que no es una corrección</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Ciega por respuesta (boolean-based)</h2>
+    <p>La página no muestra datos de la base, pero sí <strong>cambia</strong> según la condición:</p>
+<pre><code>buscar=redes' AND 1=1--   → aparece &quot;Redes y Criptografía&quot;
+buscar=redes' AND 1=2--   → lista vacía
+</code></pre>
+<p>Con eso se hacen preguntas de sí o no: <em>¿la primera letra de la clave del admin es <code>a</code>?</em> Letra por letra, se reconstruye el dato.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Que no veas el error no significa que no haya inyección. Si el dato cambia la consulta, se puede sacar información: con la respuesta o con el reloj.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Ciega por tiempo (time-based)</em>, <em>sqlmap</em>, <em>Lo que no es una corrección</em>, practicas con análisis de logs, terminal y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a05-inyeccion/inyeccion-sql/sqli-ciega-y-sqlmap">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a05-inyeccion/sql-injection-basico"><span>← Anterior</span>SQL injection: del login saltado a la extracción con UNION</a><a rel="next" class="sig" href="/aprende/owasp-a05-inyeccion/command-injection"><span>Siguiente →</span>Inyección de comandos: del ping a la shell del servidor</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

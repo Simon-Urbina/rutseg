@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prevenir la deserialización insegura | OWASP A08: Fallos de Integridad de Software y Datos · RutSeg</title>
+<meta name="description" content="Aprende la defensa principal contra la deserialización insegura (no deserializar formatos nativos de fuentes no confiables), qué alternativas seguras…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/previniendo-la-deserializacion-insegura">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prevenir la deserialización insegura | OWASP A08: Fallos de Integridad de Software y Datos · RutSeg">
+<meta property="og:description" content="Aprende la defensa principal contra la deserialización insegura (no deserializar formatos nativos de fuentes no confiables), qué alternativas seguras…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/previniendo-la-deserializacion-insegura">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Prevenir la deserialización insegura","description":"Al terminar sabrás la defensa principal contra la deserialización insegura (no deserializar formatos nativos de fuentes no confiables), qué alternativas seguras existen en cada lenguaje y qué capas extra aplicar cuando no se puede evitar.","url":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/previniendo-la-deserializacion-insegura","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Avanzado","timeRequired":"PT13M","teaches":["La defensa principal","Cuando no se puede evitar","En la revisión de código"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A08: Fallos de Integridad de Software y Datos","url":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A08: Fallos de Integridad de Software y Datos","item":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software"},{"@type":"ListItem","position":3,"name":"Prevenir la deserialización insegura","item":"https://rutseg.vercel.app/aprende/owasp-a08-integridad-software/previniendo-la-deserializacion-insegura"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a08-integridad-software">OWASP A08: Fallos de Integridad de Software y Datos</a> › <span aria-current="page">Prevenir la deserialización insegura</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A08 · Deserialización insegura</p>
+  <h1>Prevenir la deserialización insegura</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Avanzado</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Clasificar</li><li>Revisión de código</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás la defensa principal contra la deserialización insegura (no deserializar formatos nativos de fuentes no confiables), qué alternativas seguras existen en cada lenguaje y qué capas extra aplicar cuando no se puede evitar.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>La defensa principal</li><li>Cuando no se puede evitar</li><li>En la revisión de código</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">La defensa principal</h2>
+    <p><strong>No deserializar formatos nativos que vengan de una fuente no confiable.</strong> Para intercambiar datos, usar un formato de <strong>solo datos</strong> (JSON, Protocol Buffers) y <strong>validar</strong> el resultado con un esquema: tipos, campos permitidos, rangos.</p>
+<table>
+<thead>
+<tr>
+<th>En vez de…</th>
+<th>Usar…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pickle.loads(dato)</code></td>
+<td><code>json.loads(dato)</code> + validación con un esquema (Pydantic, jsonschema)</td>
+</tr>
+<tr>
+<td><code>yaml.load(texto)</code> o <code>Loader=yaml.Loader</code></td>
+<td><code>yaml.safe_load(texto)</code></td>
+</tr>
+<tr>
+<td><code>ObjectInputStream.readObject()</code> en Java</td>
+<td>JSON con Jackson <strong>sin</strong> tipado polimórfico por defecto</td>
+</tr>
+<tr>
+<td><code>unserialize($dato)</code> en PHP</td>
+<td><code>json_decode($dato, true)</code></td>
+</tr>
+<tr>
+<td><code>eval()</code> para leer datos</td>
+<td>Un parser del formato</td>
+</tr>
+</tbody>
+</table>
+<p>Y mejor aún: el estado importante (el carrito) vive <strong>en el servidor</strong>, y el cliente solo tiene un identificador.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Con datos de afuera, solo formatos de datos (JSON) y validación con esquema. Los formatos nativos se quedan dentro de la frontera de confianza, o firmados y filtrados.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Cuando no se puede evitar</em>, <em>En la revisión de código</em>, practicas con clasificar, revisión de código y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a08-integridad-software/deserializacion-insegura/previniendo-la-deserializacion-insegura">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a08-integridad-software/que-es-la-deserializacion-insegura"><span>← Anterior</span>Deserialización insegura: cuando leer un dato ejecuta código</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

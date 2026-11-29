@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos, §7, Uchi, heatmap, logros de horario, reto del día, test de perfil y recordatorios por correo)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-28 (noche: insignias, logo, tarjetas, Ligas, textos, §7, Uchi, heatmap, logros de horario, reto del día, test de perfil, recordatorios por correo y SEO)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -28,7 +28,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
-| 10 | Crecimiento (§10) | 🟡 Empezado | SEO (en curso), PWA, CTF mensual |
+| 10 | Crecimiento (§10) | 🟡 Avanzado | Registrar el sitio en Google Search Console; PWA, CTF mensual, referidos |
 | 11 | Frontend claro y accesible (§11) | 🟡 Empezado | Teclado, contraste, lectores de pantalla y el rediseño |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
@@ -326,7 +326,8 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
 ### Atraer gente nueva
-- [ ] **SEO** (la app es una SPA y Google ve poco). Opciones: ⭐ **A.** prerenderizar la landing y generar páginas públicas estáticas desde los cursos como código ("qué es SQL injection", glosario), con enlace al lab; **B.** pasar el frontend a un framework con renderizado en el servidor: mejor SEO en todo, pero mucho trabajo.
+- [ ] **Después del próximo deploy de Vercel:** registrar `rutseg.vercel.app` en Google Search Console, enviar `sitemap.xml` y revisar que `/aprende/...` cargue la página estática (no la SPA).
+- [ ] **Glosario público** (`/aprende/glosario`) con definiciones cortas de los ~80 términos que marcan los labs, enlazado a ellos (se dejó para después).
 - [ ] Poner el laboratorio de prueba (`/demo`) como enlace principal en redes.
 - [ ] Programa de referidos (XP o insignia por invitar).
 - [ ] Alianzas: otros semilleros, comunidades GDG/AWS y la Cumbre 5.0; talleres presenciales usando RutSeg en vivo (encaja con los grupos privados de §2).
@@ -341,6 +342,7 @@ Ideas de series: "Hackeo en 60 segundos" con la terminal de RutSeg; "¿Encuentra
 - [x] Laboratorio de prueba sin registro (`/demo`).
 - [x] **Reto del día** (2026-11-28, opción elegida: una pregunta de opción múltiple de los cursos inscritos, distinta para cada usuario pero fija todo el día; un intento, 20 XP si acierta y 5 por intentarlo, y suma a la racha). Tarjeta en el dashboard, tabla `daily_challenge_answers` (`2026-11-28_reto_perfil_correos.sql`).
 - [x] **Test de perfil** al terminar el registro (2026-11-28): 3 preguntas (qué estudias, qué te interesa, cuánto sabes) en `/bienvenida`, se puede saltar, recomienda curso; los conteos salen en Analíticas.
+- [x] **SEO** (2026-11-29, ⭐ A, opción elegida: resumen + primera sección de teoría): `build_seo.py` genera 110 páginas estáticas (`/aprende`, 13 cursos y 96 labs) con datos estructurados, `sitemap.xml` (118 URLs) y `robots.txt`; la landing va prerenderizada en `index.html` (captura en el build). El footer enlaza "Cursos" a `/aprende` y Uchi lo conoce.
 - [x] **Correos automáticos** (2026-11-28, ⭐ A): "tu racha está en peligro" y resumen semanal desde `.github/workflows/recordatorios.yml` → `POST /api/internal/reminders`; baja de un clic (`/baja` y `List-Unsubscribe`), interruptor en el perfil, `email_log` para no repetir y tope de 150 por envío. Falta configurar los secrets.
 </details>
 

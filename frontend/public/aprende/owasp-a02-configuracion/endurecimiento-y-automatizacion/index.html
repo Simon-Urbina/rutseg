@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endurecimiento repetible: entornos iguales y configuración como código | OWASP A02: Configuración de Seguridad · RutSeg</title>
+<meta name="description" content="Aprende qué es el endurecimiento (hardening), por qué la configuración segura tiene que ser repetible y qué herramientas y prácticas la convierten en algo…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a02-configuracion/endurecimiento-y-automatizacion">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Endurecimiento repetible: entornos iguales y configuración como código | OWASP A02: Configuración de Seguridad · RutSeg">
+<meta property="og:description" content="Aprende qué es el endurecimiento (hardening), por qué la configuración segura tiene que ser repetible y qué herramientas y prácticas la convierten en algo…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a02-configuracion/endurecimiento-y-automatizacion">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Endurecimiento repetible: entornos iguales y configuración como código","description":"Al terminar sabrás qué es el endurecimiento (hardening), por qué la configuración segura tiene que ser repetible y qué herramientas y prácticas la convierten en algo que no depende de la memoria de nadie.","url":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion/endurecimiento-y-automatizacion","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT13M","teaches":["Qué es endurecer","Entornos iguales","Configuración como código","Verificar siempre, no una vez al año","Segmentar"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"OWASP A02: Configuración de Seguridad","url":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A02: Configuración de Seguridad","item":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion"},{"@type":"ListItem","position":3,"name":"Endurecimiento repetible: entornos iguales y configuración como código","item":"https://rutseg.vercel.app/aprende/owasp-a02-configuracion/endurecimiento-y-automatizacion"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/owasp-a02-configuracion">OWASP A02: Configuración de Seguridad</a> › <span aria-current="page">Endurecimiento repetible: entornos iguales y configuración como código</span></nav>
+<article class="lab">
+  <p class="ceja">OWASP Top 10:2025 · A02 · Cabeceras, nube y endurecimiento</p>
+  <h1>Endurecimiento repetible: entornos iguales y configuración como código</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 13 min</li>
+    <li>7 preguntas</li>
+    <li>Ordenar pasos</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás qué es el endurecimiento (hardening), por qué la configuración segura tiene que ser repetible y qué herramientas y prácticas la convierten en algo que no depende de la memoria de nadie.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Qué es endurecer</li><li>Entornos iguales</li><li>Configuración como código</li><li>Verificar siempre, no una vez al año</li><li>Segmentar</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Qué es endurecer</h2>
+    <p>Endurecer un sistema es <strong>quitarle todo lo que no necesita y ajustar lo que queda</strong> a una postura segura: menos servicios, menos puertos, menos cuentas, menos permisos, valores seguros por defecto. Hay guías públicas para casi todo: los <strong>CIS Benchmarks</strong> describen, paso a paso, cómo endurecer un Linux, un servidor web o una base de datos.</p>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Una configuración segura que se hace a mano se rompe en la siguiente instalación. La que está en código, revisada y verificada automáticamente, se repite igual cada vez.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Entornos iguales</em>, <em>Configuración como código</em>, <em>Verificar siempre, no una vez al año</em>, <em>Segmentar</em>, practicas con ordenar pasos, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a02-configuracion/cabeceras-nube-endurecimiento/endurecimiento-y-automatizacion">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/owasp-a02-configuracion/nube-y-endurecimiento-del-sistema"><span>← Anterior</span>Buckets y permisos en la nube</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWASP A09: Fallos de Registro y Alertas de Seguridad: curso gratis · RutSeg</title>
+<meta name="description" content="La vulnerabilidad #9 del OWASP Top 10:2025: ataques que nadie ve porque no se registran o porque nadie se entera. Decides qué eventos registrar y con qué…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OWASP A09: Fallos de Registro y Alertas de Seguridad: curso gratis · RutSeg">
+<meta property="og:description" content="La vulnerabilidad #9 del OWASP Top 10:2025: ataques que nadie ve porque no se registran o porque nadie se entera. Decides qué eventos registrar y con qué…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"OWASP A09: Fallos de Registro y Alertas de Seguridad","description":"La vulnerabilidad #9 del OWASP Top 10:2025: ataques que nadie ve porque no se registran o porque nadie se entera. Decides qué eventos registrar y con qué datos; sigues un identificador de correlación; dejas fuera contraseñas y tokens; encuentras inyecciones y escáneres en los registros de acceso…","url":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas","inLanguage":"es","isAccessibleForFree":true,"educationalLevel":"Principiante","provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"offers":{"@type":"Offer","category":"Free","price":0,"priceCurrency":"COP"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT79M"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"OWASP A09: Fallos de Registro y Alertas de Seguridad","item":"https://rutseg.vercel.app/aprende/owasp-a09-logging-alertas"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <span aria-current="page">OWASP A09: Fallos de Registro y Alertas de Seguridad</span></nav>
+<header class="cabeza">
+  <p class="ceja">OWASP Top 10:2025 · A09</p>
+  <h1>OWASP A09: Fallos de Registro y Alertas de Seguridad</h1>
+  <ul class="datos" aria-label="Datos del curso">
+    <li>Principiante</li>
+    <li>3 módulos</li><li>6 labs</li><li>≈ 1.3 h</li><li>Certificado gratis</li>
+  </ul>
+  <p class="objetivo">La vulnerabilidad #9 del OWASP Top 10:2025: ataques que nadie ve porque no se registran o porque nadie se entera. Decides qué eventos registrar y con qué datos; sigues un identificador de correlación; dejas fuera contraseñas y tokens; encuentras inyecciones y escáneres en los registros de acceso; falsificas una línea con CRLF y entiendes Log4Shell; y diseñas alertas útiles, honeytokens, registros centralizados y alertas probadas.</p>
+</header>
+<section class="modulo" aria-labelledby="m1"><p class="ceja">Módulo 1</p><h2 id="m1">Qué registrar y cómo</h2><p>Los eventos que cuentan la historia de un incidente, los datos que lleva cada registro y el identificador de correlación; y lo que nunca debe quedar en un registro.</p><ol class="labs"><li><a href="/aprende/owasp-a09-logging-alertas/que-se-debe-registrar">Qué registrar: eventos que cuentan la historia</a><span>Sabrás qué eventos de seguridad debe registrar una aplicación, qué datos lleva cada registro para que sirva en una investigación y para qué sirve un identificador de correlación. Es la base de A09 del OWASP Top 10:2025: fallos de registro y alertas.</span></li><li><a href="/aprende/owasp-a09-logging-alertas/datos-sensibles-y-formato-de-logs">Datos sensibles y formato de los registros</a><span>Sabrás qué datos nunca deben ir en un registro, cómo enmascarar los que sí hacen falta, por qué los registros estructurados (JSON) son mejores que el texto libre y cuánto tiempo conservarlos.</span></li></ol></section><section class="modulo" aria-labelledby="m2"><p class="ceja">Módulo 2</p><h2 id="m2">Detectar ataques en los registros</h2><p>Leer registros de acceso y reconocer inyecciones, escáneres y fuerza bruta; y proteger los registros de líneas falsas, de Log4Shell y de quien quiera borrarlos.</p><ol class="labs"><li><a href="/aprende/owasp-a09-logging-alertas/detectando-ataques-leyendo-logs">Detectar ataques leyendo los registros de acceso</a><span>Sabrás leer un registro de acceso de un servidor web, reconocer las huellas de los ataques más comunes (inyección, recorrido de rutas, escáneres, fuerza bruta) y buscarlas con grep en vez de leer línea por línea.</span></li><li><a href="/aprende/owasp-a09-logging-alertas/inyeccion-en-logs-y-manipulacion">Inyección en registros y registros que se pueden borrar</a><span>Sabrás cómo un atacante puede falsificar líneas en un registro con saltos de línea, por qué un registro también puede ser un vector de ataque (el caso Log4Shell) y cómo proteger los registros para que nadie los altere ni los borre.</span></li></ol></section><section class="modulo" aria-labelledby="m3"><p class="ceja">Módulo 3</p><h2 id="m3">Alertas y respuesta</h2><p>Alertas útiles en vez de ruido, honeytokens que delatan intrusos, y registros centralizados, sincronizados y probados para el día del incidente.</p><ol class="labs"><li><a href="/aprende/owasp-a09-logging-alertas/alertas-efectivas-y-honeytokens">Alertas que alguien atiende, y trampas que nadie debería tocar</a><span>Sabrás por qué tener registros no basta si nadie se entera, qué hace útil a una alerta, cómo se evita la fatiga de alertas y cómo funcionan los honeytokens: trampas que solo un intruso activaría.</span></li><li><a href="/aprende/owasp-a09-logging-alertas/centralizar-conservar-y-responder">Centralizar, conservar y responder: que el registro sirva el día del incidente</a><span>Sabrás por qué los registros se juntan en un sistema central, por qué los relojes de los servidores deben estar sincronizados, cuánto tiempo conservar los registros y cómo se prueba que una alerta de verdad funciona.</span></li></ol></section>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Haz este curso gratis</h2>
+  <p>Cada lab trae teoría corta, actividades en una terminal y herramientas simuladas, y un quiz. Al terminar el curso recibes un certificado verificable.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/owasp-a09-logging-alertas">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>
