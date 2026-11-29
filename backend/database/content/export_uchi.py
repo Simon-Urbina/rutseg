@@ -22,6 +22,7 @@ from __future__ import annotations
 import importlib
 import json
 import re
+from collections import Counter
 import sys
 from pathlib import Path
 
@@ -46,6 +47,19 @@ TIPOS_DE_ACTIVIDAD = {
 
 # Secciones que tienen todos los labs; no dicen de qué trata cada uno
 SECCIONES_COMUNES = {'Objetivo', 'El escenario', '🧪 Pruébalo tú', 'Idea clave'}
+
+
+# Siglas que salen en casi todos los labs: no ayudan a encontrar uno en particular
+SIGLAS_GENERICAS = {'IP', 'URL', 'OWASP', 'API', 'HTTP', 'HTTPS', 'JSON', 'HTML', 'GET', 'POST', 'PUT',
+                    'OR', 'AND', 'PR', 'CI', 'ID', 'OK', 'PDF'}
+
+
+def terminos(md: str, maximo: int = 6) -> list[str]:
+    """Siglas técnicas que la lección repite (JWT, ARP, TLS…): así "¿tienen algo de JWT?" encuentra el lab
+    aunque la sigla no esté en el título ni en los temas. Fuera del código, al menos dos veces."""
+    siglas = re.findall(r'(?<![\w/.-])[A-Z][A-Z0-9]{1,6}(?![\w-])', texto_plano(md))
+    conteo = Counter(x for x in siglas if x not in SIGLAS_GENERICAS and not re.fullmatch(r'A\d\d', x))
+    return [x for x, n in conteo.most_common() if n >= 2][:maximo]
 
 
 def texto_plano(md: str) -> str:
@@ -93,6 +107,7 @@ def doc_lab(curso: dict, modulo: dict, lab: dict) -> dict:
         'objetivo': primer_parrafo(por_titulo.get('Objetivo', '')),
         'temas': [t for t, _ in sec if t not in SECCIONES_COMUNES],
         'idea_clave': primer_parrafo(por_titulo.get('Idea clave', '')),
+        'terminos': terminos(lab['content']),
         'actividades': tipos,
         'preguntas': len(lab['questions']),
         'aviso_etico': bool(lab.get('ethics')),

@@ -61,5 +61,7 @@
   {"pregunta": "¿cómo filtro los cursos por dificultad?", "esperados": ["faq:buscar-cursos", "faq:dificultades"]},
   {"pregunta": "¿qué datos míos guardan?", "esperados": ["faq:datos-que-recopila", "faq:politica-de-privacidad"]},
   {"pregunta": "¿cómo me desinscribo de un curso?", "esperados": ["faq:abandonar-curso", "nav:inscribirse"]},
-  {"pregunta": "¿cuánto dura cada laboratorio?", "esperados": ["nav:curso", "faq:que-es-rutseg", "faq:organizacion-del-contenido"]}
+  {"pregunta": "¿cuánto dura cada laboratorio?", "esperados": ["nav:curso", "faq:que-es-rutseg", "faq:organizacion-del-contenido"]},
+  {"pregunta": "¿tienen algo de JWT?", "esperados": ["lab:owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion"]},
+  {"pregunta": "¿de qué va el curso de redes?", "esperados": ["curso:redes-criptografia"]}
 ]

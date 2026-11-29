@@ -486,6 +486,7 @@
     "Dónde sí puedes practicar"
    ],
    "idea_clave": "La técnica es la misma para quien protege y para quien ataca. Lo que te hace profesional es el permiso, el alcance y el reporte.",
+   "terminos": [],
    "actividades": [
     "Clasificar"
    ],
@@ -509,6 +510,7 @@
     "HTTP no tiene memoria"
    ],
    "idea_clave": "Una petición tiene método, ruta, cabeceras y cuerpo, y la respuesta trae un código de estado. Quien controla la petición puede cambiar cualquiera de esas partes: el servidor nunca debe confiar en lo que llega.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones"
    ],
@@ -532,6 +534,9 @@
     "Lo que pasa al abrir una página"
    ],
    "idea_clave": "IP para encontrar el equipo, puerto para encontrar el servicio, DNS para traducir nombres. Reconocer un sistema es averiguar qué IP, qué puertos y qué servicios tiene: eso harás con Nmap en el siguiente módulo.",
+   "terminos": [
+    "DNS"
+   ],
    "actividades": [
     "Ordenar pasos"
    ],
@@ -556,6 +561,7 @@
     "Errores comunes"
    ],
    "idea_clave": "Permisos de dueño, grupo y otros, y procesos con el mínimo privilegio posible. Un archivo con secretos debería quedar en 600.",
+   "terminos": [],
    "actividades": [
     "Terminal"
    ],
@@ -579,6 +585,7 @@
     "Errores comunes"
    ],
    "idea_clave": "Nmap responde qué está abierto y qué corre ahí. El trabajo del auditor empieza después: decidir qué de eso sobra.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -602,6 +609,7 @@
     "Defensa"
    ],
    "idea_clave": "Que una ruta no esté enlazada no significa que esté escondida. Gobuster encuentra lo que el sitio no muestra, y un 403 también es información.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -626,6 +634,9 @@
     "Defensa"
    ],
    "idea_clave": "Antes de atacar, se escucha. curl -I muestra lo que el servidor cuenta de sí mismo y lo que no hace para proteger a sus usuarios.",
+   "terminos": [
+    "PHP"
+   ],
    "actividades": [
     "Editor de peticiones"
    ],
@@ -648,6 +659,7 @@
     "Cómo priorizar el reporte"
    ],
    "idea_clave": "Nikto es rápido y ruidoso, y su reporte es un punto de partida, no la conclusión: se prioriza y se confirma antes de entregarlo.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -672,6 +684,9 @@
     "Herramientas"
    ],
    "idea_clave": "Una inyección ocurre cuando un dato se mezcla con el código. La solución es no mezclarlos: consultas parametrizadas, siempre.",
+   "terminos": [
+    "SQL"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -695,6 +710,10 @@
     "La defensa"
    ],
    "idea_clave": "XSS es una inyección en el navegador: un dato se inserta como HTML. La regla es la misma que con SQL: los datos van como datos.",
+   "terminos": [
+    "XSS",
+    "SQL"
+   ],
    "actividades": [
     "Revisión de código",
     "Clasificar"
@@ -719,6 +738,9 @@
     "Cómo priorizar"
    ],
    "idea_clave": "El valor de un hallazgo está en el reporte. Evidencia mínima, canal oficial, reporte claro y paciencia: así se trabaja con permiso y se mantiene la confianza.",
+   "terminos": [
+    "SQL"
+   ],
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
@@ -743,6 +765,13 @@
     "Qué ve el defensor"
    ],
    "idea_clave": "Las banderas cuentan la historia: SYN, ACK es abierto, RST es cerrado y el silencio es filtrado. Eso es todo lo que hace Nmap por debajo.",
+   "terminos": [
+    "SYN",
+    "ACK",
+    "RST",
+    "TCP",
+    "FIN"
+   ],
    "actividades": [
     "Visor de paquetes"
    ],
@@ -766,6 +795,12 @@
     "Cómo se defiende"
    ],
    "idea_clave": "El DNS es la guía telefónica de la red y casi nadie lo vigila. Por eso se envenena, se suplanta y se usa como túnel: conocer sus registros es el primer paso para leerlo con ojo de analista.",
+   "terminos": [
+    "DNS",
+    "MX",
+    "TXT",
+    "TTL"
+   ],
    "actividades": [
     "Terminal",
     "Visor de paquetes"
@@ -790,6 +825,11 @@
     "Lo que TLS no oculta"
    ],
    "idea_clave": "TLS cifra, protege la integridad y autentica al servidor con su certificado. La advertencia del navegador es la última defensa contra un atacante en medio: no se salta.",
+   "terminos": [
+    "TLS",
+    "SNI",
+    "CA"
+   ],
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
@@ -814,6 +854,9 @@
     "Dos tipos de filtro"
    ],
    "idea_clave": "Lo que viaja sin TLS lo puede leer cualquiera en el camino. Capturar enseña rápido por qué todo login debe ir por HTTPS.",
+   "terminos": [
+    "TLS"
+   ],
    "actividades": [
     "Terminal",
     "Visor de paquetes"
@@ -838,6 +881,11 @@
     "Cómo se defiende"
    ],
    "idea_clave": "ARP confía en todo el que responda. En una red local, cualquiera puede ponerse en medio: por eso se vigila con DAI y alertas, y por eso todo debe ir cifrado.",
+   "terminos": [
+    "ARP",
+    "MAC",
+    "DAI"
+   ],
    "actividades": [
     "Visor de paquetes",
     "Clasificar"
@@ -862,6 +910,7 @@
     "Para qué se usa"
    ],
    "idea_clave": "Un hash es una huella que cambia por completo con el menor cambio. Sirve para comprobar integridad; para contraseñas se usan funciones lentas y con sal.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Clasificar"
@@ -887,6 +936,14 @@
     "Con OpenSSL"
    ],
    "idea_clave": "AES es seguro; el modo es lo que se equivoca. ECB filtra patrones, el IV o nonce nunca se repite y lo moderno es un modo autenticado como GCM.",
+   "terminos": [
+    "ECB",
+    "AES",
+    "IV",
+    "GCM",
+    "CBC",
+    "CTR"
+   ],
    "actividades": [
     "Terminal",
     "Revisión de código"
@@ -913,6 +970,10 @@
     "Lo que viene"
    ],
    "idea_clave": "Se cifra con la pública del destinatario y se firma con la privada propia. La llave privada nunca se comparte, y un certificado es lo que une una llave pública con un nombre.",
+   "terminos": [
+    "RSA",
+    "TLS"
+   ],
    "actividades": [
     "Clasificar",
     "Terminal"
@@ -937,6 +998,9 @@
     "Defensa"
    ],
    "idea_clave": "Escalar privilegios casi nunca es un exploit sofisticado: es una configuración que da de más. SUID raros y reglas de sudo amplias son lo primero que se revisa.",
+   "terminos": [
+    "SUID"
+   ],
    "actividades": [
     "Terminal",
     "Clasificar"
@@ -961,6 +1025,10 @@
     "Defensa"
    ],
    "idea_clave": "Un programa privilegiado que llama a otro por su nombre corto confía en un PATH que controla otra persona. Rutas absolutas y un PATH fijo cierran esa puerta.",
+   "terminos": [
+    "PATH",
+    "SUID"
+   ],
    "actividades": [
     "Revisión de código"
    ],
@@ -984,6 +1052,9 @@
     "Defensa"
    ],
    "idea_clave": "Una tarea de root es tan segura como el archivo que ejecuta. Si otro puede escribirlo, ese otro es root cada cinco minutos.",
+   "terminos": [
+    "PATH"
+   ],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -1008,6 +1079,7 @@
     "Cómo se frena"
    ],
    "idea_clave": "La shell reversa funciona porque la salida casi nunca se vigila. Filtrar el tráfico saliente y alertar cuando un servicio lanza una consola la deja sin efecto.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -1033,6 +1105,11 @@
     "Responder"
    ],
    "idea_clave": "La persistencia vive en pocos lugares conocidos: cron, servicios, llaves SSH, usuarios y archivos de inicio. Revisarlos contra una línea base es la diferencia entre limpiar un incidente y creer que se limpió.",
+   "terminos": [
+    "UID",
+    "SSH",
+    "SUID"
+   ],
    "actividades": [
     "Clasificar",
     "Análisis de logs"
@@ -1057,6 +1134,9 @@
     "Las funciones culpables"
    ],
    "idea_clave": "Un desbordamiento es escribir más allá del espacio reservado. En la pila, justo después del buffer, está la dirección a la que volverá la función: por eso un desbordamiento no controlado corrompe el programa.",
+   "terminos": [
+    "EBP"
+   ],
    "actividades": [
     "Visualizador de memoria",
     "Revisión de código"
@@ -1082,6 +1162,11 @@
     "Qué no arreglan"
    ],
    "idea_clave": "Canary, NX, ASLR y PIE son capas que encarecen aprovechar un desbordamiento, no lo eliminan. Se reportan cuando faltan, y la corrección real sigue siendo evitar el desbordamiento.",
+   "terminos": [
+    "NX",
+    "ASLR",
+    "PIE"
+   ],
    "actividades": [
     "Clasificar",
     "Ordenar pasos"
@@ -1106,6 +1191,13 @@
     "Por qué se ataca tanto"
    ],
    "idea_clave": "AD centraliza identidad y permisos, y Kerberos los hace funcionar con tiquetes. Entender el TGT, el TGS y el papel de krbtgt es lo que permite, después, reconocer cómo se roban y cómo se defienden.",
+   "terminos": [
+    "DC",
+    "TGT",
+    "KDC",
+    "TGS",
+    "AD"
+   ],
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
@@ -1130,6 +1222,10 @@
     "Cómo se protege"
    ],
    "idea_clave": "Las credenciales viven en la memoria de LSASS, y quien es administrador de un equipo puede leerlas. La defensa es que no lleguen ahí (tiering), aislarlas (Credential Guard) y detectar quién toca LSASS.",
+   "terminos": [
+    "LSASS",
+    "EDR"
+   ],
    "actividades": [
     "Clasificar",
     "Análisis de logs"
@@ -1153,6 +1249,11 @@
     "Lo que las une"
    ],
    "idea_clave": "Pass-the-Hash reutiliza un hash robado; Kerberoasting descifra tiquetes de cuentas de servicio con contraseña débil. Las frenan Credential Guard, el tiering, gMSA y contraseñas fuertes, más la vigilancia de las peticiones de tiquetes.",
+   "terminos": [
+    "NTLM",
+    "TGS",
+    "SPN"
+   ],
    "actividades": [
     "Clasificar",
     "Análisis de logs"
@@ -1177,6 +1278,11 @@
     "Responder a un compromiso del dominio"
    ],
    "idea_clave": "Defender AD es separar credenciales por niveles, dar a cada equipo secretos únicos (LAPS, gMSA), vigilar los eventos correctos y saber responder —incluida la doble rotación de krbtgt— cuando el nivel 0 cae.",
+   "terminos": [
+    "LAPS",
+    "AD",
+    "RC4"
+   ],
    "actividades": [
     "Clasificar",
     "Ordenar pasos"
@@ -1200,6 +1306,7 @@
     "Errores comunes"
    ],
    "idea_clave": "Autenticar dice quién eres; autorizar decide qué puedes hacer. La segunda decisión se toma en el servidor, en cada petición, nunca en la interfaz.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Terminal"
@@ -1224,6 +1331,10 @@
     "Dónde vive la política"
    ],
    "idea_clave": "Un modelo claro (roles + propiedad), aplicado en un único lugar, que niega todo lo que no está permitido.",
+   "terminos": [
+    "RBAC",
+    "ABAC"
+   ],
    "actividades": [
     "Clasificar"
    ],
@@ -1247,6 +1358,9 @@
     "La corrección"
    ],
    "idea_clave": "Cada vez que el servidor busca algo por un ID que manda el cliente, debe preguntar también: ¿esto es de quien lo pide?",
+   "terminos": [
+    "IDOR"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -1270,6 +1384,9 @@
     "Tokens JWT: legibles, no secretos"
    ],
    "idea_clave": "El cliente propone, el servidor decide: qué campos se pueden cambiar y qué rol tienes lo define el servidor, no el JSON ni el token sin verificar.",
+   "terminos": [
+    "JWT"
+   ],
    "actividades": [
     "Terminal",
     "Editor de peticiones"
@@ -1292,6 +1409,7 @@
     "La causa común"
    ],
    "idea_clave": "Si la regla de acceso se puede saltar cambiando el método, la forma de la ruta o una cabecera, la regla está en el lugar equivocado. Va en la aplicación, con datos que el cliente no controla.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Análisis de logs"
@@ -1314,6 +1432,7 @@
     "Probar la autorización"
    ],
    "idea_clave": "El control de acceso no es un if que alguien recuerda poner: es un diseño (centralizado, cerrado por defecto) más una red de pruebas que avisa cuando algo se sale de la regla.",
+   "terminos": [],
    "actividades": [
     "Ordenar pasos",
     "Revisión de código"
@@ -1338,6 +1457,9 @@
     "Por qué los filtros por texto fallan"
    ],
    "idea_clave": "En un SSRF, el atacante toma prestados la red y los permisos del servidor. Ningún filtro sobre el texto de la URL lo detiene: hay que controlar a dónde se conecta de verdad.",
+   "terminos": [
+    "SSRF"
+   ],
    "actividades": [
     "Terminal",
     "Editor de peticiones"
@@ -1363,6 +1485,10 @@
     "Capa 5: la respuesta"
    ],
    "idea_clave": "Contra SSRF no hay un solo filtro mágico: lista blanca exacta, IP final validada, sin redirecciones a ciegas y una red que, por si acaso, no deja salir hacia adentro.",
+   "terminos": [
+    "DNS",
+    "SSRF"
+   ],
    "actividades": [
     "Clasificar",
     "Revisión de código"
@@ -1387,6 +1513,7 @@
     "Por qué se repite"
    ],
    "idea_clave": "Una aplicación con código impecable puede caer por cómo se instaló. A02 trata de todo lo que rodea al código.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Terminal"
@@ -1411,6 +1538,7 @@
     "Antes de publicar un servicio"
    ],
    "idea_clave": "La cuenta por defecto es la contraseña más fácil del mundo: la publicó el fabricante. Se cambia antes de encender el servicio, no después.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Editor de peticiones"
@@ -1436,6 +1564,7 @@
     "Prevención"
    ],
    "idea_clave": "Lo que se publica es todo lo que está en la carpeta pública. Si el proceso de despliegue no deja afuera lo del desarrollo, alguien lo va a encontrar.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Análisis de logs"
@@ -1459,6 +1588,10 @@
     "Por qué es configuración"
    ],
    "idea_clave": "Unas pocas líneas de configuración del servidor convierten al navegador en aliado. Si faltan, el navegador no se entera de que debe protegerse.",
+   "terminos": [
+    "CSP",
+    "XSS"
+   ],
    "actividades": [
     "Terminal",
     "Clasificar"
@@ -1482,6 +1615,7 @@
     "Los controles"
    ],
    "idea_clave": "En la nube, \"público\" es un clic. Lo seguro es que todo nazca privado y se abra solo lo que tiene que verse, archivo por archivo.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -1507,6 +1641,7 @@
     "Segmentar"
    ],
    "idea_clave": "Una configuración segura que se hace a mano se rompe en la siguiente instalación. La que está en código, revisada y verificada automáticamente, se repite igual cada vez.",
+   "terminos": [],
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
@@ -1531,6 +1666,7 @@
     "Cómo llega el ataque"
    ],
    "idea_clave": "Tu aplicación es tu código más todo en lo que confías para construirlo y ejecutarlo. A03 pide saber qué es eso y verificarlo.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Terminal"
@@ -1555,6 +1691,13 @@
     "Herramientas de análisis (SCA)"
    ],
    "idea_clave": "No puedes proteger lo que no sabes que tienes. SBOM + lockfile + análisis automático convierten \"¿lo usamos?\" en una consulta.",
+   "terminos": [
+    "SBOM",
+    "CVSS",
+    "EPSS",
+    "CVE",
+    "KEV"
+   ],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -1578,6 +1721,7 @@
     "Defensas"
    ],
    "idea_clave": "Instalar un paquete es ejecutar código de un desconocido. Se revisa antes de agregarlo y se instala donde no haya secretos que robar.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Revisión de código"
@@ -1602,6 +1746,7 @@
     "Firmar y revisar"
    ],
    "idea_clave": "El pipeline merece la misma o más seguridad que lo que despliega: permisos mínimos, dependencias fijadas, secretos donde hacen falta y nada de código ajeno con llaves de la casa.",
+   "terminos": [],
    "actividades": [
     "Revisión de código",
     "Ordenar pasos"
@@ -1626,6 +1771,9 @@
     "Desplegar por etapas"
    ],
    "idea_clave": "Antes de ejecutar, verifica (hash, firma, procedencia). Al desplegar, avanza por etapas para que un error no le llegue a todos a la vez.",
+   "terminos": [
+    "SLSA"
+   ],
    "actividades": [
     "Terminal",
     "Ordenar pasos"
@@ -1650,6 +1798,9 @@
     "Aprender"
    ],
    "idea_clave": "Con SBOM, lockfile y registros del CI, \"¿nos afecta?\" se responde en minutos. Y si te afectó: rota los secretos aunque no veas el robo.",
+   "terminos": [
+    "SBOM"
+   ],
    "actividades": [
     "Análisis de logs",
     "Ordenar pasos"
@@ -1674,6 +1825,7 @@
     "La política, escrita"
    ],
    "idea_clave": "Cada dependencia es una relación de confianza a largo plazo. Se elige con criterio, se mantiene con automatización y se retira cuando sobra.",
+   "terminos": [],
    "actividades": [
     "Clasificar"
    ],
@@ -1697,6 +1849,7 @@
     "Qué es una falla criptográfica"
    ],
    "idea_clave": "Codificar no es proteger. Cifra lo que debes volver a leer, hashea (bien) lo que solo debes comprobar.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Terminal"
@@ -1721,6 +1874,9 @@
     "Migrar sin molestar"
    ],
    "idea_clave": "Para contraseñas: sal única + algoritmo lento (Argon2id). Nunca MD5 ni SHA \"a secas\".",
+   "terminos": [
+    "MD5"
+   ],
    "actividades": [
     "Análisis de logs",
     "Revisión de código"
@@ -1745,6 +1901,9 @@
     "No inventar criptografía"
    ],
    "idea_clave": "Primero no guardes lo que no necesitas. Lo sensible que sí guardes, cífralo por campo con un modo autenticado (AES-GCM) y un nonce nuevo cada vez.",
+   "terminos": [
+    "ECB"
+   ],
    "actividades": [
     "Clasificar",
     "Revisión de código"
@@ -1769,6 +1928,10 @@
     "Configuración recomendada"
    ],
    "idea_clave": "TLS solo protege si la versión es actual y el certificado se valida. Una conexión cifrada con el servidor equivocado no es segura.",
+   "terminos": [
+    "TLS",
+    "HSTS"
+   ],
    "actividades": [
     "Terminal",
     "Revisión de código"
@@ -1792,6 +1955,10 @@
     "Errores que se ven en la práctica"
    ],
    "idea_clave": "Si el valor protege algo (una sesión, una cuenta, una clave), sale de un CSPRNG, es largo, vence pronto y se usa una vez.",
+   "terminos": [
+    "CSPRNG",
+    "PRNG"
+   ],
    "actividades": [
     "Clasificar",
     "Revisión de código"
@@ -1817,6 +1984,7 @@
     "Rotar"
    ],
    "idea_clave": "Los secretos viven en un gestor, distintos por entorno, y se rotan. Uno que tocó Git ya está filtrado: se rota, no solo se borra.",
+   "terminos": [],
    "actividades": [
     "Análisis de logs",
     "Ordenar pasos"
@@ -1841,6 +2009,11 @@
     "Por qué sigue en el Top 10"
    ],
    "idea_clave": "Toda inyección es lo mismo: un dato que el intérprete termina leyendo como instrucción. La defensa también es la misma: mantener el dato separado del código.",
+   "terminos": [
+    "SQL",
+    "LDAP",
+    "XSS"
+   ],
    "actividades": [
     "Clasificar",
     "Editor de peticiones"
@@ -1865,6 +2038,13 @@
     "La corrección"
    ],
    "idea_clave": "La comilla del usuario no debe poder cerrar nada. Con parámetros, el dato nunca forma parte de la estructura de la consulta.",
+   "terminos": [
+    "UNION",
+    "SELECT",
+    "ORDER",
+    "BY",
+    "NULL"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -1889,6 +2069,7 @@
     "Lo que no es una corrección"
    ],
    "idea_clave": "Que no veas el error no significa que no haya inyección. Si el dato cambia la consulta, se puede sacar información: con la respuesta o con el reloj.",
+   "terminos": [],
    "actividades": [
     "Análisis de logs",
     "Terminal"
@@ -1913,6 +2094,9 @@
     "La corrección"
    ],
    "idea_clave": "Si tu dato llega a una shell, la shell lo interpreta. Pasa los argumentos en lista, valida con lista blanca y evita la shell siempre que puedas.",
+   "terminos": [
+    "SQL"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -1937,6 +2121,11 @@
     "Lo que se repite"
    ],
    "idea_clave": "Cambia el intérprete, no el error: el dato del usuario termina dentro de la instrucción. Y la corrección siempre lo deja afuera, como valor.",
+   "terminos": [
+    "LDAP",
+    "SSTI",
+    "SQL"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Clasificar"
@@ -1961,6 +2150,11 @@
     "La corrección"
    ],
    "idea_clave": "Lo que el usuario escribe se muestra como texto, nunca como código. Codifica la salida, usa textContent y deja a CSP como red de seguridad.",
+   "terminos": [
+    "XSS",
+    "DOM",
+    "CSP"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -1985,6 +2179,12 @@
     "Capas que limitan el daño"
    ],
    "idea_clave": "Una defensa principal por intérprete (parámetros, lista de argumentos, codificación de salida), lista blanca donde no se puede parametrizar, y capas que limiten el daño si algo se escapa.",
+   "terminos": [
+    "SQL",
+    "ORDER",
+    "BY",
+    "WAF"
+   ],
    "actividades": [
     "Clasificar",
     "Revisión de código"
@@ -2009,6 +2209,7 @@
     "Por qué A06"
    ],
    "idea_clave": "Si el problema desaparece corrigiendo una línea, era de implementación. Si hay que cambiar cómo funciona la funcionalidad, era de diseño.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Clasificar"
@@ -2033,6 +2234,9 @@
     "De amenaza a requisito"
    ],
    "idea_clave": "Una hora de modelado antes de programar encuentra los fallos de diseño que ningún escáner verá después. STRIDE es la lista de chequeo para no olvidar ninguno.",
+   "terminos": [
+    "STRIDE"
+   ],
    "actividades": [
     "Clasificar",
     "Ordenar pasos"
@@ -2056,6 +2260,7 @@
     "La corrección"
    ],
    "idea_clave": "Si una regla del negocio solo está en la interfaz, no está. El servidor decide cantidades, precios y pasos.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2079,6 +2284,7 @@
     "Condiciones de carrera"
    ],
    "idea_clave": "Una petición a la vez puede verse bien; el abuso aparece con muchas o al mismo tiempo. Cada paso valida el estado, cada acción valiosa tiene límite y cada cambio crítico es atómico.",
+   "terminos": [],
    "actividades": [
     "Análisis de logs",
     "Revisión de código"
@@ -2102,6 +2308,7 @@
     "Separar inquilinos"
    ],
    "idea_clave": "Cuando un control falla, la respuesta segura es no. Y ningún control trabaja solo: varias capas independientes hacen que un error no lo abra todo.",
+   "terminos": [],
    "actividades": [
     "Revisión de código",
     "Clasificar"
@@ -2127,6 +2334,10 @@
     "Medir la madurez: OWASP SAMM"
    ],
    "idea_clave": "El diseño inseguro se previene con proceso: requisitos y casos de mal uso, modelado de amenazas, componentes seguros por defecto y una forma de medir si el equipo mejora.",
+   "terminos": [
+    "SAMM",
+    "ASVS"
+   ],
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
@@ -2150,6 +2361,9 @@
     "Un inicio de sesión seguro, paso a paso"
    ],
    "idea_clave": "La autenticación es la puerta de todo lo demás. Si el sistema se equivoca sobre quién eres, ningún permiso bien configurado te protege.",
+   "terminos": [
+    "MFA"
+   ],
    "actividades": [
     "Clasificar",
     "Ordenar pasos"
@@ -2173,6 +2387,10 @@
     "Defensas"
    ],
    "idea_clave": "Contraseñas largas, sin reglas raras y comparadas contra filtraciones; límites por cuenta y por IP; y MFA para que una clave robada no alcance.",
+   "terminos": [
+    "NIST",
+    "MFA"
+   ],
    "actividades": [
     "Clasificar",
     "Análisis de logs"
@@ -2197,6 +2415,7 @@
     "Una recuperación de cuenta segura"
    ],
    "idea_clave": "Desde afuera, una cuenta que existe y una que no deben verse idénticas. Y recuperar una cuenta debe ser tan seguro como entrar a ella.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2221,6 +2440,7 @@
     "Cerrar sesión de verdad"
    ],
    "idea_clave": "El identificador de sesión vale lo mismo que la contraseña. Que sea aleatorio, nuevo en cada login, con cookie HttpOnly, Secure y SameSite, y que muera en el servidor al cerrar sesión.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2245,6 +2465,9 @@
     "\"Recordarme\""
    ],
    "idea_clave": "Un token que no vence no se puede quitar. Accesos cortos, renovaciones revocables y rotadas, y nada de secretos de sesión en localStorage.",
+   "terminos": [
+    "JWT"
+   ],
    "actividades": [
     "Terminal",
     "Clasificar"
@@ -2268,6 +2491,11 @@
     "Códigos de recuperación"
    ],
    "idea_clave": "MFA no es todo igual: las passkeys resisten el phishing, los códigos no. Y un MFA solo protege si cada endpoint comprueba que se completó.",
+   "terminos": [
+    "MFA",
+    "SIM",
+    "SMS"
+   ],
    "actividades": [
     "Clasificar",
     "Editor de peticiones"
@@ -2292,6 +2520,9 @@
     "Responder"
    ],
    "idea_clave": "Registra cada evento de autenticación, avisa al usuario de los cambios importantes y, si una cuenta cae, contén primero: revoca sesiones antes de investigar.",
+   "terminos": [
+    "MFA"
+   ],
    "actividades": [
     "Análisis de logs",
     "Ordenar pasos"
@@ -2316,6 +2547,10 @@
     "Otras superficies de A08"
    ],
    "idea_clave": "Todo lo que viene de afuera se verifica antes de usarlo: un script con SRI, una actualización con firma, un dato con firma o validación.",
+   "terminos": [
+    "SRI",
+    "CDN"
+   ],
    "actividades": [
     "Revisión de código",
     "Terminal"
@@ -2339,6 +2574,7 @@
     "Rollback y congelamiento"
    ],
    "idea_clave": "Una actualización automática es ejecución de código remoto con permiso. Se firma con una clave que no vive en el servidor de descargas, se verifica antes de instalar y nunca se acepta una versión anterior.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Ordenar pasos"
@@ -2362,6 +2598,9 @@
     "La mejor opción: no mandarlo"
    ],
    "idea_clave": "Si el cliente lo envía, el cliente lo pudo cambiar. Las decisiones se toman con datos del servidor; lo que tenga que viajar, viaja firmado.",
+   "terminos": [
+    "HMAC"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2386,6 +2625,9 @@
     "Y una regla más: consultar"
    ],
    "idea_clave": "Un webhook es una petición de un desconocido hasta que su firma demuestre lo contrario. Sin firma válida, no hay pago.",
+   "terminos": [
+    "HMAC"
+   ],
    "actividades": [
     "Análisis de logs",
     "Revisión de código"
@@ -2409,6 +2651,10 @@
     "Reconocer el formato"
    ],
    "idea_clave": "Deserializar un formato nativo es ejecutar instrucciones del que creó los bytes. Si esos bytes vienen del usuario, el usuario decide qué se ejecuta.",
+   "terminos": [
+    "PHP",
+    "YAML"
+   ],
    "actividades": [
     "Terminal",
     "Clasificar"
@@ -2432,6 +2678,7 @@
     "En la revisión de código"
    ],
    "idea_clave": "Con datos de afuera, solo formatos de datos (JSON) y validación con esquema. Los formatos nativos se quedan dentro de la frontera de confianza, o firmados y filtrados.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Revisión de código"
@@ -2456,6 +2703,7 @@
     "El identificador de correlación"
    ],
    "idea_clave": "Un buen registro responde quién, qué, cuándo, desde dónde y con qué resultado, y se puede unir con los demás por un identificador común.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Análisis de logs"
@@ -2481,6 +2729,7 @@
     "Niveles y retención"
    ],
    "idea_clave": "Un registro útil no necesita secretos. Nada de contraseñas ni tokens, lo personal enmascarado, todo en campos estructurados y con fecha de borrado.",
+   "terminos": [],
    "actividades": [
     "Revisión de código",
     "Clasificar"
@@ -2504,6 +2753,9 @@
     "Buscar, contar, agrupar"
    ],
    "idea_clave": "Los ataques dejan huella en los registros: cargas raras, ráfagas de errores y agentes de herramientas. Búscalas con filtros, no leyendo línea por línea.",
+   "terminos": [
+    "UNION"
+   ],
    "actividades": [
     "Terminal",
     "Análisis de logs"
@@ -2528,6 +2780,7 @@
     "Que nadie borre la evidencia"
    ],
    "idea_clave": "El dato del usuario no debe poder crear líneas, ni ejecutarse, dentro del registro. Y el registro vive donde el atacante no lo pueda borrar.",
+   "terminos": [],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2551,6 +2804,7 @@
     "Honeytokens"
    ],
    "idea_clave": "Pocas alertas, por comportamientos que importan, con el primer paso incluido y para quien puede actuar. Y unas cuantas trampas que solo un intruso pisaría.",
+   "terminos": [],
    "actividades": [
     "Clasificar",
     "Análisis de logs"
@@ -2575,6 +2829,7 @@
     "Probar las alertas"
    ],
    "idea_clave": "Registros centralizados, relojes sincronizados, una retención definida y alertas probadas antes de necesitarlas: así el registro sirve el día que importa.",
+   "terminos": [],
    "actividades": [
     "Terminal",
     "Ordenar pasos"
@@ -2598,6 +2853,7 @@
     "Principios"
    ],
    "idea_clave": "Lo inesperado va a pasar. Lo que importa es que, cuando pase, el sistema no permita de más, no se caiga y no cuente de más.",
+   "terminos": [],
    "actividades": [
     "Revisión de código",
     "Clasificar"
@@ -2620,6 +2876,9 @@
     "Separar los dos mundos"
    ],
    "idea_clave": "Al usuario, un mensaje genérico con un código para soporte. Al registro, todo el detalle. Nunca al revés.",
+   "terminos": [
+    "SQL"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2643,6 +2902,9 @@
     "Tiempos de espera para todo lo que sale"
    ],
    "idea_clave": "Todo lo que entra tiene un máximo y todo lo que sale tiene un tiempo de espera. Si no, una sola petición decide la disponibilidad de todos.",
+   "terminos": [
+    "CPU"
+   ],
    "actividades": [
     "Editor de peticiones",
     "Revisión de código"
@@ -2667,6 +2929,7 @@
     "Limpiar siempre"
    ],
    "idea_clave": "Una operación de varios pasos debe poder fallar en cualquier punto y dejar un estado conocido: transacción si todo es local, orden e idempotencia si hay terceros, y limpieza siempre.",
+   "terminos": [],
    "actividades": [
     "Análisis de logs",
     "Revisión de código"
@@ -2691,6 +2954,9 @@
     "La lección"
    ],
    "idea_clave": "Toda excepción imprevista pasa por un mismo lugar que la registra, responde genérico y legible, y avisa si se repite. Y antes de arreglar un error, se verifica su causa.",
+   "terminos": [
+    "CORS"
+   ],
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
@@ -2716,6 +2982,7 @@
     "Siempre en entornos propios"
    ],
    "idea_clave": "Lo inesperado se puede ensayar. Pruebas negativas para lo conocido, fuzzing para lo que nadie imaginó, y fallas inyectadas para saber cómo se comporta el sistema cuando algo de lo que depende se cae.",
+   "terminos": [],
    "actividades": [
     "Análisis de logs",
     "Clasificar"

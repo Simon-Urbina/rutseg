@@ -1,7 +1,6 @@
 [
   {"pregunta": "¿en qué parte se explica ARP spoofing?", "esperados": ["lab:redes-criptografia/envenenamiento-arp"]},
   {"pregunta": "quiero aprender sobre reverse shell", "esperados": ["lab:pentesting-avanzado/reverse-shell-persistencia"]},
-  {"pregunta": "¿tienen algo de JWT?", "esperados": ["lab:owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion"]},
   {"pregunta": "¿dónde explican el cifrado AES?", "esperados": ["lab:redes-criptografia/cifrado-simetrico-openssl", "lab:owasp-a04-fallos-criptograficos/datos-en-reposo-y-modos-de-cifrado"]},
   {"pregunta": "algo sobre logs y detección de ataques", "esperados": ["lab:owasp-a09-logging-alertas/detectando-ataques-leyendo-logs", "curso:owasp-a09-logging-alertas"]},
   {"pregunta": "¿hay contenido de seguridad en la nube, buckets S3?", "esperados": ["lab:owasp-a02-configuracion/nube-y-endurecimiento-del-sistema"]},
@@ -9,7 +8,6 @@
   {"pregunta": "¿cómo se protege un pipeline de github actions?", "esperados": ["lab:owasp-a03-cadena-suministro/asegurando-el-pipeline-cicd"]},
   {"pregunta": "gobuster para encontrar directorios", "esperados": ["lab:fundamentos-ciberseguridad/reconocimiento-web"]},
   {"pregunta": "¿qué es fail open?", "esperados": ["lab:owasp-a06-diseno-inseguro/fail-secure-y-defensa-en-profundidad", "lab:owasp-a10-condiciones-excepcionales/que-es-un-manejo-inadecuado-de-excepciones"]},
-  {"pregunta": "¿de qué va el curso de redes?", "esperados": ["curso:redes-criptografia"]},
   {"pregunta": "explícame el curso A10", "esperados": ["curso:owasp-a10-condiciones-excepcionales"]},
   {"pregunta": "¿dónde actualizo mi email?", "esperados": ["faq:cambiar-correo-o-usuario", "nav:editar-perfil"]},
   {"pregunta": "quiero cambiar mi contraseña", "esperados": ["faq:cambiar-contrasena", "nav:editar-perfil"]},
@@ -23,5 +21,13 @@
   {"pregunta": "¿el certificado sirve como certificación profesional?", "esperados": ["faq:que-acredita-el-certificado"]},
   {"pregunta": "¿cuánto dura la sesión iniciada?", "esperados": ["faq:duracion-de-la-sesion"]},
   {"pregunta": "¿cuántas preguntas tiene cada quiz?", "esperados": ["faq:preguntas-del-quiz"]},
-  {"pregunta": "¿qué tipos de actividades hay?", "esperados": ["faq:tipos-de-preguntas"]}
+  {"pregunta": "¿qué tipos de actividades hay?", "esperados": ["faq:tipos-de-preguntas"]},
+  {"pregunta": "¿qué nota necesito para aprobar el quiz?", "esperados": ["faq:nota-para-aprobar"]},
+  {"pregunta": "¿hay algo sobre tokens de sesión y cuándo vencen?", "esperados": ["lab:owasp-a07-fallos-autenticacion/tokens-recordarme-y-expiracion"]},
+  {"pregunta": "explícame el curso de criptografía", "esperados": ["curso:redes-criptografia"]},
+  {"pregunta": "¿qué veo en el curso de pentesting?", "esperados": ["curso:pentesting-avanzado"]},
+  {"pregunta": "¿de qué trata el curso de fundamentos?", "esperados": ["curso:fundamentos-ciberseguridad"]},
+  {"pregunta": "¿tienen labs de SSRF?", "esperados": ["lab:owasp-a01-control-acceso/ssrf-server-side-request-forgery", "lab:owasp-a01-control-acceso/ssrf-defensa"]},
+  {"pregunta": "¿dónde practico escalar privilegios con sudo?", "esperados": ["lab:pentesting-avanzado/suid-sudo-misconfig"]},
+  {"pregunta": "¿qué es kerberoasting?", "esperados": ["lab:pentesting-avanzado/active-directory-kerberos"]}
 ]

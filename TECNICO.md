@@ -223,7 +223,7 @@ Uchi (`chatbot/`) responde con RAG sobre cuatro fuentes, juntas en un índice TF
 | Guía de navegación | `chatbot/knowledge/navegacion.json` | A mano: una entrada por página y por tarea |
 | Cursos y labs | `chatbot/knowledge/labs.json` | Generado con `export_uchi.py` (nunca preguntas ni soluciones) |
 
-El widget manda la ruta actual; el servidor la reduce a una plantilla conocida (`RUTAS` en `prompts.py`, que debe coincidir con `frontend/src/App.tsx`) y de ahí saca el curso actual. Si agregas una página, agrégala a `RUTAS` y a `navegacion.json`; las pruebas lo revisan. Para medir la recuperación sin gastar el modelo: `python evals/eval_recuperacion.py` (meta: 90 % en el set de ajuste y en el de control).
+El widget manda la ruta actual; el servidor la reduce a una plantilla conocida (`RUTAS` en `prompts.py`, que debe coincidir con `frontend/src/App.tsx`) y de ahí saca el curso actual. Si agregas una página, agrégala a `RUTAS` y a `navegacion.json`; las pruebas lo revisan. Para medir la recuperación sin gastar el modelo: `python evals/eval_recuperacion.py` (meta: 90 % en el set de ajuste y en el de control). Cada lab lleva sus `terminos` (siglas que la lección repite, como JWT o ARP) para que se encuentre aunque la sigla no esté en el título; y las fichas de curso pesan más cuando la pregunta dice "curso" o nombra el curso por su título o su estándar (`REFUERZO_PIDE_CURSO` y `REFUERZO_NOMBRE_CURSO`). Si un caso de control sirvió para ajustar, se pasa al set de ajuste y se escriben casos de control nuevos.
 
 ### 4. Correr en desarrollo
 

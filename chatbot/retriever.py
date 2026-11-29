@@ -32,6 +32,15 @@ TOP_K = 6
 MAX_POR_TIPO = {"lab": 3, "curso": 2, "faq": 3, "nav": 3}
 # En la página de un curso o de un lab, sus propios labs pesan un poco más
 REFUERZO_CURSO_ACTUAL = 1.25
+# Si la pregunta habla de "curso" ("¿de qué va el curso de redes?"), las fichas de los
+# cursos pesan un poco más: son largas y sin esto pierden contra FAQ cortas.
+REFUERZO_PIDE_CURSO = 1.3
+# Y la ficha del curso que la pregunta nombra por su título o su estándar ("redes",
+# "pentesting", "A10") pesa más que las que solo comparten palabras sueltas.
+REFUERZO_NOMBRE_CURSO = 1.5
+# palabras que se repiten en varios títulos o son la etiqueta del curso: no lo distinguen
+_PALABRAS_DE_TITULO_COMUNES = {"curso", "seguridad", "owasp", "top", "10", "2025", "fallo", "software", "dato",
+                               "avanzado", "complementario", "punto", "partida"}
 
 # Solo palabras vacías: las interrogativas (dónde, cómo, qué) se quedan porque
 # ayudan a distinguir "¿dónde veo…?" (navegación) de "¿qué es…?" (concepto).
@@ -80,14 +89,16 @@ def _doc_nav(item: dict) -> dict:
 
 def _doc_curso(item: dict) -> dict:
     modulos = " ".join(f"{m['titulo']} {m['descripcion']} {' '.join(m['labs'])}" for m in item["modulos"])
-    return {"tipo": "curso", **item,
+    nombre = {t for t in analizar(f"{item['titulo']} {item['estandar']}") if " " not in t} - _PALABRAS_DE_TITULO_COMUNES
+    return {"tipo": "curso", **item, "_nombre": nombre,
             "_texto": f"curso {item['titulo']} {item['titulo']} {item['estandar']} {item['descripcion']} {modulos}"}
 
 
 def _doc_lab(item: dict) -> dict:
     temas = " ".join(item["temas"])
+    terminos = " ".join(item.get("terminos", []))
     return {"tipo": "lab", **item,
-            "_texto": (f"lab {item['titulo']} {item['titulo']} {temas} {temas} {item['objetivo']} "
+            "_texto": (f"lab {item['titulo']} {item['titulo']} {temas} {temas} {terminos} {terminos} {item['objetivo']} "
                        f"{item['idea_clave']} {item['modulo_titulo']} {item['curso_titulo']} "
                        f"{' '.join(item['actividades'])}")}
 
@@ -113,6 +124,14 @@ class KnowledgeRetriever:
         palabras = cosine_similarity(self.vectorizer.transform([query]), self.matrix).flatten()
         fragmentos = cosine_similarity(self.char_vectorizer.transform([normalize(query)]), self.char_matrix).flatten()
         scores = PESO_PALABRAS * palabras + (1 - PESO_PALABRAS) * fragmentos
+        tokens = set(analizar(query))
+        for i, d in enumerate(self.docs):
+            if d["tipo"] != "curso":
+                continue
+            if "curso" in tokens:
+                scores[i] *= REFUERZO_PIDE_CURSO
+            if tokens & d["_nombre"]:
+                scores[i] *= REFUERZO_NOMBRE_CURSO
         if course_slug:
             for i, d in enumerate(self.docs):
                 if d.get("curso") == course_slug and d["tipo"] in ("lab", "curso"):

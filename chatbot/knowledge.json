@@ -306,7 +306,7 @@
   },
   {
     "id": "faq:nota-para-aprobar",
-    "q": "¿Con qué nota se aprueba (se pasa) un laboratorio?",
+    "q": "¿Con qué nota o con cuánto se aprueba (se pasa, paso) un laboratorio o su quiz?",
     "a": "Con al menos el 60 % de las preguntas correctas. Si sacas menos, el lab queda en progreso y puedes intentarlo de nuevo cuantas veces quieras; los puntos del lab se suman la primera vez que lo apruebas. Al aprobar, el botón Siguiente lab te lleva al que sigue."
   },
   {

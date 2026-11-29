@@ -228,13 +228,12 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 ## 5. Uchi más didáctico
 
 - [ ] **Probar con el modelo real** cuando vuelva el chatbot: unas 20 preguntas de navegación y de "¿dónde aprendo…?", revisando que enlace a rutas que existen y que en un lab siga sin dar respuestas (`evals/run_eval.py` y a mano).
-- [ ] **Ampliar la evaluación** (hoy: 7 casos de tutor con el modelo real, 88 de recuperación sin modelo y 21 pruebas). Última corrida (2026-11-28, tras las etiquetas de §7): recuperación 62/63 (98 %), control 23/25 (92 %) y las 21 pruebas pasan; igual que antes del cambio. Opciones:
+- [ ] **Ampliar la evaluación** (hoy: 7 casos de tutor con el modelo real, 96 de recuperación sin modelo y 21 pruebas). Última corrida (2026-11-28): ajuste 65/65 y control 31/31 (100 %), y las 21 pruebas pasan. Opciones:
   - ⭐ **A.** Botón 👍/👎 en las respuestas de Uchi que guarde la pregunta y los documentos recuperados solo cuando el estudiante marca 👎 (avisándolo en la política de privacidad, §13): casos reales sin guardar todas las conversaciones.
   - **B.** Escribir más casos a mano a partir de lo que pregunten en la beta.
 - [ ] **Preguntas personales** ("¿cuánto me falta para el certificado de A05?"). Opciones:
   - ⭐ **A.** El widget manda también los cursos inscritos y el avance de cada uno, como ya manda la racha (números validados en el servidor).
   - **B.** Herramientas (*tool calling*) para que Uchi consulte el backend con la sesión del estudiante: más flexible, pero más lento y con más riesgo.
-- [ ] **3 casos que fallan hoy** (ya fallaban antes): "¿con cuánto paso un lab?" no trae `faq:nota-para-aprobar`; "¿tienen algo de JWT?" no trae el lab de tokens de A07; "¿de qué va el curso de redes?" no trae el curso de Redes. Opciones: ⭐ **A.** agregar esas formas de preguntar a la FAQ y a la ficha de cada curso (sinónimos como "paso", "JWT", "redes"); **B.** subir el peso del título del curso y del lab en el TF-IDF.
 - [ ] Si al ampliar los casos la recuperación baja del 90 %: ⭐ **A.** más preguntas alternativas en la FAQ y la guía; **B.** embeddings locales (`fastembed` con `intfloat/multilingual-e5-small`, vectores precalculados, fusionados con TF-IDF), cuidando la memoria del servidor.
 
 <details>
@@ -244,6 +243,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] Saluda con la racha, la meta y el próximo protector (`tests/test_progress.py`).
 - [x] **Base de conocimiento** (2026-11-28): 69 preguntas frecuentes revisadas contra el código; resumen generado de los 13 cursos y 95 labs (`export_uchi.py` → `knowledge/labs.json`, nunca preguntas ni soluciones); guía de navegación de 24 entradas; índice de cursos en el prompt; Uchi sabe en qué página está el estudiante (ruta validada en el servidor).
 - [x] Recuperación con TF-IDF por palabras y por fragmentos: 98 % en el set de ajuste y 92 % en el de control (meta 90 %), contra 86 % antes. 12 pruebas nuevas (labs al día, ninguna solución en los documentos, rutas que existen). El registro ya no guarda el texto de las preguntas.
+- [x] **Los 3 casos que fallaban** (2026-11-28, opción A y un ajuste general): la FAQ de la nota para aprobar dice también "con cuánto paso"; cada lab lleva sus siglas (`terminos`: JWT, ARP, TLS…) y las fichas de curso pesan más cuando se pregunta por un curso o se nombra. Los 2 casos de control usados para ajustar pasaron al set de ajuste y se escribieron 8 de control nuevos antes de ajustar: ajuste 65/65 y control 31/31.
 </details>
 
 ---
