@@ -367,7 +367,7 @@ Base URL: `http://localhost:3000`
 | POST | `/api/users/me/link-google` | Bearer | Vincular una cuenta de Google a la cuenta actual |
 | GET | `/api/users/me/daily` | Bearer | XP de hoy, meta diaria, racha, protectores, liga actual y días recientes |
 | PUT | `/api/users/me/daily-goal` | Bearer | Cambiar la meta diaria (20, 50 o 100 XP) |
-| GET | `/api/users/:username` | Opcional | Perfil público: racha, liga, insignias y certificados (respeta la privacidad del perfil) |
+| GET | `/api/users/:username` | Opcional | Perfil público: racha, liga, insignias, certificados y actividad del último año (XP por día, para el heatmap); respeta la privacidad del perfil |
 
 ### Cursos (`/api/courses`)
 

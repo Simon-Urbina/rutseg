@@ -20,7 +20,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 0 | Base de datos y respaldos (§0) | ✅ Hecho | Revisar de vez en cuando que el backup salga en verde |
 | R | Remodelación de los cursos | ✅ 8 de 8 tandas | — |
 | — | **Despliegue y pruebas** | ⏸️ Bloqueado | **Reactivar el backend y el chatbot**: sin eso no se puede probar ni lanzar nada de lo nuevo |
-| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Heatmap, ligas por institución y más logros |
+| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Ligas por institución y más logros |
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
@@ -152,9 +152,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 ## 2. Rachas, ligas, insignias y perfil público
 
 - [ ] Captura del README (`docs/img/plataforma.png`): muestra "71 laboratorios" (hoy son 95). Retomarla cuando el backend vuelva, ojalá con un lab de A09 o A10.
-- [ ] **Heatmap de actividad de todo el año** en el perfil, como el de GitHub. Opciones:
-  - ⭐ **A.** Componente propio con CSS grid sobre `user_daily_activity` (ya guarda el XP por día): sin dependencias.
-  - **B.** Una librería (p. ej. `react-calendar-heatmap`): menos código, una dependencia más.
 - [ ] **Ligas por universidad o semillero.** Opciones:
   - ⭐ **A.** Grupos privados con código de invitación (un profesor o el semillero crea el grupo y ve su propia tabla semanal), sin tocar las ligas: sirve para clases y talleres.
   - **B.** Campo "institución" opcional en el perfil y una clasificación por institución (suma de XP de la semana).
@@ -172,6 +169,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] **Las 4 ilustraciones que faltaban** (2026-11-28): tucán (Explorador, aro de bronce), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián), los tres con aro de plata; WEBP de 512 px con el slug y fuera de `BADGES_WITHOUT_ART`. Ya son 18 de 18.
 - [x] **Tarjetas para compartir con el logo nuevo** (2026-11-28, opción A): `design/og/generar_og.py` arma las 11 (genérica con el lema "el camino seguro hacia el aprendizaje de hacking ético", certificado con el escudo y las 9 ligas con su ilustración); se regeneran cuando cambie algo.
 - [x] **Dos errores en Ligas** (2026-11-28): el aviso "En el Nevado…" ahora sale en la última liga (`data.leagues.length`) y no en la 7; el texto para entrar a la liga dice "resuelve una actividad" (cualquier actividad da XP).
+- [x] **Heatmap de actividad del último año** en el perfil público (2026-11-28, opción A): `ActivityHeatmap.tsx` en SVG, sin dependencias, sobre `user_daily_activity` (el perfil público trae los días con XP); semanas de lunes a domingo, niveles por las metas diarias (20 / 50 / 100 XP), cada día con su texto al pasar el mouse y un resumen escrito (no depende solo del color). Respeta el perfil privado.
 - [x] **9 logros**: Primeros pasos, Colibrí veloz, Destello dorado, Constancia, Explorador, Resistente, Adaptable, Guardián y Logro especial (`award_achievements`). **Celebración** en pantalla al ganar una insignia o subir de liga.
 - [x] **Perfil público** (`/u/usuario`): racha, liga, insignias y cursos completados con su verificación; interruptor de perfil privado; tarjetas propias al compartir (`/s/u/…` y `/s/c/…`, función de Vercel `frontend/api/share.ts`, imágenes en `frontend/public/og/`); "Añadir a LinkedIn" y "Compartir en LinkedIn".
 - [x] El certificado se guarda en la base apenas el curso llega al 100 %.
@@ -393,7 +391,7 @@ La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reempla
 ## 13. Políticas de privacidad y de uso
 
 - [ ] **Corregir lo que hoy está mal:** la política dice que la base está en us-west-2 en un lugar y en us-east-1 en otro; no menciona Groq (los mensajes a Uchi) ni Wompi; y la política y el aviso de cookies hablan de Google AdSense "a futuro", aunque RutSeg no muestra publicidad y `/donar` dice "sin publicidad". Opciones para AdSense: ⭐ **A.** quitarlo de los dos textos (si algún día se usa, se agrega con su aviso); **B.** dejarlo como está.
-- [ ] **Inventario** de qué datos se recogen y a quién se envían: cuenta, perfil público, rachas y ligas, analíticas, mensajes a Uchi, foro, certificados y donaciones; encargados: Supabase, Vercel, Railway, Groq, Google (OAuth y Gmail) y el procesador de pagos.
+- [ ] **Inventario** de qué datos se recogen y a quién se envían: cuenta, perfil público (que ahora muestra la actividad diaria del último año), rachas y ligas, analíticas, mensajes a Uchi, foro, certificados y donaciones; encargados: Supabase, Vercel, Railway, Groq, Google (OAuth y Gmail) y el procesador de pagos.
 - [ ] **Política de privacidad** (`PrivacyPolicyPage.tsx`) según la Ley 1581 de 2012 y el Decreto 1377 de 2013: responsable y contacto, finalidades, datos y encargados, transferencia internacional, conservación, derechos del titular y cómo ejercerlos, cookies y menores de edad.
 - [ ] **Términos de uso** (`TermsOfUsePage.tsx`): uso ético (Ley 1273 de 2009: practicar solo en el Campus simulado o con autorización escrita), reglas del foro, qué acredita un certificado, donaciones voluntarias, cuentas y suspensión, y limitación de responsabilidad.
 - [ ] Fecha y versión en cada documento, y aviso a los usuarios cuando cambien.

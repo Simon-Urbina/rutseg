@@ -22,7 +22,7 @@ export class UserService {
     if (user.profilePublic === false && !isOwner) {
       return { username: user.username, isPrivate: true as const }
     }
-    const [completedLabs, rank, enrolledCourses, streak, tier, leagues, badges, certificates] = await Promise.all([
+    const [completedLabs, rank, enrolledCourses, streak, tier, leagues, badges, certificates, activity] = await Promise.all([
       UserDAO.countCompletedLabs(user.id),
       UserDAO.getRank(user.id),
       CourseEnrollmentDAO.findCourseSummariesByUserId(user.id),
@@ -31,6 +31,7 @@ export class UserService {
       LeagueDAO.getCatalog(),
       LeagueDAO.getBadges(user.id),
       CertificateDAO.listByUser(user.id),
+      DailyActivityDAO.getYear(user.id),
     ])
     const league = leagues.find(l => l.tier === tier)
     return {
@@ -47,6 +48,8 @@ export class UserService {
       rank,
       enrolledCourses,
       streak: { current: streak.currentStreak, longest: streak.longestStreak },
+      // Heatmap del último año (XP por día, hora de Colombia)
+      activity,
       league: league ? { tier: league.tier, name: league.name, habitat: league.habitat } : null,
       badges: badges
         .filter(b => b.earnedAt)

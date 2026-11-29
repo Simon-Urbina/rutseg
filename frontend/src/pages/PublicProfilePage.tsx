@@ -5,6 +5,7 @@ import { api } from '../lib/api'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { leagueAccent, badgeImage } from '../lib/leagues'
+import ActivityHeatmap from '../components/ActivityHeatmap'
 import { linkedInAddCertificationUrl, linkedInShareUrl } from '../lib/linkedin'
 
 interface PublicProfile {
@@ -18,6 +19,7 @@ interface PublicProfile {
   rank: number | null
   enrolledCourses: { id: string; title: string; slug: string }[]
   streak?: { current: number; longest: number }
+  activity?: { today: string; days: { day: string; xp: number }[] }
   league?: { tier: number; name: string; habitat: string } | null
   badges?: { slug: string; name: string; description: string; category?: 'liga' | 'logro'; earnedAt: string }[]
   certificates?: { courseTitle: string; courseSlug: string; standardReference: string | null; issuedAt: string; verifyPath: string }[]
@@ -282,6 +284,23 @@ export default function PublicProfilePage() {
                 </div>
               ))}
             </div>
+
+            {/* Actividad del último año */}
+            {profile.activity && (
+              <div
+                className="hud-panel hud-static p-6 space-y-4"
+                style={{
+                  background: cardBg,
+                  '--hud-border': cardBorder,
+                  '--hud-border-hover': cardBorder,
+                } as React.CSSProperties}
+              >
+                <p className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: textMuted }}>
+                  // actividad del último año
+                </p>
+                <ActivityHeatmap today={profile.activity.today} days={profile.activity.days} isDark={isDark} />
+              </div>
+            )}
 
             {/* Insignias de La Ruta */}
             {profile.badges && profile.badges.length > 0 && (

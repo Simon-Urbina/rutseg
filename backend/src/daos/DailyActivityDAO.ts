@@ -48,6 +48,20 @@ export class DailyActivityDAO {
     `
   }
 
+  /** Actividad del último año para el heatmap del perfil: solo los días con XP, y el día de hoy (Colombia). */
+  static async getYear(userId: string): Promise<{ today: string; days: { day: string; xp: number }[] }> {
+    const [rows, [t]] = await Promise.all([
+      sql<{ day: string; xp: number }[]>`
+        SELECT to_char(day, 'YYYY-MM-DD') AS day, xp::int AS xp
+        FROM user_daily_activity
+        WHERE user_id = ${userId} AND xp > 0 AND day > rutseg_day(now()) - 371
+        ORDER BY day
+      `,
+      sql<{ today: string }[]>`SELECT to_char(rutseg_day(now()), 'YYYY-MM-DD') AS today`,
+    ])
+    return { today: t.today, days: rows }
+  }
+
   static async getGoal(userId: string): Promise<number> {
     const [row] = await sql<{ dailyGoalXp: number }[]>`SELECT daily_goal_xp FROM users WHERE id = ${userId}`
     return row?.dailyGoalXp ?? 50
