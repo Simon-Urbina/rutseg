@@ -36,7 +36,7 @@ export default function UnsubscribePage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <Header />
-      <main className="flex-1 w-full max-w-xl mx-auto px-4 py-16">
+      <main id="contenido" tabIndex={-1} className="flex-1 w-full max-w-xl mx-auto px-4 py-16">
         <div className="hud-panel p-8 space-y-4" role="status" aria-live="polite">
           <h1 className="font-display text-[1.5rem]" style={{ color: text }}>Recordatorios por correo</h1>
           {state === 'pending' && (

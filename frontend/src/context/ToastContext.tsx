@@ -33,6 +33,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ addToast }}>
       {children}
       <div
+        role="status"
+        aria-live="polite"
         style={{
           position: 'fixed',
           bottom: '1.5rem',

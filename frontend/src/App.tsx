@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -54,9 +54,23 @@ function StaticPageRedirect() {
   return yaIntentado ? <NotFoundPage /> : null
 }
 
+// Al cambiar de página: arriba del todo y, para teclado y lector de pantalla, el foco
+// en el título de la nueva página (o en su contenido), como haría una carga completa.
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const first = useRef(true)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    if (first.current) { first.current = false; return }
+    const id = window.setTimeout(() => {
+      const main = document.getElementById('contenido')
+      const target = main?.querySelector<HTMLElement>('h1') ?? main
+      if (!target) return
+      if (target !== main && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+      target.focus({ preventScroll: true })
+    }, 0)
+    return () => window.clearTimeout(id)
+  }, [pathname])
   return null
 }
 
@@ -82,6 +96,19 @@ function AppShell() {
 
   return (
     <div className="min-h-screen" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
+      <a
+        href="#contenido"
+        className="skip-link"
+        onClick={e => {
+          const main = document.getElementById('contenido')
+          if (!main) return
+          e.preventDefault()
+          main.focus()
+          main.scrollIntoView()
+        }}
+      >
+        Saltar al contenido
+      </a>
       <ScrollToTop />
       <Routes>
         {/* Public landing */}

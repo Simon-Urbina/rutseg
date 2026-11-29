@@ -43,42 +43,44 @@ export default function DonationResultPage() {
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: textPrimary }}>
       <Header />
-      <section className="max-w-2xl mx-auto px-6 py-24 flex flex-col items-center text-center min-h-[70vh]">
-        {!msg ? (
-          <p className="font-mono text-[0.8125rem]" style={{ color: textSecondary }}>Consultando tu donación…</p>
-        ) : (
-          <>
-            <div className="mb-8" style={{ opacity: msg.ok ? 1 : 0.45, filter: msg.ok ? undefined : 'grayscale(0.6)' }}>
-              <PixelHeart size={112} beat={status === 'APPROVED'} />
-            </div>
-            <h1 className="font-display mb-4" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.1 }}>
-              {msg.title}
-            </h1>
-            {status === 'APPROVED' && amountCop !== null && (
-              <p className="font-mono text-[0.9375rem] mb-4" style={{ color: '#FF3D6E' }}>
-                ${amountCop.toLocaleString('es-CO')} COP
-              </p>
-            )}
-            <p className="text-[1rem] font-light mb-10" style={{ color: textSecondary, lineHeight: 1.65 }}>
-              {msg.body}
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              {!msg.ok && (
-                <Link to="/donar" className="btn-neon px-6 py-3 text-[0.875rem] font-semibold" style={{ borderRadius: '9999px' }}>
-                  Volver a donaciones
-                </Link>
+      <main id="contenido" tabIndex={-1}>
+        <section className="max-w-2xl mx-auto px-6 py-24 flex flex-col items-center text-center min-h-[70vh]">
+          {!msg ? (
+            <p className="font-mono text-[0.8125rem]" style={{ color: textSecondary }}>Consultando tu donación…</p>
+          ) : (
+            <>
+              <div className="mb-8" style={{ opacity: msg.ok ? 1 : 0.45, filter: msg.ok ? undefined : 'grayscale(0.6)' }}>
+                <PixelHeart size={112} beat={status === 'APPROVED'} />
+              </div>
+              <h1 className="font-display mb-4" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.1 }}>
+                {msg.title}
+              </h1>
+              {status === 'APPROVED' && amountCop !== null && (
+                <p className="font-mono text-[0.9375rem] mb-4" style={{ color: '#FF3D6E' }}>
+                  ${amountCop.toLocaleString('es-CO')} COP
+                </p>
               )}
-              <Link
-                to="/"
-                className="px-6 py-3 text-[0.875rem] font-semibold rounded-full border"
-                style={{ borderColor: isDark ? 'rgba(26,63,150,0.35)' : 'rgba(26,63,150,0.25)', color: textSecondary }}
-              >
-                Ir al inicio
-              </Link>
-            </div>
-          </>
-        )}
-      </section>
+              <p className="text-[1rem] font-light mb-10" style={{ color: textSecondary, lineHeight: 1.65 }}>
+                {msg.body}
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                {!msg.ok && (
+                  <Link to="/donar" className="btn-neon px-6 py-3 text-[0.875rem] font-semibold" style={{ borderRadius: '9999px' }}>
+                    Volver a donaciones
+                  </Link>
+                )}
+                <Link
+                  to="/"
+                  className="px-6 py-3 text-[0.875rem] font-semibold rounded-full border"
+                  style={{ borderColor: isDark ? 'rgba(26,63,150,0.35)' : 'rgba(26,63,150,0.25)', color: textSecondary }}
+                >
+                  Ir al inicio
+                </Link>
+              </div>
+            </>
+          )}
+        </section>
+      </main>
       <Footer />
     </div>
   )

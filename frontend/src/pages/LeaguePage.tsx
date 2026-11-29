@@ -65,7 +65,7 @@ export default function LeaguePage() {
 
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', minHeight: '100vh' }}>
-      <main className="max-w-5xl mx-auto px-6 lg:px-10 py-14 space-y-12">
+      <main id="contenido" tabIndex={-1} className="max-w-5xl mx-auto px-6 lg:px-10 py-14 space-y-12">
         <header>
           <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase mb-3" style={{ color: kicker }}>// ligas semanales</p>
           <h1 className="font-display mb-3" style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: text }}>La Ruta</h1>

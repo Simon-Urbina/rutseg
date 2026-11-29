@@ -150,218 +150,220 @@ export default function LandingPage() {
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: isDark ? '#EEF3FC' : '#0A1545' }}>
       <Header />
+      <main id="contenido" tabIndex={-1}>
 
-      {/* ─── HERO SECTION INSTITUCIONAL ─── */}
-      <section
-        onPointerMove={handleHeroPointerMove}
-        className="relative border-b overflow-hidden"
-        style={{
-          borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)',
-          background: isDark
-            ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 100%)'
-            : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 100%)',
-        }}
-      >
-        <HeroSpotlight ref={spotRef} isDark={isDark} />
+        {/* ─── HERO SECTION INSTITUCIONAL ─── */}
+        <section
+          onPointerMove={handleHeroPointerMove}
+          className="relative border-b overflow-hidden"
+          style={{
+            borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)',
+            background: isDark
+              ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 100%)'
+              : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 100%)',
+          }}
+        >
+          <HeroSpotlight ref={spotRef} isDark={isDark} />
 
-        <div className="relative max-w-3xl mx-auto px-6 lg:px-10 pt-24 pb-24 lg:pt-32 lg:pb-32 flex flex-col items-center text-center">
+          <div className="relative max-w-3xl mx-auto px-6 lg:px-10 pt-24 pb-24 lg:pt-32 lg:pb-32 flex flex-col items-center text-center">
 
-          <h1
-            className="font-display font-bold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.08]"
-            style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}
-          >
-            Tu ruta segura hacia el{' '}
-            <span
-              style={{
-                color: '#1A3F96',
-                backgroundImage: isDark
-                  ? 'linear-gradient(135deg, #7B9FE8 0%, #2451C8 60%, #2596be 100%)'
-                  : 'linear-gradient(135deg, #1A3F96 0%, #2451C8 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              hacking real
-            </span>
-            .
-          </h1>
-
-          <p
-            className="text-base sm:text-lg font-light max-w-2xl leading-relaxed mt-6"
-            style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
-          >
-            RutSeg es la plataforma de entrenamiento práctico en ciberseguridad.
-            Aprende con escenarios reales, a tu propio ritmo, sin presentaciones teóricas y con validación automática.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-8">
-            {token ? (
-              <Link to="/dashboard" className="btn-neon text-[0.9375rem]">
-                Ir al dashboard →
-              </Link>
-            ) : (
-              <>
-                <Link to="/register" className="btn-neon text-[0.9375rem]">
-                  Empezar gratis →
-                </Link>
-                <Link to="/login" className="btn-ghost-light text-[0.9375rem]">
-                  Ya tengo cuenta
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Métricas Numéricas */}
-          <div
-            className="grid grid-cols-2 sm:grid-cols-4 gap-8 pt-10 mt-10 border-t w-full max-w-2xl"
-            style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)' }}
-          >
-            {[
-              { label: 'CURSOS', val: stats ? String(stats.courseCount) : '—', color: isDark ? '#EEF3FC' : '#0A1545' },
-              { label: 'LABORATORIOS', val: stats ? String(stats.labCount) : '—', color: isDark ? '#7B9FE8' : '#1A3F96' },
-              { label: 'PUNTOS DISPONIBLES', val: stats ? `${stats.totalPoints.toLocaleString('es-CO')}` : '—', color: isDark ? '#F5C500' : '#998000' },
-              { label: 'USUARIOS', val: stats ? String(stats.userCount) : '—', color: '#2596be' },
-            ].map(({ label, val, color }) => (
-              <div key={label} className="text-center">
-                <p className="num-display text-2xl sm:text-3xl leading-none font-bold" style={{ color }}>
-                  {val}
-                </p>
-                <p
-                  className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mt-2 font-medium"
-                  style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-                >
-                  {label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── CARACTERÍSTICAS BENTO GRID INSTITUCIONAL ─── */}
-      <section
-        className="py-20 border-b"
-        style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)' }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-3xl mb-14">
-            <p
-              className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-            >
-              // ¿POR QUÉ RUTSEG?
-            </p>
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight"
-              style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
-            >
-              Una plataforma pensada para aprender{' '}
-              <span style={{ color: '#1A3F96' }}>haciendo</span>
-              , no solo leyendo.
-            </h2>
-          </div>
-
-          <FeatureCarousel cards={FEATURES} />
-        </div>
-      </section>
-
-      {/* ─── CÓMO FUNCIONA — PASO A PASO ─── */}
-      <section
-        className="py-20 border-b relative"
-        style={{
-          borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)',
-          background: isDark
-            ? 'linear-gradient(180deg, #060D1F 0%, #091520 100%)'
-            : 'linear-gradient(180deg, #EEF3FC 0%, #E8EEFA 100%)',
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-14">
-            <p
-              className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-            >
-              // METODOLOGÍA
-            </p>
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight"
-              style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
-            >
-              De cero a operador en <span style={{ color: '#2596be' }}>cuatro pasos</span>.
-            </h2>
-          </div>
-
-          <FeatureCarousel cards={METHODOLOGY} />
-        </div>
-      </section>
-
-      {/* ─── RANKING ─── */}
-      <section
-        className="py-20 border-b"
-        style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)' }}
-      >
-        <div className="max-w-4xl mx-auto px-6 lg:px-10">
-          <div className="mb-12">
-            <p
-              className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-            >
-              // TOP OPERADORES
-            </p>
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-2"
-              style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
-            >
-              Los <span style={{ color: isDark ? '#F5C500' : '#998000' }}>5 mejores</span> estudiantes de la plataforma.
-            </h2>
-            <p
-              className="text-sm font-light"
-              style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
-            >
-              Tabla de clasificación en tiempo real. Haz clic en cualquier perfil para explorar sus estadísticas.
-            </p>
-          </div>
-
-          <div className="hud-panel p-6 sm:p-8">
-            <Ranking limit={5} />
-          </div>
-        </div>
-      </section>
-
-      {/* ─── CTA BANNER INSTITUCIONAL ─── */}
-      {!token && (
-        <section className="py-20 text-center">
-          <div className="max-w-3xl mx-auto px-6">
-            <p
-              className="font-mono text-xs tracking-[0.22em] uppercase mb-4 font-semibold"
-              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-            >
-              // REGISTRO DE ESTUDIANTES
-            </p>
-            <h2
-              className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-6"
+            <h1
+              className="font-display font-bold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.08]"
               style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}
             >
-              ¿Listo para <span style={{ color: '#1A3F96' }}>empezar</span>?
-            </h2>
+              Tu ruta segura hacia el{' '}
+              <span
+                style={{
+                  color: '#1A3F96',
+                  backgroundImage: isDark
+                    ? 'linear-gradient(135deg, #7B9FE8 0%, #2451C8 60%, #2596be 100%)'
+                    : 'linear-gradient(135deg, #1A3F96 0%, #2451C8 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                hacking real
+              </span>
+              .
+            </h1>
+
             <p
-              className="text-base sm:text-lg font-light mb-8 max-w-xl mx-auto"
+              className="text-base sm:text-lg font-light max-w-2xl leading-relaxed mt-6"
               style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
             >
-              Crea tu cuenta institucional gratis, accede a tu primer laboratorio y comienza a sumar puntos.
+              RutSeg es la plataforma de entrenamiento práctico en ciberseguridad.
+              Aprende con escenarios reales, a tu propio ritmo, sin presentaciones teóricas y con validación automática.
             </p>
-            <div className="flex flex-col items-center justify-center gap-4">
-              <Link to="/demo" className="btn-ghost-light text-[1rem] py-3.5 px-8">
-                Probar un laboratorio gratis, sin registro →
-              </Link>
-              <Link to="/register" className="btn-neon text-[1rem] py-3.5 px-8">
-                Crear cuenta gratis →
-              </Link>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-8">
+              {token ? (
+                <Link to="/dashboard" className="btn-neon text-[0.9375rem]">
+                  Ir al dashboard →
+                </Link>
+              ) : (
+                <>
+                  <Link to="/register" className="btn-neon text-[0.9375rem]">
+                    Empezar gratis →
+                  </Link>
+                  <Link to="/login" className="btn-ghost-light text-[0.9375rem]">
+                    Ya tengo cuenta
+                  </Link>
+                </>
+              )}
+            </div>
+
+            {/* Métricas Numéricas */}
+            <div
+              className="grid grid-cols-2 sm:grid-cols-4 gap-8 pt-10 mt-10 border-t w-full max-w-2xl"
+              style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)' }}
+            >
+              {[
+                { label: 'CURSOS', val: stats ? String(stats.courseCount) : '—', color: isDark ? '#EEF3FC' : '#0A1545' },
+                { label: 'LABORATORIOS', val: stats ? String(stats.labCount) : '—', color: isDark ? '#7B9FE8' : '#1A3F96' },
+                { label: 'PUNTOS DISPONIBLES', val: stats ? `${stats.totalPoints.toLocaleString('es-CO')}` : '—', color: isDark ? '#F5C500' : '#998000' },
+                { label: 'USUARIOS', val: stats ? String(stats.userCount) : '—', color: '#2596be' },
+              ].map(({ label, val, color }) => (
+                <div key={label} className="text-center">
+                  <p className="num-display text-2xl sm:text-3xl leading-none font-bold" style={{ color }}>
+                    {val}
+                  </p>
+                  <p
+                    className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mt-2 font-medium"
+                    style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+                  >
+                    {label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
-      )}
 
+        {/* ─── CARACTERÍSTICAS BENTO GRID INSTITUCIONAL ─── */}
+        <section
+          className="py-20 border-b"
+          style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)' }}
+        >
+          <div className="max-w-7xl mx-auto px-6 lg:px-10">
+            <div className="max-w-3xl mb-14">
+              <p
+                className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
+                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              >
+                // ¿POR QUÉ RUTSEG?
+              </p>
+              <h2
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight"
+                style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
+              >
+                Una plataforma pensada para aprender{' '}
+                <span style={{ color: '#1A3F96' }}>haciendo</span>
+                , no solo leyendo.
+              </h2>
+            </div>
+
+            <FeatureCarousel cards={FEATURES} />
+          </div>
+        </section>
+
+        {/* ─── CÓMO FUNCIONA — PASO A PASO ─── */}
+        <section
+          className="py-20 border-b relative"
+          style={{
+            borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)',
+            background: isDark
+              ? 'linear-gradient(180deg, #060D1F 0%, #091520 100%)'
+              : 'linear-gradient(180deg, #EEF3FC 0%, #E8EEFA 100%)',
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-6 lg:px-10">
+            <div className="max-w-2xl mb-14">
+              <p
+                className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
+                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              >
+                // METODOLOGÍA
+              </p>
+              <h2
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight"
+                style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
+              >
+                De cero a operador en <span style={{ color: '#2596be' }}>cuatro pasos</span>.
+              </h2>
+            </div>
+
+            <FeatureCarousel cards={METHODOLOGY} />
+          </div>
+        </section>
+
+        {/* ─── RANKING ─── */}
+        <section
+          className="py-20 border-b"
+          style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)' }}
+        >
+          <div className="max-w-4xl mx-auto px-6 lg:px-10">
+            <div className="mb-12">
+              <p
+                className="font-mono text-xs tracking-[0.22em] uppercase mb-3 font-semibold"
+                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              >
+                // TOP OPERADORES
+              </p>
+              <h2
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-2"
+                style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}
+              >
+                Los <span style={{ color: isDark ? '#F5C500' : '#998000' }}>5 mejores</span> estudiantes de la plataforma.
+              </h2>
+              <p
+                className="text-sm font-light"
+                style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
+              >
+                Tabla de clasificación en tiempo real. Haz clic en cualquier perfil para explorar sus estadísticas.
+              </p>
+            </div>
+
+            <div className="hud-panel p-6 sm:p-8">
+              <Ranking limit={5} />
+            </div>
+          </div>
+        </section>
+
+        {/* ─── CTA BANNER INSTITUCIONAL ─── */}
+        {!token && (
+          <section className="py-20 text-center">
+            <div className="max-w-3xl mx-auto px-6">
+              <p
+                className="font-mono text-xs tracking-[0.22em] uppercase mb-4 font-semibold"
+                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
+              >
+                // REGISTRO DE ESTUDIANTES
+              </p>
+              <h2
+                className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-6"
+                style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}
+              >
+                ¿Listo para <span style={{ color: '#1A3F96' }}>empezar</span>?
+              </h2>
+              <p
+                className="text-base sm:text-lg font-light mb-8 max-w-xl mx-auto"
+                style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
+              >
+                Crea tu cuenta institucional gratis, accede a tu primer laboratorio y comienza a sumar puntos.
+              </p>
+              <div className="flex flex-col items-center justify-center gap-4">
+                <Link to="/demo" className="btn-ghost-light text-[1rem] py-3.5 px-8">
+                  Probar un laboratorio gratis, sin registro →
+                </Link>
+                <Link to="/register" className="btn-neon text-[1rem] py-3.5 px-8">
+                  Crear cuenta gratis →
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+      </main>
       <Footer />
     </div>
   )

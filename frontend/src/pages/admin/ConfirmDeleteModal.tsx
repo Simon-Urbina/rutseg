@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useDialog } from '../../lib/useDialog'
 import { useTheme } from '../../context/ThemeContext'
 
 interface Props {
@@ -16,6 +17,9 @@ export default function ConfirmDeleteModal({ open, title, warningDetail, require
   const [typed, setTyped] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  const panelRef = useRef<HTMLDivElement>(null)
+  useDialog(panelRef, open, () => { if (!loading) onCancel() })
 
   if (!open) return null
 
@@ -41,6 +45,10 @@ export default function ConfirmDeleteModal({ open, title, warningDetail, require
       onClick={onCancel}
     >
       <div
+        ref={panelRef}
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-delete-title"
         className="hud-panel hud-static w-full max-w-md p-7"
         style={{
           background: isDark ? '#0D1630' : '#ffffff',
@@ -52,7 +60,7 @@ export default function ConfirmDeleteModal({ open, title, warningDetail, require
         <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: '#1A3F96' }}>
           // acción irreversible
         </p>
-        <h3 className="font-display mb-3" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
+        <h3 id="confirm-delete-title" className="font-display mb-3" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
           Borrar {title}
         </h3>
         {warningDetail && (

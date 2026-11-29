@@ -357,162 +357,164 @@ export default function PrivacyPolicyPage() {
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: textPrimary }}>
       <Header />
+      <main id="contenido" tabIndex={-1}>
 
-      {/* ─── HERO ─── */}
-      <section
-        className="relative overflow-hidden border-b"
-        style={{
-          borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
-          background: isDark
-            ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 100%)'
-            : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 100%)',
-        }}
-      >
-        {isDark && (
+        {/* ─── HERO ─── */}
+        <section
+          className="relative overflow-hidden border-b"
+          style={{
+            borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
+            background: isDark
+              ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 100%)'
+              : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 100%)',
+          }}
+        >
+          {isDark && (
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: `linear-gradient(rgba(26,63,150,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(26,63,150,0.05) 1px, transparent 1px)`,
+                backgroundSize: '48px 48px',
+                maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
+                WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
+              }}
+            />
+          )}
+
+          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+              // politica_de_privacidad.md
+            </p>
+            <h1
+              className="font-display mb-4 animate-fade-up-2"
+              style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
+            >
+              Política de <span style={{ color: '#1A3F96' }}>Privacidad</span>
+            </h1>
+            <p className="text-[1rem] font-light max-w-xl mb-8 animate-fade-up-3" style={{ color: textSecondary, lineHeight: 1.65 }}>
+              RutSeg se compromete a proteger tus datos personales de acuerdo con la legislación colombiana
+              e internacional vigente.
+            </p>
+            <div className="flex flex-wrap gap-6 animate-fade-up-4">
+              {[
+                { label: 'Última actualización', value: '28 de noviembre de 2026' },
+                { label: 'Versión', value: '1.2' },
+                { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
+              ].map(({ label, value }) => (
+                <div key={label}>
+                  <p className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{label}</p>
+                  <p className="font-mono text-[0.8125rem]" style={{ color: textPrimary }}>{value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── CONTENT ─── */}
+        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
+
+          {/* Intro note */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="hud-panel hud-static px-7 py-6 mb-12"
             style={{
-              backgroundImage: `linear-gradient(rgba(26,63,150,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(26,63,150,0.05) 1px, transparent 1px)`,
-              backgroundSize: '48px 48px',
-              maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
-            }}
-          />
-        )}
-
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20">
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-            // politica_de_privacidad.md
-          </p>
-          <h1
-            className="font-display mb-4 animate-fade-up-2"
-            style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
+              background: isDark ? 'rgba(37,150,190,0.07)' : 'rgba(37,150,190,0.05)',
+              '--hud-border': 'rgba(37,150,190,0.35)',
+              '--hud-border-hover': 'rgba(37,150,190,0.35)',
+            } as React.CSSProperties}
           >
-            Política de <span style={{ color: '#1A3F96' }}>Privacidad</span>
-          </h1>
-          <p className="text-[1rem] font-light max-w-xl mb-8 animate-fade-up-3" style={{ color: textSecondary, lineHeight: 1.65 }}>
-            RutSeg se compromete a proteger tus datos personales de acuerdo con la legislación colombiana
-            e internacional vigente.
-          </p>
-          <div className="flex flex-wrap gap-6 animate-fade-up-4">
-            {[
-              { label: 'Última actualización', value: '28 de noviembre de 2026' },
-              { label: 'Versión', value: '1.2' },
-              { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
-            ].map(({ label, value }) => (
-              <div key={label}>
-                <p className="font-mono text-[0.5625rem] tracking-[0.2em] uppercase mb-1" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{label}</p>
-                <p className="font-mono text-[0.8125rem]" style={{ color: textPrimary }}>{value}</p>
-              </div>
-            ))}
+            <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// resumen ejecutivo</p>
+            <p className="text-[0.875rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
+              Recopilamos únicamente los datos necesarios para que la plataforma funcione. No vendemos tu
+              información, no enviamos spam y nunca almacenamos contraseñas en texto plano. Tienes control total
+              sobre tus datos y puedes solicitar su eliminación en cualquier momento.
+            </p>
+          </div>
+
+          {/* Sections */}
+          <div className="space-y-4">
+            {SECTIONS.map(({ id, label, title, content }) => {
+              const isOpen = active === id
+              return (
+                <div
+                  key={id}
+                  className="hud-panel hud-static"
+                  style={{
+                    background: cardBg,
+                    boxShadow: isOpen
+                      ? isDark ? '0 8px 40px rgba(0,0,0,0.25)' : '0 8px 32px rgba(10,21,69,0.07)'
+                      : 'none',
+                    '--hud-border': isOpen ? 'rgba(26,63,150,0.55)' : cardBorder,
+                    '--hud-border-hover': isOpen ? 'rgba(26,63,150,0.55)' : cardBorder,
+                  } as React.CSSProperties}
+                >
+                  {/* Header */}
+                  <button
+                    className="w-full flex items-center gap-5 px-7 py-6 text-left transition-all"
+                    onClick={() => setActive(isOpen ? null : id)}
+                    style={{ background: 'transparent' }}
+                  >
+                    <span
+                      className="font-mono text-[0.6875rem] tracking-[0.14em] shrink-0 w-8"
+                      style={{ color: isOpen ? '#F5C500' : (isDark ? '#3A5AB8' : '#4A70CC') }}
+                    >
+                      {label}
+                    </span>
+                    <span
+                      className="font-display flex-1 text-left transition-colors"
+                      style={{
+                        fontSize: '1.15rem',
+                        color: isOpen ? (isDark ? '#EEF3FC' : '#0A1545') : textSecondary,
+                      }}
+                    >
+                      {title}
+                    </span>
+                    <span
+                      className="shrink-0 font-mono text-[1.125rem] transition-transform duration-300"
+                      style={{
+                        color: isDark ? '#3A5AB8' : '#4A70CC',
+                        transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
+                      }}
+                    >
+                      +
+                    </span>
+                  </button>
+
+                  {/* Body */}
+                  {isOpen && (
+                    <div
+                      className="px-7 pb-8 text-[0.875rem] leading-relaxed space-y-3"
+                      style={{ color: isDark ? '#7B9FE8' : '#2451C8', borderTop: `1px solid ${cardBorder}` }}
+                    >
+                      <div className="pt-6">{content}</div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Bottom note */}
+          <div
+            className="hud-panel hud-static mt-16 px-7 py-6 text-center"
+            style={{
+              background: isDark ? 'rgba(13,27,70,0.6)' : '#f0f4ff',
+              '--hud-border': cardBorder,
+              '--hud-border-hover': cardBorder,
+            } as React.CSSProperties}
+          >
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+              // marco legal
+            </p>
+            <p className="text-[0.8125rem] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+              Esta política está elaborada en cumplimiento de la{' '}
+              <strong style={{ color: textPrimary }}>Ley Estatutaria 1581 de 2012</strong> (Protección de Datos Personales de Colombia),
+              el <strong style={{ color: textPrimary }}>Decreto 1377 de 2013</strong> y los principios del
+              Reglamento General de Protección de Datos de la Unión Europea (<strong style={{ color: textPrimary }}>RGPD/GDPR</strong>).
+            </p>
           </div>
         </div>
-      </section>
 
-      {/* ─── CONTENT ─── */}
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
-
-        {/* Intro note */}
-        <div
-          className="hud-panel hud-static px-7 py-6 mb-12"
-          style={{
-            background: isDark ? 'rgba(37,150,190,0.07)' : 'rgba(37,150,190,0.05)',
-            '--hud-border': 'rgba(37,150,190,0.35)',
-            '--hud-border-hover': 'rgba(37,150,190,0.35)',
-          } as React.CSSProperties}
-        >
-          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// resumen ejecutivo</p>
-          <p className="text-[0.875rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
-            Recopilamos únicamente los datos necesarios para que la plataforma funcione. No vendemos tu
-            información, no enviamos spam y nunca almacenamos contraseñas en texto plano. Tienes control total
-            sobre tus datos y puedes solicitar su eliminación en cualquier momento.
-          </p>
-        </div>
-
-        {/* Sections */}
-        <div className="space-y-4">
-          {SECTIONS.map(({ id, label, title, content }) => {
-            const isOpen = active === id
-            return (
-              <div
-                key={id}
-                className="hud-panel hud-static"
-                style={{
-                  background: cardBg,
-                  boxShadow: isOpen
-                    ? isDark ? '0 8px 40px rgba(0,0,0,0.25)' : '0 8px 32px rgba(10,21,69,0.07)'
-                    : 'none',
-                  '--hud-border': isOpen ? 'rgba(26,63,150,0.55)' : cardBorder,
-                  '--hud-border-hover': isOpen ? 'rgba(26,63,150,0.55)' : cardBorder,
-                } as React.CSSProperties}
-              >
-                {/* Header */}
-                <button
-                  className="w-full flex items-center gap-5 px-7 py-6 text-left transition-all"
-                  onClick={() => setActive(isOpen ? null : id)}
-                  style={{ background: 'transparent' }}
-                >
-                  <span
-                    className="font-mono text-[0.6875rem] tracking-[0.14em] shrink-0 w-8"
-                    style={{ color: isOpen ? '#F5C500' : (isDark ? '#3A5AB8' : '#4A70CC') }}
-                  >
-                    {label}
-                  </span>
-                  <span
-                    className="font-display flex-1 text-left transition-colors"
-                    style={{
-                      fontSize: '1.15rem',
-                      color: isOpen ? (isDark ? '#EEF3FC' : '#0A1545') : textSecondary,
-                    }}
-                  >
-                    {title}
-                  </span>
-                  <span
-                    className="shrink-0 font-mono text-[1.125rem] transition-transform duration-300"
-                    style={{
-                      color: isDark ? '#3A5AB8' : '#4A70CC',
-                      transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                    }}
-                  >
-                    +
-                  </span>
-                </button>
-
-                {/* Body */}
-                {isOpen && (
-                  <div
-                    className="px-7 pb-8 text-[0.875rem] leading-relaxed space-y-3"
-                    style={{ color: isDark ? '#7B9FE8' : '#2451C8', borderTop: `1px solid ${cardBorder}` }}
-                  >
-                    <div className="pt-6">{content}</div>
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Bottom note */}
-        <div
-          className="hud-panel hud-static mt-16 px-7 py-6 text-center"
-          style={{
-            background: isDark ? 'rgba(13,27,70,0.6)' : '#f0f4ff',
-            '--hud-border': cardBorder,
-            '--hud-border-hover': cardBorder,
-          } as React.CSSProperties}
-        >
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-            // marco legal
-          </p>
-          <p className="text-[0.8125rem] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
-            Esta política está elaborada en cumplimiento de la{' '}
-            <strong style={{ color: textPrimary }}>Ley Estatutaria 1581 de 2012</strong> (Protección de Datos Personales de Colombia),
-            el <strong style={{ color: textPrimary }}>Decreto 1377 de 2013</strong> y los principios del
-            Reglamento General de Protección de Datos de la Unión Europea (<strong style={{ color: textPrimary }}>RGPD/GDPR</strong>).
-          </p>
-        </div>
-      </div>
-
+      </main>
       <Footer />
     </div>
   )

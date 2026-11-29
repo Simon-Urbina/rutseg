@@ -18,7 +18,7 @@ export function PageShell({ isDark, children }: { isDark: boolean; children: Rea
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', minHeight: '100vh' }}>
       <Header />
-      <div className="max-w-5xl mx-auto px-6 lg:px-10 py-14">{children}</div>
+      <main id="contenido" tabIndex={-1} className="max-w-5xl mx-auto px-6 lg:px-10 py-14">{children}</main>
     </div>
   )
 }

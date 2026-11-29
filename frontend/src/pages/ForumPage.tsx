@@ -367,160 +367,162 @@ export default function ForumPage() {
   return (
     <div style={{ background: bg }}>
       <Header />
+      <main id="contenido" tabIndex={-1}>
 
-      {/* Hero */}
-      <div className="relative border-b overflow-hidden" style={{ borderColor: border, background: heroBg }}>
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-14">
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-            // comunidad
-          </p>
-          <h1
-            className="font-display mb-3"
-            style={{ fontSize: 'clamp(2rem,4vw,3rem)', lineHeight: 1.1, color: isDark ? '#C8D5EE' : '#0A1545' }}
-          >
-            Foro de la <span style={{ color: '#1A3F96' }}>Comunidad</span>
-          </h1>
-          <p style={{ color: isDark ? '#4A70CC' : '#2451C8', maxWidth: '480px', lineHeight: 1.65 }}>
-            Comparte dudas, recursos y experiencias con otros estudiantes de ciberseguridad.
-          </p>
-          {data && (
-            <p className="font-mono text-[0.6875rem] mt-4" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-              {data.total} comentario{data.total !== 1 ? 's' : ''}
+        {/* Hero */}
+        <div className="relative border-b overflow-hidden" style={{ borderColor: border, background: heroBg }}>
+          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-14">
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+              // comunidad
             </p>
-          )}
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 py-12 space-y-8">
-
-        {/* Composer */}
-        <div
-          className="hud-panel hud-static p-6"
-          style={{
-            background: isDark ? 'rgba(13,27,70,0.70)' : '#f8faff',
-            '--hud-border': border,
-            '--hud-border-hover': border,
-          } as React.CSSProperties}
-        >
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-            // nuevo comentario
-          </p>
-          {user ? (
-            <form onSubmit={submitComment} className="space-y-3">
-              <textarea
-                ref={textareaRef}
-                value={newComment}
-                onChange={e => setNewComment(e.target.value)}
-                placeholder="Escribe tu comentario aquí…"
-                rows={4}
-                maxLength={2000}
-                className="tech-input w-full px-4 py-3 text-[0.875rem] resize-none"
-                style={{
-                  background: isDark ? 'rgba(6,13,31,0.6)' : '#fff',
-                  color: isDark ? '#C8D5EE' : '#0A1545',
-                }}
-              />
-              <div className="flex items-center justify-between gap-4 flex-wrap">
-                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-                  {newComment.length}/2000 · Markdown: **negrita**, `código`, bloques con ``` y ||spoiler|| para no regalar respuestas
-                </span>
-                <button
-                  type="submit"
-                  disabled={submitting || !newComment.trim()}
-                  className="px-6 py-2.5 rounded-xl font-mono text-[0.8125rem] font-medium transition-all disabled:opacity-40"
-                  style={{ background: '#1A3F96', color: '#fff' }}
-                >
-                  {submitting ? 'Publicando…' : 'Publicar'}
-                </button>
-              </div>
-              {submitError && <p className="text-[0.8125rem]" style={{ color: '#e05c5c' }}>{submitError}</p>}
-            </form>
-          ) : (
-            <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
-              <Link to="/login" style={{ color: '#2596be', fontWeight: 500 }}>Inicia sesión</Link>
-              {' '}para participar en el foro. ¿No tienes cuenta?{' '}
-              <Link to="/register" style={{ color: '#2596be', fontWeight: 500 }}>Regístrate gratis.</Link>
+            <h1
+              className="font-display mb-3"
+              style={{ fontSize: 'clamp(2rem,4vw,3rem)', lineHeight: 1.1, color: isDark ? '#C8D5EE' : '#0A1545' }}
+            >
+              Foro de la <span style={{ color: '#1A3F96' }}>Comunidad</span>
+            </h1>
+            <p style={{ color: isDark ? '#4A70CC' : '#2451C8', maxWidth: '480px', lineHeight: 1.65 }}>
+              Comparte dudas, recursos y experiencias con otros estudiantes de ciberseguridad.
             </p>
-          )}
-        </div>
-
-        {/* List */}
-        {loading && (
-          <div className="space-y-4">
-            {[1, 2, 3].map(i => (
-              <div
-                key={i}
-                className="rounded-2xl animate-pulse"
-                style={{ height: '120px', background: isDark ? 'rgba(13,27,70,0.4)' : '#f0f4ff', border: `1px solid ${border}` }}
-              />
-            ))}
+            {data && (
+              <p className="font-mono text-[0.6875rem] mt-4" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                {data.total} comentario{data.total !== 1 ? 's' : ''}
+              </p>
+            )}
           </div>
-        )}
+        </div>
 
-        {error && (
+        {/* Body */}
+        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-12 space-y-8">
+
+          {/* Composer */}
           <div
-            className="hud-panel hud-static px-4 py-3"
+            className="hud-panel hud-static p-6"
             style={{
-              background: isDark ? 'rgba(6,13,31,0.6)' : '#eef0f8',
-              borderLeft: '3px solid #1A3F96',
-              '--hud-border': 'rgba(26,63,150,0.35)',
-              '--hud-border-hover': 'rgba(26,63,150,0.35)',
+              background: isDark ? 'rgba(13,27,70,0.70)' : '#f8faff',
+              '--hud-border': border,
+              '--hud-border-hover': border,
             } as React.CSSProperties}
           >
-            <p className="text-sm" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
-          </div>
-        )}
-
-        {!loading && !error && data && (
-          <div className="space-y-4">
-            {data.comments.length === 0 ? (
-              <div
-                className="hud-panel hud-static px-6 py-12 text-center"
-                style={{
-                  background: isDark ? 'rgba(6,13,31,0.6)' : '#f8faff',
-                  '--hud-border': border,
-                  '--hud-border-hover': border,
-                } as React.CSSProperties}
-              >
-                <p className="font-display mb-2" style={{ fontSize: '1.25rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                  Sin comentarios aún
-                </p>
-                <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
-                  Sé el primero en iniciar una conversación.
-                </p>
-              </div>
-            ) : (
-              data.comments.map(comment => (
-                <CommentCard
-                  key={comment.id}
-                  comment={comment}
-                  isDark={isDark}
-                  currentUserId={user?.id ?? null}
-                  currentUserRole={user?.role ?? null}
-                  onDeleted={handleDeleted}
+            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+              // nuevo comentario
+            </p>
+            {user ? (
+              <form onSubmit={submitComment} className="space-y-3">
+                <textarea
+                  ref={textareaRef}
+                  value={newComment}
+                  onChange={e => setNewComment(e.target.value)}
+                  placeholder="Escribe tu comentario aquí…"
+                  rows={4}
+                  maxLength={2000}
+                  className="tech-input w-full px-4 py-3 text-[0.875rem] resize-none"
+                  style={{
+                    background: isDark ? 'rgba(6,13,31,0.6)' : '#fff',
+                    color: isDark ? '#C8D5EE' : '#0A1545',
+                  }}
                 />
-              ))
-            )}
-
-            {data.page < data.totalPages && (
-              <button
-                onClick={loadMore}
-                disabled={loadingMore}
-                className="w-full py-3 rounded-2xl font-mono text-[0.8125rem] transition-all disabled:opacity-40"
-                style={{
-                  color: isDark ? '#7B9FE8' : '#1A3F96',
-                  background: isDark ? 'rgba(26,63,150,0.08)' : 'rgba(26,63,150,0.06)',
-                  border: `1px solid ${isDark ? 'rgba(26,63,150,0.20)' : 'rgba(26,63,150,0.18)'}`,
-                }}
-              >
-                {loadingMore ? 'Cargando…' : 'Cargar más comentarios'}
-              </button>
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                    {newComment.length}/2000 · Markdown: **negrita**, `código`, bloques con ``` y ||spoiler|| para no regalar respuestas
+                  </span>
+                  <button
+                    type="submit"
+                    disabled={submitting || !newComment.trim()}
+                    className="px-6 py-2.5 rounded-xl font-mono text-[0.8125rem] font-medium transition-all disabled:opacity-40"
+                    style={{ background: '#1A3F96', color: '#fff' }}
+                  >
+                    {submitting ? 'Publicando…' : 'Publicar'}
+                  </button>
+                </div>
+                {submitError && <p className="text-[0.8125rem]" style={{ color: '#e05c5c' }}>{submitError}</p>}
+              </form>
+            ) : (
+              <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                <Link to="/login" style={{ color: '#2596be', fontWeight: 500 }}>Inicia sesión</Link>
+                {' '}para participar en el foro. ¿No tienes cuenta?{' '}
+                <Link to="/register" style={{ color: '#2596be', fontWeight: 500 }}>Regístrate gratis.</Link>
+              </p>
             )}
           </div>
-        )}
-      </div>
 
+          {/* List */}
+          {loading && (
+            <div className="space-y-4">
+              {[1, 2, 3].map(i => (
+                <div
+                  key={i}
+                  className="rounded-2xl animate-pulse"
+                  style={{ height: '120px', background: isDark ? 'rgba(13,27,70,0.4)' : '#f0f4ff', border: `1px solid ${border}` }}
+                />
+              ))}
+            </div>
+          )}
+
+          {error && (
+            <div
+              className="hud-panel hud-static px-4 py-3"
+              style={{
+                background: isDark ? 'rgba(6,13,31,0.6)' : '#eef0f8',
+                borderLeft: '3px solid #1A3F96',
+                '--hud-border': 'rgba(26,63,150,0.35)',
+                '--hud-border-hover': 'rgba(26,63,150,0.35)',
+              } as React.CSSProperties}
+            >
+              <p className="text-sm" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{error}</p>
+            </div>
+          )}
+
+          {!loading && !error && data && (
+            <div className="space-y-4">
+              {data.comments.length === 0 ? (
+                <div
+                  className="hud-panel hud-static px-6 py-12 text-center"
+                  style={{
+                    background: isDark ? 'rgba(6,13,31,0.6)' : '#f8faff',
+                    '--hud-border': border,
+                    '--hud-border-hover': border,
+                  } as React.CSSProperties}
+                >
+                  <p className="font-display mb-2" style={{ fontSize: '1.25rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                    Sin comentarios aún
+                  </p>
+                  <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                    Sé el primero en iniciar una conversación.
+                  </p>
+                </div>
+              ) : (
+                data.comments.map(comment => (
+                  <CommentCard
+                    key={comment.id}
+                    comment={comment}
+                    isDark={isDark}
+                    currentUserId={user?.id ?? null}
+                    currentUserRole={user?.role ?? null}
+                    onDeleted={handleDeleted}
+                  />
+                ))
+              )}
+
+              {data.page < data.totalPages && (
+                <button
+                  onClick={loadMore}
+                  disabled={loadingMore}
+                  className="w-full py-3 rounded-2xl font-mono text-[0.8125rem] transition-all disabled:opacity-40"
+                  style={{
+                    color: isDark ? '#7B9FE8' : '#1A3F96',
+                    background: isDark ? 'rgba(26,63,150,0.08)' : 'rgba(26,63,150,0.06)',
+                    border: `1px solid ${isDark ? 'rgba(26,63,150,0.20)' : 'rgba(26,63,150,0.18)'}`,
+                  }}
+                >
+                  {loadingMore ? 'Cargando…' : 'Cargar más comentarios'}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+      </main>
       <Footer />
     </div>
   )

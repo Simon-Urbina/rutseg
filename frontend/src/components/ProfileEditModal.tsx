@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useDialog } from '../lib/useDialog'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../lib/api'
@@ -236,12 +237,8 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
     }
   }
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
+  const panelRef = useRef<HTMLDivElement>(null)
+  useDialog(panelRef, open, onClose)
 
   if (!open) return null
 
@@ -320,6 +317,10 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
       onClick={onClose}
     >
       <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-edit-title"
         onClick={e => e.stopPropagation()}
         className="hud-panel hud-static relative w-full max-w-[560px]"
         style={{
@@ -347,6 +348,7 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
               // configuración
             </p>
             <h3
+              id="profile-edit-title"
               className="font-display"
               style={{ fontSize: '1.5rem', color: isDark ? '#C8D5EE' : '#0A1545' }}
             >

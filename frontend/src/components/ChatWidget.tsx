@@ -102,6 +102,20 @@ export default function ChatWidget() {
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  // Para lectores de pantalla: la respuesta de Uchi se anuncia completa al terminar,
+  // no palabra por palabra mientras llega.
+  const [announce, setAnnounce] = useState('')
+  const wasStreaming = useRef(false)
+  useEffect(() => {
+    if (wasStreaming.current && !streaming) {
+      const last = messages[messages.length - 1]
+      if (last?.role === 'assistant' && last.content) {
+        setAnnounce('Uchi: ' + last.content.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`#>]/g, ''))
+      }
+    }
+    wasStreaming.current = streaming
+  }, [streaming, messages])
   const [progress, setProgress] = useState<ChatProgress | null>(null)
   const progressAt = useRef(0)
 
@@ -132,7 +146,8 @@ export default function ChatWidget() {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    // Escape cierra y devuelve el foco al botón de Uchi
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus() } }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -256,6 +271,9 @@ export default function ChatWidget() {
       {/* Chat panel */}
       {open && (
         <div
+          id="uchi-chat"
+          role="region"
+          aria-label="Chat con Uchi, el asistente de RutSeg"
           className="animate-fade-up-1"
           style={{
             marginBottom: '0.75rem',
@@ -335,7 +353,8 @@ export default function ChatWidget() {
               </div>
             </div>
             <button
-              onClick={() => setOpen(false)}
+              onClick={() => { setOpen(false); toggleRef.current?.focus() }}
+              aria-label="Cerrar el chat"
               style={{
                 background: 'transparent', border: 'none', cursor: 'pointer',
                 color: textSecondary, padding: '4px', borderRadius: '6px',
@@ -398,6 +417,7 @@ export default function ChatWidget() {
                     wordBreak: 'break-word',
                   }}
                 >
+                  <span className="sr-only">{msg.role === 'user' ? 'Tú: ' : 'Uchi: '}</span>
                   {msg.role === 'assistant' && thinking && i === messages.length - 1 && msg.content === '' ? (
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: '#2596be', letterSpacing: '0.15em' }}>
                       pensando
@@ -438,6 +458,7 @@ export default function ChatWidget() {
             >
               <textarea
                 ref={inputRef}
+                aria-label="Mensaje para Uchi"
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
@@ -445,7 +466,7 @@ export default function ChatWidget() {
                 rows={1}
                 disabled={streaming}
                 style={{
-                  flex: 1, background: 'transparent', border: 'none', outline: 'none',
+                  flex: 1, background: 'transparent', border: 'none',
                   resize: 'none', fontFamily: 'var(--font-sans)', fontSize: '0.8125rem',
                   color: textPrimary, lineHeight: '20px', maxHeight: '100px',
                   overflowY: 'hidden', padding: 0, margin: 0,
@@ -460,6 +481,7 @@ export default function ChatWidget() {
               />
               <button
                 onClick={send}
+                aria-label="Enviar"
                 disabled={!input.trim() || streaming}
                 style={{
                   flexShrink: 0, width: '32px', height: '32px', borderRadius: '0.625rem',
@@ -485,9 +507,14 @@ export default function ChatWidget() {
       )}
 
       {/* Toggle button */}
+      <p className="sr-only" aria-live="polite">{announce}</p>
       <button
+        ref={toggleRef}
         onClick={() => setOpen(prev => !prev)}
         title="Uchi – Asistente"
+        aria-label={open ? 'Cerrar el chat de Uchi' : 'Abrir el chat de Uchi, el asistente'}
+        aria-expanded={open}
+        aria-controls="uchi-chat"
         style={{
           width: '52px', height: '52px', borderRadius: '50%',
           background: open ? '#1A3F96' : isDark ? 'rgba(13,22,70,0.95)' : 'rgba(248,250,255,0.97)',

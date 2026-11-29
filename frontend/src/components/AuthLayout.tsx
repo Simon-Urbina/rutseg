@@ -42,7 +42,8 @@ export default function AuthLayout({
     <div className="min-h-screen flex" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
 
       {/* ── Left decorative panel ── */}
-      <div
+      <aside
+        aria-label="Qué es RutSeg"
         className="hidden lg:flex lg:w-[54%] relative overflow-hidden flex-col"
         style={{ background: 'linear-gradient(155deg, #0D1630 0%, #060D1F 55%, #091520 100%)' }}
       >
@@ -160,7 +161,7 @@ export default function AuthLayout({
             </div>
           </div>
         </div>
-      </div>
+      </aside>
 
       {/* ── Right form panel ── */}
       <div
@@ -168,7 +169,7 @@ export default function AuthLayout({
         style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-8 py-5 lg:px-10">
+        <header className="flex items-center justify-between px-8 py-5 lg:px-10">
           <Link to="/" className="lg:hidden flex items-center gap-2.5">
             <LogoWordmark isDark={isDark} size="sm" />
           </Link>
@@ -177,10 +178,10 @@ export default function AuthLayout({
             <A11yMenu />
             <ThemeToggle />
           </div>
-        </div>
+        </header>
 
         {/* Form */}
-        <div className="flex-1 flex items-center justify-center px-4 sm:px-8 py-8 sm:py-10">
+        <main id="contenido" tabIndex={-1} className="flex-1 flex items-center justify-center px-4 sm:px-8 py-8 sm:py-10">
           <div
             className="hud-panel hud-static w-full max-w-[440px] p-6 sm:p-9 lg:p-11 animate-slide-in"
             style={{
@@ -192,17 +193,17 @@ export default function AuthLayout({
           >
             {children}
           </div>
-        </div>
+        </main>
 
         {/* Footer */}
-        <div className="px-4 sm:px-8 py-5 text-center">
+        <footer className="px-4 sm:px-8 py-5 text-center">
           <p
             className="font-mono text-[0.625rem] tracking-[0.2em] uppercase"
             style={{ color: isDark ? 'rgba(26,63,150,0.4)' : 'rgba(26,63,150,0.3)' }}
           >
             RutSeg © 2026
           </p>
-        </div>
+        </footer>
       </div>
     </div>
   )

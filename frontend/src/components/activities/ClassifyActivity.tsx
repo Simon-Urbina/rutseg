@@ -15,7 +15,7 @@ export default function ClassifyActivity({ config, pal, busy, done, submit }: Ac
           <div key={b.id} className="rounded-lg p-2.5 text-center" style={{ border: `1px dashed ${pal.border}` }}>
             <p className="text-[0.75rem] font-semibold" style={{ color: pal.text }}>{b.label}</p>
             <p className="font-mono text-[0.6875rem]" style={{ color: pal.faint }}>
-              {items.filter(it => answers[it.id] === b.id).length} tarjetas
+              {(n => `${n} ${n === 1 ? 'tarjeta' : 'tarjetas'}`)(items.filter(it => answers[it.id] === b.id).length)}
             </p>
           </div>
         ))}
@@ -25,15 +25,14 @@ export default function ClassifyActivity({ config, pal, busy, done, submit }: Ac
         {items.map(it => (
           <li key={it.id} className="rounded-lg p-3" style={{ background: pal.surface, border: `1px solid ${pal.border}` }}>
             <p className="text-[0.8438rem] mb-2" style={{ color: pal.text }}>{it.text}</p>
-            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={`Categoría de: ${it.text}`}>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Categoría de: ${it.text}`}>
               {buckets.map(b => {
                 const on = answers[it.id] === b.id
                 return (
                   <button
                     key={b.id}
                     type="button"
-                    role="radio"
-                    aria-checked={on}
+                    aria-pressed={on}
                     disabled={done}
                     onClick={() => setAnswers(a => ({ ...a, [it.id]: b.id }))}
                     className="px-3 py-1 rounded-full text-[0.75rem] transition-colors"

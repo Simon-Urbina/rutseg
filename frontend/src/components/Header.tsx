@@ -67,7 +67,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-7">
+        <nav aria-label="Principal" className="hidden md:flex items-center gap-7">
           {user && (
             <Link
               to="/ligas"
@@ -159,7 +159,7 @@ export default function Header() {
               </Link>
             </div>
           )}
-        </div>
+        </nav>
 
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-3">
@@ -168,6 +168,8 @@ export default function Header() {
           <button
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Menú"
+            aria-expanded={menuOpen}
+            aria-controls="menu-movil"
             className={`relative w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-full transition-all active:scale-95 border ${
               isDark
                 ? 'text-violet-300 bg-white/5 border-white/10'
@@ -188,7 +190,10 @@ export default function Header() {
       </div>
 
       {/* Mobile Dropdown Drawer — píldora propia, flotando debajo de la barra */}
-      <div
+      <nav
+        id="menu-movil"
+        aria-label="Menú"
+        inert={!menuOpen}
         className={`md:hidden max-w-6xl mx-auto overflow-hidden transition-all duration-300 ease-in-out ${
           menuOpen ? 'max-h-[320px] opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
         }`}
@@ -301,7 +306,7 @@ export default function Header() {
             </div>
           )}
         </div>
-      </div>
+      </nav>
     </header>
   )
 }

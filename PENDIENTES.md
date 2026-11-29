@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO y Search Console)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console y §11 teclado y lector de pantalla)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -29,7 +29,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | 🟡 Avanzado | Registrar el sitio en Google Search Console; PWA, CTF mensual, referidos |
-| 11 | Frontend claro y accesible (§11) | 🟡 Empezado | Teclado, contraste, lectores de pantalla y el rediseño |
+| 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Contraste (lo único que axe sigue marcando), prueba con NVDA y el rediseño |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
@@ -361,18 +361,16 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 ### Visión
 - [ ] Guardar el tamaño de letra y "reducir animaciones" también en el perfil (hoy solo en el navegador), y probar el zoom del navegador al 200 % sin desplazamiento lateral.
 - [ ] **Daltonismo.** ⭐ Nunca solo el color para transmitir algo (correcto/incorrecto, estado de un lab, gráficas): siempre ícono o texto, y una paleta segura para daltónicos (Okabe-Ito) en las gráficas. Probar con simuladores de protanopia, deuteranopia y tritanopia.
-- [ ] **Contraste** de 4,5:1 en texto (3:1 en texto grande e íconos) en los dos temas, más un modo de alto contraste.
-- [ ] **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): HTML semántico, encabezados en orden, texto alternativo en imágenes e insignias, etiqueta en cada botón de ícono, y resultados de actividades y de Uchi anunciados con `aria-live`.
+- [ ] **Contraste** de 4,5:1 en texto (3:1 en texto grande e íconos) en los dos temas, más un modo de alto contraste. axe (2026-11-29, 10 páginas) marca unos 110 elementos en tema oscuro y 57 en claro: casi todos son los rótulos pequeños en mono (`// sección`, fechas, contadores) en `#3A5AB8` o con poca opacidad, y textos secundarios del Dashboard, la página del curso y el lab.
 - [ ] Opción de fuente para dislexia y de más espacio entre líneas.
 
 ### Movilidad, audición y atención
-- [ ] **Todo con teclado:** foco visible, "saltar al contenido", orden lógico y alternativa con teclado para arrastrar (ordenar, clasificar) y para la terminal.
 - [ ] Objetivos táctiles de al menos 44 × 44 px; nada que exija gestos precisos.
 - [ ] Subtítulos en todo video; nada que dependa solo de un sonido.
 - [ ] Lenguaje claro, sin límites de tiempo y errores que digan cómo arreglarse.
 
 ### Verificación
-- [ ] Lighthouse, axe y WAVE, y prueba a mano con teclado y con NVDA.
+- [ ] Lighthouse y WAVE, y prueba a mano con NVDA (Windows) y TalkBack (Android). axe y el recorrido con teclado ya se hicieron (2026-11-29).
 - [ ] Página de **Accesibilidad** con lo que se ofrece y un canal para reportar barreras.
 - [ ] Probarlo con al menos una persona con baja visión o daltonismo.
 
@@ -382,6 +380,8 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [x] **Textos que no eran ciertos:** la tarjeta "Entornos de ejecución aislados" (contenedores en la nube) pasó a "Todo en el navegador" (actividades simuladas, sin instalar nada); "acceso directo a terminales y sistemas vulnerables" → "terminales y sistemas vulnerables simulados"; en la demo, "terminal real, más de 50 ejercicios" → "terminal simulada, más de 180 actividades interactivas" y "laboratorios reales" → "laboratorios prácticos".
 - [x] **Tamaño de letra ajustable** (A− 87,5 %, A 100 %, A+ 115 %, A++ 130 %) desde el botón **Aa** del encabezado y de las pantallas de acceso; todo el texto pasó de `px` a `rem` (596 clases y 17 estilos) para que escale. Se guarda en el navegador (`lib/a11y.ts`).
 - [x] **Reducir animaciones**: sigue `prefers-reduced-motion` del sistema hasta que la persona elija en el menú **Aa**; apaga animaciones y transiciones (`html.reduce-motion`) y los destellos.
+- [x] **Todo con teclado** (2026-11-29): enlace "Saltar al contenido", foco visible en todo (amarillo en oscuro, azul en claro), región `<main>` en todas las páginas y foco en el título al cambiar de página. Diálogos y paneles (actividades, terminal, resultado del quiz, inscribirse, abandonar, perfil, insignias, borrar en admin) atrapan el foco, cierran con Escape y lo devuelven al botón de origen; Uchi y el menú Aa también. Las tarjetas de "¿Por qué RutSeg?" y "Metodología" de la landing eran `div` con clic: ahora son botones. El menú del celular ya no deja tabular a sus enlaces cuando está cerrado, la terminal recibe el foco al abrirse y "Ordenar pasos" se ordena con ↑ ↓.
+- [x] **Lectores de pantalla** (2026-11-29, falta probarlo con NVDA): nombres en los botones de ícono (mostrar contraseña, cerrar, enviar, Uchi, menú), casilla de privacidad con su etiqueta, barra de progreso del curso con nombre, encabezados en orden en la landing, preguntas del quiz como acordeón (`aria-expanded`) con opciones `aria-pressed`, y avisos con `aria-live` para correcto/incorrecto, la salida de la terminal, los pasos movidos, los toasts y la respuesta de Uchi (completa al terminar). axe sin errores en 10 páginas y con los paneles abiertos, salvo contraste. Reglas para lo nuevo en `docs/Documentacion/Documentacion-Frontend.md` (§9, Accesibilidad).
 - [x] **Respuestas de opción múltiple sin enviar** (opción A): se guardan en el navegador por lab, con su revisión, y vuelven al regresar; se borran al enviar o reintentar y vencen a los 14 días.
 </details>
 

@@ -641,6 +641,19 @@ El área de mensajes de `ChatWidget` usa la clase `.chat-scroll` definida en `sr
 
 La mayoría de tarjetas/paneles ya resuelven hover/focus/active en CSS puro vía `.hud-panel` (§9.1): elevación (`translateY`), brillo de borde y outline de foco por teclado (`:focus-visible`) sin JavaScript. El patrón `onMouseEnter`/`onMouseLeave` mutando `style` inline sigue existiendo para casos que quedaron fuera del sistema `.hud-panel` (pills pequeños, links de texto, botones con lógica de color dependiente de props) donde el valor a aplicar depende de una variable del componente que no puede expresarse como custom property CSS fija.
 
+### Accesibilidad: teclado y lector de pantalla (WCAG 2.2 AA)
+
+Reglas para cualquier página o componente nuevo (§11 de PENDIENTES):
+
+- **Región principal:** el contenido de cada página va dentro de `<main id="contenido" tabIndex={-1}>`, entre `<Header />` y `<Footer />` (en las pantallas de acceso lo pone `AuthLayout`). De ahí dependen el enlace "Saltar al contenido" (primer elemento de `AppShell`) y el foco al cambiar de página: `ScrollToTop` lleva el foco al `<h1>` de la página nueva, o a `#contenido` si no hay.
+- **Foco visible:** lo da `index.css` para todo (`:focus-visible`, amarillo en tema oscuro y azul en claro). No usar `outline: 'none'` en estilos inline, porque le gana a esa regla.
+- **Nada clicable que no sea botón o enlace:** un `div` con `onClick` no se puede usar con teclado. Si algo se abre o se elige, es un `<button>` (con `aria-expanded` o `aria-pressed` si aplica).
+- **Diálogos y paneles laterales:** `useDialog(ref, abierto, onClose)` de `lib/useDialog.ts`. Lleva el foco adentro, no deja que Tab salga, cierra con Escape y devuelve el foco al botón que lo abrió. El contenedor lleva `role="dialog"`, `aria-modal="true"` y `aria-labelledby` con el id del título. La terminal pasa su campo como cuarto argumento para que se pueda escribir de una vez.
+- **Botones con solo ícono:** siempre `aria-label`. Lo puramente decorativo (barra de tareas de la terminal, el nodo duplicado del mapa del curso) lleva `aria-hidden="true"` y, si es botón, `tabIndex={-1}`.
+- **Resultados que aparecen solos** (correcto/incorrecto, salida de la terminal, pasos movidos, respuesta de Uchi, toasts) se anuncian con `aria-live="polite"`. Uchi anuncia la respuesta completa al terminar, no palabra por palabra.
+- **Arrastrar siempre tiene alternativa:** en "Ordenar pasos", los botones ↑ ↓ anuncian la nueva posición.
+- Antes de cerrar un cambio grande de interfaz, pasar axe (por ejemplo con Playwright y `axe-core`) en tema oscuro y claro, y recorrer la pantalla solo con Tab, Enter y Escape.
+
 ---
 
 ## 10. Variables de Entorno

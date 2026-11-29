@@ -49,11 +49,12 @@ function InputField({
           <button
             type="button"
             onClick={() => setShow(s => !s)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 transition-opacity"
+            aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-pressed={show}
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded transition-opacity"
             style={{ color: isDark ? '#3A5AB8' : '#4A70CC', opacity: 0.7 }}
             onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
             onMouseLeave={e => (e.currentTarget.style.opacity = '0.7')}
-            tabIndex={-1}
           >
             {show ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -337,6 +338,7 @@ export default function RegisterPage() {
             type="button"
             role="checkbox"
             aria-checked={privacyAccepted}
+            aria-labelledby="acepto-privacidad"
             onClick={() => {
               playActive()
               if (!privacyAccepted) playOn()
@@ -355,7 +357,7 @@ export default function RegisterPage() {
               </svg>
             )}
           </button>
-          <p className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+          <p id="acepto-privacidad" className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
             He leído y acepto la{' '}
             <Link
               to="/privacy-policy"

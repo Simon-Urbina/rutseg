@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { useTheme } from '../context/ThemeContext'
 
@@ -13,8 +13,8 @@ export interface FeatureCarouselCard {
 
 function CardChrome({ isDark, accent, children }: { isDark: boolean; accent: string; children: ReactNode }) {
   return (
-    <div
-      className="hud-panel h-full"
+    <span
+      className="hud-panel h-full block"
       style={{
         background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
         '--hud-border': `${accent}40`,
@@ -23,13 +23,13 @@ function CardChrome({ isDark, accent, children }: { isDark: boolean; accent: str
       } as React.CSSProperties}
     >
       {children}
-    </div>
+    </span>
   )
 }
 
 function IconBadge({ isDark, accent, icon, compact = false }: { isDark: boolean; accent: string; icon: ReactNode; compact?: boolean }) {
   return (
-    <div
+    <span
       className="rounded-xl flex items-center justify-center shrink-0"
       style={{
         width: compact ? 36 : 48,
@@ -40,7 +40,7 @@ function IconBadge({ isDark, accent, icon, compact = false }: { isDark: boolean;
       }}
     >
       {icon}
-    </div>
+    </span>
   )
 }
 
@@ -52,12 +52,26 @@ export function FeatureCarousel({ cards }: { cards: FeatureCarouselCard[] }) {
   const activeCard = cards.find(c => c.id === activeId)
   const restCards = cards.filter(c => c.id !== activeId)
 
+  // Con teclado: al abrir una tarjeta el foco pasa a su título; al cerrarla, vuelve a su botón
+  const rootRef = useRef<HTMLDivElement>(null)
+  const lastOpened = useRef<string | null>(null)
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    if (activeId) {
+      lastOpened.current = activeId
+      root.querySelector<HTMLElement>('[data-feature-title]')?.focus({ preventScroll: true })
+    } else if (lastOpened.current && root.contains(document.activeElement) === false && document.activeElement === document.body) {
+      root.querySelector<HTMLElement>(`[data-feature-id="${lastOpened.current}"]`)?.focus({ preventScroll: true })
+    }
+  }, [activeId])
+
   const handleBackgroundClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) setActiveId(null)
   }
 
   return (
-    <div onClick={handleBackgroundClick}>
+    <div ref={rootRef} onClick={handleBackgroundClick}>
       <motion.div layout className="flex flex-col gap-4">
         <AnimatePresence mode="popLayout">
           {activeCard && (
@@ -80,12 +94,20 @@ export function FeatureCarousel({ cards }: { cards: FeatureCarouselCard[] }) {
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-display text-2xl font-bold mb-3" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                    <h3 data-feature-title tabIndex={-1} className="font-display text-2xl font-bold mb-3 focus:outline-none" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
                       {activeCard.title}
                     </h3>
                     <p className="text-sm font-light leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
                       {activeCard.body}
                     </p>
+                    <button
+                      type="button"
+                      onClick={e => { e.stopPropagation(); setActiveId(null) }}
+                      className="mt-4 font-mono text-[0.6875rem] tracking-[0.14em] uppercase underline underline-offset-4"
+                      style={{ color: isDark ? '#A9BEEB' : '#1A3F96' }}
+                    >
+                      Cerrar
+                    </button>
                   </div>
                 </div>
               </CardChrome>
@@ -98,19 +120,25 @@ export function FeatureCarousel({ cards }: { cards: FeatureCarouselCard[] }) {
             <motion.div
               key={card.id}
               layoutId={card.id}
-              onClick={e => { e.stopPropagation(); setActiveId(card.id) }}
               transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
-              className="cursor-pointer"
               whileHover={{ y: -4 }}
             >
-              <CardChrome isDark={isDark} accent={card.accent}>
-                <div className="p-4 sm:p-5 flex flex-col gap-3 h-full min-h-[104px] sm:min-h-[120px]">
-                  <IconBadge isDark={isDark} accent={card.accent} icon={card.icon} compact />
-                  <h4 className="font-display text-sm sm:text-base font-bold leading-tight" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
-                    {card.title}
-                  </h4>
-                </div>
-              </CardChrome>
+              <button
+                type="button"
+                data-feature-id={card.id}
+                aria-expanded={false}
+                onClick={e => { e.stopPropagation(); setActiveId(card.id) }}
+                className="block w-full h-full text-left cursor-pointer rounded-2xl"
+              >
+                <CardChrome isDark={isDark} accent={card.accent}>
+                  <span className="p-4 sm:p-5 flex flex-col gap-3 h-full min-h-[104px] sm:min-h-[120px]">
+                    <IconBadge isDark={isDark} accent={card.accent} icon={card.icon} compact />
+                    <span className="font-display text-sm sm:text-base font-bold leading-tight" style={{ color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                      {card.title}
+                    </span>
+                  </span>
+                </CardChrome>
+              </button>
             </motion.div>
           ))}
         </motion.div>

@@ -194,97 +194,99 @@ export default function TermsOfUsePage() {
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <Header />
+      <main id="contenido" tabIndex={-1}>
 
-      {/* Hero */}
-      <div
-        className="relative border-b overflow-hidden"
-        style={{
-          borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
-          background: isDark
-            ? 'linear-gradient(160deg, #0D1630 0%, #060D1F 100%)'
-            : 'linear-gradient(160deg, #E8EEFA 0%, #EEF3FC 100%)',
-        }}
-      >
+        {/* Hero */}
         <div
-          className="absolute pointer-events-none"
+          className="relative border-b overflow-hidden"
           style={{
-            top: '-40%', right: '-5%',
-            width: '420px', height: '420px',
-            borderRadius: '50%',
+            borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
             background: isDark
-              ? 'radial-gradient(circle, rgba(26,63,150,0.18) 0%, transparent 60%)'
-              : 'radial-gradient(circle, rgba(26,63,150,0.07) 0%, transparent 60%)',
+              ? 'linear-gradient(160deg, #0D1630 0%, #060D1F 100%)'
+              : 'linear-gradient(160deg, #E8EEFA 0%, #EEF3FC 100%)',
           }}
-        />
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-16">
-          <p
-            className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
-            style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
-          >
-            // legal
-          </p>
-          <h1
-            className="font-display mb-4"
+        >
+          <div
+            className="absolute pointer-events-none"
             style={{
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              lineHeight: 1.1,
-              color: isDark ? '#C8D5EE' : '#0A1545',
+              top: '-40%', right: '-5%',
+              width: '420px', height: '420px',
+              borderRadius: '50%',
+              background: isDark
+                ? 'radial-gradient(circle, rgba(26,63,150,0.18) 0%, transparent 60%)'
+                : 'radial-gradient(circle, rgba(26,63,150,0.07) 0%, transparent 60%)',
             }}
-          >
-            Términos de <span style={{ color: '#1A3F96' }}>Uso</span>
-          </h1>
-          <p style={{ color: isDark ? '#4A70CC' : '#2451C8', maxWidth: '520px', lineHeight: 1.65 }}>
-            Al usar RutSeg aceptas estos términos. Léelos con atención antes de registrarte.
-          </p>
-          <p
-            className="font-mono text-[0.6875rem] mt-6"
-            style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
-          >
-            Última actualización: agosto 2026
-          </p>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 space-y-10">
-        {SECTIONS.map(({ id, label, title, content }) => (
-          <section
-            key={id}
-            id={id}
-            className="hud-panel hud-static p-8"
-            style={{
-              background: isDark ? 'rgba(13,27,70,0.60)' : '#f8faff',
-              '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-              '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-            } as React.CSSProperties}
-          >
-            <div className="flex items-start gap-5 mb-5">
-              <span
-                className="font-mono text-[0.6875rem] tracking-[0.18em] shrink-0 mt-1"
-                style={{ color: '#2596be' }}
-              >
-                {label}
-              </span>
-              <h2
-                className="font-display"
-                style={{
-                  fontSize: '1.25rem',
-                  color: isDark ? '#C8D5EE' : '#0A1545',
-                }}
-              >
-                {title}
-              </h2>
-            </div>
-            <div
-              className="text-[0.9375rem] leading-relaxed space-y-3"
-              style={{ color: isDark ? '#8BAAD8' : '#1E2A4A' }}
+          />
+          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-16">
+            <p
+              className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
+              style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}
             >
-              {content}
-            </div>
-          </section>
-        ))}
-      </div>
+              // legal
+            </p>
+            <h1
+              className="font-display mb-4"
+              style={{
+                fontSize: 'clamp(2rem, 4vw, 3rem)',
+                lineHeight: 1.1,
+                color: isDark ? '#C8D5EE' : '#0A1545',
+              }}
+            >
+              Términos de <span style={{ color: '#1A3F96' }}>Uso</span>
+            </h1>
+            <p style={{ color: isDark ? '#4A70CC' : '#2451C8', maxWidth: '520px', lineHeight: 1.65 }}>
+              Al usar RutSeg aceptas estos términos. Léelos con atención antes de registrarte.
+            </p>
+            <p
+              className="font-mono text-[0.6875rem] mt-6"
+              style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+            >
+              Última actualización: agosto 2026
+            </p>
+          </div>
+        </div>
 
+        {/* Content */}
+        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 space-y-10">
+          {SECTIONS.map(({ id, label, title, content }) => (
+            <section
+              key={id}
+              id={id}
+              className="hud-panel hud-static p-8"
+              style={{
+                background: isDark ? 'rgba(13,27,70,0.60)' : '#f8faff',
+                '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
+                '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
+              } as React.CSSProperties}
+            >
+              <div className="flex items-start gap-5 mb-5">
+                <span
+                  className="font-mono text-[0.6875rem] tracking-[0.18em] shrink-0 mt-1"
+                  style={{ color: '#2596be' }}
+                >
+                  {label}
+                </span>
+                <h2
+                  className="font-display"
+                  style={{
+                    fontSize: '1.25rem',
+                    color: isDark ? '#C8D5EE' : '#0A1545',
+                  }}
+                >
+                  {title}
+                </h2>
+              </div>
+              <div
+                className="text-[0.9375rem] leading-relaxed space-y-3"
+                style={{ color: isDark ? '#8BAAD8' : '#1E2A4A' }}
+              >
+                {content}
+              </div>
+            </section>
+          ))}
+        </div>
+
+      </main>
       <Footer />
     </div>
   )

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useDialog } from '../../lib/useDialog'
 import { api } from '../../lib/api'
 import { notifyProgress } from '../../lib/celebrate'
 import { SimpleMarkdown } from '../Markdown'
@@ -60,11 +61,8 @@ export default function InteractiveActivityPanel({
   const [error, setError] = useState('')
   const Body = BODIES[activity.activityType as keyof typeof BODIES]
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  const panelRef = useRef<HTMLElement>(null)
+  useDialog(panelRef, true, onClose)
 
   const submit = async (payload: Record<string, unknown>) => {
     setBusy(true)
@@ -92,8 +90,9 @@ export default function InteractiveActivityPanel({
 
   return (
     <>
-      <div className="fixed inset-0 z-40" style={{ background: 'rgba(4,8,16,0.55)', backdropFilter: 'blur(2px)' }} onClick={onClose} />
+      <div className="fixed inset-0 z-40" aria-hidden="true" style={{ background: 'rgba(4,8,16,0.55)', backdropFilter: 'blur(2px)' }} onClick={onClose} />
       <aside
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="activity-title"

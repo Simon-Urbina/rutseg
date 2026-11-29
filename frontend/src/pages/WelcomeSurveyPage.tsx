@@ -59,7 +59,7 @@ export default function WelcomeSurveyPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <Header />
-      <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-12">
+      <main id="contenido" tabIndex={-1} className="flex-1 w-full max-w-2xl mx-auto px-4 py-12">
         {!rec ? (
           <div className="hud-panel p-8 space-y-8">
             <div>

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useDialog } from '../lib/useDialog'
 import { useTheme } from '../context/ThemeContext'
 import { useToast } from '../context/ToastContext'
 import { api } from '../lib/api'
@@ -25,12 +26,8 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
     }
   }, [course])
 
-  useEffect(() => {
-    if (!course) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !loading) onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [course, loading, onClose])
+  const panelRef = useRef<HTMLDivElement>(null)
+  useDialog(panelRef, !!course, () => { if (!loading) onClose() })
 
   if (!course) return null
 
@@ -58,6 +55,10 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
       onClick={() => { if (!loading) onClose() }}
     >
       <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="abandon-title"
         onClick={e => e.stopPropagation()}
         className="hud-panel hud-static relative w-full max-w-[460px]"
         style={{
@@ -101,6 +102,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
             // abandonar curso
           </p>
           <h3
+            id="abandon-title"
             className="font-display mb-3"
             style={{ fontSize: '1.5rem', lineHeight: 1.2, color: isDark ? '#C8D5EE' : '#0A1545' }}
           >

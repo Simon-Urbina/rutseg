@@ -483,3 +483,33 @@ html.reduce-motion *::after {
 .forum-md-light .forum-spoiler { background: #4A70CC; color: transparent; }
 .forum-spoiler.is-shown { background: transparent !important; color: inherit !important; cursor: text; }
 .forum-spoiler:not(.is-shown) * { visibility: hidden; }
+
+/* ────────────────────────────────────────────────
+   ACCESIBILIDAD — foco visible y "saltar al contenido" (§11)
+   Sin capa: gana a las utilidades de Tailwind (outline-none incluido).
+──────────────────────────────────────────────── */
+:root { --focus-ring: #1E5FD9; }
+html.dark { --focus-ring: #FDC010; }
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+/* Destinos de foco programático (contenido principal, títulos): sin anillo */
+#contenido:focus, h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--focus-ring);
+  color: #060D1F;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+html:not(.dark) .skip-link { color: #fff; }
+.skip-link:focus { top: 1rem; }

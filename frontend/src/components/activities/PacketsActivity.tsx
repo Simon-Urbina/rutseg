@@ -134,7 +134,8 @@ export default function PacketsActivity({ config, pal, busy, done, submit }: Act
             {visible.map(p => {
               const on = p.no === selected
               return (
-                <tr key={p.no} onClick={() => setSelected(p.no)} tabIndex={0} aria-selected={on}
+                <tr key={p.no} onClick={() => setSelected(p.no)} tabIndex={0} aria-current={on ? 'true' : undefined}
+                  aria-label={`Paquete ${p.no}: ${p.proto} de ${p.src} a ${p.dst}${p.info ? `, ${p.info}` : ''}. Enter para ver sus capas`}
                   onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(p.no) } }}
                   className="cursor-pointer"
                   style={{ borderTop: `1px solid ${pal.border}`, background: on ? pal.selected : PROTO_TINT[p.proto.toLowerCase()] ?? 'transparent', outline: on ? `1px solid ${pal.accent}` : undefined }}>

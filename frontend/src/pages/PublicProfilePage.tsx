@@ -108,7 +108,7 @@ export default function PublicProfilePage() {
     <div className="min-h-screen flex flex-col" style={{ background: bg }}>
       <Header />
 
-      <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-12 space-y-6">
+      <main id="contenido" tabIndex={-1} className="flex-1 w-full max-w-2xl mx-auto px-4 py-12 space-y-6">
 
         {/* Back */}
         <button

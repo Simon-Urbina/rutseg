@@ -131,7 +131,7 @@ export default function DashboardPage() {
 
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: isDark ? '#EEF3FC' : '#0A1545' }}>
-      <div className="min-h-[calc(100vh-72px)]">
+      <main id="contenido" tabIndex={-1} className="min-h-[calc(100vh-72px)]">
 
         {/* Hero */}
         <div
@@ -435,7 +435,7 @@ export default function DashboardPage() {
             </div>
           </section>
         </div>
-      </div>
+      </main>
 
       <Footer />
 

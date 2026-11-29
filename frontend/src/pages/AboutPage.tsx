@@ -225,386 +225,388 @@ export default function AboutPage() {
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <Header />
+      <main id="contenido" tabIndex={-1}>
 
-      {/* ─── HERO ─── */}
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background: isDark
-            ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 80%)'
-            : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 80%)',
-        }}
-      >
-        {/* Grid */}
-        {isDark && (
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(26,63,150,0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(26,63,150,0.06) 1px, transparent 1px)
-              `,
-              backgroundSize: '50px 50px',
-              maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
-            }}
-          />
-        )}
+        {/* ─── HERO ─── */}
+        <section
+          className="relative overflow-hidden"
+          style={{
+            background: isDark
+              ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 80%)'
+              : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 80%)',
+          }}
+        >
+          {/* Grid */}
+          {isDark && (
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: `
+                  linear-gradient(rgba(26,63,150,0.06) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(26,63,150,0.06) 1px, transparent 1px)
+                `,
+                backgroundSize: '50px 50px',
+                maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
+                WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
+              }}
+            />
+          )}
 
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-            {/* Text */}
-            <div>
-              <p className="font-mono text-xs tracking-[0.22em] uppercase mb-6 animate-fade-up-1"
-                style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-                // el creador de la plataforma
-              </p>
-              <div className="flex items-center gap-5 mb-6 animate-fade-up-2">
-                <img
-                  src="/media/simon_pic.jpg"
-                  alt="Simón Urbina"
-                  className="w-20 h-20 rounded-full object-cover shrink-0"
-                  style={{
-                    border: `2px solid ${isDark ? 'rgba(37,150,190,0.35)' : 'rgba(26,63,150,0.22)'}`,
-                    boxShadow: isDark ? '0 0 24px rgba(37,150,190,0.22)' : '0 4px 16px rgba(10,21,69,0.10)',
-                  }}
-                />
-                <h1
-                  className="font-display"
-                  style={{
-                    fontSize: 'clamp(2.6rem, 5.5vw, 4.2rem)',
-                    lineHeight: 1.05,
-                    letterSpacing: '-0.015em',
-                    color: isDark ? '#C8D5EE' : '#0A1545',
-                  }}
-                >
-                  Simón<br />
-                  <span style={{ color: '#1A3F96', textShadow: isDark ? '0 0 40px rgba(26,63,150,0.5)' : 'none' }}>
-                    Urbina.
-                  </span>
-                </h1>
-              </div>
-              <p
-                className="text-lg font-light max-w-lg mb-8 animate-fade-up-3"
-                style={{ color: isDark ? '#7B9FE8' : '#2451C8', lineHeight: 1.7 }}
-              >
-                Estudiante de <strong style={{ color: isDark ? '#C8D5EE' : '#0A1545', fontWeight: 600 }}>Ingeniería de Sistemas</strong> en Colombia. Construyo software enfocado en seguridad, aprendizaje y sistemas inteligentes.
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2.5 mb-10 animate-fade-up-4">
-                {['IA & Machine Learning', 'Ciberseguridad', 'Desarrollo Web'].map(tag => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[0.6875rem] tracking-[0.14em] px-3 py-1.5 rounded-lg"
+              {/* Text */}
+              <div>
+                <p className="font-mono text-xs tracking-[0.22em] uppercase mb-6 animate-fade-up-1"
+                  style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                  // el creador de la plataforma
+                </p>
+                <div className="flex items-center gap-5 mb-6 animate-fade-up-2">
+                  <img
+                    src="/media/simon_pic.jpg"
+                    alt="Simón Urbina"
+                    className="w-20 h-20 rounded-full object-cover shrink-0"
                     style={{
-                      color: isDark ? '#7B9FE8' : '#1A3F96',
-                      background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.07)',
-                      border: `1px solid ${isDark ? 'rgba(26,63,150,0.25)' : 'rgba(26,63,150,0.18)'}`,
+                      border: `2px solid ${isDark ? 'rgba(37,150,190,0.35)' : 'rgba(26,63,150,0.22)'}`,
+                      boxShadow: isDark ? '0 0 24px rgba(37,150,190,0.22)' : '0 4px 16px rgba(10,21,69,0.10)',
+                    }}
+                  />
+                  <h1
+                    className="font-display"
+                    style={{
+                      fontSize: 'clamp(2.6rem, 5.5vw, 4.2rem)',
+                      lineHeight: 1.05,
+                      letterSpacing: '-0.015em',
+                      color: isDark ? '#C8D5EE' : '#0A1545',
                     }}
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Social links */}
-              <div className="flex flex-wrap gap-3 animate-fade-up-5">
-                {SOCIAL.map(({ label, handle, href, color, svg }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-all duration-200"
-                    style={{
-                      background: isDark ? 'rgba(13,27,70,0.7)' : '#f8faff',
-                      border: `1px solid ${isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.14)'}`,
-                      textDecoration: 'none',
-                      color: isDark ? '#7B9FE8' : '#1A3F96',
-                    }}
-                    onMouseEnter={e => {
-                      const el = e.currentTarget as HTMLElement
-                      el.style.borderColor = color
-                      el.style.background = `${color}12`
-                      el.style.color = color
-                    }}
-                    onMouseLeave={e => {
-                      const el = e.currentTarget as HTMLElement
-                      el.style.borderColor = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.14)'
-                      el.style.background = isDark ? 'rgba(13,27,70,0.7)' : '#f8faff'
-                      el.style.color = isDark ? '#7B9FE8' : '#1A3F96'
-                    }}
-                  >
-                    <span style={{ color: 'inherit' }}>{svg}</span>
-                    <div>
-                      <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase leading-none mb-0.5" style={{ color: 'inherit', opacity: 0.7 }}>{label}</p>
-                      <p className="font-mono text-[0.75rem] leading-none" style={{ color: 'inherit' }}>{handle}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Terminal card */}
-            <div className="animate-fade-up-3">
-              <div
-                className="hud-panel hud-static"
-                style={{
-                  background: 'rgba(6,13,31,0.95)',
-                  boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(26,63,150,0.08)',
-                  '--hud-border': 'rgba(26,63,150,0.35)',
-                  '--hud-border-hover': 'rgba(26,63,150,0.35)',
-                } as React.CSSProperties}
-              >
-                {/* Title bar */}
-                <div className="flex items-center gap-2 px-5 py-3" style={{ borderBottom: '1px solid rgba(26,63,150,0.14)' }}>
-                  <span className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
-                  <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
-                  <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
-                  <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.15em]" style={{ color: '#3A5AB8' }}>
-                    simon@rutseg — whoami
-                  </span>
+                    Simón<br />
+                    <span style={{ color: '#1A3F96', textShadow: isDark ? '0 0 40px rgba(26,63,150,0.5)' : 'none' }}>
+                      Urbina.
+                    </span>
+                  </h1>
                 </div>
-                {/* Content */}
-                <div className="px-6 py-5 font-mono text-[0.8125rem] space-y-2 leading-6">
-                  <p style={{ color: '#4ade80' }}>$ whoami</p>
-                  <p style={{ color: '#C8D5EE' }}>simón_urbina</p>
-                  <p style={{ color: '#4ade80' }}>$ cat perfil.txt</p>
-                  {[
-                    { key: 'nombre', value: 'Simón Jacobo Urbina Martínez' },
-                    { key: 'rol', value: 'Estudiante / Desarrollador' },
-                    { key: 'carrera', value: 'Ing. de Sistemas' },
-                    { key: 'intereses', value: 'IA · Ciberseguridad · Desarrollo' },
-                    { key: 'proyecto', value: 'RutSeg (UCHIE)' },
-                  ].map(({ key, value }) => (
-                    <p key={key}>
-                      <span style={{ color: '#2596be' }}>{key}</span>
-                      <span style={{ color: '#3A5AB8' }}>: </span>
-                      <span style={{ color: '#C8D5EE' }}>{value}</span>
-                    </p>
+                <p
+                  className="text-lg font-light max-w-lg mb-8 animate-fade-up-3"
+                  style={{ color: isDark ? '#7B9FE8' : '#2451C8', lineHeight: 1.7 }}
+                >
+                  Estudiante de <strong style={{ color: isDark ? '#C8D5EE' : '#0A1545', fontWeight: 600 }}>Ingeniería de Sistemas</strong> en Colombia. Construyo software enfocado en seguridad, aprendizaje y sistemas inteligentes.
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2.5 mb-10 animate-fade-up-4">
+                  {['IA & Machine Learning', 'Ciberseguridad', 'Desarrollo Web'].map(tag => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[0.6875rem] tracking-[0.14em] px-3 py-1.5 rounded-lg"
+                      style={{
+                        color: isDark ? '#7B9FE8' : '#1A3F96',
+                        background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.07)',
+                        border: `1px solid ${isDark ? 'rgba(26,63,150,0.25)' : 'rgba(26,63,150,0.18)'}`,
+                      }}
+                    >
+                      {tag}
+                    </span>
                   ))}
-                  <p style={{ color: '#4ade80' }}>$ <span className="cursor-blink" style={{ color: '#4ade80' }}>_</span></p>
+                </div>
+
+                {/* Social links */}
+                <div className="flex flex-wrap gap-3 animate-fade-up-5">
+                  {SOCIAL.map(({ label, handle, href, color, svg }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-all duration-200"
+                      style={{
+                        background: isDark ? 'rgba(13,27,70,0.7)' : '#f8faff',
+                        border: `1px solid ${isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.14)'}`,
+                        textDecoration: 'none',
+                        color: isDark ? '#7B9FE8' : '#1A3F96',
+                      }}
+                      onMouseEnter={e => {
+                        const el = e.currentTarget as HTMLElement
+                        el.style.borderColor = color
+                        el.style.background = `${color}12`
+                        el.style.color = color
+                      }}
+                      onMouseLeave={e => {
+                        const el = e.currentTarget as HTMLElement
+                        el.style.borderColor = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.14)'
+                        el.style.background = isDark ? 'rgba(13,27,70,0.7)' : '#f8faff'
+                        el.style.color = isDark ? '#7B9FE8' : '#1A3F96'
+                      }}
+                    >
+                      <span style={{ color: 'inherit' }}>{svg}</span>
+                      <div>
+                        <p className="font-mono text-[0.625rem] tracking-[0.14em] uppercase leading-none mb-0.5" style={{ color: 'inherit', opacity: 0.7 }}>{label}</p>
+                        <p className="font-mono text-[0.75rem] leading-none" style={{ color: 'inherit' }}>{handle}</p>
+                      </div>
+                    </a>
+                  ))}
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ─── INTERESES ─── */}
-      <section className="border-t" style={{ borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)' }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <div className="max-w-2xl mb-14">
-            <p className="font-mono text-xs tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-              // áreas de enfoque
-            </p>
-            <h2 className="font-display" style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', lineHeight: 1.15, color: isDark ? '#C8D5EE' : '#0A1545' }}>
-              Lo que me{' '}
-              <span style={{ color: '#1A3F96' }}>apasiona</span>{' '}
-              construir y aprender.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {INTERESTS.map(({ title, body, icon, accent }) => (
-              <div
-                key={title}
-                className="hud-panel p-8 cursor-default"
-                style={{
-                  background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-                  '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-                  '--hud-border-hover': `${accent}99`,
-                } as React.CSSProperties}
-              >
+              {/* Terminal card */}
+              <div className="animate-fade-up-3">
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
-                  style={{ background: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: `1px solid ${accent}30`, color: accent }}
+                  className="hud-panel hud-static"
+                  style={{
+                    background: 'rgba(6,13,31,0.95)',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(26,63,150,0.08)',
+                    '--hud-border': 'rgba(26,63,150,0.35)',
+                    '--hud-border-hover': 'rgba(26,63,150,0.35)',
+                  } as React.CSSProperties}
                 >
-                  {icon}
-                </div>
-                <h3 className="font-display mb-3" style={{ fontSize: '1.4rem', color: isDark ? '#EEF3FC' : '#0A1545' }}>
-                  {title}
-                </h3>
-                <p className="text-[0.875rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
-                  {body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── POR QUÉ RUTSEG ─── */}
-      <section
-        className="border-t relative overflow-hidden"
-        style={{
-          borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
-          background: isDark
-            ? 'linear-gradient(180deg, #060D1F 0%, #091520 100%)'
-            : 'linear-gradient(180deg, #EEF3FC 0%, #E8EEFA 100%)',
-        }}
-      >
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="font-mono text-xs tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-                // la historia detrás del proyecto
-              </p>
-              <h2 className="font-display mb-6" style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', lineHeight: 1.15, color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                Por qué existe <br></br>
-                <span style={{ color: '#2596be' }}>RutSeg</span>.
-              </h2>
-              <div className="space-y-4 text-[0.9375rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.8 }}>
-                <p>
-                  Aprender ciberseguridad en Colombia es difícil. La mayoría de recursos son en inglés, costosos o puramente teóricos. Los estudiantes terminan viendo diapositivas sobre conceptos que nunca ponen en práctica.
-                </p>
-                <p>
-                  RutSeg nació como un proyecto independiente, construido de forma autónoma, para cambiar eso: una plataforma en español, gratuita, basada en <strong style={{ color: isDark ? '#C8D5EE' : '#0A1545', fontWeight: 600 }}>laboratorios prácticos reales</strong> donde aprendes haciendo, no leyendo.
-                </p>
-                <p>
-                  Cada lab está diseñado para enseñar algo concreto que puedas aplicar. Sin relleno, sin teoría plana. Solo terminales, problemas, y el progreso que acumulas al resolverlos.
-                </p>
-              </div>
-
-            </div>
-
-            {/* Stack */}
-            <div>
-              <p className="font-mono text-xs tracking-[0.22em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-                // construido con
-              </p>
-              <div className="flex flex-wrap gap-2.5">
-                {STACK.map(({ name, category, icon }) => (
-                  <div
-                    key={name}
-                    className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl"
-                    style={{
-                      background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-                      border: `1px solid ${isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.14)'}`,
-                    }}
-                  >
-                    <span className="flex items-center justify-center shrink-0" style={{ width: 15, height: 15 }}>{icon}</span>
-                    <span className="font-mono text-[0.75rem]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{name}</span>
-                    <span className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{category}</span>
+                  {/* Title bar */}
+                  <div className="flex items-center gap-2 px-5 py-3" style={{ borderBottom: '1px solid rgba(26,63,150,0.14)' }}>
+                    <span className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
+                    <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
+                    <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
+                    <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.15em]" style={{ color: '#3A5AB8' }}>
+                      simon@rutseg — whoami
+                    </span>
                   </div>
-                ))}
-              </div>
-
-              {/* Project card */}
-              <div
-                className="hud-panel hud-static mt-8 p-6"
-                style={{
-                  background: isDark ? 'rgba(13,27,70,0.55)' : '#f0f4ff',
-                  '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
-                  '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
-                } as React.CSSProperties}
-              >
-                <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-                  // proyecto
-                </p>
-                <p className="font-display text-xl mb-1" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                  Proyecto independiente
-                </p>
-                <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
-                  Desarrollado de forma autónoma por Simón Urbina — Colombia
-                </p>
-                <p className="font-mono text-[0.6875rem] mt-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-                  Sin afiliación institucional · Gratuito y en español
-                </p>
+                  {/* Content */}
+                  <div className="px-6 py-5 font-mono text-[0.8125rem] space-y-2 leading-6">
+                    <p style={{ color: '#4ade80' }}>$ whoami</p>
+                    <p style={{ color: '#C8D5EE' }}>simón_urbina</p>
+                    <p style={{ color: '#4ade80' }}>$ cat perfil.txt</p>
+                    {[
+                      { key: 'nombre', value: 'Simón Jacobo Urbina Martínez' },
+                      { key: 'rol', value: 'Estudiante / Desarrollador' },
+                      { key: 'carrera', value: 'Ing. de Sistemas' },
+                      { key: 'intereses', value: 'IA · Ciberseguridad · Desarrollo' },
+                      { key: 'proyecto', value: 'RutSeg (UCHIE)' },
+                    ].map(({ key, value }) => (
+                      <p key={key}>
+                        <span style={{ color: '#2596be' }}>{key}</span>
+                        <span style={{ color: '#3A5AB8' }}>: </span>
+                        <span style={{ color: '#C8D5EE' }}>{value}</span>
+                      </p>
+                    ))}
+                    <p style={{ color: '#4ade80' }}>$ <span className="cursor-blink" style={{ color: '#4ade80' }}>_</span></p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── CONTACTO ─── */}
-      <section
-        className="border-t"
-        style={{ borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)' }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <div className="max-w-2xl mb-14">
-            <p className="font-mono text-xs tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-              // contacto
-            </p>
-            <h2 className="font-display mb-4" style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', lineHeight: 1.15, color: isDark ? '#C8D5EE' : '#0A1545' }}>
-              ¿Tienes alguna{' '}
-              <span style={{ color: '#2596be' }}>pregunta</span>?
-            </h2>
-            <p className="text-[0.9375rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
-              Si quieres colaborar, reportar un problema, proponer contenido o simplemente saludar, aquí están los canales directos.
-            </p>
+        {/* ─── INTERESES ─── */}
+        <section className="border-t" style={{ borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)' }}>
+          <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+            <div className="max-w-2xl mb-14">
+              <p className="font-mono text-xs tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                // áreas de enfoque
+              </p>
+              <h2 className="font-display" style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', lineHeight: 1.15, color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                Lo que me{' '}
+                <span style={{ color: '#1A3F96' }}>apasiona</span>{' '}
+                construir y aprender.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {INTERESTS.map(({ title, body, icon, accent }) => (
+                <div
+                  key={title}
+                  className="hud-panel p-8 cursor-default"
+                  style={{
+                    background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
+                    '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
+                    '--hud-border-hover': `${accent}99`,
+                  } as React.CSSProperties}
+                >
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
+                    style={{ background: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: `1px solid ${accent}30`, color: accent }}
+                  >
+                    {icon}
+                  </div>
+                  <h3 className="font-display mb-3" style={{ fontSize: '1.4rem', color: isDark ? '#EEF3FC' : '#0A1545' }}>
+                    {title}
+                  </h3>
+                  <p className="text-[0.875rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
+                    {body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {/* Correos */}
-            {EMAILS.map(({ label, handle, href, accent, logo }) => (
+        {/* ─── POR QUÉ RUTSEG ─── */}
+        <section
+          className="border-t relative overflow-hidden"
+          style={{
+            borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
+            background: isDark
+              ? 'linear-gradient(180deg, #060D1F 0%, #091520 100%)'
+              : 'linear-gradient(180deg, #EEF3FC 0%, #E8EEFA 100%)',
+          }}
+        >
+          <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <p className="font-mono text-xs tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                  // la historia detrás del proyecto
+                </p>
+                <h2 className="font-display mb-6" style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', lineHeight: 1.15, color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                  Por qué existe <br></br>
+                  <span style={{ color: '#2596be' }}>RutSeg</span>.
+                </h2>
+                <div className="space-y-4 text-[0.9375rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.8 }}>
+                  <p>
+                    Aprender ciberseguridad en Colombia es difícil. La mayoría de recursos son en inglés, costosos o puramente teóricos. Los estudiantes terminan viendo diapositivas sobre conceptos que nunca ponen en práctica.
+                  </p>
+                  <p>
+                    RutSeg nació como un proyecto independiente, construido de forma autónoma, para cambiar eso: una plataforma en español, gratuita, basada en <strong style={{ color: isDark ? '#C8D5EE' : '#0A1545', fontWeight: 600 }}>laboratorios prácticos reales</strong> donde aprendes haciendo, no leyendo.
+                  </p>
+                  <p>
+                    Cada lab está diseñado para enseñar algo concreto que puedas aplicar. Sin relleno, sin teoría plana. Solo terminales, problemas, y el progreso que acumulas al resolverlos.
+                  </p>
+                </div>
+
+              </div>
+
+              {/* Stack */}
+              <div>
+                <p className="font-mono text-xs tracking-[0.22em] uppercase mb-6" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                  // construido con
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {STACK.map(({ name, category, icon }) => (
+                    <div
+                      key={name}
+                      className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl"
+                      style={{
+                        background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
+                        border: `1px solid ${isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.14)'}`,
+                      }}
+                    >
+                      <span className="flex items-center justify-center shrink-0" style={{ width: 15, height: 15 }}>{icon}</span>
+                      <span className="font-mono text-[0.75rem]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{name}</span>
+                      <span className="font-mono text-[0.625rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>{category}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Project card */}
+                <div
+                  className="hud-panel hud-static mt-8 p-6"
+                  style={{
+                    background: isDark ? 'rgba(13,27,70,0.55)' : '#f0f4ff',
+                    '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
+                    '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.24)',
+                  } as React.CSSProperties}
+                >
+                  <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-3" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                    // proyecto
+                  </p>
+                  <p className="font-display text-xl mb-1" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                    Proyecto independiente
+                  </p>
+                  <p className="text-[0.875rem]" style={{ color: isDark ? '#4A70CC' : '#2451C8' }}>
+                    Desarrollado de forma autónoma por Simón Urbina — Colombia
+                  </p>
+                  <p className="font-mono text-[0.6875rem] mt-3" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                    Sin afiliación institucional · Gratuito y en español
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── CONTACTO ─── */}
+        <section
+          className="border-t"
+          style={{ borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)' }}
+        >
+          <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+            <div className="max-w-2xl mb-14">
+              <p className="font-mono text-xs tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                // contacto
+              </p>
+              <h2 className="font-display mb-4" style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.6rem)', lineHeight: 1.15, color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                ¿Tienes alguna{' '}
+                <span style={{ color: '#2596be' }}>pregunta</span>?
+              </h2>
+              <p className="text-[0.9375rem] font-light" style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.7 }}>
+                Si quieres colaborar, reportar un problema, proponer contenido o simplemente saludar, aquí están los canales directos.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {/* Correos */}
+              {EMAILS.map(({ label, handle, href, accent, logo }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="hud-panel p-6 flex items-center gap-4"
+                  style={{
+                    background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
+                    textDecoration: 'none',
+                    '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
+                    '--hud-border-hover': `${accent}BF`,
+                    '--hud-focus': accent,
+                  } as React.CSSProperties}
+                >
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 overflow-hidden"
+                    style={{ background: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: `1px solid ${accent}30` }}
+                  >
+                    {logo}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+                      // {label.toLowerCase()}
+                    </p>
+                    <p className="font-mono text-[0.8125rem] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                      {handle}
+                    </p>
+                  </div>
+                </a>
+              ))}
+
+              {/* LinkedIn */}
               <a
-                key={label}
-                href={href}
+                href="https://www.linkedin.com/in/simon-urbina-martinez/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hud-panel p-6 flex items-center gap-4"
                 style={{
                   background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
                   textDecoration: 'none',
                   '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-                  '--hud-border-hover': `${accent}BF`,
-                  '--hud-focus': accent,
+                  '--hud-border-hover': 'rgba(96,165,250,0.75)',
+                  '--hud-focus': '#60a5fa',
                 } as React.CSSProperties}
               >
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 overflow-hidden"
-                  style={{ background: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: `1px solid ${accent}30` }}
+                  className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: '1px solid rgba(96,165,250,0.25)', color: '#60a5fa' }}
                 >
-                  {logo}
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/>
+                  </svg>
                 </div>
                 <div className="min-w-0">
                   <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-                    // {label.toLowerCase()}
+                    // linkedin
                   </p>
                   <p className="font-mono text-[0.8125rem] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                    {handle}
+                    simon-urbina-martinez
                   </p>
                 </div>
               </a>
-            ))}
-
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/simon-urbina-martinez/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hud-panel p-6 flex items-center gap-4"
-              style={{
-                background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-                textDecoration: 'none',
-                '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-                '--hud-border-hover': 'rgba(96,165,250,0.75)',
-                '--hud-focus': '#60a5fa',
-              } as React.CSSProperties}
-            >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                style={{ background: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0.03)', border: '1px solid rgba(96,165,250,0.25)', color: '#60a5fa' }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/>
-                </svg>
-              </div>
-              <div className="min-w-0">
-                <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-                  // linkedin
-                </p>
-                <p className="font-mono text-[0.8125rem] truncate" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                  simon-urbina-martinez
-                </p>
-              </div>
-            </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+      </main>
       <Footer />
     </div>
   )

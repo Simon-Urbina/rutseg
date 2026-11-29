@@ -45,11 +45,12 @@ function InputField({
           <button
             type="button"
             onClick={() => setShow(s => !s)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 transition-opacity"
+            aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-pressed={show}
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded transition-opacity"
             style={{ color: isDark ? '#3A5AB8' : '#4A70CC', opacity: 0.7 }}
             onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
             onMouseLeave={e => (e.currentTarget.style.opacity = '0.7')}
-            tabIndex={-1}
           >
             {show ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -152,8 +153,8 @@ export default function LoginPage() {
           <div className="flex justify-end">
             <Link
               to="/forgot-password"
-              className="font-mono text-[0.625rem] tracking-[0.12em] transition-colors hover:underline"
-              style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+              className="inline-block py-1 font-mono text-[0.75rem] tracking-[0.08em] transition-colors hover:underline"
+              style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
             >
               ¿Olvidaste tu contraseña?
             </Link>

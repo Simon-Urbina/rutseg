@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext'
 import { Sparkles } from './Sparkles'
 import { badgeImage } from '../lib/leagues'
 import { PROGRESS_EVENT } from '../lib/celebrate'
+import { useDialog } from '../lib/useDialog'
 
 interface NewBadge {
   slug: string
@@ -70,12 +71,8 @@ export default function BadgeCelebration() {
     try { await api.post('/api/leagues/me/badges/seen', { slugs }) } catch { /* se mostrará otra vez */ }
   }, [queue])
 
-  useEffect(() => {
-    if (!current) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') finish() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [current, finish])
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialog(dialogRef, !!current, finish)
 
   if (!current) return null
 
@@ -92,6 +89,7 @@ export default function BadgeCelebration() {
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-6"
       style={{ background: 'rgba(6,13,31,0.72)', backdropFilter: 'blur(4px)' }}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="badge-celebration-title"

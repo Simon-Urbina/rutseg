@@ -10,12 +10,14 @@ export default function A11yMenu({ className = '' }: { className?: string }) {
   const [size, setSize] = useState<FontSize>(getFontSize)
   const [reduce, setReduce] = useState(prefersReducedMotion)
   const ref = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const panelId = useId()
 
   useEffect(() => {
     if (!open) return
     const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    // Escape cierra y devuelve el foco al botón "Aa"
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); buttonRef.current?.focus() } }
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey) }
@@ -35,6 +37,7 @@ export default function A11yMenu({ className = '' }: { className?: string }) {
   return (
     <div ref={ref} className={`relative ${className}`}>
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen(o => !o)}
         aria-label="Tamaño de letra y animaciones"

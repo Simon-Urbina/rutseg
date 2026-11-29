@@ -114,7 +114,7 @@ export default function TrialLabPage() {
     <div className="min-h-screen flex flex-col" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <Header />
 
-      <main className="flex-1 max-w-2xl mx-auto w-full px-6 py-12 sm:py-16">
+      <main id="contenido" tabIndex={-1} className="flex-1 max-w-2xl mx-auto w-full px-6 py-12 sm:py-16">
         <p
           className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4 text-center"
           style={{ color: textMuted }}
@@ -212,6 +212,7 @@ export default function TrialLabPage() {
                   return (
                     <button
                       key={i}
+                      aria-pressed={isSelected}
                       disabled={checked}
                       onClick={() => !checked && setSelected(i)}
                       className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-[0.875rem] transition-all duration-200"
@@ -231,6 +232,7 @@ export default function TrialLabPage() {
                 })}
               </div>
 
+              <div aria-live="polite">
               {checked && (
                 <div
                   className="mt-4 px-4 py-3 rounded-xl"
@@ -245,6 +247,7 @@ export default function TrialLabPage() {
                   <p className="text-[0.8125rem] leading-relaxed" style={{ color: textMain }}>{question.explanation}</p>
                 </div>
               )}
+              </div>
 
               <div className="mt-6 flex justify-end">
                 {!checked ? (

@@ -8,6 +8,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { setLabChatContext } from '../lib/labChatContext'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
+import { useDialog } from '../lib/useDialog'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { LogoIcon } from '../components/Logo'
@@ -143,6 +144,8 @@ function TerminalPanel({
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const suggest = extractCommand(activity.instructionsMarkdown)
+  const panelRef = useRef<HTMLDivElement>(null)
+  useDialog(panelRef, true, onClose, inputRef)
 
   useEffect(() => {
     const id = setInterval(() => setClock(new Date()), 1000)
@@ -215,6 +218,10 @@ function TerminalPanel({
 
       {/* Slide-in panel */}
       <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="terminal-title"
         className="fixed top-0 right-0 z-50 flex flex-col"
         style={{
           width: 'min(580px, 100vw)',
@@ -249,11 +256,12 @@ function TerminalPanel({
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round">
             <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
           </svg>
-          <span className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase flex-1 truncate" style={{ color: '#3A5AB8' }}>
+          <span id="terminal-title" className="font-mono text-[0.6875rem] tracking-[0.15em] uppercase flex-1 truncate" style={{ color: '#3A5AB8' }}>
             {activity.title}
           </span>
           <button
             onClick={onClose}
+            aria-label="Cerrar terminal"
             className="font-mono text-[0.8125rem] w-6 h-6 flex items-center justify-center rounded transition-colors"
             style={{ color: '#3A5AB8' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#f87171')}
@@ -277,7 +285,7 @@ function TerminalPanel({
             className="flex items-center gap-2 px-4 py-2.5 shrink-0"
             style={{ borderBottom: '1px solid rgba(0,200,100,0.06)', background: 'rgba(10,16,28,0.8)' }}
           >
-            <button onClick={onClose} className="w-3 h-3 rounded-full hover:opacity-80 transition-opacity" style={{ background: '#ff5f57' }} />
+            <button onClick={onClose} tabIndex={-1} aria-hidden="true" className="w-3 h-3 rounded-full hover:opacity-80 transition-opacity" style={{ background: '#ff5f57' }} />
             <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
             <span className="w-3 h-3 rounded-full" style={{ background: '#2b2b2b' }} />
             <span className="flex-1 text-center font-mono text-[0.625rem] tracking-[0.12em]" style={{ color: '#3A5AB8' }}>
@@ -288,6 +296,9 @@ function TerminalPanel({
           {/* Output */}
           <div
             ref={scrollRef}
+            role="log"
+            aria-live="polite"
+            aria-label="Salida de la terminal"
             className="flex-1 overflow-y-auto px-5 py-4 font-mono text-[0.8125rem] leading-6 space-y-0.5"
             style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
           >
@@ -297,7 +308,7 @@ function TerminalPanel({
                 {line.text || ' '}
               </p>
             ))}
-            {busy && <p style={{ color: '#4ade80' }}>▌</p>}
+            {busy && <p aria-hidden="true" style={{ color: '#4ade80' }}>▌</p>}
           </div>
 
           {/* Input */}
@@ -311,6 +322,10 @@ function TerminalPanel({
               </span>
               <input
                 ref={inputRef}
+                aria-label="Comando"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && run()}
@@ -327,6 +342,7 @@ function TerminalPanel({
                   onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#3A5AB8')}
                   title="Autocompletar comando"
+                  aria-label={`Escribir el comando sugerido: ${suggest}`}
                 >
                   tab ↹
                 </button>
@@ -353,8 +369,9 @@ function TerminalPanel({
           )}
         </div>
 
-        {/* Taskbar */}
+        {/* Taskbar (decorativa: fuera del lector de pantalla) */}
         <div
+          aria-hidden="true"
           className="relative z-10 shrink-0 flex items-center px-4 gap-3"
           style={{
             background: 'rgba(4,8,16,0.9)',
@@ -363,14 +380,13 @@ function TerminalPanel({
             paddingBottom: 'env(safe-area-inset-bottom, 0px)',
           }}
         >
-          <button className="w-7 h-7 rounded flex items-center justify-center transition-colors" style={{ color: '#1A3F96' }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#1A3F96')}>
+          {/* Barra de tareas decorativa */}
+          <span aria-hidden="true" className="w-7 h-7 rounded flex items-center justify-center" style={{ color: '#1A3F96' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
               <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
             </svg>
-          </button>
+          </span>
           <div className="flex items-center gap-1.5 px-2.5 h-6 rounded font-mono text-[0.6875rem]"
             style={{ background: 'rgba(0,200,100,0.07)', border: '1px solid rgba(0,200,100,0.14)', color: '#4ade80' }}>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -407,6 +423,8 @@ function ResultModal({
 
   const [displayScore, setDisplayScore] = useState(0)
   const [showSparkles, setShowSparkles] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialog(dialogRef, true)
 
   useEffect(() => {
     const target = Math.round(result.scorePercent)
@@ -431,6 +449,10 @@ function ResultModal({
       style={{ background: 'rgba(4,8,16,0.75)', backdropFilter: 'blur(8px)' }}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Resultado del quiz: ${Math.round(result.scorePercent)} %, ${result.correctAnswersCount} de ${result.totalQuestions} correctas. ${passed ? 'Aprobado' : 'No aprobado'}`}
         className="hud-panel hud-static w-full max-w-sm p-10 text-center space-y-7 animate-fade-up-1"
         style={{
           background: isDark ? 'rgba(13,22,50,0.97)' : '#ffffff',
@@ -569,6 +591,8 @@ function QuestionItem({
       {/* Header */}
       <button
         onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={`pregunta-${q.id}`}
         className="w-full flex items-center gap-4 px-5 py-4 text-left transition-colors"
         style={{ background: isOpen ? isDark ? 'rgba(26,63,150,0.09)' : 'rgba(26,63,150,0.04)' : 'transparent' }}
       >
@@ -586,7 +610,8 @@ function QuestionItem({
               : isDark ? '#7B9FE8' : '#1A3F96',
           }}
         >
-          {isAnswered ? (state?.isCorrect ? '✓' : '✗') : index + 1}
+          <span aria-hidden="true">{isAnswered ? (state?.isCorrect ? '✓' : '✗') : index + 1}</span>
+          {isAnswered && <span className="sr-only">{state?.isCorrect ? 'Correcta.' : 'Incorrecta.'}</span>}
         </span>
         <div className="flex-1 min-w-0">
           <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-0.5" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
@@ -608,11 +633,11 @@ function QuestionItem({
 
       {/* Body */}
       {isOpen && (
-        <div className="px-6 pb-6 pt-2 space-y-5">
+        <div id={`pregunta-${q.id}`} className="px-6 pb-6 pt-2 space-y-5">
 
           {/* Multiple choice */}
           {q.questionType === 'multiple_choice' && (
-            <div className="space-y-2.5">
+            <div className="space-y-2.5" role="group" aria-label={q.questionText}>
               {q.options.map(opt => {
                 const selected = state?.selectedOptionId === opt.id
                 const isCorrectOpt = state?.checked && state.correctOptionId === opt.id
@@ -634,6 +659,7 @@ function QuestionItem({
                 return (
                   <button
                     key={opt.id}
+                    aria-pressed={selected}
                     disabled={!!state?.checked}
                     onClick={() => !state?.checked && onSelectOption(q.id, opt.id)}
                     className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-200"
@@ -654,7 +680,9 @@ function QuestionItem({
                 )
               })}
 
-              {/* Explanation after checking */}
+              {/* Explanation after checking (anunciada al lector de pantalla) */}
+              <div aria-live="polite">
+              {state?.checked && <span className="sr-only">{state.isCorrect ? 'Respuesta correcta.' : 'Respuesta incorrecta.'}</span>}
               {state?.checked && state.explanation && (
                 <div
                   className="hud-panel hud-static mt-3 px-4 py-3"
@@ -673,6 +701,7 @@ function QuestionItem({
                   </p>
                 </div>
               )}
+              </div>
             </div>
           )}
 
@@ -967,13 +996,15 @@ export default function LabPage() {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
         <Header />
-        <div className="flex-1 flex items-center justify-center flex-col gap-4">
-          <div className="w-10 h-10 rounded-full border-2 border-t-transparent animate-spin"
-            style={{ borderColor: '#1A3F96', borderTopColor: 'transparent' }} />
-          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
-            Cargando laboratorio…
-          </p>
-        </div>
+        <main id="contenido" tabIndex={-1} className="flex-1 flex flex-col">
+          <div className="flex-1 flex items-center justify-center flex-col gap-4">
+            <div className="w-10 h-10 rounded-full border-2 border-t-transparent animate-spin"
+              style={{ borderColor: '#1A3F96', borderTopColor: 'transparent' }} />
+            <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase" style={{ color: isDark ? '#3A5AB8' : '#1A3F96' }}>
+              Cargando laboratorio…
+            </p>
+          </div>
+        </main>
         <Footer />
       </div>
     )
@@ -983,14 +1014,16 @@ export default function LabPage() {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
         <Header />
-        <div className="flex-1 flex items-center justify-center flex-col gap-6">
-          <p className="font-display text-xl" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
-            {error ?? 'Laboratorio no encontrado.'}
-          </p>
-          <button onClick={() => navigate(`/courses/${slug}`)} className="btn-neon px-6 py-3 rounded-xl text-[0.875rem]">
-            ← Volver al curso
-          </button>
-        </div>
+        <main id="contenido" tabIndex={-1} className="flex-1 flex flex-col">
+          <div className="flex-1 flex items-center justify-center flex-col gap-6">
+            <p className="font-display text-xl" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+              {error ?? 'Laboratorio no encontrado.'}
+            </p>
+            <button onClick={() => navigate(`/courses/${slug}`)} className="btn-neon px-6 py-3 rounded-xl text-[0.875rem]">
+              ← Volver al curso
+            </button>
+          </div>
+        </main>
         <Footer />
       </div>
     )
@@ -1002,7 +1035,7 @@ export default function LabPage() {
     <div className="min-h-screen flex flex-col" style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
       <Header />
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 space-y-14">
+      <main id="contenido" tabIndex={-1} className="flex-1 max-w-4xl mx-auto w-full px-6 py-12 space-y-14">
 
         {/* Lab title */}
         <div className="animate-fade-up-1">

@@ -168,160 +168,162 @@ export default function CoursePage() {
   return (
     <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', minHeight: '100vh' }}>
       <Header />
+      <main id="contenido" tabIndex={-1}>
 
-      {/* ── Hero ── */}
-      <section
-        className="relative overflow-hidden border-b"
-        style={{
-          borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
-          background: isDark
-            ? 'linear-gradient(155deg, #0D1630 0%, #060D1F 100%)'
-            : 'linear-gradient(155deg, #E8EEFA 0%, #EEF3FC 100%)',
-        }}
-      >
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-12">
-          {/* Back */}
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="flex items-center gap-2 mb-8 font-mono text-[0.6875rem] tracking-[0.2em] uppercase transition-colors"
-            style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = isDark ? diff.color : diff.textColor }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#3A5AB8' : '#4A70CC' }}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-            Dashboard
-          </button>
-
-          {/* Badges */}
-          <div className="flex items-center gap-3 mb-5 animate-fade-up-1">
-            <span
-              className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded"
-              style={{ color: isDark ? diff.color : diff.textColor, background: `${diff.color}12`, border: `1px solid ${diff.color}30` }}
+        {/* ── Hero ── */}
+        <section
+          className="relative overflow-hidden border-b"
+          style={{
+            borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
+            background: isDark
+              ? 'linear-gradient(155deg, #0D1630 0%, #060D1F 100%)'
+              : 'linear-gradient(155deg, #E8EEFA 0%, #EEF3FC 100%)',
+          }}
+        >
+          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-12">
+            {/* Back */}
+            <button
+              onClick={() => navigate('/dashboard')}
+              className="flex items-center gap-2 mb-8 font-mono text-[0.6875rem] tracking-[0.2em] uppercase transition-colors"
+              style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = isDark ? diff.color : diff.textColor }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = isDark ? '#3A5AB8' : '#4A70CC' }}
             >
-              {diff.label}
-            </span>
-            {course.isEnrolled && (
-              <span
-                className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded flex items-center gap-1.5"
-                style={{ color: '#52ad70', background: 'rgba(82,173,112,0.08)', border: '1px solid rgba(82,173,112,0.25)' }}
-              >
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                Inscrito
-              </span>
-            )}
-            {course.standardReference && (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              Dashboard
+            </button>
+
+            {/* Badges */}
+            <div className="flex items-center gap-3 mb-5 animate-fade-up-1">
               <span
                 className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded"
-                style={{ color: isDark ? '#7B9FE8' : '#1A3F96', background: 'rgba(37,150,190,0.08)', border: '1px solid rgba(37,150,190,0.25)' }}
-                title={course.standardReference.startsWith('OWASP') ? 'Versión del estándar en la que se basa el contenido' : 'Dónde encaja este curso en la ruta'}
+                style={{ color: isDark ? diff.color : diff.textColor, background: `${diff.color}12`, border: `1px solid ${diff.color}30` }}
               >
-                {course.standardReference}
+                {diff.label}
               </span>
-            )}
-          </div>
-
-          <h1
-            className="font-display mb-4 animate-fade-up-1"
-            style={{ fontSize: 'clamp(2rem,5vw,3.2rem)', lineHeight: 1.1, color: isDark ? '#C8D5EE' : '#0A1545' }}
-          >
-            {course.title}
-          </h1>
-
-          {course.description && (
-            <p
-              className="text-base font-light max-w-2xl mb-8 animate-fade-up-2"
-              style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
-            >
-              {course.description}
-            </p>
-          )}
-
-          {/* Stats */}
-          <div className="flex items-center gap-6 flex-wrap animate-fade-up-2">
-            <HeroStat label="Módulos"      value={course.moduleCount.toString()}              accent={isDark ? diff.color : diff.textColor} isDark={isDark} />
-            <Divider isDark={isDark} />
-            <HeroStat label="Laboratorios" value={course.labCount.toString()}                 accent={isDark ? diff.color : diff.textColor} isDark={isDark} />
-            <Divider isDark={isDark} />
-            <HeroStat label="Puntos"       value={course.totalPoints.toLocaleString('es-CO')} accent={isDark ? '#F5C500' : '#998000'}       isDark={isDark} />
-          </div>
-
-          {/* Progress bar */}
-          {course.isEnrolled && total > 0 && (
-            <div className="mt-8 max-w-sm animate-fade-up-3">
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? diff.color : diff.textColor }}>
-                  Tu progreso
+              {course.isEnrolled && (
+                <span
+                  className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded flex items-center gap-1.5"
+                  style={{ color: '#52ad70', background: 'rgba(82,173,112,0.08)', border: '1px solid rgba(82,173,112,0.25)' }}
+                >
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  Inscrito
                 </span>
-                <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-                  <span className="num-display" style={{ fontSize: '0.85rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                    {completed}
-                  </span>
-                  {' / '}{total} labs
+              )}
+              {course.standardReference && (
+                <span
+                  className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded"
+                  style={{ color: isDark ? '#7B9FE8' : '#1A3F96', background: 'rgba(37,150,190,0.08)', border: '1px solid rgba(37,150,190,0.25)' }}
+                  title={course.standardReference.startsWith('OWASP') ? 'Versión del estándar en la que se basa el contenido' : 'Dónde encaja este curso en la ruta'}
+                >
+                  {course.standardReference}
                 </span>
-              </div>
-              <div className="h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.08)' }}>
-                <div
-                  className="h-full rounded-full transition-all duration-700"
-                  style={{
-                    width: `${pct}%`,
-                    background: `linear-gradient(90deg, ${diff.color}, ${diff.color}bb)`,
-                    minWidth: completed > 0 ? '6px' : '0',
-                  }}
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Certificado */}
-          {course.isEnrolled && (course.hasCertificate || (total > 0 && completed === total)) && (
-            <div className="mt-6 animate-fade-up-3">
-              <button
-                onClick={handleDownloadCertificate}
-                disabled={downloadingCert}
-                className="btn-gold text-[0.875rem] disabled:opacity-60 disabled:cursor-wait"
-              >
-                {downloadingCert ? 'Generando…' : 'Descargar certificado'}
-              </button>
-              <p className="mt-2.5 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-                Pon tu nombre completo real en tu perfil para un certificado más profesional.
-              </p>
-              {user && (
-                <p className="mt-1 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
-                  ¿Lo quieres en LinkedIn?{' '}
-                  <Link to={`/u/${user.username}`} className="underline hover:no-underline">
-                    Añádelo desde tu perfil público
-                  </Link>{' '}
-                  con su código de verificación.
-                </p>
               )}
             </div>
-          )}
+
+            <h1
+              className="font-display mb-4 animate-fade-up-1"
+              style={{ fontSize: 'clamp(2rem,5vw,3.2rem)', lineHeight: 1.1, color: isDark ? '#C8D5EE' : '#0A1545' }}
+            >
+              {course.title}
+            </h1>
+
+            {course.description && (
+              <p
+                className="text-base font-light max-w-2xl mb-8 animate-fade-up-2"
+                style={{ color: isDark ? '#4A70CC' : '#2451C8', lineHeight: 1.65 }}
+              >
+                {course.description}
+              </p>
+            )}
+
+            {/* Stats */}
+            <div className="flex items-center gap-6 flex-wrap animate-fade-up-2">
+              <HeroStat label="Módulos"      value={course.moduleCount.toString()}              accent={isDark ? diff.color : diff.textColor} isDark={isDark} />
+              <Divider isDark={isDark} />
+              <HeroStat label="Laboratorios" value={course.labCount.toString()}                 accent={isDark ? diff.color : diff.textColor} isDark={isDark} />
+              <Divider isDark={isDark} />
+              <HeroStat label="Puntos"       value={course.totalPoints.toLocaleString('es-CO')} accent={isDark ? '#F5C500' : '#998000'}       isDark={isDark} />
+            </div>
+
+            {/* Progress bar */}
+            {course.isEnrolled && total > 0 && (
+              <div className="mt-8 max-w-sm animate-fade-up-3">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? diff.color : diff.textColor }}>
+                    Tu progreso
+                  </span>
+                  <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                    <span className="num-display" style={{ fontSize: '0.85rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
+                      {completed}
+                    </span>
+                    {' / '}{total} labs
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.08)' }}>
+                  <div
+                    className="h-full rounded-full transition-all duration-700"
+                    style={{
+                      width: `${pct}%`,
+                      background: `linear-gradient(90deg, ${diff.color}, ${diff.color}bb)`,
+                      minWidth: completed > 0 ? '6px' : '0',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Certificado */}
+            {course.isEnrolled && (course.hasCertificate || (total > 0 && completed === total)) && (
+              <div className="mt-6 animate-fade-up-3">
+                <button
+                  onClick={handleDownloadCertificate}
+                  disabled={downloadingCert}
+                  className="btn-gold text-[0.875rem] disabled:opacity-60 disabled:cursor-wait"
+                >
+                  {downloadingCert ? 'Generando…' : 'Descargar certificado'}
+                </button>
+                <p className="mt-2.5 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                  Pon tu nombre completo real en tu perfil para un certificado más profesional.
+                </p>
+                {user && (
+                  <p className="mt-1 text-[0.75rem] font-light" style={{ color: isDark ? '#3A5AB8' : '#4A70CC' }}>
+                    ¿Lo quieres en LinkedIn?{' '}
+                    <Link to={`/u/${user.username}`} className="underline hover:no-underline">
+                      Añádelo desde tu perfil público
+                    </Link>{' '}
+                    con su código de verificación.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ── Module path ── */}
+        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 space-y-2">
+          {modules.length === 0
+            ? <EmptyModules isDark={isDark} />
+            : modules.map((mod, idx) => (
+                <ModuleSection
+                  key={mod.id}
+                  mod={mod}
+                  modIdx={idx}
+                  course={course}
+                  isDark={isDark}
+                  onLabClick={lab =>
+                    navigate(`/courses/${slug}/${mod.slug}/${lab.slug}`)
+                  }
+                />
+              ))
+          }
         </div>
-      </section>
 
-      {/* ── Module path ── */}
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 space-y-2">
-        {modules.length === 0
-          ? <EmptyModules isDark={isDark} />
-          : modules.map((mod, idx) => (
-              <ModuleSection
-                key={mod.id}
-                mod={mod}
-                modIdx={idx}
-                course={course}
-                isDark={isDark}
-                onLabClick={lab =>
-                  navigate(`/courses/${slug}/${mod.slug}/${lab.slug}`)
-                }
-              />
-            ))
-        }
-      </div>
-
+      </main>
       <Footer />
     </div>
   )
@@ -444,6 +446,7 @@ function ModuleProgress({ labs, isDark }: { labs: Lab[]; isDark: boolean }) {
       <div
         className="flex gap-1"
         role="progressbar"
+        aria-label="Progreso del curso"
         aria-valuemin={0}
         aria-valuemax={labs.length}
         aria-valuenow={done}
@@ -556,7 +559,10 @@ function LabRow({ lab, status, isLeft, isDark, onClick }: {
 
       {/* Node */}
       <div className="relative flex items-center justify-center" style={{ zIndex: 10 }}>
+        {/* Duplica la tarjeta del lab (que es el botón accesible): fuera del teclado y del lector */}
         <button
+          tabIndex={-1}
+          aria-hidden="true"
           disabled={!clickable}
           onClick={clickable ? onClick : undefined}
           onMouseEnter={() => { if (clickable) setHovered(true)  }}
