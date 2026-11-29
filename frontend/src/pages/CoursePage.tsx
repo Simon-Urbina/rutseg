@@ -217,7 +217,7 @@ export default function CoursePage() {
               <span
                 className="font-mono text-[10px] tracking-[0.22em] px-3 py-1.5 rounded"
                 style={{ color: isDark ? '#7B9FE8' : '#1A3F96', background: 'rgba(37,150,190,0.08)', border: '1px solid rgba(37,150,190,0.25)' }}
-                title="Versión del estándar en la que se basa el contenido"
+                title={course.standardReference.startsWith('OWASP') ? 'Versión del estándar en la que se basa el contenido' : 'Dónde encaja este curso en la ruta'}
               >
                 {course.standardReference}
               </span>

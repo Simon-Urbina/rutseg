@@ -129,6 +129,7 @@ SYNC_FUNCTION = r"""
 --   · si una actividad cambia de tipo o de respuesta, borra su avance anterior;
 --   · recalcula preguntas requeridas, minutos estimados y puntos de cada lab;
 --   · falla si el curso tiene labs que no están en la definición.
+--   · deja la fecha de revisión del curso (content_reviewed_at) en el día en que se aplica (hora de Colombia).
 CREATE OR REPLACE FUNCTION sync_course_content(p jsonb)
 RETURNS void
 LANGUAGE plpgsql
@@ -139,11 +140,13 @@ DECLARE
   m jsonb; l jsonb; q jsonb; a jsonb;
   mpos int := 0; lpos int; qpos int; opos int; v_expected text;
 BEGIN
-  INSERT INTO courses (slug, title, description, difficulty, is_published, standard_reference, created_by)
+  INSERT INTO courses (slug, title, description, difficulty, is_published, standard_reference, content_reviewed_at, created_by)
   VALUES (p->>'slug', p->>'title', p->>'description', (p->>'difficulty')::course_diff, COALESCE((p->>'published')::boolean, TRUE),
-    p->>'standard_reference', (SELECT id FROM users WHERE role = 'admin' ORDER BY created_at LIMIT 1))
+    p->>'standard_reference', (now() AT TIME ZONE 'America/Bogota')::date,
+    (SELECT id FROM users WHERE role = 'admin' ORDER BY created_at LIMIT 1))
   ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description,
-    difficulty = EXCLUDED.difficulty, is_published = EXCLUDED.is_published, standard_reference = EXCLUDED.standard_reference
+    difficulty = EXCLUDED.difficulty, is_published = EXCLUDED.is_published, standard_reference = EXCLUDED.standard_reference,
+    content_reviewed_at = EXCLUDED.content_reviewed_at
   RETURNING id INTO v_course;
 
   -- Libera las posiciones para reordenar sin chocar con los índices únicos

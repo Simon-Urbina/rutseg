@@ -7,7 +7,7 @@
    "titulo": "Fundamentos de Ciberseguridad",
    "ruta": "/courses/fundamentos-ciberseguridad",
    "dificultad": "principiante",
-   "estandar": "",
+   "estandar": "Punto de partida",
    "descripcion": "El punto de partida de RutSeg. Empiezas por las reglas: qué es el hacking ético y qué dice la ley colombiana. Luego entiendes cómo hablan la web y la red, reconoces un servidor con Nmap, Gobuster, curl y Nikto, tienes tu primer contacto con la inyección SQL y el XSS desde el código, y terminas escribiendo un reporte responsable. Todo con actividades prácticas en un entorno simulado.",
    "modulos": [
     {
@@ -47,7 +47,7 @@
    "titulo": "Seguridad en Redes y Criptografía",
    "ruta": "/courses/redes-criptografia",
    "dificultad": "intermedio",
-   "estandar": "",
+   "estandar": "Complementario",
    "descripcion": "Cómo funcionan por dentro los protocolos que usas todos los días y cómo se protegen. Lees banderas de TCP y escaneos, registros y túneles DNS y el saludo de TLS; capturas tráfico con tcpdump y Wireshark y detectas un ataque de envenenamiento ARP; y aplicas hashing, cifrado simétrico con AES y criptografía asimétrica con firmas. Con un visor de paquetes y actividades prácticas en un entorno simulado.",
    "modulos": [
     {
@@ -84,7 +84,7 @@
    "titulo": "Pentesting Avanzado y Escalada de Privilegios",
    "ruta": "/courses/pentesting-avanzado",
    "dificultad": "avanzado",
-   "estandar": "",
+   "estandar": "Complementario",
    "descripcion": "Qué pasa después de entrar a un sistema, siempre con autorización. Escalas privilegios en Linux (SUID y sudo, PATH hijacking, tareas cron), entiendes la post-explotación (shells reversas y persistencia) desde el ataque y la defensa, ves cómo funciona la memoria y qué protege contra los desbordamientos, y recorres un dominio de Active Directory —Kerberos, robo de credenciales, Pass-the-Hash y Kerberoasting— con su detección y defensa. Con un visualizador de memoria y actividades en un entorno simulado.",
    "modulos": [
     {

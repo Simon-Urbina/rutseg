@@ -76,7 +76,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
           <p
             className="font-mono text-[10px] tracking-[0.16em] uppercase mb-2"
             style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}
-            title="Versión del estándar en la que se basa el contenido"
+            title={course.standardReference.startsWith('OWASP') ? 'Versión del estándar en la que se basa el contenido' : 'Dónde encaja este curso en la ruta'}
           >
             {course.standardReference}
           </p>

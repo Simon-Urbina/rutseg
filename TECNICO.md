@@ -193,7 +193,7 @@ python3 build8.py --check  # y para OWASP A09 y A10
 python3 build8.py
 ```
 
-La validación exige entre 5 y 20 preguntas por lab, una sola opción correcta, que la correcta no sea mucho más larga que las demás ni caiga en la misma posición en 4 o más preguntas del lab, y revisa que cada actividad tenga lo que necesita. El SQL generado llama a `sync_course_content(jsonb)`, que actualiza el curso en su lugar sin perder el progreso: los labs se identifican por su slug y las preguntas por su número. No borra labs; si en la base hay un lab que la definición no tiene, falla para que se decida qué hacer con él.
+La validación exige entre 5 y 20 preguntas por lab, una sola opción correcta, que la correcta no sea mucho más larga que las demás ni caiga en la misma posición en 4 o más preguntas del lab, y revisa que cada actividad tenga lo que necesita. El SQL generado llama a `sync_course_content(jsonb)`, que actualiza el curso en su lugar sin perder el progreso: los labs se identifican por su slug y las preguntas por su número. No borra labs; si en la base hay un lab que la definición no tiene, falla para que se decida qué hacer con él. También deja `content_reviewed_at` en el día en que se aplica.
 
 Después de cambiar cualquier curso, regenera también lo que Uchi sabe de los labs (objetivo, temas, idea clave y ruta de cada uno, nunca preguntas ni soluciones):
 
@@ -544,7 +544,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | Tabla | Descripción |
 |-------|-------------|
 | `users` | Usuarios con soft-delete (`deleted_at`) |
-| `courses` | Cursos con slug único y dificultad (`principiante`, `intermedio`, `avanzado`) |
+| `courses` | Cursos con slug único y dificultad (`principiante`, `intermedio`, `avanzado`); `standard_reference` ("OWASP Top 10:2025 · A0X", o "Punto de partida" / "Complementario" en los que no son OWASP) y `content_reviewed_at` (fecha de la última revisión del contenido) |
 | `course_modules` | Módulos ordenados por posición dentro de un curso |
 | `laboratories` | Laboratorios con contenido Markdown, puntos y quiz de mínimo 5 preguntas (máx. 20). Los puntos siguen `recommended_lab_points` (100 / 150 / 200 según la dificultad del curso + 50 por actividad). `ethics_notice` muestra el aviso de uso ético y legal (Ley 1273 de 2009). `estimated_minutes` se calcula con la función `estimate_lab_minutes` (lectura a 150 palabras/min + 0,75 min por pregunta + 3 min por actividad de terminal) |
 | `laboratory_questions` | Preguntas tipo `multiple_choice` o `activity_response` |

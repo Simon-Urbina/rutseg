@@ -25,7 +25,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
 | 6 | Analíticas (§6) | 🟡 Base hecha | Eventos que faltan y retención |
-| 7 | OWASP visible (§7) | 🟡 Casi | Fecha de revisión y etiquetas de los cursos que no son OWASP |
+| 7 | OWASP visible (§7) | 🟡 Casi | "Qué cambió de 2021 a 2025" |
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown, código y spoilers |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
@@ -269,17 +269,17 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 ## 7. Cursos con la versión de OWASP visible
 
-- [ ] **Fecha de revisión** (`courses.content_reviewed_at`): está vacía en los 13 cursos, aunque la remodelación los revisó todos. Opciones: ⭐ **A.** llenarla con la fecha de su tanda y que `sync_course_content` la actualice cada vez que se aplique un curso; **B.** llenarla a mano desde el admin.
-- [ ] **Etiqueta de los cursos que no son OWASP** (Fundamentos, Redes y Pentesting no tienen `standard_reference`). Opciones: ⭐ **A.** una etiqueta simple: "Punto de partida" en Fundamentos y "Complementario" en Redes y Pentesting; **B.** el marco en que se apoyan (p. ej. MITRE ATT&CK en Pentesting), más preciso pero más difícil de sostener.
 - [ ] **"Qué cambió de 2021 a 2025"** en el OWASP Top 10. Opciones: ⭐ **A.** un lab corto al inicio de A01, para quien llega de material de 2021; **B.** una página pública fuera de los cursos, que además ayuda al SEO (§10).
 - [ ] Revisión anual del contenido; la próxima edición del Top 10 se espera alrededor de 2029.
 
 <details>
-<summary>Hecho</summary>
+<summary>Hecho (2026-11-26 al 2026-11-28)</summary>
 
 - [x] Corrección de A02 (es la #2 del Top 10:2025, no la #1).
 - [x] Columnas `standard_reference` y `content_reviewed_at`; los 10 cursos OWASP con "OWASP Top 10:2025 · A0X", visible en las tarjetas y la página del curso, editable desde el admin y conocida por Uchi.
 - [x] SSRF dentro de A01; A03 (cadena de suministro) y A10 (condiciones excepcionales) como categorías nuevas de 2025. Los 10 cursos revisados contra el Top 10:2025 en la remodelación.
+- [x] **Fecha de revisión** (2026-11-28, opción A): `content_reviewed_at` con la fecha de la tanda de cada curso (27 o 28 de noviembre) y `sync_course_content` la pone en el día en que se aplica un curso (hora de Colombia). Migración `2026-11-28_fecha_revision_etiquetas.sql`, aplicada en producción.
+- [x] **Etiqueta de los cursos que no son OWASP** (2026-11-28, opción A): "Punto de partida" en Fundamentos y "Complementario" en Redes y Pentesting, en la base y en sus definiciones (para que un sync no las borre); Uchi ya las conoce.
 </details>
 
 ---
@@ -365,7 +365,6 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [ ] Lighthouse, axe y WAVE, y prueba a mano con teclado y con NVDA.
 - [ ] Página de **Accesibilidad** con lo que se ofrece y un canal para reportar barreras.
 - [ ] Probarlo con al menos una persona con baja visión o daltonismo.
-
 
 <details>
 <summary>Hecho (2026-11-28)</summary>

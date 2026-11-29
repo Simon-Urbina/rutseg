@@ -14,5 +14,6 @@ CURSO = Course(
         'responsable. Todo con actividades prácticas en un entorno simulado.'
     ),
     difficulty='principiante',
+    standard_reference='Punto de partida',
     modules=[MODULO_1, MODULO_2, MODULO_3],
 )

@@ -14,5 +14,6 @@ CURSO = Course(
         'Con un visor de paquetes y actividades prácticas en un entorno simulado.'
     ),
     difficulty='intermedio',
+    standard_reference='Complementario',
     modules=[MODULO_1, MODULO_2, MODULO_3],
 )
