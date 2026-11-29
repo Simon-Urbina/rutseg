@@ -527,3 +527,82 @@ html:not(.dark) [style^="color: rgb(37, 150, 190)"],
 html:not(.dark) [style*="; color: rgb(37, 150, 190)"] {
   color: #17698A !important;
 }
+
+/* ────────────────────────────────────────────────
+   MODOS DE ACCESIBILIDAD (menú "Accesibilidad", lib/a11y.ts)
+   Daltonismo y contraste alto son un `filter` en <html> (lo pone applyA11y).
+──────────────────────────────────────────────── */
+
+/* Botones más grandes: objetivos táctiles de al menos 44 × 44 px (WCAG 2.5.5) */
+html.a11y-large-targets :is(button, [role="button"], [role="switch"], select, summary, .btn-neon, .btn-ghost-light) {
+  min-height: 44px;
+  min-width: 44px;
+}
+html.a11y-large-targets :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+  min-height: 48px;
+}
+html.a11y-large-targets :is(input[type="checkbox"], input[type="radio"]) {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+html.a11y-large-targets :is(header nav a, footer a, #contenido a:not([class*="btn"])) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Tipo de letra alternativo (el código y las cifras siguen en monoespaciada) */
+html[data-typeface="legible"] body :not(code, pre, pre *, kbd, samp, .font-mono, .num-display, [style*="font-mono"], [style*="Mono"]) {
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+}
+html[data-typeface="lexend"] body :not(code, pre, pre *, kbd, samp, .font-mono, .num-display, [style*="font-mono"], [style*="Mono"]) {
+  font-family: 'Lexend', sans-serif !important;
+}
+
+/* Más espacio en el texto (WCAG 1.4.12) */
+html.a11y-wide-spacing :is(p, li, dd, dt, label, blockquote, td, th, figcaption, textarea) {
+  line-height: 1.8 !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.12em !important;
+}
+html.a11y-wide-spacing p { margin-bottom: 0.75em; }
+
+/* Subrayar enlaces (para no depender del color) */
+html.a11y-underline-links a:not(.btn-neon):not(.btn-ghost-light):not([class*="rounded-xl"]):not([class*="rounded-full"]) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Contraste alto: textos secundarios y bordes más marcados, sin tocar el fondo */
+html.dark.a11y-high-contrast [style^="color: rgb(114, 144, 220)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(114, 144, 220)"],
+html.dark.a11y-high-contrast [style^="color: rgb(123, 159, 232)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(123, 159, 232)"],
+html.dark.a11y-high-contrast [style^="color: rgb(138, 166, 234)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(138, 166, 234)"],
+html.dark.a11y-high-contrast [style^="color: rgb(147, 176, 240)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(147, 176, 240)"],
+html.dark.a11y-high-contrast [style^="color: rgb(157, 178, 230)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(157, 178, 230)"],
+html.dark.a11y-high-contrast [style^="color: rgb(74, 112, 204)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(74, 112, 204)"],
+html.dark.a11y-high-contrast [style^="color: rgb(58, 90, 184)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(58, 90, 184)"],
+html.dark.a11y-high-contrast [style^="color: rgb(169, 190, 235)"],
+html.dark.a11y-high-contrast [style*="; color: rgb(169, 190, 235)"] {
+  color: #E3EAF8 !important;
+}
+html:not(.dark).a11y-high-contrast [style^="color: rgb(58, 95, 187)"],
+html:not(.dark).a11y-high-contrast [style*="; color: rgb(58, 95, 187)"],
+html:not(.dark).a11y-high-contrast [style^="color: rgb(36, 81, 200)"],
+html:not(.dark).a11y-high-contrast [style*="; color: rgb(36, 81, 200)"],
+html:not(.dark).a11y-high-contrast [style^="color: rgb(74, 112, 204)"],
+html:not(.dark).a11y-high-contrast [style*="; color: rgb(74, 112, 204)"],
+html:not(.dark).a11y-high-contrast [style^="color: rgb(93, 119, 182)"],
+html:not(.dark).a11y-high-contrast [style*="; color: rgb(93, 119, 182)"] {
+  color: #0A1545 !important;
+}
+html.dark.a11y-high-contrast :is(.hud-panel, .tech-input, [class*="border"]) { border-color: rgba(200, 215, 245, 0.55) !important; }
+html:not(.dark).a11y-high-contrast :is(.hud-panel, .tech-input, [class*="border"]) { border-color: rgba(10, 21, 69, 0.55) !important; }
+html.a11y-high-contrast ::placeholder { opacity: 1; color: currentColor !important; }

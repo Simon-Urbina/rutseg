@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { LogoWordmark } from './Logo'
 import ThemeToggle from './ThemeToggle'
-import A11yMenu from './A11yMenu'
+import AccessibilityMenu from './AccessibilityMenu'
 import PixelHeart from './PixelHeart'
 
 function AvatarCircle({ avatarImage, isDark, size = 28 }: { avatarImage: string | null; isDark: boolean; size?: number }) {
@@ -108,7 +108,7 @@ export default function Header() {
             </Link>
           )}
 
-          <A11yMenu />
+          <AccessibilityMenu showLabel />
           <ThemeToggle />
 
           {user ? (
@@ -163,7 +163,7 @@ export default function Header() {
 
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-3">
-          <A11yMenu />
+          <AccessibilityMenu />
           <ThemeToggle />
           <button
             onClick={() => setMenuOpen(o => !o)}

@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console y §11 teclado, lector de pantalla y contraste)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console y §11 teclado, lector de pantalla, contraste y menú de accesibilidad)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -29,7 +29,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | 🟡 Avanzado | Registrar el sitio en Google Search Console; PWA, CTF mensual, referidos |
-| 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Prueba con NVDA, modo de alto contraste, daltonismo y el rediseño |
+| 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Prueba con NVDA y con personas, guardar las preferencias en el perfil y el rediseño |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
@@ -359,13 +359,10 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
   - En ambas: quitar lo que se ve hecho por IA (degradados y brillos genéricos, emojis decorativos, tarjetas todas iguales, textos con tono de anuncio), un objetivo principal por pantalla y que siempre se vea dónde está el estudiante (curso → módulo → lab). La identidad propia sale de la fauna de las insignias y del logo nuevo (§9: azules `#1E5FD9`, `#012263` y `#04BCE1`, amarillo `#FDC010`).
 
 ### Visión
-- [ ] Guardar el tamaño de letra y "reducir animaciones" también en el perfil (hoy solo en el navegador), y probar el zoom del navegador al 200 % sin desplazamiento lateral.
-- [ ] **Daltonismo.** ⭐ Nunca solo el color para transmitir algo (correcto/incorrecto, estado de un lab, gráficas): siempre ícono o texto, y una paleta segura para daltónicos (Okabe-Ito) en las gráficas. Probar con simuladores de protanopia, deuteranopia y tritanopia.
-- [ ] **Modo de alto contraste** (el contraste AA ya está, ver "Hecho"). Opciones: ⭐ **A.** una opción más en el menú **Aa** que suba bordes y textos secundarios al máximo y quite transparencias; **B.** respetar solo `prefers-contrast: more` del sistema.
-- [ ] Opción de fuente para dislexia y de más espacio entre líneas.
+- [ ] Guardar las preferencias del menú **Accesibilidad** también en el perfil (hoy solo en el navegador, así que hay que elegirlas de nuevo en otro equipo), y probar el zoom del navegador al 200 % sin desplazamiento lateral.
+- [ ] **Daltonismo, lo que falta:** revisar que nada dependa solo del color (los estados de lab y del quiz ya llevan texto o ✓ ✗; faltan las gráficas de Analíticas) y pasar esas gráficas a una paleta segura (Okabe-Ito).
 
 ### Movilidad, audición y atención
-- [ ] Objetivos táctiles de al menos 44 × 44 px; nada que exija gestos precisos.
 - [ ] Subtítulos en todo video; nada que dependa solo de un sonido.
 - [ ] Lenguaje claro, sin límites de tiempo y errores que digan cómo arreglarse.
 
@@ -380,6 +377,13 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [x] **Textos que no eran ciertos:** la tarjeta "Entornos de ejecución aislados" (contenedores en la nube) pasó a "Todo en el navegador" (actividades simuladas, sin instalar nada); "acceso directo a terminales y sistemas vulnerables" → "terminales y sistemas vulnerables simulados"; en la demo, "terminal real, más de 50 ejercicios" → "terminal simulada, más de 180 actividades interactivas" y "laboratorios reales" → "laboratorios prácticos".
 - [x] **Tamaño de letra ajustable** (A− 87,5 %, A 100 %, A+ 115 %, A++ 130 %) desde el botón **Aa** del encabezado y de las pantallas de acceso; todo el texto pasó de `px` a `rem` (596 clases y 17 estilos) para que escale. Se guarda en el navegador (`lib/a11y.ts`).
 - [x] **Reducir animaciones**: sigue `prefers-reduced-motion` del sistema hasta que la persona elija en el menú **Aa**; apaga animaciones y transiciones (`html.reduce-motion`) y los destellos.
+- [x] **Menú "Accesibilidad"** en el encabezado (2026-11-29; antes era el botón **Aa**). En PC, categorías a la izquierda y sus opciones a la derecha; en el celular, lista y al tocar entra a las opciones. Se guarda en el navegador y tiene "Restablecer":
+  - **Tamaño de letra:** −A, A, A+, A++.
+  - **Daltonismo:** protanopía, deuteranopía y tritanopía, con vista previa de los colores de RutSeg. Es un filtro de corrección sobre toda la página (matrices de Machado 2009 en `lib/a11y.ts`).
+  - **Botones más grandes:** botones, casillas y enlaces de al menos 44 × 44 px.
+  - **Contraste alto:** aclara los textos secundarios (u oscurece, en tema claro) y marca los bordes, sin oscurecer el fondo ni quitar los colores de marca.
+  - **Tipo de letra:** Atkinson Hyperlegible (baja visión) o Lexend (dislexia); se cargan solo si alguien las elige.
+  - **Espacio en el texto** (WCAG 1.4.12), **subrayar enlaces** y **reducir animaciones**.
 - [x] **Contraste AA** (2026-11-29): axe pasó de 138 elementos con contraste bajo en tema oscuro y 82 en claro a **0 en los dos**, en 15 páginas (landing, acceso, demo, Acerca de, Dashboard, curso, lab, foro, Ligas, perfil, políticas, donar y bienvenida). Los rótulos en mono `#3A5AB8` pasaron a `#7290DC` en oscuro; en claro, `#4A70CC` → `#3A5FBB` y el dorado `#998000` → `#7A6500`. El cian de marca sobre fondo claro se oscurece a `#17698A` con una regla en `index.css`. Los "ERR" de los formularios usan `.text-error` (rojo, antes azul oscuro casi invisible), y se corrigieron las palabras resaltadas de los títulos, la casilla "(tú)" de Ligas y los textos con opacidad.
 - [x] **Todo con teclado** (2026-11-29): enlace "Saltar al contenido", foco visible en todo (amarillo en oscuro, azul en claro), región `<main>` en todas las páginas y foco en el título al cambiar de página. Diálogos y paneles (actividades, terminal, resultado del quiz, inscribirse, abandonar, perfil, insignias, borrar en admin) atrapan el foco, cierran con Escape y lo devuelven al botón de origen; Uchi y el menú Aa también. Las tarjetas de "¿Por qué RutSeg?" y "Metodología" de la landing eran `div` con clic: ahora son botones. El menú del celular ya no deja tabular a sus enlaces cuando está cerrado, la terminal recibe el foco al abrirse y "Ordenar pasos" se ordena con ↑ ↓.
 - [x] **Lectores de pantalla** (2026-11-29, falta probarlo con NVDA): nombres en los botones de ícono (mostrar contraseña, cerrar, enviar, Uchi, menú), casilla de privacidad con su etiqueta, barra de progreso del curso con nombre, encabezados en orden en la landing, preguntas del quiz como acordeón (`aria-expanded`) con opciones `aria-pressed`, y avisos con `aria-live` para correcto/incorrecto, la salida de la terminal, los pasos movidos, los toasts y la respuesta de Uchi (completa al terminar). axe sin errores en 10 páginas y con los paneles abiertos, salvo contraste. Reglas para lo nuevo en `docs/Documentacion/Documentacion-Frontend.md` (§9, Accesibilidad).

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { LogoIcon, LogoWordmark } from './Logo'
 import ThemeToggle from './ThemeToggle'
-import A11yMenu from './A11yMenu'
+import AccessibilityMenu from './AccessibilityMenu'
 import { api } from '../lib/api'
 
 const TERMINAL_LINES = [
@@ -175,7 +175,7 @@ export default function AuthLayout({
           </Link>
           <div className="hidden lg:block" />
           <div className="flex items-center gap-1">
-            <A11yMenu />
+            <AccessibilityMenu showLabel />
             <ThemeToggle />
           </div>
         </header>
