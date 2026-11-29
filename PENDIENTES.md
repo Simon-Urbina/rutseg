@@ -186,7 +186,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
   - **B.** Partir los labs en labs de 5–7 min con 5 preguntas cortas cada uno (más labs, más sensación de avance; el doble de contenido que mantener).
   - **C.** Lecciones cortas sin quiz (solo lectura y una actividad) que no cuentan para el certificado.
 - [ ] Regla del certificado (100 % de los labs publicados). Opciones: ⭐ **A.** dejarla así (el certificado ya se guarda y no se pierde si el curso crece); **B.** emitirlo al 80 %, para que agregar labs nuevos no deje a nadie "casi terminado".
-- [ ] Barra de progreso por módulo más visible en la página del curso.
 
 <details>
 <summary>Hecho (2026-11-26 y remodelación)</summary>
@@ -196,6 +195,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] Tiempos estimados realistas con `estimate_lab_minutes`, y botón "Calcular tiempo" en el editor del admin.
 - [x] Un lab solo queda completado y da puntos con 60 % o más (`Submission.PASSING_SCORE`).
 - [x] Con la remodelación, los 95 labs quedaron de 10–14 min con puntos y minutos recalculados (`recommended_lab_points`, `estimate_lab_minutes`), y quien completó un lab partido recibió las partes nuevas.
+- [x] **Barra de progreso por módulo** (2026-11-28) en la página del curso: un tramo por lab (aprobado, en progreso o sin empezar), con el texto "3 de 6 labs aprobados · 50 %" y `role="progressbar"` para lectores de pantalla.
 </details>
 
 ---

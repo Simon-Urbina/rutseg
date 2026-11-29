@@ -403,16 +403,13 @@ function ModuleSection({
                 </svg>
                 Completado
               </StatusPill>
-            ) : mod.labs.length > 0 ? (
-              <StatusPill
-                color={isDark ? '#3A5AB8' : '#4A70CC'}
-                bg={isDark ? 'rgba(26,63,150,0.06)' : 'rgba(26,63,150,0.04)'}
-                border={isDark ? 'rgba(26,63,150,0.14)' : 'rgba(26,63,150,0.12)'}
-              >
-                {completedCnt}/{mod.labs.length} labs
-              </StatusPill>
             ) : null}
           </div>
+
+          {/* Progreso del módulo: un tramo por lab (verde: aprobado, azul: en progreso) */}
+          {mod.labs.length > 0 && !mod.labsLoading && (
+            <ModuleProgress labs={mod.labs} isDark={isDark} />
+          )}
         </div>
       </div>
 
@@ -427,6 +424,46 @@ function ModuleSection({
         )
         : <LabPath labs={mod.labs} course={course} isDark={isDark} onLabClick={onLabClick} />
       }
+    </div>
+  )
+}
+
+// ─── Progreso del módulo ──────────────────────────────────────────────────────
+
+function ModuleProgress({ labs, isDark }: { labs: Lab[]; isDark: boolean }) {
+  const done = labs.filter(l => l.progress?.status === 'completed').length
+  const started = labs.filter(l => l.progress?.status === 'in_progress').length
+  const pct = Math.round((done / labs.length) * 100)
+  const colors = {
+    completed: isDark ? '#52ad70' : '#3F8F5A',
+    in_progress: '#2596be',
+    rest: isDark ? 'rgba(123,159,232,0.16)' : 'rgba(26,63,150,0.12)',
+  }
+  return (
+    <div className="mt-5 max-w-xl">
+      <div
+        className="flex gap-1"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={labs.length}
+        aria-valuenow={done}
+        aria-valuetext={`${done} de ${labs.length} labs aprobados${started ? `, ${started} en progreso` : ''}`}
+      >
+        {labs.map(l => {
+          const st = l.progress?.status
+          return (
+            <span
+              key={l.id}
+              title={`${l.title}: ${st === 'completed' ? 'aprobado' : st === 'in_progress' ? 'en progreso' : 'sin empezar'}`}
+              className="h-2 flex-1 rounded-full"
+              style={{ background: st === 'completed' ? colors.completed : st === 'in_progress' ? colors.in_progress : colors.rest }}
+            />
+          )
+        })}
+      </div>
+      <p className="mt-2 font-mono text-[0.6875rem] tracking-[0.08em]" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
+        {done} de {labs.length} labs aprobados · {pct} %{started > 0 && ` · ${started} en progreso`}
+      </p>
     </div>
   )
 }
