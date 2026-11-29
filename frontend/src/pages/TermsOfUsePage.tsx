@@ -1,197 +1,226 @@
+import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import { POLICY_DATE, POLICY_VERSION } from '../lib/policies'
 
-const SECTIONS = [
+const CONTACT = 'jacobitourbinalol@gmail.com'
+
+function List({ items, mark = '▸', color = '#2596be' }: { items: React.ReactNode[]; mark?: string; color?: string }) {
+  return (
+    <ul className="mt-3 space-y-2 list-none">
+      {items.map((item, i) => (
+        <li key={i} className="flex items-start gap-3">
+          <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color }} aria-hidden="true">{mark}</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const SECTIONS: { id: string; label: string; title: string; content: React.ReactNode }[] = [
   {
     id: 'objeto',
     label: '01',
-    title: 'Objeto y Aceptación',
+    title: 'Qué es RutSeg y cómo aceptas estos términos',
     content: (
       <>
         <p>
-          Los presentes Términos de Uso regulan el acceso y la utilización de la plataforma{' '}
-          <strong>RutSeg</strong>, un proyecto independiente desarrollado de forma autónoma por
-          <strong> Simón Jacobo Urbina Martínez</strong> (Colombia).
-        </p>
-        <p className="mt-4">
-          Al registrarte o usar RutSeg, aceptas estos términos en su totalidad. Esto aplica
-          sin importar el método que uses para crear tu cuenta o iniciar sesión: el formulario
-          propio (usuario, correo y contraseña) o un proveedor externo como Google — hacer clic
-          en "Continuar con Google" equivale a aceptar estos Términos de Uso y la Política de
-          Privacidad. Si no estás de acuerdo con alguno de ellos, debes abstenerte de usar la
-          plataforma.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: 'uso-permitido',
-    label: '02',
-    title: 'Uso Permitido',
-    content: (
-      <>
-        <p>RutSeg es una plataforma educativa. Puedes:</p>
-        <ul className="mt-4 space-y-2 list-none">
-          {[
-            'Completar laboratorios, quizzes y actividades con fines de aprendizaje.',
-            'Consultar el contenido educativo disponible en los cursos publicados.',
-            'Participar en el ranking y visualizar perfiles públicos de otros usuarios.',
-            'Usar las técnicas y herramientas aprendidas exclusivamente en entornos controlados y con autorización explícita.',
-          ].map((item, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#2596be' }}>▸</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: 'uso-prohibido',
-    label: '03',
-    title: 'Conductas Prohibidas',
-    content: (
-      <>
-        <p>Está estrictamente prohibido:</p>
-        <ul className="mt-4 space-y-2 list-none">
-          {[
-            'Aplicar las técnicas aprendidas en sistemas reales sin autorización del propietario.',
-            'Usar la plataforma para actividades ilegales, fraudulentas o que causen daño a terceros.',
-            'Intentar acceder sin autorización a las cuentas de otros usuarios o a la infraestructura de la plataforma.',
-            'Compartir credenciales de acceso o crear cuentas en nombre de otra persona.',
-            'Publicar o distribuir contenido ofensivo, discriminatorio o que infrinja derechos de terceros.',
-            'Automatizar el envío de respuestas o manipular el sistema de puntuación con herramientas externas.',
-            'Publicar en el foro spam o publicidad, o las respuestas de los quizzes y actividades sin ocultarlas con ||spoiler||.',
-            'Subir al foro imágenes con datos personales, credenciales o información de sistemas reales de terceros, o imágenes sin una descripción que corresponda a su contenido.',
-            'Coordinar votos de "útil" o cuentas para inflar los puntos de experiencia de una persona.',
-          ].map((item, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#e05c5c' }}>✕</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5">
-          El incumplimiento de estas normas puede resultar en la suspensión o eliminación de la
-          cuenta, sin perjuicio de las acciones legales que correspondan.
+          <strong>RutSeg</strong> es una plataforma gratuita para aprender ciberseguridad con laboratorios simulados, creada y
+          administrada por <strong>Simón Jacobo Urbina Martínez</strong>, persona natural en Colombia. Se sostiene con donaciones voluntarias.
         </p>
         <p className="mt-3">
-          <strong>Foro.</strong> Cualquier persona puede reportar un comentario; cuando tres personas distintas lo
-          reportan, se oculta hasta que un administrador lo revise. El administrador puede borrar comentarios y
-          suspender la participación en el foro por 1, 7 o 30 días o de forma permanente, indicando el motivo; la
-          suspensión no afecta los cursos ni el progreso. Para evitar el spam, cada cuenta puede publicar hasta 3
-          veces por minuto y 30 veces al día (las cuentas del primer día, 1 por minuto y 10 al día). Cada comentario puede llevar hasta 2 imágenes; la respuesta que el autor de un hilo marca como aceptada da 15 XP a quien la escribió, hasta 3 veces al día.
+          Al crear tu cuenta (con el formulario o con "Continuar con Google") aceptas estos términos y la{' '}
+          <Link to="/privacy-policy" className="underline underline-offset-2">política de privacidad</Link>. Guardamos qué versión aceptaste.
+          Puedes ver los cursos y la demo sin cuenta; para eso también aplican estos términos.
         </p>
       </>
     ),
   },
   {
-    id: 'propiedad-intelectual',
+    id: 'quien',
+    label: '02',
+    title: 'Quién puede usar RutSeg',
+    content: (
+      <List items={[
+        <>Personas de <strong>14 años o más</strong>. Si tienes entre 14 y 17, necesitas la autorización de tu papá, mamá o tutor, que declaras al registrarte.</>,
+        'Una cuenta por persona, con datos verdaderos. No crees cuentas a nombre de otra persona.',
+        'Tu contraseña es tuya: no la compartas. Si crees que alguien entró a tu cuenta, cámbiala y avísanos.',
+      ]} />
+    ),
+  },
+  {
+    id: 'etica',
+    label: '03',
+    title: 'Uso ético y legal: lo más importante',
+    content: (
+      <>
+        <p>
+          En RutSeg aprendes técnicas que también usan los atacantes. Por eso solo puedes practicarlas en el <strong>Campus simulado
+          de RutSeg</strong>, en sistemas que sean tuyos, o en sistemas de otros con <strong>autorización por escrito</strong> de su
+          dueño que diga qué puedes probar, cómo y hasta cuándo (el alcance). RutSeg no te autoriza a probar sistemas de terceros.
+        </p>
+        <p className="mt-3">
+          En Colombia, la <strong>Ley 1273 de 2009</strong> castiga, entre otros, el acceso abusivo a un sistema informático
+          (art. 269A), la interceptación de datos (269C), el daño informático (269D), el uso de software malicioso (269E) y la
+          violación de datos personales (269F), con penas de prisión que llegan a 96 meses y multas de hasta 1.000 salarios mínimos.
+        </p>
+        <p className="mt-3">
+          Si encuentras una vulnerabilidad en un sistema real, no la explotes ni la publiques: avísale a su dueño de forma
+          responsable (o a colCERT si no sabes a quién). Si es en RutSeg, escríbenos a{' '}
+          <a href={`mailto:${CONTACT}`} className="underline underline-offset-2 [overflow-wrap:anywhere]">{CONTACT}</a>{' '}
+          y no hagas pruebas que afecten a otras personas o a la disponibilidad del servicio.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'prohibido',
     label: '04',
-    title: 'Propiedad Intelectual',
+    title: 'Lo que no está permitido',
+    content: (
+      <List mark="✕" color="#e05c5c" items={[
+        'Usar lo aprendido contra sistemas reales sin autorización, o para cualquier actividad ilegal o que haga daño.',
+        'Atacar RutSeg o a sus usuarios: entrar a cuentas ajenas, saturar el servicio, saltarse los límites o extraer datos.',
+        'Automatizar respuestas, usar cuentas falsas o coordinar votos para inflar puntos, XP o posiciones en las ligas.',
+        'Publicar contenido ofensivo, discriminatorio, acosador, sexual o que infrinja derechos de otras personas.',
+        'Publicar datos personales (tuyos o de otros), credenciales o información de sistemas reales de terceros, también en imágenes.',
+        'Publicar en el foro spam, publicidad o las respuestas de quizzes y actividades sin ocultarlas con ||spoiler||.',
+        'Subir imágenes sin una descripción que corresponda a su contenido.',
+      ]} />
+    ),
+  },
+  {
+    id: 'foro',
+    label: '05',
+    title: 'El foro',
     content: (
       <>
         <p>
-          Todo el contenido de RutSeg — incluyendo textos, laboratorios, código fuente,
-          diseño visual y materiales didácticos — es propiedad de sus autores y está protegido por
-          las leyes de derechos de autor aplicables en Colombia.
+          Lo que publicas en el foro es <strong>público</strong>. Sigues siendo dueño de lo que escribes, y nos das permiso para mostrarlo
+          en RutSeg mientras esté publicado.
         </p>
-        <p className="mt-4">
-          Se permite el uso personal y educativo del contenido. Queda prohibida su reproducción,
-          distribución o modificación con fines comerciales sin autorización previa y por escrito.
+        <List items={[
+          'Cualquier persona puede reportar un comentario. Con tres reportes de personas distintas se oculta hasta que el administrador lo revise.',
+          'El administrador puede borrar comentarios y suspender la participación en el foro por 1, 7 o 30 días o para siempre, diciendo el motivo. La suspensión no afecta tus cursos ni tu progreso.',
+          'Contra el spam: hasta 3 publicaciones por minuto y 30 al día (el primer día de la cuenta, 1 por minuto y 10 al día), y hasta 2 imágenes por comentario.',
+          'La respuesta que el autor de un hilo marca como aceptada da 15 XP a quien la escribió, hasta 3 veces al día.',
+        ]} />
+      </>
+    ),
+  },
+  {
+    id: 'certificados',
+    label: '06',
+    title: 'Certificados, puntos y ligas',
+    content: (
+      <>
+        <p>
+          Un <strong>certificado de RutSeg</strong> acredita que completaste todos los laboratorios de un curso en la plataforma, en la
+          fecha que indica, y se puede verificar con su enlace público. <strong>No es un título académico</strong> ni una certificación
+          profesional, y no está avalado por una universidad ni por OWASP.
         </p>
-        <p className="mt-4">
-          Las herramientas y frameworks de terceros mencionados en los laboratorios (Nmap, Gobuster,
-          Nikto, sqlmap, Mimikatz, etc.) son propiedad de sus respectivos autores y se rigen por
-          sus propias licencias.
+        <p className="mt-3">
+          Los puntos, el XP, las rachas, las ligas y las insignias son para motivarte: no tienen valor en dinero ni se pueden cambiar.
+          Si se obtienen haciendo trampa (sección 04), podemos corregirlos o anular el certificado.
         </p>
       </>
     ),
   },
   {
-    id: 'responsabilidad',
-    label: '05',
-    title: 'Limitación de Responsabilidad',
+    id: 'uchi',
+    label: '07',
+    title: 'Uchi, el asistente con inteligencia artificial',
+    content: (
+      <p>
+        Uchi responde con un modelo de lenguaje y puede equivocarse: verifica lo importante en la lección o con otras fuentes. En los
+        labs te da pistas en vez de las respuestas. No le escribas datos personales ni contraseñas; tus mensajes se envían a un
+        proveedor externo para generar la respuesta (ver la política de privacidad).
+      </p>
+    ),
+  },
+  {
+    id: 'donaciones',
+    label: '08',
+    title: 'Donaciones',
+    content: (
+      <p>
+        Donar es voluntario y no da ventajas dentro de RutSeg: todo el contenido es gratis para todos. Los pagos los procesa Wompi o tu
+        banco (llave Bre-B); RutSeg no ve los datos de tu tarjeta o cuenta. Como son donaciones, no se reembolsan, salvo un cobro
+        por error, que puedes reportarnos. RutSeg no es una entidad sin ánimo de lucro registrada, así que las donaciones no son deducibles de impuestos.
+      </p>
+    ),
+  },
+  {
+    id: 'propiedad',
+    label: '09',
+    title: 'Propiedad intelectual',
     content: (
       <>
         <p>
-          RutSeg es un proyecto académico proporcionado <strong>"tal como está"</strong>,
-          sin garantías de disponibilidad continua, exactitud o idoneidad para un propósito
-          particular.
+          Los textos, laboratorios, actividades, diseño y código de RutSeg son de sus autores y están protegidos por las normas de
+          derechos de autor de Colombia. Puedes usarlos para aprender y enseñar sin fines comerciales, citando a RutSeg; para otros
+          usos, pide permiso por escrito.
         </p>
-        <p className="mt-4">
-          El autor no se hace responsable de ningún daño directo, indirecto o consecuente derivado
-          del uso —o la imposibilidad de uso— de la plataforma, ni del uso indebido de las
-          técnicas y herramientas presentadas en los laboratorios.
-        </p>
-        <p className="mt-4">
-          El usuario es el único responsable de las acciones que realice con los conocimientos
-          adquiridos. La ciberseguridad ofensiva solo es legal cuando existe autorización explícita
-          del propietario del sistema objetivo.
+        <p className="mt-3">
+          OWASP es una marca de la OWASP Foundation; RutSeg no está afiliado a ella. Las herramientas mencionadas en los labs (Nmap,
+          Gobuster, Nikto, sqlmap y otras) son de sus autores y tienen sus propias licencias.
         </p>
       </>
     ),
   },
   {
     id: 'cuentas',
-    label: '06',
-    title: 'Cuentas de Usuario',
+    label: '10',
+    title: 'Suspensión y cierre de cuentas',
     content: (
       <>
-        <p>Al crear una cuenta en RutSeg, te comprometes a:</p>
-        <ul className="mt-4 space-y-2 list-none">
-          {[
-            'Proporcionar información veraz y mantenerla actualizada.',
-            'Mantener la confidencialidad de tu contraseña.',
-            'Notificar de inmediato cualquier uso no autorizado de tu cuenta.',
-            'No ceder ni compartir tu acceso con terceros.',
-          ].map((item, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#2596be' }}>▸</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5">
-          Nos reservamos el derecho de suspender o eliminar cuentas que incumplan estos términos,
-          previa notificación cuando sea posible.
+        <p>
+          Si se incumplen estos términos, podemos suspender o borrar la cuenta, avisando el motivo cuando sea posible. Antes de borrar
+          una cuenta por un incumplimiento que no sea grave, preferimos suspender o advertir.
+        </p>
+        <p className="mt-3">
+          Puedes cerrar tu cuenta cuando quieras escribiéndonos desde el correo de tu cuenta; la borramos como explica la política de privacidad.
         </p>
       </>
     ),
   },
   {
-    id: 'modificaciones',
-    label: '07',
-    title: 'Modificaciones',
+    id: 'responsabilidad',
+    label: '11',
+    title: 'Disponibilidad y responsabilidad',
     content: (
-      <p>
-        Estos Términos de Uso pueden actualizarse en cualquier momento. Los cambios significativos
-        serán notificados mediante un aviso en la plataforma. El uso continuado de RutSeg
-        tras la publicación de cambios constituye la aceptación de los nuevos términos.
-      </p>
+      <>
+        <p>
+          RutSeg es un proyecto gratuito que se ofrece <strong>tal como está</strong>: hacemos lo posible para que funcione y su
+          contenido sea correcto, pero puede tener errores, interrupciones o cambios, y algunos cursos pueden actualizarse o retirarse.
+        </p>
+        <p className="mt-3">
+          Cada persona responde por lo que hace con lo que aprende. En la medida en que la ley lo permita, RutSeg no responde por daños
+          causados por el uso indebido de las técnicas enseñadas, ni por interrupciones del servicio. Nada de esto limita los derechos
+          que la ley te reconoce y que no se pueden renunciar.
+        </p>
+      </>
     ),
   },
   {
-    id: 'contacto',
-    label: '08',
-    title: 'Contacto',
+    id: 'cambios',
+    label: '12',
+    title: 'Cambios, ley aplicable y contacto',
     content: (
       <>
-        <p>Para consultas sobre estos Términos de Uso, puedes contactarnos en:</p>
-        <div className="mt-4 space-y-1">
-          {[
-            { k: 'Correo', v: 'jacobitourbinalol@gmail.com' },
-            { k: 'Proyecto', v: 'RutSeg — proyecto independiente' },
-          ].map(({ k, v }) => (
-            <p key={k} className="font-mono text-[0.8125rem]">
-              <span style={{ color: '#2596be' }}>{k}</span>
-              <span style={{ color: 'inherit' }}>: </span>
-              <span className="[overflow-wrap:anywhere]">{v}</span>
-            </p>
-          ))}
-        </div>
+        <p>
+          Estos términos llevan versión y fecha. Si cambian de forma importante, te avisaremos al entrar y te pediremos aceptarlos de
+          nuevo antes de seguir; si no estás de acuerdo, puedes cerrar tu cuenta.
+        </p>
+        <p className="mt-3">
+          Se rigen por las leyes de la República de Colombia. Si surge un desacuerdo, primero escríbenos para buscar una solución.
+        </p>
+        <p className="mt-3 font-mono text-[0.8125rem]">
+          <span style={{ color: '#2596be' }}>Correo</span>:{' '}
+          <a href={`mailto:${CONTACT}`} className="underline underline-offset-2 [overflow-wrap:anywhere]">{CONTACT}</a>
+        </p>
       </>
     ),
   },
@@ -251,7 +280,7 @@ export default function TermsOfUsePage() {
               className="font-mono text-[0.6875rem] mt-6"
               style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
             >
-              Última actualización: 29 de noviembre de 2026
+              Versión {POLICY_VERSION} · Última actualización: {POLICY_DATE}
             </p>
           </div>
         </div>

@@ -4,6 +4,9 @@ import { UserDAO } from '../daos/UserDAO.js'
 import { sendPasswordResetEmail, sendVerificationEmail } from '../utils/email.js'
 import { verifyGoogleIdToken } from '../utils/oauthProviders.js'
 import { BadRequestError } from '../utils/errors.js'
+import { ConsentDAO } from '../daos/ConsentDAO.js'
+import { parseAge } from '../services/ConsentService.js'
+import type { AgeGroup } from '../utils/policy.js'
 
 // Tokens de restablecimiento en memoria (clave → {userId, expiresAt}). Se reinician al reiniciar el servidor.
 const resetTokens = new Map<string, { userId: string; expiresAt: number }>()
@@ -14,6 +17,8 @@ const pendingRegistrations = new Map<string, {
   email: string
   passwordHash: string
   privacyPolicyVersion: string
+  ageGroup: AgeGroup | null
+  guardianAuthorized: boolean
   code: string
   expiresAt: number
 }>()
@@ -24,11 +29,15 @@ function generateCode(): string {
 
 export class AuthController {
   static async register(c: Context) {
-    const { username, email, password, privacyPolicyVersion } = await c.req.json()
+    const { username, email, password, privacyPolicyVersion, ageGroup, guardianAuthorized } = await c.req.json()
+    // La edad se pide desde la política v2.0 (14+; de 14 a 17 con autorización). El frontend
+    // anterior no la manda: esas cuentas la declaran en el aviso al entrar.
+    const age = parseAge(ageGroup, guardianAuthorized, false)
     const prepared = await AuthService.prepareRegistration(username, email, password)
     const code = generateCode()
     pendingRegistrations.set(prepared.email, {
       ...prepared,
+      ...age,
       privacyPolicyVersion: privacyPolicyVersion ?? '1.4',
       code,
       expiresAt: Date.now() + 900_000, // 15 minutos
@@ -53,6 +62,9 @@ export class AuthController {
       return c.json({ error: 'Código incorrecto.' }, 400)
     pendingRegistrations.delete(email.toLowerCase())
     const { user, token } = await AuthService.createUser(pending.username, pending.email, pending.passwordHash, pending.privacyPolicyVersion)
+    await ConsentDAO.record(user.id, {
+      version: pending.privacyPolicyVersion, ageGroup: pending.ageGroup, guardianAuthorized: pending.guardianAuthorized, source: 'registro',
+    })
     return c.json(
       { token, user: { id: user.id, username: user.username, email: user.email, role: user.role } },
       201,
@@ -97,6 +109,8 @@ export class AuthController {
       name: identity.name,
       privacyPolicyVersion: privacyPolicyVersion ?? '1.4',
     })
+    // Cuenta nueva con Google: la edad se pregunta en el aviso de políticas al entrar
+    if (isNewUser) await ConsentDAO.record(user.id, { version: privacyPolicyVersion ?? '1.4', ageGroup: null, guardianAuthorized: false, source: 'registro' })
     return c.json({ token, isNewUser, user: { id: user.id, username: user.username, email: user.email, role: user.role } })
   }
 

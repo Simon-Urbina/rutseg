@@ -4,6 +4,7 @@ import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import A11yProfileSync from './components/A11yProfileSync'
+import ConsentGate from './components/ConsentGate'
 import Header from './components/Header'
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
@@ -212,6 +213,7 @@ function AppShell() {
       <ChatWidget />
       <BadgeCelebration />
       <A11yProfileSync />
+      <ConsentGate />
       <CookieBanner />
     </div>
   )

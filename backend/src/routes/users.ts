@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { UserController } from '../controllers/UserController.js'
 import { GrowthController } from '../controllers/GrowthController.js'
 import { AccessibilityController } from '../controllers/AccessibilityController.js'
+import { ConsentController } from '../controllers/ConsentController.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 
 const router = new Hono()
@@ -22,6 +23,9 @@ router.put('/me/email-reminders', requireAuth, GrowthController.setEmailReminder
 // §11 Preferencias del menú Accesibilidad guardadas en el perfil
 router.get('/me/accessibility', requireAuth, AccessibilityController.getPrefs)
 router.put('/me/accessibility', requireAuth, AccessibilityController.savePrefs)
+// §13 Aceptación de la política vigente y edad (14+; de 14 a 17 con autorización)
+router.get('/me/consent', requireAuth, ConsentController.status)
+router.post('/me/consent', requireAuth, ConsentController.accept)
 router.post('/unsubscribe', GrowthController.unsubscribe)
 router.get('/:username', optionalAuth, UserController.getPublicProfile)
 

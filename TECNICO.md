@@ -364,7 +364,7 @@ Base URL: `http://localhost:3000`
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| POST | `/api/auth/register` | — | Paso 1 del registro: valida datos y envía código de 6 dígitos al email |
+| POST | `/api/auth/register` | — | Paso 1 del registro: valida datos y envía código de 6 dígitos al email. Desde la política v2.0 recibe también `ageGroup` (`adulto` o `adolescente`) y `guardianAuthorized` (obligatorio en `true` para `adolescente`); sin ellos la cuenta los declara en el aviso al entrar |
 | POST | `/api/auth/verify-email` | — | Paso 2 del registro: verifica el código y crea el usuario → devuelve JWT |
 | POST | `/api/auth/resend-verification` | — | Reenviar código de verificación |
 | POST | `/api/auth/login` | — | Iniciar sesión → devuelve JWT |
@@ -389,6 +389,8 @@ Base URL: `http://localhost:3000`
 | GET | `/api/users/me/survey` | Bearer | Test de perfil: si ya lo respondió o lo saltó |
 | PUT | `/api/users/me/survey` | Bearer | Guardar el test (`studies`, `interest`, `level`) o saltarlo (`skipped: true`) |
 | PUT | `/api/users/me/email-reminders` | Bearer | Activar o desactivar los recordatorios por correo |
+| GET | `/api/users/me/consent` | Bearer | Aceptación de la política: `current` (versión vigente), `version` y `acceptedAt` aceptados, `ageGroup` (`adulto`, `adolescente` o `null`) y `required` (si debe ver el aviso) |
+| POST | `/api/users/me/consent` | Bearer | `{ version, ageGroup, guardianAuthorized }`: acepta la versión vigente (otra da 400) y declara la edad; `adolescente` exige `guardianAuthorized: true`. Queda en `policy_acceptances` |
 | GET | `/api/users/me/accessibility` | Bearer | Preferencias del menú Accesibilidad guardadas en el perfil (`prefs`, o `null` si nunca se guardaron) |
 | PUT | `/api/users/me/accessibility` | Bearer | `{ prefs }` con `fontSize`, `motion`, `colorVision`, `typeface`, `highContrast`, `largeTargets`, `wideSpacing`, `underlineLinks` y `muteSounds` (valores cerrados; una clave desconocida da 400), o `null` para borrarlas |
 | POST | `/api/users/unsubscribe` | Pública | Darse de baja de los recordatorios con el enlace firmado del correo (`u`, `t` = HMAC con `JWT_SECRET`); también acepta el clic de un toque de Gmail (`List-Unsubscribe-Post`) |
@@ -632,6 +634,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `forum_accepted_log` | Cada respuesta aceptada una sola vez, con el XP que dio (15, o 0 si su autor ya llevaba 3 ese día), para no pagarla dos veces |
 | `forum_images` | Imágenes de un comentario (máx. 2): ruta en el bucket público `forum` de Supabase Storage, texto alternativo, ancho, alto y bytes |
 | `notifications` | Avisos de la campana: `kind`, quién lo causó, comentario e hilo y `read_at`. Único por (usuario, tipo, comentario, autor) para no repetir |
+| `policy_acceptances` | Historial de aceptaciones de la política (versión, rango de edad, si hubo autorización del adulto, `registro` o `aviso`, fecha): prueba del consentimiento. La última también va en `users.privacy_policy_version`/`privacy_accepted_at`, con `users.age_group` y `guardian_authorized_at` (14+; de 14 a 17 con autorización) |
 | `accessibility_reports` | Reportes de barreras de accesibilidad: categoría, descripción, página, tecnología de apoyo, correo opcional (sin sesión), `resolved_at` y `admin_note`. Las preferencias del menú Accesibilidad van en `users.a11y_prefs` (jsonb, validado en el backend) |
 | `user_oauth_accounts` | Cuentas externas vinculadas (Google) para el login social |
 | `daily_challenge_answers` | Respuesta de cada usuario al reto del día (una por día de Colombia); un trigger calcula si acertó y el XP (20 / 5) y otro lo suma con `add_daily_xp` |

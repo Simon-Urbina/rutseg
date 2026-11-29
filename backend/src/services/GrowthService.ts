@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { GrowthDAO, type SurveyInterest, type SurveyLevel, type SurveyStudies } from '../daos/GrowthDAO.js'
 import { BadRequestError, ConflictError, NotFoundError } from '../utils/errors.js'
 import { sendReminderEmail, escapeHtml } from '../utils/email.js'
+import { AccessibilityDAO } from '../daos/AccessibilityDAO.js'
 
 const STUDIES: SurveyStudies[] = ['sistemas', 'otra_ingenieria', 'otra_carrera', 'colegio_autodidacta']
 const INTERESTS: SurveyInterest[] = ['atacar', 'defender', 'programar', 'no_se']
@@ -180,6 +181,9 @@ export class GrowthService {
         console.error(`[recordatorios] no se pudo enviar ${kind} a ${u.id}:`, (err as Error).message)
       }
     }
-    return { kind, ref, candidates: candidates.length, sent, failed: failed.length }
+    // Limpieza diaria que promete la política de privacidad (§13): reportes de accesibilidad
+    // resueltos hace más de un año
+    const purged = kind === 'racha' ? await AccessibilityDAO.purgeResolved().catch(() => 0) : 0
+    return { kind, ref, candidates: candidates.length, sent, failed: failed.length, purgedA11yReports: purged }
   }
 }

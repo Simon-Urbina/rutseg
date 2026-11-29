@@ -239,5 +239,23 @@
     "esperados": [
       "faq:accesibilidad"
     ]
+  },
+  {
+    "pregunta": "tengo 15 años, ¿me puedo registrar?",
+    "esperados": [
+      "faq:edad-minima"
+    ]
+  },
+  {
+    "pregunta": "quiero eliminar mi cuenta y mis datos",
+    "esperados": [
+      "faq:borrar-cuenta"
+    ]
+  },
+  {
+    "pregunta": "¿el certificado es válido como título?",
+    "esperados": [
+      "faq:certificado-valor"
+    ]
   }
 ]

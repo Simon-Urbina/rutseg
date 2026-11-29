@@ -1,347 +1,381 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import { POLICY_DATE, POLICY_VERSION } from '../lib/policies'
 
-const SECTIONS = [
+const CONTACT = 'jacobitourbinalol@gmail.com'
+
+/** Bloque destacado dentro de una sección (sin colores fijos: hereda el del tema). */
+function Box({ title, children }: { title?: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.07)', border: '1px solid rgba(26,63,150,0.16)' }}>
+      {title && <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#2596be' }}>// {title}</p>}
+      <div className="text-[0.875rem] leading-relaxed space-y-2">{children}</div>
+    </div>
+  )
+}
+
+function Bullets({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul className="space-y-1.5 pl-1">
+      {items.map((item, i) => (
+        <li key={i} className="flex items-start gap-2.5 text-[0.875rem]">
+          <span className="mt-2 w-1 h-1 rounded-full shrink-0" style={{ background: '#2596be' }} aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Inventario de datos (§13): qué, para qué, quién lo ve y cuánto tiempo se guarda. */
+const DATA: { grupo: string; filas: [string, string, string, string][] }[] = [
+  {
+    grupo: 'Cuenta',
+    filas: [
+      ['Nombre de usuario', 'Identificarte en RutSeg, el foro, las ligas y el ranking', 'Público', 'Mientras tengas cuenta'],
+      ['Correo electrónico', 'Iniciar sesión, verificar la cuenta, recuperar la contraseña y enviarte recordatorios', 'Solo tú y el administrador', 'Mientras tengas cuenta'],
+      ['Contraseña', 'Iniciar sesión (solo con el formulario propio). Se guarda cifrada con Argon2id; nadie puede leerla', 'Nadie', 'Mientras tengas cuenta'],
+      ['Nombre y correo de Google', 'Crear o vincular tu cuenta si usas "Continuar con Google". No recibimos tu contraseña de Google', 'Solo tú y el administrador', 'Mientras tengas cuenta'],
+      ['Rango de edad y autorización', 'Saber si tienes 18 o más, o de 14 a 17 con autorización de tu papá, mamá o tutor', 'Solo el administrador', 'Mientras tengas cuenta'],
+      ['Aceptación de esta política', 'Probar que aceptaste: versión, fecha y si fue al registrarte o en el aviso', 'Solo el administrador', 'Mientras tengas cuenta'],
+    ],
+  },
+  {
+    grupo: 'Perfil (opcional)',
+    filas: [
+      ['Biografía y foto de perfil', 'Mostrarlas en tu perfil y en el foro', 'Público, salvo que pongas tu perfil en privado', 'Hasta que las cambies o borres'],
+      ['Test de bienvenida', 'Recomendarte por dónde empezar; en conjunto y sin nombres, saber quién usa RutSeg', 'Solo el administrador (conteos)', 'Mientras tengas cuenta'],
+      ['Preferencias de accesibilidad', 'Aplicar tu tamaño de letra, colores, sonidos y demás en tus otros equipos', 'Solo tú', 'Hasta que las cambies'],
+    ],
+  },
+  {
+    grupo: 'Aprendizaje',
+    filas: [
+      ['Inscripciones, progreso, puntos y certificados', 'Llevar tu avance, entregar el certificado y su enlace de verificación', 'Tu perfil (si es público) y quien tenga el enlace del certificado', 'Mientras tengas cuenta'],
+      ['Respuestas de quizzes, intentos en actividades y comandos en la terminal simulada', 'Calificar, darte pistas y saber qué preguntas cuestan más', 'Solo tú y el administrador', 'Mientras tengas cuenta'],
+      ['Labs que abres, cuándo, y retiros de cursos', 'Ver en qué parte de los cursos se detiene la gente para mejorarlos', 'Solo el administrador', 'Mientras tengas cuenta'],
+      ['XP por día, racha, ligas, insignias y reto del día', 'Las rachas, las ligas semanales y tu actividad del último año', 'Tu perfil (si es público) y tu grupo de liga', 'Mientras tengas cuenta'],
+    ],
+  },
+  {
+    grupo: 'Comunidad',
+    filas: [
+      ['Comentarios, respuestas e imágenes del foro', 'Publicarlos. Las imágenes se re-codifican y se les quitan los metadatos (como la ubicación GPS)', 'Público', 'Hasta que los borres; si borras tu cuenta, quedan sin tu nombre salvo que pidas borrarlos'],
+      ['Votos de "útil" y respuesta aceptada', 'Ordenar el foro y dar XP a quien ayuda', 'El total es público; el autor del comentario recibe un aviso con tu usuario', 'Mientras tengas cuenta'],
+      ['Avisos de la campana', 'Contarte quién respondió, te mencionó, aceptó tu respuesta o votó', 'Solo tú', 'Mientras tengas cuenta'],
+      ['Reportes y suspensiones del foro', 'Moderar el foro', 'Solo el administrador (quien escribió no ve quién lo reportó)', 'Mientras sean necesarios para moderar'],
+      ['Reportes de accesibilidad', 'Arreglar barreras y responderte. Sin sesión, el correo es opcional', 'Solo el administrador', 'Hasta resolverlos; se borran solos un año después'],
+    ],
+  },
+  {
+    grupo: 'Comunicaciones y técnicos',
+    filas: [
+      ['Registro de correos de recordatorio enviados', 'No mandarte dos veces el mismo recordatorio', 'Solo el administrador', 'Mientras tengas cuenta'],
+      ['Mensajes a Uchi', 'Responderte. Se envían a Groq y no se guardan en RutSeg; el chat se borra al recargar la página', 'Nadie en RutSeg', 'No se guardan'],
+      ['Dirección IP', 'Limitar abusos (cuántas peticiones por minuto) y mantener el servicio. No se guarda en la base de datos', 'Nuestros proveedores, en sus registros técnicos', 'Lo que duren esos registros (días)'],
+    ],
+  },
+]
+
+const SECTIONS: { id: string; label: string; title: string; content: React.ReactNode }[] = [
   {
     id: 'responsable',
     label: '01',
-    title: 'Responsable del Tratamiento',
+    title: 'Quién trata tus datos',
     content: (
       <>
-        <p>
-          El responsable del tratamiento de los datos personales recopilados a través de la plataforma
-          <strong> RutSeg</strong> es:
-        </p>
-        <div className="mt-4 space-y-1">
+        <p>El responsable del tratamiento de los datos personales de <strong>RutSeg</strong> es:</p>
+        <div className="mt-3 space-y-1">
           {[
             { k: 'Nombre', v: 'Simón Jacobo Urbina Martínez' },
-            { k: 'Calidad', v: 'Persona natural — desarrollador independiente' },
-            { k: 'País', v: 'Colombia' },
-            { k: 'Correo de contacto', v: 'jacobitourbinalol@gmail.com' },
+            { k: 'Calidad', v: 'Persona natural, desarrollador independiente' },
+            { k: 'Domicilio', v: 'Boyacá, Colombia' },
+            { k: 'Correo', v: CONTACT },
             { k: 'Sitio web', v: 'https://rutseg.vercel.app' },
           ].map(({ k, v }) => (
             <p key={k} className="font-mono text-[0.8125rem]">
-              <span style={{ color: '#2596be' }}>{k}</span>
-              <span style={{ color: 'inherit' }}>: </span>
-              <span className="[overflow-wrap:anywhere]">{v}</span>
+              <span style={{ color: '#2596be' }}>{k}</span>: <span className="[overflow-wrap:anywhere]">{v}</span>
             </p>
           ))}
         </div>
+        <p className="mt-3">
+          RutSeg es un proyecto educativo gratuito que se sostiene con donaciones voluntarias.
+          Esta política explica qué datos guardamos, para qué, con quién los compartimos y cómo ejerces tus derechos, según la{' '}
+          <strong>Ley Estatutaria 1581 de 2012</strong> y su reglamento (Decreto 1377 de 2013, hoy en el capítulo 25 del Decreto 1074 de 2015).
+        </p>
       </>
     ),
   },
   {
     id: 'datos',
     label: '02',
-    title: 'Datos Personales que Recopilamos',
+    title: 'Qué datos tratamos, para qué y por cuánto tiempo',
     content: (
       <>
-        <p>Al registrarte y usar RutSeg, recopilamos la siguiente información:</p>
-        <div className="mt-5 space-y-3">
-          {[
-            {
-              cat: 'Datos de cuenta',
-              items: ['Nombre de usuario (username)', 'Dirección de correo electrónico', 'Contraseña (almacenada exclusivamente como hash; nunca en texto plano) — solo si te registras con el formulario propio'],
-            },
-            {
-              cat: 'Datos de cuenta vía Google',
-              items: ['Si inicias sesión o te registras con "Continuar con Google", recibimos tu nombre y tu correo verificado directamente de Google (Google Identity Services) para crear o vincular tu cuenta', 'Nunca recibimos ni almacenamos tu contraseña de Google — la autenticación la resuelve Google, RutSeg solo verifica un token firmado'],
-            },
-            {
-              cat: 'Datos de perfil',
-              items: ['Biografía (bio) — opcional', 'Foto de perfil (JPG/JPEG, máx. 5 MB) — opcional', 'Test de perfil al registrarte — opcional y se puede saltar: qué estudias, qué te interesa y cuánto sabes de ciberseguridad'],
-            },
-            {
-              cat: 'Datos de actividad',
-              items: ['Comentarios y respuestas del foro, con la etiqueta de curso o laboratorio que les pongas, y las imágenes que adjuntes con su descripción. Las imágenes se re-codifican en el servidor y se les quitan los metadatos (EXIF, como la ubicación GPS o el modelo de la cámara) antes de guardarlas; son públicas como el resto del foro', 'Votos de "útil" que das en el foro (quien escribió el comentario recibe un aviso con tu nombre de usuario; el resto solo ve el total) y qué respuesta marcas como aceptada en tus hilos', 'Avisos dentro de RutSeg (respuestas a tus hilos, menciones con @usuario, respuesta aceptada y votos): quién hizo la acción, en qué comentario y si ya lo leíste. No se envían por correo', 'Reportes que haces en el foro (motivo y detalle) y, si te suspenden del foro, el motivo y la duración. Quien escribió un comentario no ve quién lo reportó', 'Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día', 'Tus preferencias de accesibilidad (tamaño de letra, contraste, daltonismo, tipo de letra, animaciones y sonidos), para aplicarlas cuando entras desde otro equipo', 'Los reportes de barreras de accesibilidad que envías desde /accesibilidad: qué pasó, en qué página, qué tecnología usas y, si no iniciaste sesión, el correo que quieras dejar para que te respondamos. No guardamos tu dirección IP'],
-            },
-            {
-              cat: 'Datos técnicos',
-              items: ['Token de sesión JWT almacenado en localStorage del navegador', 'Preferencia de tema visual (oscuro/claro) almacenada en localStorage', 'Preferencias del menú Accesibilidad almacenadas en localStorage (también funcionan sin cuenta)'],
-            },
-          ].map(({ cat, items }) => (
-            <div key={cat}>
-              <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>
-                // {cat.toLowerCase()}
-              </p>
-              <ul className="space-y-1 pl-4">
-                {items.map(item => (
-                  <li key={item} className="flex items-start gap-2 text-[0.875rem]">
-                    <span className="mt-2 w-1 h-1 rounded-full shrink-0" style={{ background: '#2596be' }} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+        <p>
+          Solo pedimos lo necesario para que RutSeg funcione. <strong>No pedimos datos sensibles</strong> (salud, origen
+          étnico, religión, opiniones políticas, biometría), ni documentos de identidad, ni datos de pago.
+        </p>
+        <div className="mt-4 space-y-6">
+          {DATA.map(({ grupo, filas }) => (
+            <div key={grupo}>
+              <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#2596be' }}>// {grupo}</p>
+              <div className="overflow-x-auto rounded-xl" style={{ border: '1px solid rgba(26,63,150,0.18)' }}>
+                <table className="w-full text-[0.8125rem] min-w-[560px]">
+                  <caption className="sr-only">Datos de {grupo.toLowerCase()}</caption>
+                  <thead>
+                    <tr style={{ background: 'rgba(26,63,150,0.08)' }}>
+                      {['Dato', 'Para qué', 'Quién lo ve', 'Cuánto tiempo'].map(h => (
+                        <th key={h} scope="col" className="text-left font-semibold px-3 py-2">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filas.map(([dato, para, quien, tiempo]) => (
+                      <tr key={dato} style={{ borderTop: '1px solid rgba(26,63,150,0.14)' }}>
+                        <th scope="row" className="text-left font-semibold align-top px-3 py-2">{dato}</th>
+                        <td className="align-top px-3 py-2">{para}</td>
+                        <td className="align-top px-3 py-2">{quien}</td>
+                        <td className="align-top px-3 py-2">{tiempo}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[0.8125rem]" style={{ color: '#6b7280' }}>
-          No recopilamos datos de pago, documentos de identidad ni información financiera.
-        </p>
       </>
     ),
   },
   {
     id: 'finalidad',
     label: '03',
-    title: 'Finalidad del Tratamiento',
+    title: 'Para qué usamos tus datos',
     content: (
       <>
-        <p>Los datos personales son usados exclusivamente para las siguientes finalidades:</p>
-        <div className="mt-4 space-y-2">
-          {[
-            ['Autenticación y seguridad', 'Verificar tu identidad al iniciar sesión, proteger tu cuenta mediante verificación de correo electrónico y restablecer contraseñas de forma segura.'],
-            ['Funcionamiento de la plataforma', 'Registrar tu progreso en labs y cursos, calcular puntos, mostrar tu posición en el ranking y personalizar tu experiencia.'],
-            ['Comunicaciones transaccionales', 'Enviar correos de verificación de cuenta y restablecimiento de contraseña. No enviamos publicidad.'],
-            ['Recordatorios por correo', 'Avisarte en la noche si tu racha está por perderse y enviarte un resumen los domingos. Puedes darte de baja con el enlace de cada correo o en "Editar perfil"; los correos de tu cuenta siguen llegando.'],
-            ['Moderación del foro', 'Revisar los comentarios reportados, ocultar los que reportan tres personas mientras se revisan, suspender la participación en el foro cuando se incumplen los términos y limitar las publicaciones por minuto y por día para frenar el spam. Lo hace solo el administrador.'],
-            ['Recomendación de ruta', 'Con el test de perfil, recomendarte por qué curso empezar. Sus respuestas también se analizan en conjunto, sin nombres, para saber quién usa RutSeg.'],
-            ['Perfil público', 'Mostrar tu username y puntos en el ranking global y en las ligas semanales, y en tu perfil público (/u/:username) tu bio, racha, actividad del último año (XP por día), liga, insignias y cursos completados con su enlace de verificación. Puedes ponerlo en privado cuando quieras desde "Editar perfil"; el ranking y las ligas siguen mostrando tu username.'],
-            ['Accesibilidad', 'Guardar tus ajustes de accesibilidad para aplicarlos en todos tus equipos, y revisar y responder los reportes de barreras que envías. Los reportes los lee solo el administrador.'],
-            ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
-          ].map(([title, body]) => (
-            <div key={title as string} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.12)' }}>
-              <p className="font-semibold text-[0.875rem] mb-1">{title as string}</p>
-              <p className="text-[0.8125rem] leading-relaxed" style={{ color: '#6b7280' }}>{body as string}</p>
-            </div>
-          ))}
-        </div>
+        <p>Usamos tus datos solo para estas finalidades:</p>
+        <Bullets items={[
+          <><strong>Prestarte el servicio:</strong> tu cuenta, tu progreso, los puntos, las rachas, las ligas, los certificados y el foro.</>,
+          <><strong>Seguridad:</strong> verificar tu correo, proteger tu cuenta, recuperar la contraseña y frenar el spam y los abusos.</>,
+          <><strong>Comunicarnos contigo:</strong> correos de verificación y de recuperación, y recordatorios de racha y un resumen semanal, que puedes desactivar con el enlace de cada correo o en "Editar perfil". No enviamos publicidad.</>,
+          <><strong>Perfil público y ranking:</strong> mostrar tu usuario y puntos en el ranking y en tu liga, y tu perfil en /u/tu-usuario. Puedes poner tu perfil en privado en "Editar perfil".</>,
+          <><strong>Moderar el foro</strong> según los <Link to="/terms-of-use" className="underline underline-offset-2">términos de uso</Link>.</>,
+          <><strong>Mejorar RutSeg:</strong> analizar el uso en conjunto (por ejemplo, en qué lab se detiene más gente o qué pregunta falla más). Lo hace solo el administrador, dentro de RutSeg.</>,
+          <><strong>Accesibilidad:</strong> guardar tus ajustes y atender los reportes de barreras.</>,
+        ]} />
+        <p className="mt-3">No vendemos, alquilamos ni cedemos tus datos, y no los usamos para publicidad ni para entrenar modelos de inteligencia artificial.</p>
       </>
     ),
   },
   {
-    id: 'almacenamiento',
+    id: 'autorizacion',
     label: '04',
-    title: 'Almacenamiento y Proveedores',
+    title: 'Tu autorización',
     content: (
       <>
         <p>
-          Tus datos se almacenan y procesan en los siguientes servicios de terceros, todos con estándares de
-          seguridad reconocidos internacionalmente:
+          Al crear tu cuenta (con el formulario o con Google) marcas que aceptas esta política y los términos de uso. Esa es tu
+          autorización previa, expresa e informada. Guardamos qué versión aceptaste y cuándo, para poder probarlo si nos lo pides.
         </p>
-        <div className="mt-4 space-y-3">
-          {[
-            {
-              name: 'Supabase (PostgreSQL)',
-              role: 'Base de datos principal',
-              desc: 'Almacena todos los datos de cuenta, perfil, progreso y submissions, y las imágenes del foro (Supabase Storage). Los servidores se ubican en AWS (us-west-2, Oregón, EE. UU.). Supabase cumple con SOC 2 Type II.',
-              url: 'https://supabase.com/privacy',
-            },
-            {
-              name: 'Railway',
-              role: 'Servidor backend',
-              desc: 'Ejecuta la API REST (Hono + Bun). Procesa las peticiones y aplica la lógica de negocio. Los datos en tránsito se protegen con TLS/HTTPS.',
-              url: 'https://railway.app/legal/privacy',
-            },
-            {
-              name: 'Vercel',
-              role: 'Alojamiento del frontend',
-              desc: 'Sirve la aplicación React compilada y cuenta las visitas de forma anónima (Vercel Web Analytics y Speed Insights, sin cookies). No almacena datos de tu cuenta.',
-              url: 'https://vercel.com/legal/privacy-policy',
-            },
-            {
-              name: 'Groq',
-              role: 'Modelo de lenguaje de Uchi',
-              desc: 'Cuando le escribes a Uchi, tu mensaje (junto con la lección o la parte de la guía que sirve para responderte) se envía a Groq para generar la respuesta. No escribas datos personales en el chat.',
-              url: 'https://groq.com/privacy-policy',
-            },
-            {
-              name: 'Wompi',
-              role: 'Donaciones con tarjeta, PSE o Nequi',
-              desc: 'Si donas con Wompi, el pago se hace en su página segura: RutSeg no recibe ni guarda los datos de tu tarjeta o cuenta, solo si el pago fue aprobado. Las donaciones con la llave Bre-B se hacen desde tu banco, fuera de RutSeg.',
-              url: 'https://wompi.co/politica-de-privacidad/',
-            },
-            {
-              name: 'Google (Gmail API)',
-              role: 'Envío de correos transaccionales',
-              desc: 'Usado exclusivamente para enviar correos de verificación de cuenta y restablecimiento de contraseña. No se almacena ningún dato de usuario en los servidores de Google.',
-              url: 'https://policies.google.com/privacy',
-            },
-            {
-              name: 'Google Identity Services',
-              role: 'Inicio de sesión con Google',
-              desc: 'Si eliges "Continuar con Google", RutSeg verifica el token que emite Google y obtiene tu nombre y correo verificado para crear o vincular tu cuenta. Al hacer clic en este botón aceptas esta Política de Privacidad y los Términos de Uso de RutSeg.',
-              url: 'https://policies.google.com/privacy',
-            },
-          ].map(({ name, role, desc, url: providerUrl }) => (
-            <div key={name} className="rounded-xl p-5" style={{ background: 'rgba(26,63,150,0.05)', border: '1px solid rgba(26,63,150,0.12)' }}>
-              <div className="flex items-start justify-between gap-4 flex-wrap mb-2">
-                <div>
-                  <span className="font-mono text-[0.8125rem] font-semibold">{name}</span>
-                  <span className="font-mono text-[0.625rem] tracking-[0.12em] uppercase ml-3 px-2 py-0.5 rounded" style={{ color: '#2596be', background: 'rgba(37,150,190,0.10)', border: '1px solid rgba(37,150,190,0.20)' }}>
-                    {role}
-                  </span>
-                </div>
-                <a href={providerUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-[0.6875rem] transition-colors" style={{ color: '#2596be' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#F5C500')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#2596be')}>
-                  Ver política →
-                </a>
-              </div>
-              <p className="text-[0.8125rem] leading-relaxed" style={{ color: '#6b7280' }}>{desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-5 space-y-3">
-          <div className="rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.14)' }}>
-            <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// transferencia internacional de datos</p>
-            <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }}>
-              Los servidores de Supabase (AWS us-west-2, Oregón), Railway, Vercel y Groq se encuentran en Estados Unidos,
-              país que no cuenta con declaración de adecuación por parte de Colombia. La transferencia
-              internacional de tus datos se realiza sobre la base de la <strong>autorización expresa</strong> que
-              otorgas al aceptar esta política durante el registro —ya sea completando el formulario propio
-              o haciendo clic en "Continuar con Google"—, conforme al artículo 26 de la Ley 1581 de 2012.
-            </p>
-          </div>
-          <div className="rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.14)' }}>
-            <p className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// retención de datos</p>
-            <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }}>
-              Tus datos se conservan mientras tu cuenta esté activa. Si solicitas la eliminación, tu cuenta
-              se marcará como inactiva (<em>soft delete</em>) durante <strong>90 días</strong> —período
-              en el que puedes solicitar su restauración— tras los cuales los datos personales identificables
-              serán eliminados permanentemente de nuestros sistemas.
-            </p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    id: 'derechos',
-    label: '05',
-    title: 'Tus Derechos (Ley 1581 de 2012)',
-    content: (
-      <>
-        <p>
-          De conformidad con la <strong>Ley Estatutaria 1581 de 2012</strong> de la República de Colombia y el
-          Decreto Reglamentario 1377 de 2013, tienes los siguientes derechos sobre tus datos personales:
+        <p className="mt-3">
+          Cuando la política cambie, te mostraremos un aviso al entrar con lo principal que cambió, y te pediremos aceptarla de nuevo
+          antes de seguir. Si no la aceptas, puedes cerrar sesión y pedirnos borrar tu cuenta.
         </p>
-        <div className="mt-4 space-y-3">
-          {[
-            ['Acceso', 'Conocer, actualizar y rectificar tus datos personales en cualquier momento desde la sección de perfil de tu cuenta.'],
-            ['Rectificación', 'Corregir datos inexactos, incompletos o desactualizados accediendo a "Editar perfil" o contactándonos directamente.'],
-            ['Supresión', 'Solicitar la eliminación de tus datos cuando consideres que no son tratados conforme a la ley o que ya no son necesarios. Esto implica la desactivación (soft delete) de tu cuenta.'],
-            ['Revocación del consentimiento', 'Retirar en cualquier momento el consentimiento que hayas otorgado para el tratamiento de tus datos, sin que ello afecte la licitud del tratamiento previo.'],
-            ['Prueba de autorización', 'Solicitar prueba de la autorización que otorgaste para el tratamiento de tus datos personales, conforme al artículo 8(c) de la Ley 1581 de 2012.'],
-            ['Queja ante la autoridad', 'Presentar una queja ante la Superintendencia de Industria y Comercio (SIC) si consideras que se han vulnerado tus derechos.'],
-          ].map(([right, desc]) => (
-            <div key={right as string} className="flex gap-4">
-              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase shrink-0 mt-0.5 px-2 py-1 rounded h-fit" style={{ color: '#1A3F96', background: 'rgba(26,63,150,0.08)', border: '1px solid rgba(26,63,150,0.18)' }}>
-                {right as string}
-              </span>
-              <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }}>{desc as string}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-[0.8125rem]" style={{ color: '#6b7280' }}>
-          Para ejercer cualquiera de estos derechos, envía una solicitud a nuestro correo de contacto indicando tu nombre de usuario, el derecho que deseas ejercer y la información relacionada.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: 'seguridad',
-    label: '06',
-    title: 'Seguridad de los Datos',
-    content: (
-      <>
-        <p>Implementamos las siguientes medidas técnicas para proteger tu información:</p>
-        <div className="mt-4 space-y-2">
-          {[
-            'Las contraseñas se almacenan usando <strong>Argon2/bcrypt</strong> mediante la API nativa de Bun — nunca en texto plano.',
-            'Todas las comunicaciones entre el cliente y el servidor ocurren sobre <strong>HTTPS/TLS</strong>.',
-            'La autenticación se gestiona mediante <strong>JSON Web Tokens (JWT)</strong> con expiración de 7 días firmados con una clave secreta.',
-            'El acceso a datos sensibles requiere autenticación válida. Las rutas de administración exigen rol <code>admin</code>.',
-            'Los correos de verificación y restablecimiento de contraseña incluyen <strong>tokens de un solo uso con expiración</strong> (15 min y 1 hora respectivamente).',
-            'La base de datos implementa <strong>soft delete</strong>: los registros eliminados se marcan con una fecha de borrado y no se eliminan físicamente de inmediato.',
-          ].map((item, i) => (
-            <div key={i} className="flex items-start gap-3 rounded-lg px-4 py-3" style={{ background: 'rgba(26,63,150,0.04)', border: '1px solid rgba(26,63,150,0.10)' }}>
-              <span className="font-mono text-[0.6875rem] shrink-0 mt-0.5" style={{ color: '#2596be' }}>✓</span>
-              <p className="text-[0.875rem] leading-relaxed" style={{ color: '#6b7280' }} dangerouslySetInnerHTML={{ __html: item }} />
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-[0.8125rem]" style={{ color: '#9ca3af' }}>
-          Ningún sistema es 100% infalible. Si descubres una vulnerabilidad de seguridad, repórtala responsablemente a{' '}
-          <a href="mailto:jacobitourbinalol@gmail.com" className="[overflow-wrap:anywhere]" style={{ color: '#2596be' }}>
-            jacobitourbinalol@gmail.com
-          </a>.
+        <p className="mt-3">
+          Puedes <strong>revocar tu autorización</strong> cuando quieras, escribiéndonos. Como RutSeg no funciona sin tratar tus datos,
+          revocarla implica borrar tu cuenta.
         </p>
       </>
     ),
   },
   {
     id: 'menores',
-    label: '07',
-    title: 'Menores de Edad',
+    label: '05',
+    title: 'Niñas, niños y adolescentes',
     content: (
       <>
         <p>
-          RutSeg está diseñada principalmente para estudiantes universitarios y personas mayores de
-          <strong> 18 años</strong>. Conforme al artículo 7 de la Ley 1581 de 2012, no recopilamos
-          intencionalmente datos de menores de 18 años sin el consentimiento verificado de su representante legal.
+          RutSeg es para personas de <strong>14 años o más</strong>. Quienes tienen <strong>entre 14 y 17 años</strong> pueden usarlo
+          con la autorización de su papá, mamá o tutor, que declaran al registrarse. Tratamos sus datos solo porque RutSeg es un servicio
+          educativo que responde a su interés superior, y con el mismo cuidado que exige el artículo 7 de la Ley 1581 de 2012.
         </p>
+        <Bullets items={[
+          'Pedimos los mismos datos que a todos, sin datos sensibles.',
+          'El foro es público: les recomendamos no publicar su nombre completo, colegio, fotos personales ni datos de contacto.',
+          'Su papá, mamá o tutor puede ejercer en su nombre todos los derechos de la sección 08, incluido borrar la cuenta.',
+        ]} />
         <p className="mt-3">
-          Si eres padre, madre o tutor y crees que tu hijo menor de 18 años ha creado una cuenta sin tu
-          consentimiento, contáctanos para proceder con la eliminación de la cuenta y sus datos asociados.
+          Si sabemos que alguien menor de 14 años creó una cuenta, o que un adolescente no tiene la autorización, borraremos la cuenta.
+          Si eres papá, mamá o tutor y crees que es el caso, escríbenos.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'encargados',
+    label: '06',
+    title: 'Quién nos ayuda y en qué país están tus datos',
+    content: (
+      <>
+        <p>
+          RutSeg funciona sobre servicios de terceros que tratan datos por cuenta nuestra (encargados), con sus propias medidas de seguridad:
+        </p>
+        <div className="mt-4 space-y-3">
+          {[
+            { name: 'Supabase', role: 'Base de datos e imágenes del foro', desc: 'Guarda casi todos los datos de la tabla anterior. Servidores de AWS en Oregón, Estados Unidos (us-west-2).', url: 'https://supabase.com/privacy' },
+            { name: 'Railway', role: 'Servidor de RutSeg y de Uchi', desc: 'Procesa las peticiones de la página. Servidores en Estados Unidos.', url: 'https://railway.com/legal/privacy' },
+            { name: 'Vercel', role: 'Página web y visitas', desc: 'Sirve la página y cuenta las visitas de forma anónima, sin cookies (Web Analytics y Speed Insights). Estados Unidos y red mundial.', url: 'https://vercel.com/legal/privacy-policy' },
+            { name: 'Groq', role: 'Modelo de lenguaje de Uchi', desc: 'Recibe lo que le escribes a Uchi, con la parte de la lección que sirve para responderte. Estados Unidos. No escribas datos personales en el chat.', url: 'https://groq.com/privacy-policy' },
+            { name: 'Google', role: 'Inicio de sesión, correos y fuentes', desc: 'Google Identity Services verifica tu inicio de sesión con Google; la API de Gmail envía los correos de RutSeg; Google Fonts entrega los tipos de letra de la página, por lo que tu navegador le pide las fuentes a Google y este ve tu dirección IP.', url: 'https://policies.google.com/privacy' },
+            { name: 'Wompi', role: 'Donaciones con tarjeta, PSE o Nequi', desc: 'Si donas con Wompi, pagas en su página: RutSeg no recibe ni guarda los datos de tu tarjeta o cuenta. Colombia. Las donaciones con la llave Bre-B se hacen desde tu banco.', url: 'https://wompi.co/politica-de-privacidad/' },
+            { name: 'GitHub', role: 'Copias de seguridad y tareas programadas', desc: 'Guarda una copia semanal de la base de datos, cifrada con AES-256, que se borra sola a los 30 días; y ejecuta los recordatorios por correo. Estados Unidos.', url: 'https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement' },
+          ].map(({ name, role, desc, url }) => (
+            <div key={name} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.14)' }}>
+              <div className="flex items-start justify-between gap-3 flex-wrap mb-1.5">
+                <p><span className="font-mono text-[0.8125rem] font-semibold">{name}</span> <span className="text-[0.75rem]">· {role}</span></p>
+                <a href={url} target="_blank" rel="noopener noreferrer" className="font-mono text-[0.6875rem] underline underline-offset-2" style={{ color: '#2596be' }}>
+                  Su política<span className="sr-only"> de privacidad de {name} (se abre en otra pestaña)</span> ↗
+                </a>
+              </div>
+              <p className="text-[0.8125rem] leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4">
+          <Box title="transferencia internacional">
+            <p>
+              Tus datos se guardan principalmente en <strong>Estados Unidos</strong>, país que la Superintendencia de Industria y Comercio
+              reconoce con un nivel adecuado de protección de datos (Circular Externa 005 de 2017). Además, al aceptar esta política
+              autorizas expresamente ese envío, como permite el artículo 26 de la Ley 1581 de 2012. Los encargados solo pueden usar
+              tus datos para prestarnos su servicio.
+            </p>
+          </Box>
+        </div>
+      </>
+    ),
+  },
+  {
+    id: 'conservacion',
+    label: '07',
+    title: 'Cuánto tiempo guardamos tus datos y cómo se borran',
+    content: (
+      <>
+        <Bullets items={[
+          'Guardamos tus datos mientras tengas cuenta y la uses, con los plazos de la tabla de la sección 02.',
+          'Los códigos de verificación (15 minutos) y los enlaces para recuperar la contraseña (1 hora) solo viven en la memoria del servidor.',
+          <>Si pides borrar tu cuenta, la borramos con todo lo que depende de ella (progreso, puntos, certificados, rachas, avisos, preferencias) en un máximo de <strong>15 días hábiles</strong>. Tus comentarios del foro quedan sin tu nombre, salvo que pidas borrarlos también.</>,
+          'Las copias de seguridad cifradas se borran solas a los 30 días, así que tus datos desaparecen de ellas como máximo un mes después.',
+          'Podemos conservar lo indispensable para cumplir una obligación legal o atender un reclamo, solo mientras sea necesario.',
+        ]} />
+      </>
+    ),
+  },
+  {
+    id: 'derechos',
+    label: '08',
+    title: 'Tus derechos y cómo ejercerlos',
+    content: (
+      <>
+        <p>Según el artículo 8 de la Ley 1581 de 2012, puedes:</p>
+        <Bullets items={[
+          <><strong>Conocer</strong> los datos que tenemos sobre ti y cómo los usamos.</>,
+          <><strong>Actualizar y corregir</strong> tus datos. Usuario, correo, biografía y foto los cambias tú mismo en "Editar perfil".</>,
+          <><strong>Pedir prueba</strong> de la autorización que nos diste.</>,
+          <><strong>Revocar</strong> la autorización y <strong>pedir que borremos</strong> tus datos, cuando no haya un deber legal de conservarlos.</>,
+          <><strong>Presentar quejas</strong> ante la Superintendencia de Industria y Comercio (SIC), después de habernos escrito primero.</>,
+          <><strong>Acceder gratis</strong> a tus datos.</>,
+        ]} />
+        <div className="mt-4">
+          <Box title="cómo hacerlo">
+            <p>
+              Escríbenos a <a href={`mailto:${CONTACT}`} className="underline underline-offset-2 [overflow-wrap:anywhere]" style={{ color: '#2596be' }}>{CONTACT}</a>{' '}
+              desde el correo de tu cuenta, con tu nombre de usuario y lo que quieres (consultar, corregir, borrar, etc.). Si escribe tu papá,
+              mamá o tutor, que lo diga en el mensaje.
+            </p>
+            <p>
+              <strong>Consultas:</strong> respondemos en máximo 10 días hábiles (si no alcanzamos, te avisamos y respondemos en máximo 5 días hábiles más).
+              <strong> Reclamos</strong> (corregir, borrar, revocar o un incumplimiento): máximo 15 días hábiles (prorrogables 8 más, avisándote).
+              Si al reclamo le falta información, te pedimos completarla en 5 días; si no la recibimos en 2 meses, entendemos que desististe.
+            </p>
+          </Box>
+        </div>
+      </>
+    ),
+  },
+  {
+    id: 'seguridad',
+    label: '09',
+    title: 'Cómo protegemos tus datos',
+    content: (
+      <>
+        <Bullets items={[
+          'Contraseñas cifradas con Argon2id; nunca se guardan en texto plano.',
+          'Toda la comunicación viaja cifrada (HTTPS).',
+          'Sesiones con tokens firmados que vencen a los 7 días.',
+          'La base de datos no es accesible desde internet sin las credenciales del servidor (seguridad por filas activa en todas las tablas).',
+          'Solo el administrador entra al panel de administración.',
+          'Las imágenes del foro se revisan por su contenido real y se les quitan los metadatos.',
+          'Copias de seguridad semanales cifradas con AES-256.',
+        ]} />
+        <p className="mt-3">
+          Ningún sistema es infalible. Si ocurre un incidente que afecte tus datos, te avisaremos y lo reportaremos a la SIC, como exige la ley.
+          Si encuentras una vulnerabilidad, repórtala de forma responsable a{' '}
+          <a href={`mailto:${CONTACT}`} className="underline underline-offset-2 [overflow-wrap:anywhere]" style={{ color: '#2596be' }}>{CONTACT}</a>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'cookies',
+    label: '10',
+    title: 'Cookies y almacenamiento en tu navegador',
+    content: (
+      <>
+        <p>
+          RutSeg <strong>no usa cookies de seguimiento ni de publicidad</strong>. Guarda en tu navegador (localStorage) solo lo necesario:
+        </p>
+        <Bullets items={[
+          'Tu sesión (el token y tu usuario), para no pedirte la contraseña en cada página.',
+          'El tema claro u oscuro, tu elección del aviso de cookies y tus ajustes de accesibilidad.',
+          'Las respuestas de un quiz que aún no envías, para que no se pierdan; se borran al enviarlo o a los 14 días.',
+        ]} />
+        <p className="mt-3">
+          Las visitas se cuentan con Vercel Web Analytics, que no usa cookies ni identifica a las personas. Puedes borrar todo esto
+          desde la configuración de tu navegador; cerrar sesión borra la sesión.
         </p>
       </>
     ),
   },
   {
     id: 'cambios',
-    label: '08',
-    title: 'Cambios a esta Política',
+    label: '11',
+    title: 'Cambios a esta política',
     content: (
       <>
         <p>
-          Podemos actualizar esta Política de Privacidad para reflejar cambios en la plataforma, en la
-          legislación aplicable o en nuestras prácticas de tratamiento de datos.
+          Cada versión lleva su número y fecha al inicio de esta página. Si cambia algo importante, te avisaremos al entrar a RutSeg y te
+          pediremos aceptarla de nuevo; el aviso resume lo que cambió.
         </p>
         <p className="mt-3">
-          Cuando realicemos cambios materiales, notificaremos a los usuarios registrados por correo electrónico
-          y actualizaremos la fecha de "Última actualización" al inicio de esta página.
-        </p>
-        <p className="mt-3">
-          El uso continuado de la plataforma tras la publicación de cambios constituye la aceptación de la
-          política actualizada.
+          <strong>Versión {POLICY_VERSION} ({POLICY_DATE}):</strong> edad mínima de 14 años con autorización para menores de 18, tabla de datos
+          con plazos, encargados y país de cada uno, procedimiento y plazos para ejercer tus derechos, y aceptación explícita de cada versión.
         </p>
       </>
     ),
   },
   {
-    id: 'contacto',
-    label: '09',
-    title: 'Contacto',
+    id: 'vigencia',
+    label: '12',
+    title: 'Vigencia',
     content: (
-      <>
-        <p>
-          Para cualquier consulta, solicitud de ejercicio de derechos o reporte relacionado con el tratamiento
-          de tus datos personales, puedes contactarnos por los siguientes medios:
-        </p>
-        <div className="mt-4 space-y-3">
-          {[
-            { label: 'Correo electrónico', value: 'jacobitourbinalol@gmail.com', href: 'mailto:jacobitourbinalol@gmail.com' },
-          ].map(({ label, value, href }) => (
-            <div key={label} className="flex items-center gap-4 rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.05)', border: '1px solid rgba(26,63,150,0.12)' }}>
-              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase w-36 shrink-0" style={{ color: 'inherit' }}>{label}</span>
-              <a href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer"
-                className="font-mono text-[0.8125rem] transition-colors" style={{ color: '#2596be' }}
-                onMouseEnter={e => (e.currentTarget.style.color = '#F5C500')}
-                onMouseLeave={e => (e.currentTarget.style.color = '#2596be')}>
-                {value}
-              </a>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-[0.8125rem]" style={{ color: '#9ca3af' }}>
-          Respondemos solicitudes en un plazo máximo de <strong>10 días hábiles</strong>, conforme a lo
-          establecido en el artículo 14 de la Ley 1581 de 2012.
-        </p>
-      </>
+      <p>
+        Esta política rige desde el {POLICY_DATE}. Las bases de datos de RutSeg se mantendrán mientras el servicio funcione y mientras
+        sea necesario para las finalidades descritas.
+      </p>
     ),
   },
 ]
@@ -349,7 +383,10 @@ const SECTIONS = [
 export default function PrivacyPolicyPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
-  const [active, setActive] = useState<string | null>(null)
+  // Abiertas por defecto: se leen de corrido y se pueden buscar con Ctrl+F
+  const [closed, setClosed] = useState<Set<string>>(new Set())
+  const toggle = (id: string) => setClosed(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n })
+  const allOpen = closed.size === 0
 
   const textPrimary = isDark ? '#C8D5EE' : '#0A1545'
   const textSecondary = isDark ? '#7B9FE8' : '#2451C8'
@@ -399,8 +436,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="flex flex-wrap gap-6 animate-fade-up-4">
               {[
-                { label: 'Última actualización', value: '29 de noviembre de 2026' },
-                { label: 'Versión', value: '1.4' },
+                { label: 'Última actualización', value: POLICY_DATE },
+                { label: 'Versión', value: POLICY_VERSION },
                 { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
               ].map(({ label, value }) => (
                 <div key={label}>
@@ -426,16 +463,23 @@ export default function PrivacyPolicyPage() {
           >
             <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// resumen ejecutivo</p>
             <p className="text-[0.875rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
-              Recopilamos únicamente los datos necesarios para que la plataforma funcione. No vendemos tu
-              información, no enviamos spam y nunca almacenamos contraseñas en texto plano. Tienes control total
-              sobre tus datos y puedes solicitar su eliminación en cualquier momento.
+              Guardamos solo lo necesario para que aprendas en RutSeg: tu cuenta, tu progreso y lo que publicas en el foro.
+              No pedimos datos sensibles, no vendemos tus datos ni los usamos para publicidad. RutSeg es para personas de
+              14 años o más (de 14 a 17, con autorización de su papá, mamá o tutor). Puedes consultar, corregir o borrar
+              tus datos escribiéndonos; respondemos en máximo 10 días hábiles.
             </p>
           </div>
 
           {/* Sections */}
+          <div className="flex justify-end mb-3">
+            <button type="button" onClick={() => setClosed(allOpen ? new Set(SECTIONS.map(s => s.id)) : new Set())}
+              className="font-mono text-[0.75rem] underline underline-offset-2" style={{ color: textSecondary }}>
+              {allOpen ? 'Contraer todo' : 'Expandir todo'}
+            </button>
+          </div>
           <div className="space-y-4">
             {SECTIONS.map(({ id, label, title, content }) => {
-              const isOpen = active === id
+              const isOpen = !closed.has(id)
               return (
                 <div
                   key={id}
@@ -451,13 +495,17 @@ export default function PrivacyPolicyPage() {
                 >
                   {/* Header */}
                   <button
+                    type="button"
+                    id={`sec-${id}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`sec-${id}-cuerpo`}
                     className="w-full flex items-center gap-5 px-7 py-6 text-left transition-all"
-                    onClick={() => setActive(isOpen ? null : id)}
+                    onClick={() => toggle(id)}
                     style={{ background: 'transparent' }}
                   >
                     <span
                       className="font-mono text-[0.6875rem] tracking-[0.14em] shrink-0 w-8"
-                      style={{ color: isOpen ? '#F5C500' : (isDark ? '#7290DC' : '#3A5FBB') }}
+                      style={{ color: isOpen ? (isDark ? '#F5C500' : '#7A6500') : (isDark ? '#7290DC' : '#3A5FBB') }}
                     >
                       {label}
                     </span>
@@ -471,6 +519,7 @@ export default function PrivacyPolicyPage() {
                       {title}
                     </span>
                     <span
+                      aria-hidden="true"
                       className="shrink-0 font-mono text-[1.125rem] transition-transform duration-300"
                       style={{
                         color: isDark ? '#7290DC' : '#3A5FBB',
@@ -484,6 +533,9 @@ export default function PrivacyPolicyPage() {
                   {/* Body */}
                   {isOpen && (
                     <div
+                      id={`sec-${id}-cuerpo`}
+                      role="region"
+                      aria-labelledby={`sec-${id}`}
                       className="px-7 pb-8 text-[0.875rem] leading-relaxed space-y-3"
                       style={{ color: isDark ? '#7B9FE8' : '#2451C8', borderTop: `1px solid ${cardBorder}` }}
                     >
@@ -508,10 +560,11 @@ export default function PrivacyPolicyPage() {
               // marco legal
             </p>
             <p className="text-[0.8125rem] leading-relaxed max-w-xl mx-auto" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
-              Esta política está elaborada en cumplimiento de la{' '}
-              <strong style={{ color: textPrimary }}>Ley Estatutaria 1581 de 2012</strong> (Protección de Datos Personales de Colombia),
-              el <strong style={{ color: textPrimary }}>Decreto 1377 de 2013</strong> y los principios del
-              Reglamento General de Protección de Datos de la Unión Europea (<strong style={{ color: textPrimary }}>RGPD/GDPR</strong>).
+              Esta política sigue la{' '}
+              <strong style={{ color: textPrimary }}>Ley Estatutaria 1581 de 2012</strong>, el capítulo 25 del{' '}
+              <strong style={{ color: textPrimary }}>Decreto 1074 de 2015</strong> (que recoge el Decreto 1377 de 2013) y la Circular Única
+              de la Superintendencia de Industria y Comercio. La autoridad de protección de datos en Colombia es la{' '}
+              <a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">SIC</a>.
             </p>
           </div>
         </div>

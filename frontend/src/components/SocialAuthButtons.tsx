@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import { GOOGLE_CLIENT_ID, loadGoogleScript } from '../lib/googleIdentity'
+import { POLICY_VERSION } from '../lib/policies'
 
 interface AuthResponse {
   token: string
@@ -46,7 +47,7 @@ export default function SocialAuthButtons() {
             try {
               const res = await api.post<AuthResponse>('/api/auth/google', {
                 idToken: response.credential,
-                privacyPolicyVersion: '1.4',
+                privacyPolicyVersion: POLICY_VERSION,
               })
               finishAuth(res)
             } catch (err: any) {
@@ -101,7 +102,7 @@ export default function SocialAuthButtons() {
         y nuestros{' '}
         <Link to="/terms-of-use" target="_blank" className="font-semibold hover:underline" style={{ color: labelColor }}>
           Términos de Uso
-        </Link>.
+        </Link>. Si eres nuevo, te preguntaremos tu edad (RutSeg es para personas de 14 años o más).
       </p>
 
       {error && (

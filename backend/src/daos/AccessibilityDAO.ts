@@ -60,6 +60,12 @@ export class AccessibilityDAO {
     return rows.length > 0
   }
 
+  /** Borra los reportes resueltos hace más de un año (lo llama la tarea diaria de recordatorios). */
+  static async purgeResolved(): Promise<number> {
+    const rows = await sql`DELETE FROM accessibility_reports WHERE resolved_at < now() - interval '1 year' RETURNING id`
+    return rows.length
+  }
+
   static async reopen(id: string): Promise<boolean> {
     const rows = await sql`
       UPDATE accessibility_reports SET resolved_at = NULL WHERE id = ${id} AND resolved_at IS NOT NULL RETURNING id`

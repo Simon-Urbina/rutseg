@@ -8,6 +8,7 @@ import popUpOff from '../sounds/pop-up-off.wav'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../lib/api'
+import { POLICY_VERSION, type AgeGroup } from '../lib/policies'
 import AuthLayout from '../components/AuthLayout'
 import SocialAuthButtons from '../components/SocialAuthButtons'
 
@@ -96,6 +97,9 @@ export default function RegisterPage() {
   const [code, setCode] = useState('')
   const [resendCooldown, setResendCooldown] = useState(0)
   const [privacyAccepted, setPrivacyAccepted] = useState(false)
+  const [ageGroup, setAgeGroup] = useState<AgeGroup | null>(null)
+  const [guardian, setGuardian] = useState(false)
+  const ageOk = ageGroup === 'adulto' || (ageGroup === 'adolescente' && guardian)
   // Ref: https://www.joshwcomeau.com/react/announcing-use-sound-react-hook/
   const muted = useSoundsMuted()
   const [playActive] = useSound(popDown, { volume: 0.25, soundEnabled: !muted })
@@ -109,7 +113,9 @@ export default function RegisterPage() {
     try {
       const res = await api.post<{ message: string; email: string }>('/api/auth/register', {
         ...form,
-        privacyPolicyVersion: '1.4',
+        privacyPolicyVersion: POLICY_VERSION,
+        ageGroup,
+        guardianAuthorized: ageGroup === 'adolescente' && guardian,
       })
       setPendingEmail(res.email)
       setStep('verify')
@@ -334,6 +340,28 @@ export default function RegisterPage() {
           isDark={isDark}
         />
 
+        {/* Edad — RutSeg es para 14+; de 14 a 17 con autorización (Ley 1581 art. 7) */}
+        <fieldset className="space-y-2">
+          <legend className="text-[0.8125rem] font-semibold mb-2" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>¿Cuántos años tienes?</legend>
+          {([['adulto', '18 años o más'], ['adolescente', 'Entre 14 y 17 años']] as const).map(([id, label]) => (
+            <label key={id} className="flex items-center gap-3 text-[0.875rem] cursor-pointer" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
+              <input type="radio" name="edad" value={id} checked={ageGroup === id} onChange={() => setAgeGroup(id)}
+                className="w-4 h-4 accent-[#1A3F96]" />
+              {label}
+            </label>
+          ))}
+          {ageGroup === 'adolescente' && (
+            <label className="flex items-start gap-3 text-[0.8125rem] leading-relaxed cursor-pointer mt-2 p-3 rounded-lg"
+              style={{ color: isDark ? '#C8D5EE' : '#0A1545', border: `1px solid ${isDark ? 'rgba(26,63,150,0.35)' : 'rgba(26,63,150,0.22)'}` }}>
+              <input type="checkbox" checked={guardian} onChange={e => setGuardian(e.target.checked)} className="mt-0.5 w-4 h-4 shrink-0 accent-[#1A3F96]" />
+              <span>Mi papá, mamá o tutor leyó la política de privacidad y autoriza que use RutSeg.</span>
+            </label>
+          )}
+          <p className="text-[0.75rem]" style={{ color: isDark ? '#8AA6EA' : '#3A5FBB' }}>
+            RutSeg es para personas de 14 años o más.
+          </p>
+        </fieldset>
+
         {/* Consentimiento — Ley 1581 de 2012 */}
         <div className="flex items-start gap-3">
           <button
@@ -360,16 +388,25 @@ export default function RegisterPage() {
             )}
           </button>
           <p id="acepto-privacidad" className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
-            He leído y acepto la{' '}
+            He leído y acepto los{' '}
+            <Link
+              to="/terms-of-use"
+              target="_blank"
+              className="font-semibold transition-colors hover:underline"
+              style={{ color: isDark ? '#F5C500' : '#1A3F96' }}
+            >
+              Términos de uso
+            </Link>{' '}
+            y la{' '}
             <Link
               to="/privacy-policy"
               target="_blank"
               className="font-semibold transition-colors hover:underline"
               style={{ color: isDark ? '#F5C500' : '#1A3F96' }}
             >
-              Política de Privacidad
+              Política de privacidad
             </Link>{' '}
-            y autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 de Colombia.
+            (versión {POLICY_VERSION}) y autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 de Colombia.
           </p>
         </div>
 
@@ -389,7 +426,7 @@ export default function RegisterPage() {
 
         <button
           type="submit"
-          disabled={loading || !privacyAccepted}
+          disabled={loading || !privacyAccepted || !ageOk}
           className="btn-gold w-full py-4 rounded-xl text-[0.9375rem] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
