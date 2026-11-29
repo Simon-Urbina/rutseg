@@ -4,7 +4,7 @@ import useSound from 'use-sound'
 import risingPercent from '../sounds/rising-percent.wav'
 import labFail from '../sounds/lab-fail.wav'
 import labSuccess from '../sounds/success.wav'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { setLabChatContext } from '../lib/labChatContext'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
@@ -1059,6 +1059,13 @@ export default function LabPage() {
             style={{ fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', lineHeight: 1.1, color: isDark ? '#C8D5EE' : '#0A1545' }}>
             {data.lab.title}
           </h1>
+          <p className="text-[0.8125rem] mb-4" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
+            ¿Dudas con este lab?{' '}
+            <Link to={`/forum?curso=${slug}&lab=${labSlug}`} className="underline underline-offset-2 font-semibold" style={{ color: isDark ? '#7FC8E0' : '#1A3F96' }}>
+              Pregunta en el foro
+            </Link>
+            {' '}o a Uchi (abajo a la izquierda).
+          </p>
 
           {data.progress && data.progress.status !== 'not_started' && (
             <div className="flex items-center gap-3">

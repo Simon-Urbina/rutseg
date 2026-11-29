@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console y §11 teclado, lector de pantalla, contraste y menú de accesibilidad)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console, §11 accesibilidad y §8 moderación del foro)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -26,7 +26,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
 | 6 | Analíticas (§6) | 🟡 Base y retención | Eventos que faltan |
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
-| 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
+| 8 | Foro (§8) | 🟡 Moderación hecha | Votos y respuesta aceptada, imágenes |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | 🟡 Avanzado | Registrar el sitio en Google Search Console; PWA, CTF mensual, referidos |
 | 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Prueba con NVDA y con personas, guardar las preferencias en el perfil y el rediseño |
@@ -292,15 +292,15 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 Hoy el foro tiene comentarios de hasta 2000 caracteres, respuestas de un nivel y borrado propio. Orden recomendado: Markdown y código → spoilers → moderación → categorías → votos → imágenes.
 
-- [ ] **Moderación:** reportar, ocultar y banear, y límite de publicaciones por minuto.
-- [ ] **Categorías** por curso y lab, y búsqueda. Opciones: ⭐ **A.** una etiqueta opcional de curso/lab en cada hilo, con filtro; **B.** un foro separado por curso.
 - [ ] **Votos y "respuesta aceptada"**, reacciones y menciones (`@usuario`) con notificaciones.
 - [ ] **Imágenes.** Opciones: ⭐ **A.** Supabase Storage, validando el tipo por los bytes, con límite de tamaño, sin metadatos EXIF y re-codificadas en el backend; **B.** un servicio externo de imágenes (como Cloudinary), que hace las transformaciones pero suma un tercero.
 - [ ] Revisar si hace falta más anidación o más de 2000 caracteres.
 
 <details>
-<summary>Hecho (2026-11-28)</summary>
+<summary>Hecho (2026-11-28 y 2026-11-29)</summary>
 
+- [x] **Moderación** (2026-11-29, opciones elegidas: cola + ocultar con 3, baneo solo del foro con plazo, 3/min y 30/día): botón "reportar" con motivo; con 3 personas distintas el comentario se oculta solo (su autor y el admin lo siguen viendo) hasta que el admin lo restaure o lo borre en **/admin/foro**, donde también banea al autor por 1, 7 o 30 días o para siempre, con motivo, y levanta baneos. La persona baneada ve el motivo y la fecha de fin y sigue estudiando. Límite de 3 publicaciones por minuto y 30 al día (cuentas del primer día: 1 y 10). Migración `2026-11-29_foro_moderacion.sql` (aplicada y probada en producción). Términos y política de privacidad (v1.3) actualizados.
+- [x] **Categorías y búsqueda** (2026-11-29, ⭐ A): etiqueta opcional de curso y lab en cada hilo, filtros por curso y lab y búsqueda por texto (también en las respuestas). Cada lab tiene "Pregunta en el foro", que abre el foro filtrado y deja el nuevo hilo etiquetado con ese lab.
 - [x] **Markdown, código y spoilers** (opción A): `ForumMarkdown.tsx` con `react-markdown` + `rehype-sanitize` (sin HTML crudo, sin imágenes, enlaces solo http/https/mailto, `rel="nofollow ugc"`) y `rehype-highlight` con 11 lenguajes (bash, python, JS/TS, SQL, JSON, HTML, HTTP, PHP, PowerShell, C); `||spoiler||` oculto hasta hacer clic. Se carga aparte, solo en el foro. Probado contra `<script>`, `<img onerror>` y `javascript:`.
 </details>
 

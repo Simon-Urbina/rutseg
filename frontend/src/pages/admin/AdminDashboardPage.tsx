@@ -53,6 +53,12 @@ const CARDS = [
     icon: <IconChart />,
   },
   {
+    to: '/admin/foro',
+    title: 'Foro',
+    description: 'Reportes pendientes, comentarios ocultos y baneos del foro.',
+    icon: <IconUsers />,
+  },
+  {
     to: '/admin/analytics/abandono',
     title: 'Abandono',
     description: 'En qué laboratorio se quedan los estudiantes y qué preguntas les cuestan más.',

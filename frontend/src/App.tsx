@@ -35,6 +35,7 @@ import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage'
 import WelcomeSurveyPage from './pages/WelcomeSurveyPage'
 import UnsubscribePage from './pages/UnsubscribePage'
 import AdminFunnelPage from './pages/admin/AdminFunnelPage'
+import AdminForumPage from './pages/admin/AdminForumPage'
 import LeaguePage from './pages/LeaguePage'
 import BadgeCelebration from './components/BadgeCelebration'
 
@@ -165,6 +166,7 @@ function AppShell() {
         <Route path="/admin/courses/:courseSlug/:moduleSlug" element={<AdminRoute><AdminModuleDetailPage /></AdminRoute>} />
         <Route path="/admin/courses/:courseSlug/:moduleSlug/:labSlug" element={<AdminRoute><AdminLabEditorPage /></AdminRoute>} />
         <Route path="/admin/users" element={<AdminRoute><AdminUsersPage /></AdminRoute>} />
+        <Route path="/admin/foro" element={<AdminRoute><AdminForumPage /></AdminRoute>} />
         <Route path="/admin/users/:id" element={<AdminRoute><AdminUserDetailPage /></AdminRoute>} />
         <Route path="/admin/analytics" element={<AdminRoute><AdminAnalyticsPage /></AdminRoute>} />
         <Route path="/admin/analytics/abandono" element={<AdminRoute><AdminFunnelPage /></AdminRoute>} />

@@ -252,7 +252,12 @@
   {
     "id": "faq:foro",
     "q": "¿Qué es el foro de RutSeg y cómo participo?",
-    "a": "En /forum (Foro, en el menú de arriba) la comunidad comparte dudas, recursos y experiencias. Leerlo no requiere cuenta; para publicar o responder necesitas iniciar sesión. Cada comentario tiene un máximo de 2000 caracteres, las respuestas van a un solo nivel y puedes eliminar tus propios comentarios."
+    "a": "En /forum (Foro, en el menú de arriba) la comunidad comparte dudas, recursos y experiencias. Leerlo no requiere cuenta; para publicar o responder necesitas iniciar sesión. Puedes etiquetar tu pregunta con un curso y un laboratorio, y filtrar o buscar por texto; desde cada lab, el enlace \"Pregunta en el foro\" abre el foro ya filtrado con ese lab. Cada comentario tiene hasta 2000 caracteres, las respuestas van a un solo nivel y puedes eliminar los tuyos. Para no regalar respuestas de los quizzes, usa ||spoiler||."
+  },
+  {
+    "id": "faq:foro-reportes",
+    "q": "¿Cómo reporto un comentario del foro? ¿Por qué no puedo publicar en el foro?",
+    "a": "Con el enlace \"reportar\" de cada comentario eliges el motivo (spam, ofensivo, da la respuesta de un quiz, fuera de tema u otro); lo revisa un administrador y quien lo escribió no ve quién lo reportó. Si 3 personas distintas reportan un comentario, se oculta mientras se revisa. Si no puedes publicar, puede ser por el límite contra el spam (3 publicaciones por minuto y 30 al día; el primer día de la cuenta, 1 por minuto y 10 al día) o porque un administrador suspendió tu participación en el foro: el aviso dice el motivo y hasta cuándo. Esa suspensión no afecta tus cursos ni tu progreso."
   },
   {
     "id": "faq:certificado",

@@ -26,7 +26,7 @@ export function PageShell({ isDark, children }: { isDark: boolean; children: Rea
 export function Breadcrumb({ isDark, items }: { isDark: boolean; items: { label: string; to?: string }[] }) {
   const navigate = useNavigate()
   return (
-    <div className="flex items-center gap-2 font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
+    <div className="flex items-center gap-2 font-mono text-[0.75rem]" style={{ color: isDark ? '#8AA6EA' : '#3A5FBB' }}>
       {items.map((item, i) => (
         <span key={i} className="flex items-center gap-2">
           {i > 0 && <span>/</span>}

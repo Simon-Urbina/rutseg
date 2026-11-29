@@ -55,7 +55,7 @@ const SECTIONS = [
             },
             {
               cat: 'Datos de actividad',
-              items: ['Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día'],
+              items: ['Comentarios y respuestas del foro, con la etiqueta de curso o laboratorio que les pongas', 'Reportes que haces en el foro (motivo y detalle) y, si te suspenden del foro, el motivo y la duración. Quien escribió un comentario no ve quién lo reportó', 'Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día'],
             },
             {
               cat: 'Datos técnicos',
@@ -96,6 +96,7 @@ const SECTIONS = [
             ['Funcionamiento de la plataforma', 'Registrar tu progreso en labs y cursos, calcular puntos, mostrar tu posición en el ranking y personalizar tu experiencia.'],
             ['Comunicaciones transaccionales', 'Enviar correos de verificación de cuenta y restablecimiento de contraseña. No enviamos publicidad.'],
             ['Recordatorios por correo', 'Avisarte en la noche si tu racha está por perderse y enviarte un resumen los domingos. Puedes darte de baja con el enlace de cada correo o en "Editar perfil"; los correos de tu cuenta siguen llegando.'],
+            ['Moderación del foro', 'Revisar los comentarios reportados, ocultar los que reportan tres personas mientras se revisan, suspender la participación en el foro cuando se incumplen los términos y limitar las publicaciones por minuto y por día para frenar el spam. Lo hace solo el administrador.'],
             ['Recomendación de ruta', 'Con el test de perfil, recomendarte por qué curso empezar. Sus respuestas también se analizan en conjunto, sin nombres, para saber quién usa RutSeg.'],
             ['Perfil público', 'Mostrar tu username y puntos en el ranking global y en las ligas semanales, y en tu perfil público (/u/:username) tu bio, racha, actividad del último año (XP por día), liga, insignias y cursos completados con su enlace de verificación. Puedes ponerlo en privado cuando quieras desde "Editar perfil"; el ranking y las ligas siguen mostrando tu username.'],
             ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
@@ -397,8 +398,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="flex flex-wrap gap-6 animate-fade-up-4">
               {[
-                { label: 'Última actualización', value: '28 de noviembre de 2026' },
-                { label: 'Versión', value: '1.2' },
+                { label: 'Última actualización', value: '29 de noviembre de 2026' },
+                { label: 'Versión', value: '1.3' },
                 { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
               ].map(({ label, value }) => (
                 <div key={label}>

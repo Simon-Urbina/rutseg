@@ -63,6 +63,7 @@ const SECTIONS = [
             'Compartir credenciales de acceso o crear cuentas en nombre de otra persona.',
             'Publicar o distribuir contenido ofensivo, discriminatorio o que infrinja derechos de terceros.',
             'Automatizar el envío de respuestas o manipular el sistema de puntuación con herramientas externas.',
+            'Publicar en el foro spam o publicidad, o las respuestas de los quizzes y actividades sin ocultarlas con ||spoiler||.',
           ].map((item, i) => (
             <li key={i} className="flex items-start gap-3">
               <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#e05c5c' }}>✕</span>
@@ -73,6 +74,13 @@ const SECTIONS = [
         <p className="mt-5">
           El incumplimiento de estas normas puede resultar en la suspensión o eliminación de la
           cuenta, sin perjuicio de las acciones legales que correspondan.
+        </p>
+        <p className="mt-3">
+          <strong>Foro.</strong> Cualquier persona puede reportar un comentario; cuando tres personas distintas lo
+          reportan, se oculta hasta que un administrador lo revise. El administrador puede borrar comentarios y
+          suspender la participación en el foro por 1, 7 o 30 días o de forma permanente, indicando el motivo; la
+          suspensión no afecta los cursos ni el progreso. Para evitar el spam, cada cuenta puede publicar hasta 3
+          veces por minuto y 30 veces al día (las cuentas del primer día, 1 por minuto y 10 al día).
         </p>
       </>
     ),
@@ -241,7 +249,7 @@ export default function TermsOfUsePage() {
               className="font-mono text-[0.6875rem] mt-6"
               style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
             >
-              Última actualización: agosto 2026
+              Última actualización: 29 de noviembre de 2026
             </p>
           </div>
         </div>

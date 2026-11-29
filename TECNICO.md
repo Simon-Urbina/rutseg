@@ -441,11 +441,16 @@ Las insignias son ilustraciones con transparencia: los PNG fuente están en `des
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| GET | `/api/forum` | Opcional | Comentarios raíz paginados (20/página) con conteo de respuestas |
+| GET | `/api/forum?page=&curso=&lab=&q=` | Opcional | Hilos paginados (20/página), filtrables por curso, lab y texto (en el hilo o sus respuestas). Los ocultos salen como aviso, salvo para su autor y el admin |
+| GET | `/api/forum/tags` | — | Cursos y labs publicados, para etiquetar y filtrar |
+| GET | `/api/forum/me` | Bearer | Si la persona está baneada del foro (motivo y fin) y cuántas publicaciones le quedan hoy |
 | GET | `/api/forum/:id/replies` | Opcional | Respuestas de un comentario |
-| POST | `/api/forum` | Bearer | Crear comentario raíz |
-| POST | `/api/forum/:id/replies` | Bearer | Responder a un comentario |
+| POST | `/api/forum` | Bearer | Crear hilo (`content`, `courseSlug` y `labSlug` opcionales). 403 si está baneado, 429 si pasa el límite |
+| POST | `/api/forum/:id/replies` | Bearer | Responder a un hilo (mismo baneo y límite) |
+| POST | `/api/forum/:id/report` | Bearer | Reportar (`reason`: `spam`, `ofensivo`, `spoiler`, `fuera_de_tema` u `otro`; `detail` opcional). Uno por persona; no el propio |
 | DELETE | `/api/forum/:id` | Bearer | Eliminar comentario propio (o cualquiera si `admin`) |
+
+Límite de publicaciones (comentarios y respuestas juntos, el admin no tiene): 3 por minuto y 30 en 24 horas; las cuentas de menos de 24 horas, 1 por minuto y 10 en 24 horas (`FORUM_LIMITS` en `ForumService.ts`).
 
 ### Certificados (`/api/certificates`)
 
@@ -481,6 +486,12 @@ Las insignias son ilustraciones con transparencia: los PNG fuente están en `des
 | PUT | `/api/admin/users/:id` | Editar username/email/bio/rol (un admin no puede quitarse el rol a sí mismo) |
 | POST | `/api/admin/users/:id/password` | Establece una nueva contraseña sin pedir la actual |
 | DELETE | `/api/admin/users/:id` | Borra un usuario (soft-delete; un admin no puede auto-eliminarse) |
+| GET | `/api/admin/forum/reports` | Comentarios del foro con reportes abiertos y sus reportes (primero los ocultos) |
+| POST | `/api/admin/forum/comments/:id/restore` | Volver a mostrarlo y cerrar sus reportes como "restaurado" |
+| POST | `/api/admin/forum/comments/:id/remove` | Borrarlo y cerrar sus reportes como "borrado" |
+| GET | `/api/admin/forum/bans` | Baneos del foro vigentes y de los últimos 90 días |
+| POST | `/api/admin/forum/bans` | Banear del foro (`userId`, `reason`, `days`: 1, 7, 30 o `null` = permanente) |
+| POST | `/api/admin/forum/bans/:id/lift` | Levantar un baneo |
 | GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | KPIs, retención D1/D7/D30 (con el efecto de las rachas) y 11 gráficas del panel de estadísticas (usuarios, puntos, cursos, actividad) |
 | GET | `/api/admin/analytics/funnel` | Embudo de abandono: estado de cada estudiante por curso y dónde se quedó |
 | GET | `/api/admin/analytics/funnel/:courseId` | Embudo lab por lab, preguntas con más error y éxito de las actividades de un curso |
@@ -587,7 +598,9 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
 | `course_enrollments` | Inscripciones usuario-curso |
-| `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel) |
+| `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel). Los hilos pueden llevar `course_id` y `laboratory_id` (un trigger exige que el lab sea del curso y se los quita a las respuestas). `hidden_at`/`hidden_reason` = oculto mientras se revisa |
+| `forum_reports` | Un reporte por persona y comentario, con motivo y detalle; `resolved_at`/`resolution` (`restaurado`, `borrado`, `descartado`). Un trigger oculta el comentario cuando 3 personas distintas tienen un reporte abierto |
+| `forum_bans` | Baneos solo del foro: motivo, `ends_at` (NULL = permanente) y `lifted_at` si se levantó antes |
 | `user_oauth_accounts` | Cuentas externas vinculadas (Google) para el login social |
 | `daily_challenge_answers` | Respuesta de cada usuario al reto del día (una por día de Colombia); un trigger calcula si acertó y el XP (20 / 5) y otro lo suma con `add_daily_xp` |
 | `user_profile_survey` | Test de perfil del registro: qué estudia, qué le interesa y cuánto sabe (o si lo saltó). Las analíticas solo muestran conteos |

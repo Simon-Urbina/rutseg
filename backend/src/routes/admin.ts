@@ -8,6 +8,7 @@ import { LaboratoryQuestionOptionDAO } from '../daos/LaboratoryQuestionOptionDAO
 import { QuestionActivityDAO } from '../daos/QuestionActivityDAO.js'
 import { UserDAO } from '../daos/UserDAO.js'
 import { AdminAnalyticsController } from '../controllers/AdminAnalyticsController.js'
+import { ForumController } from '../controllers/ForumController.js'
 import {
   Course,
   CourseModule,
@@ -421,5 +422,13 @@ router.delete('/users/:id', async (c) => {
 router.get('/analytics', AdminAnalyticsController.get)
 router.get('/analytics/funnel', AdminAnalyticsController.getFunnelSummary)
 router.get('/analytics/funnel/:courseId', AdminAnalyticsController.getFunnelCourse)
+
+// Moderación del foro (§8)
+router.get('/forum/reports', ForumController.openReports)
+router.post('/forum/comments/:id/restore', ForumController.restore)
+router.post('/forum/comments/:id/remove', ForumController.remove)
+router.get('/forum/bans', ForumController.bans)
+router.post('/forum/bans', ForumController.ban)
+router.post('/forum/bans/:id/lift', ForumController.lift)
 
 export default router

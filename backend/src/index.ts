@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { apiRateLimiter, authIpLimiter, authAccountLimiter } from './middleware/rateLimit.js'
-import { AppError, NotFoundError, UnauthorizedError, ForbiddenError, ConflictError, ValidationError } from './utils/errors.js'
+import { AppError, NotFoundError, UnauthorizedError, ForbiddenError, ConflictError, ValidationError, TooManyRequestsError } from './utils/errors.js'
 import authRoutes from './routes/auth.js'
 import userRoutes from './routes/users.js'
 import courseRoutes from './routes/courses.js'
@@ -61,6 +61,7 @@ app.onError((err, c) => {
   if (err instanceof ForbiddenError)    return c.json({ error: err.message }, 403)
   if (err instanceof ConflictError)     return c.json({ error: err.message }, 409)
   if (err instanceof ValidationError)   return c.json({ error: err.message }, 400)
+  if (err instanceof TooManyRequestsError) return c.json({ error: err.message }, 429)
   if (err instanceof AppError)          return c.json({ error: err.message }, 400)
   console.error(err)
   return c.json({ error: 'Error interno del servidor.' }, 500)

@@ -196,4 +196,8 @@ export interface ForumComment {
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
+  hiddenAt: Date | null
+  hiddenReason: 'reportes' | 'admin' | null
+  courseId: string | null
+  laboratoryId: string | null
 }
