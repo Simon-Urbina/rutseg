@@ -353,7 +353,7 @@ export default function PublicProfilePage() {
                             {new Date(ct.issuedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </p>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <Link
                             to={ct.verifyPath}
                             className="font-mono text-[0.6875rem] px-3 py-1.5 rounded-full"

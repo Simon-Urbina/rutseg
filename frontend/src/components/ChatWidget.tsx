@@ -226,7 +226,7 @@ export default function ChatWidget() {
           const updated = [...prev]
           updated[updated.length - 1] = {
             role: 'assistant',
-            content: 'No pude conectarme. ¿Está corriendo el servidor de Uchi?',
+            content: 'Ahora no puedo responder porque no logro conectarme. Inténtalo de nuevo en unos minutos; mientras tanto, las lecciones y el foro siguen funcionando.',
           }
           return updated
         })

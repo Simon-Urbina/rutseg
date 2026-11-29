@@ -33,7 +33,7 @@ function AvatarCircle({ avatarImage, isDark, size = 28 }: { avatarImage: string 
 }
 
 export default function Header() {
-  const { theme } = useTheme()
+  const { theme, toggle: toggleTheme } = useTheme()
   const { user, avatarImage, logout } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -49,10 +49,10 @@ export default function Header() {
   const pillBorder = isDark ? 'rgba(26,63,150,0.25)' : 'rgba(26,63,150,0.18)'
 
   return (
-    <header className="sticky top-4 z-50 w-full px-4">
+    <header className="sticky top-4 z-50 w-full px-2 min-[400px]:px-4">
       {/* Píldora flotante */}
       <div
-        className="max-w-6xl mx-auto flex items-center justify-between h-16 rounded-full border backdrop-blur-xl px-4 sm:px-6 transition-colors duration-300"
+        className="max-w-6xl mx-auto flex items-center justify-between gap-2 h-16 rounded-full border backdrop-blur-xl px-3 min-[400px]:px-4 sm:px-6 transition-colors duration-300"
         style={{
           background: pillBg,
           borderColor: pillBorder,
@@ -62,13 +62,14 @@ export default function Header() {
         {/* Logo */}
         <Link
           to="/"
+          aria-label="RutSeg, inicio"
           className="shrink-0 transition-transform duration-300 hover:scale-[1.02] active:scale-95 flex items-center gap-2"
         >
-          <LogoWordmark isDark={isDark} />
+          <LogoWordmark isDark={isDark} compact />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Principal" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Principal" className="hidden lg:flex items-center gap-7">
           {user && (
             <Link
               to="/ligas"
@@ -164,10 +165,11 @@ export default function Header() {
         </nav>
 
         {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-3">
+        <div className="flex lg:hidden items-center gap-1 min-[400px]:gap-3">
           {user && <NotificationBell />}
           <AccessibilityMenu />
-          <ThemeToggle />
+          {/* Con menos de 400 px el cambio de tema pasa al menú, para que la barra quepa (§11, reflow) */}
+          <ThemeToggle className="max-[399px]:hidden" />
           <button
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Menú"
@@ -197,14 +199,23 @@ export default function Header() {
         id="menu-movil"
         aria-label="Menú"
         inert={!menuOpen}
-        className={`md:hidden max-w-6xl mx-auto overflow-hidden transition-all duration-300 ease-in-out ${
-          menuOpen ? 'max-h-[320px] opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
+        className={`lg:hidden max-w-6xl mx-auto overflow-hidden transition-all duration-300 ease-in-out ${
+          menuOpen ? 'max-h-[calc(100vh-6rem)] overflow-y-auto opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
         }`}
       >
         <div
           className="px-6 py-5 space-y-3 rounded-3xl border backdrop-blur-xl"
           style={{ background: pillBg, borderColor: pillBorder }}
         >
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className={`min-[400px]:hidden w-full px-4 py-2.5 text-[0.875rem] font-medium rounded-full ${
+              isDark ? 'text-violet-300 bg-white/5' : 'text-rosewood-700 bg-black/5'
+            }`}
+          >
+            {isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+          </button>
           {user ? (
             <div className="flex flex-col gap-3">
               <Link

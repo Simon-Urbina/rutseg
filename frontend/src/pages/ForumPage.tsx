@@ -141,8 +141,8 @@ function CommentImages({ images }: { images: Comment['images'] }) {
 /** Botón "útil": un voto por persona, que se puede quitar. */
 function VoteButton({ comment, isDark, canVote }: { comment: Comment; isDark: boolean; canVote: boolean }) {
   const pal = usePalette(isDark)
-  const [votes, setVotes] = useState(comment.votes)
-  const [voted, setVoted] = useState(comment.votedByMe)
+  const [votes, setVotes] = useState(comment.votes ?? 0)
+  const [voted, setVoted] = useState(comment.votedByMe ?? false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   async function toggle() {
@@ -156,16 +156,17 @@ function VoteButton({ comment, isDark, canVote }: { comment: Comment; isDark: bo
   const label = `${votes} ${votes === 1 ? 'persona lo encontró útil' : 'personas lo encontraron útil'}`
   if (!canVote) {
     return votes > 0
-      ? <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }} aria-label={label}>▲ {votes} útil</span>
+      ? <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }}><span aria-hidden="true">▲ </span>{votes} útil<span className="sr-only">: {label}</span></span>
       : null
   }
   return (
     <>
+      {/* El nombre accesible empieza por lo que se ve ("3 útil"), para el control por voz (WCAG 2.5.3);
+          aria-pressed dice si ya lo marcaste */}
       <button type="button" onClick={toggle} disabled={busy} aria-pressed={voted}
-        aria-label={voted ? `Quitar "útil" (${label})` : `Marcar como útil (${label})`}
         className="font-mono text-[0.6875rem] px-2 py-0.5 rounded-md border transition-colors"
         style={{ color: voted ? '#fff' : pal.secondary, background: voted ? '#1A3F96' : 'transparent', borderColor: voted ? '#1A3F96' : pal.chipBorder }}>
-        ▲ {votes} útil
+        <span aria-hidden="true">▲ </span>{votes} útil<span className="sr-only">: {label}</span>
       </button>
       {error && <span className="font-mono text-[0.6875rem]" role="alert" style={{ color: pal.error }}>{error}</span>}
     </>
@@ -388,7 +389,7 @@ function CommentItem({
         {(!comment.isHidden || comment.content !== '') && (
           <>
             <CommentBody content={comment.content} isDeleted={comment.isDeleted} isDark={isDark} small={small} />
-            {!comment.isDeleted && <CommentImages images={comment.images} />}
+            {!comment.isDeleted && <CommentImages images={comment.images ?? []} />}
           </>
         )}
         {!comment.isDeleted && (
@@ -420,7 +421,7 @@ function CommentCard({
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [submittingReply, setSubmittingReply] = useState(false)
   const [replyError, setReplyError] = useState<string | null>(null)
-  const [acceptedId, setAcceptedId] = useState<string | null>(comment.acceptedReplyId)
+  const [acceptedId, setAcceptedId] = useState<string | null>(comment.acceptedReplyId ?? null)
   const [acceptError, setAcceptError] = useState('')
   const canPost = post.canPost
   const blockedReason = post.blockedReason

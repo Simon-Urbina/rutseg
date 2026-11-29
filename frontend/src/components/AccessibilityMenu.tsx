@@ -1,11 +1,13 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
+import { useAuth } from '../context/AuthContext'
 import {
   A11Y_EVENT, COLOR_VISION, FONT_SIZES, TYPEFACES, cvdFilterId, ensureCvdFilters, ensureTypeface, getFontSize, getMotion, getPrefs, hasCustomA11y,
   prefersReducedMotion, resetA11y, setFontSize, setMotion, setPref, type A11yPrefs, type FontSize,
 } from '../lib/a11y'
 
-type Section = 'size' | 'color' | 'targets' | 'contrast' | 'typeface' | 'spacing' | 'links' | 'motion'
+type Section = 'size' | 'color' | 'targets' | 'contrast' | 'typeface' | 'spacing' | 'links' | 'motion' | 'sound'
 
 interface State { size: FontSize; reduce: boolean; motionAuto: boolean; prefs: A11yPrefs }
 const readState = (): State => ({ size: getFontSize(), reduce: prefersReducedMotion(), motionAuto: getMotion() === 'auto', prefs: getPrefs() })
@@ -33,6 +35,8 @@ function UniversalAccessIcon({ size = 18 }: { size?: number }) {
  */
 export default function AccessibilityMenu({ showLabel = false }: { showLabel?: boolean }) {
   const { theme } = useTheme()
+  const { token } = useAuth()
+  const location = useLocation()
   const isDark = theme === 'dark'
   const [open, setOpen] = useState(false)
   const [section, setSection] = useState<Section | null>(null)
@@ -97,6 +101,7 @@ export default function AccessibilityMenu({ showLabel = false }: { showLabel?: b
     { id: 'spacing', label: 'Espacio en el texto', value: p.wideSpacing ? 'Amplio' : 'Normal', icon: <IconSpacing /> },
     { id: 'links', label: 'Subrayar enlaces', value: p.underlineLinks ? 'Sí' : 'No', icon: <span className="underline underline-offset-2 text-[0.8125rem] font-semibold leading-none">ab</span> },
     { id: 'motion', label: 'Animaciones', value: st.reduce ? 'Reducidas' : 'Normales', icon: <IconMotion /> },
+    { id: 'sound', label: 'Sonidos', value: p.muteSounds ? 'Silenciados' : 'Activados', icon: <IconSound /> },
   ]
 
   // ── Piezas de las opciones ──
@@ -208,6 +213,9 @@ export default function AccessibilityMenu({ showLabel = false }: { showLabel?: b
             </p>
           </div>
         )
+      case 'sound':
+        return onOff({ value: p.muteSounds, onChange: v => setPref('muteSounds', v), off: 'Activados', on: 'Silenciados',
+          offDetail: 'Sonidos cortos al responder en los labs y al registrarte', onDetail: 'Sin sonidos; los resultados se siguen viendo en pantalla' })
     }
   }
 
@@ -285,12 +293,19 @@ export default function AccessibilityMenu({ showLabel = false }: { showLabel?: b
                 })}
               </ul>
               <div className="px-4 py-3 border-t flex items-center justify-between gap-2" style={{ borderColor: line }}>
-                <span className="text-[0.6875rem]" style={{ color: muted }}>Se guarda en este navegador</span>
+                <span className="text-[0.6875rem]" style={{ color: muted }}>
+                  {token ? 'Se guarda en tu cuenta y en tus otros equipos' : 'Se guarda en este navegador'}
+                </span>
                 {hasCustomA11y() && (
                   <button type="button" onClick={resetA11y} className="text-[0.75rem] font-semibold underline underline-offset-2" style={{ color: accent }}>
                     Restablecer
                   </button>
                 )}
+              </div>
+              <div className="px-4 pb-3">
+                <Link to="/accesibilidad#reportar" state={{ desde: location.pathname }} onClick={() => setOpen(false)} className="text-[0.75rem] underline underline-offset-2" style={{ color: accent }}>
+                  ¿Algo no te funciona? Cuéntanos
+                </Link>
               </div>
             </div>
           )}
@@ -342,6 +357,14 @@ function IconSpacing() {
     </svg>
   )
 }
+function IconSound() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" />
+    </svg>
+  )
+}
+
 function IconMotion() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

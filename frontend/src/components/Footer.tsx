@@ -16,6 +16,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Política de privacidad', to: '/privacy-policy' },
       { label: 'Términos de uso', to: '/terms-of-use' },
+      { label: 'Accesibilidad', to: '/accesibilidad' },
       { label: 'Acerca de', to: '/about' },
     ],
   },

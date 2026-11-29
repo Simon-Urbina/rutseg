@@ -49,7 +49,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
 
       <div>
         {/* Top Header Row: Difficulty Badge + Enrolled Status */}
-        <div className="flex items-center justify-between gap-2 mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[0.625rem] font-semibold tracking-widest uppercase border"
             style={{
@@ -156,7 +156,7 @@ export default function CourseCard({ course, onEnroll, onContinue, onAbandon }: 
 
         {/* Action Button */}
         {course.isEnrolled ? (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => onContinue?.(course)}
               className="flex-1 btn-ghost-light text-sm font-semibold py-2.5"

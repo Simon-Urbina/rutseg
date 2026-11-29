@@ -3,23 +3,32 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from 'recharts'
 import { useTheme } from '../../context/ThemeContext'
+import { prefersReducedMotion } from '../../lib/a11y'
 import { adminApi, type FunnelSummary, type FunnelCourseDetail } from '../../lib/adminApi'
 import { ErrorBanner } from './AdminFormControls'
 import { PageShell, Breadcrumb } from './AdminCourseDetailPage'
 import {
-  ChartCard, tooltipStyle, VALIDATED_CHART_PALETTE,
+  ChartCard, ChartTextures, tooltipStyle, chartPalette,
   AXIS_COLOR_DARK, AXIS_COLOR_LIGHT, GRID_COLOR_DARK, GRID_COLOR_LIGHT,
 } from './AdminAnalyticsCharts'
 
-// Colores fijos por serie (la paleta validada de AdminAnalyticsCharts, en su orden):
-// el color sigue a la serie, nunca a su posición.
-const SERIES = {
-  started: VALIDATED_CHART_PALETTE.cian,
-  completed: VALIDATED_CHART_PALETTE.azul,
-  stuckActive: VALIDATED_CHART_PALETTE.cian,
-  stuckInactive: VALIDATED_CHART_PALETTE.oro,
-  stuckAbandoned: VALIDATED_CHART_PALETTE.morado,
-} as const
+// Colores fijos por serie (las tres primeras de chartPalette, que se distinguen con los tres tipos
+// de daltonismo); la 2.ª y 3.ª serie además llevan textura, y la tabla de abajo tiene los números.
+function seriesFills(isDark: boolean) {
+  const p = chartPalette(isDark)
+  return {
+    textures: [
+      { id: 'tx-completed', color: p.naranja, angle: 45 as const },
+      { id: 'tx-inactive', color: p.naranja, angle: 45 as const },
+      { id: 'tx-abandoned', color: p.verde, angle: 135 as const },
+    ],
+    started: p.azul,
+    completed: 'url(#tx-completed)',
+    stuckActive: p.azul,
+    stuckInactive: 'url(#tx-inactive)',
+    stuckAbandoned: 'url(#tx-abandoned)',
+  }
+}
 
 function pct(part: number, total: number): string {
   return total > 0 ? `${Math.round((part / total) * 100)}%` : '—'
@@ -93,6 +102,7 @@ export default function AdminFunnelPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const c = useColors(isDark)
+  const SERIES = seriesFills(isDark)
 
   const [summary, setSummary] = useState<FunnelSummary | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -201,8 +211,9 @@ export default function AdminFunnelPage() {
                     wrapperStyle={{ fontSize: 12 }}
                     formatter={(value) => <span style={{ color: c.text }}>{value}</span>}
                   />
-                  <Bar dataKey="started" name="Empezaron" fill={SERIES.started} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="completed" name="Completaron" fill={SERIES.completed} radius={[4, 4, 0, 0]} />
+                  <ChartTextures isDark={isDark} colors={SERIES.textures.slice(0, 1)} />
+                  <Bar isAnimationActive={!prefersReducedMotion()} dataKey="started" name="Empezaron" fill={SERIES.started} radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={!prefersReducedMotion()} dataKey="completed" name="Completaron" fill={SERIES.completed} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -219,9 +230,10 @@ export default function AdminFunnelPage() {
                     wrapperStyle={{ fontSize: 12 }}
                     formatter={(value) => <span style={{ color: c.text }}>{value}</span>}
                   />
-                  <Bar dataKey="stuckActive" name="Activos" stackId="s" fill={SERIES.stuckActive} stroke={c.surface} strokeWidth={2} />
-                  <Bar dataKey="stuckInactive" name="Inactivos" stackId="s" fill={SERIES.stuckInactive} stroke={c.surface} strokeWidth={2} />
-                  <Bar dataKey="stuckAbandoned" name="Abandonaron" stackId="s" fill={SERIES.stuckAbandoned} stroke={c.surface} strokeWidth={2} radius={[4, 4, 0, 0]} />
+                  <ChartTextures isDark={isDark} colors={SERIES.textures.slice(1)} />
+                  <Bar isAnimationActive={!prefersReducedMotion()} dataKey="stuckActive" name="Activos" stackId="s" fill={SERIES.stuckActive} stroke={c.surface} strokeWidth={2} />
+                  <Bar isAnimationActive={!prefersReducedMotion()} dataKey="stuckInactive" name="Inactivos" stackId="s" fill={SERIES.stuckInactive} stroke={c.surface} strokeWidth={2} />
+                  <Bar isAnimationActive={!prefersReducedMotion()} dataKey="stuckAbandoned" name="Abandonaron" stackId="s" fill={SERIES.stuckAbandoned} stroke={c.surface} strokeWidth={2} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>

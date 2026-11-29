@@ -389,6 +389,8 @@ Base URL: `http://localhost:3000`
 | GET | `/api/users/me/survey` | Bearer | Test de perfil: si ya lo respondió o lo saltó |
 | PUT | `/api/users/me/survey` | Bearer | Guardar el test (`studies`, `interest`, `level`) o saltarlo (`skipped: true`) |
 | PUT | `/api/users/me/email-reminders` | Bearer | Activar o desactivar los recordatorios por correo |
+| GET | `/api/users/me/accessibility` | Bearer | Preferencias del menú Accesibilidad guardadas en el perfil (`prefs`, o `null` si nunca se guardaron) |
+| PUT | `/api/users/me/accessibility` | Bearer | `{ prefs }` con `fontSize`, `motion`, `colorVision`, `typeface`, `highContrast`, `largeTargets`, `wideSpacing`, `underlineLinks` y `muteSounds` (valores cerrados; una clave desconocida da 400), o `null` para borrarlas |
 | POST | `/api/users/unsubscribe` | Pública | Darse de baja de los recordatorios con el enlace firmado del correo (`u`, `t` = HMAC con `JWT_SECRET`); también acepta el clic de un toque de Gmail (`List-Unsubscribe-Post`) |
 | GET | `/api/users/:username` | Opcional | Perfil público: racha, liga, insignias, certificados y actividad del último año (XP por día, para el heatmap); respeta la privacidad del perfil |
 
@@ -508,6 +510,9 @@ Límite de publicaciones (comentarios y respuestas juntos, el admin no tiene): 3
 | GET | `/api/admin/forum/bans` | Baneos del foro vigentes y de los últimos 90 días |
 | POST | `/api/admin/forum/bans` | Banear del foro (`userId`, `reason`, `days`: 1, 7, 30 o `null` = permanente) |
 | POST | `/api/admin/forum/bans/:id/lift` | Levantar un baneo |
+| GET | `/api/admin/accessibility/reports?estado=todos` | Reportes de barreras de accesibilidad: sin resolver (por defecto) o todos los de los últimos 180 días |
+| POST | `/api/admin/accessibility/reports/:id/resolve` | Marcarlo como resuelto, con `note` opcional |
+| POST | `/api/admin/accessibility/reports/:id/reopen` | Volver a abrirlo |
 | GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | KPIs, retención D1/D7/D30 (con el efecto de las rachas) y 11 gráficas del panel de estadísticas (usuarios, puntos, cursos, actividad) |
 | GET | `/api/admin/analytics/funnel` | Embudo de abandono: estado de cada estudiante por curso y dónde se quedó |
 | GET | `/api/admin/analytics/funnel/:courseId` | Embudo lab por lab, preguntas con más error y éxito de las actividades de un curso |
@@ -518,6 +523,12 @@ Límite de publicaciones (comentarios y respuestas juntos, el admin no tiene): 3
 |--------|------|------|-------------|
 | POST | `/api/donations/checkout` | — | Recibe `{ amount }` en COP (2.000–5.000.000), firma la referencia con el secreto de integridad y devuelve `checkoutUrl` de Wompi |
 | GET | `/api/donations/status/:id` | — | Estado de una transacción de Wompi (solo referencias `DON-…`), usado por `/donar/gracias` |
+
+### Accesibilidad (`/api/accessibility`)
+
+| Método | Ruta | Auth | Descripción |
+|--------|------|------|-------------|
+| POST | `/api/accessibility/reports` | Opcional | Reportar una barrera desde `/accesibilidad`: `category` (`lector`, `teclado`, `contraste`, `tamano`, `daltonismo`, `movil`, `video` u `otro`), `description` (10–2000), `page`, `assistive` y `email` (solo sin sesión) opcionales; `website` es un campo trampa para bots. 5 por hora por IP y 10 al día por cuenta; no guarda la IP |
 
 ### Interno (`/api/internal`)
 
@@ -621,6 +632,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `forum_accepted_log` | Cada respuesta aceptada una sola vez, con el XP que dio (15, o 0 si su autor ya llevaba 3 ese día), para no pagarla dos veces |
 | `forum_images` | Imágenes de un comentario (máx. 2): ruta en el bucket público `forum` de Supabase Storage, texto alternativo, ancho, alto y bytes |
 | `notifications` | Avisos de la campana: `kind`, quién lo causó, comentario e hilo y `read_at`. Único por (usuario, tipo, comentario, autor) para no repetir |
+| `accessibility_reports` | Reportes de barreras de accesibilidad: categoría, descripción, página, tecnología de apoyo, correo opcional (sin sesión), `resolved_at` y `admin_note`. Las preferencias del menú Accesibilidad van en `users.a11y_prefs` (jsonb, validado en el backend) |
 | `user_oauth_accounts` | Cuentas externas vinculadas (Google) para el login social |
 | `daily_challenge_answers` | Respuesta de cada usuario al reto del día (una por día de Colombia); un trigger calcula si acertó y el XP (20 / 5) y otro lo suma con `add_daily_xp` |
 | `user_profile_survey` | Test de perfil del registro: qué estudia, qué le interesa y cuánto sabe (o si lo saltó). Las analíticas solo muestran conteos |

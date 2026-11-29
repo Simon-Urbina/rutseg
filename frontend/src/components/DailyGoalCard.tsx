@@ -111,7 +111,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
 
   return (
     <section className="hud-panel p-7 animate-fade-up-2" aria-label="Racha y meta diaria">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 [&>*]:min-w-0">
         {/* Racha */}
         <div>
           <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: flame }}>
@@ -187,7 +187,7 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
               +{data.xpRules.quiz} quiz · +{data.xpRules.activity} actividad de terminal · +{data.xpRules.labCompleted} lab aprobado
             </p>
           )}
-          <div className="flex gap-2 mt-4" role="group" aria-label="Elegir meta diaria">
+          <div className="flex flex-wrap gap-2 mt-4" role="group" aria-label="Elegir meta diaria">
             {(data?.goalOptions ?? [20, 50, 100]).map(option => (
               <button
                 key={option}

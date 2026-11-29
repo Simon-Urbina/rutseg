@@ -25,7 +25,7 @@ const SECTIONS = [
             <p key={k} className="font-mono text-[0.8125rem]">
               <span style={{ color: '#2596be' }}>{k}</span>
               <span style={{ color: 'inherit' }}>: </span>
-              <span>{v}</span>
+              <span className="[overflow-wrap:anywhere]">{v}</span>
             </p>
           ))}
         </div>
@@ -55,11 +55,11 @@ const SECTIONS = [
             },
             {
               cat: 'Datos de actividad',
-              items: ['Comentarios y respuestas del foro, con la etiqueta de curso o laboratorio que les pongas, y las imágenes que adjuntes con su descripción. Las imágenes se re-codifican en el servidor y se les quitan los metadatos (EXIF, como la ubicación GPS o el modelo de la cámara) antes de guardarlas; son públicas como el resto del foro', 'Votos de "útil" que das en el foro (quien escribió el comentario recibe un aviso con tu nombre de usuario; el resto solo ve el total) y qué respuesta marcas como aceptada en tus hilos', 'Avisos dentro de RutSeg (respuestas a tus hilos, menciones con @usuario, respuesta aceptada y votos): quién hizo la acción, en qué comentario y si ya lo leíste. No se envían por correo', 'Reportes que haces en el foro (motivo y detalle) y, si te suspenden del foro, el motivo y la duración. Quien escribió un comentario no ve quién lo reportó', 'Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día'],
+              items: ['Comentarios y respuestas del foro, con la etiqueta de curso o laboratorio que les pongas, y las imágenes que adjuntes con su descripción. Las imágenes se re-codifican en el servidor y se les quitan los metadatos (EXIF, como la ubicación GPS o el modelo de la cámara) antes de guardarlas; son públicas como el resto del foro', 'Votos de "útil" que das en el foro (quien escribió el comentario recibe un aviso con tu nombre de usuario; el resto solo ve el total) y qué respuesta marcas como aceptada en tus hilos', 'Avisos dentro de RutSeg (respuestas a tus hilos, menciones con @usuario, respuesta aceptada y votos): quién hizo la acción, en qué comentario y si ya lo leíste. No se envían por correo', 'Reportes que haces en el foro (motivo y detalle) y, si te suspenden del foro, el motivo y la duración. Quien escribió un comentario no ve quién lo reportó', 'Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día', 'Tus preferencias de accesibilidad (tamaño de letra, contraste, daltonismo, tipo de letra, animaciones y sonidos), para aplicarlas cuando entras desde otro equipo', 'Los reportes de barreras de accesibilidad que envías desde /accesibilidad: qué pasó, en qué página, qué tecnología usas y, si no iniciaste sesión, el correo que quieras dejar para que te respondamos. No guardamos tu dirección IP'],
             },
             {
               cat: 'Datos técnicos',
-              items: ['Token de sesión JWT almacenado en localStorage del navegador', 'Preferencia de tema visual (oscuro/claro) almacenada en localStorage'],
+              items: ['Token de sesión JWT almacenado en localStorage del navegador', 'Preferencia de tema visual (oscuro/claro) almacenada en localStorage', 'Preferencias del menú Accesibilidad almacenadas en localStorage (también funcionan sin cuenta)'],
             },
           ].map(({ cat, items }) => (
             <div key={cat}>
@@ -99,6 +99,7 @@ const SECTIONS = [
             ['Moderación del foro', 'Revisar los comentarios reportados, ocultar los que reportan tres personas mientras se revisan, suspender la participación en el foro cuando se incumplen los términos y limitar las publicaciones por minuto y por día para frenar el spam. Lo hace solo el administrador.'],
             ['Recomendación de ruta', 'Con el test de perfil, recomendarte por qué curso empezar. Sus respuestas también se analizan en conjunto, sin nombres, para saber quién usa RutSeg.'],
             ['Perfil público', 'Mostrar tu username y puntos en el ranking global y en las ligas semanales, y en tu perfil público (/u/:username) tu bio, racha, actividad del último año (XP por día), liga, insignias y cursos completados con su enlace de verificación. Puedes ponerlo en privado cuando quieras desde "Editar perfil"; el ranking y las ligas siguen mostrando tu username.'],
+            ['Accesibilidad', 'Guardar tus ajustes de accesibilidad para aplicarlos en todos tus equipos, y revisar y responder los reportes de barreras que envías. Los reportes los lee solo el administrador.'],
             ['Mejora del servicio', 'Analizar el uso agregado de la plataforma (por ejemplo, en qué laboratorio se detienen más estudiantes o qué preguntas fallan más) para mejorar el contenido y la experiencia educativa. Este análisis lo hace solo el administrador, dentro de RutSeg, sin compartirlo con terceros.'],
           ].map(([title, body]) => (
             <div key={title as string} className="rounded-xl p-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.12)' }}>
@@ -265,7 +266,7 @@ const SECTIONS = [
         </div>
         <p className="mt-4 text-[0.8125rem]" style={{ color: '#9ca3af' }}>
           Ningún sistema es 100% infalible. Si descubres una vulnerabilidad de seguridad, repórtala responsablemente a{' '}
-          <a href="mailto:jacobitourbinalol@gmail.com" style={{ color: '#2596be' }}>
+          <a href="mailto:jacobitourbinalol@gmail.com" className="[overflow-wrap:anywhere]" style={{ color: '#2596be' }}>
             jacobitourbinalol@gmail.com
           </a>.
         </p>
@@ -461,7 +462,7 @@ export default function PrivacyPolicyPage() {
                       {label}
                     </span>
                     <span
-                      className="font-display flex-1 text-left transition-colors"
+                      className="font-display flex-1 min-w-0 text-left transition-colors [overflow-wrap:anywhere]"
                       style={{
                         fontSize: '1.15rem',
                         color: isOpen ? (isDark ? '#EEF3FC' : '#0A1545') : textSecondary,

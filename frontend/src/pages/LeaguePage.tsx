@@ -145,7 +145,7 @@ export default function LeaguePage() {
             {data.joined && (
               <section>
                 <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// tu grupo esta semana</h2>
-                <div className="hud-panel hud-static overflow-hidden">
+                <div className="hud-panel hud-static overflow-x-auto">
                   <table className="w-full text-[0.875rem]" style={{ color: text }}>
                     <thead>
                       <tr style={{ borderBottom: `1px solid ${rowBorder}` }}>

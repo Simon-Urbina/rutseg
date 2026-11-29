@@ -37,11 +37,12 @@ async def capturar(url: str, stats: dict, chrome: str | None) -> str:
         async def api(route):
             if route.request.url.endswith('/api/stats'):
                 await route.fulfill(status=200, content_type='application/json', body=json.dumps(stats))
-            else:
-                await route.abort()
+            # Las demás (el ranking) se dejan sin responder: así quedan en "cargando" y no se
+            # congela un mensaje de error en el HTML que leen los buscadores.
         await ctx.route('**/api/**', api)
         pg = await ctx.new_page()
-        await pg.goto(url, wait_until='networkidle')
+        await pg.goto(url, wait_until='load')
+        await pg.wait_for_timeout(1500)
         await pg.evaluate('window.scrollTo(0, document.body.scrollHeight)')
         await pg.wait_for_timeout(800)
         await pg.evaluate('window.scrollTo(0, 0)')

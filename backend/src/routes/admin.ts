@@ -9,6 +9,7 @@ import { QuestionActivityDAO } from '../daos/QuestionActivityDAO.js'
 import { UserDAO } from '../daos/UserDAO.js'
 import { AdminAnalyticsController } from '../controllers/AdminAnalyticsController.js'
 import { ForumController } from '../controllers/ForumController.js'
+import { AccessibilityController } from '../controllers/AccessibilityController.js'
 import {
   Course,
   CourseModule,
@@ -430,5 +431,10 @@ router.post('/forum/comments/:id/remove', ForumController.remove)
 router.get('/forum/bans', ForumController.bans)
 router.post('/forum/bans', ForumController.ban)
 router.post('/forum/bans/:id/lift', ForumController.lift)
+
+// §11 Reportes de barreras de accesibilidad
+router.get('/accessibility/reports', AccessibilityController.list)
+router.post('/accessibility/reports/:id/resolve', AccessibilityController.resolve)
+router.post('/accessibility/reports/:id/reopen', AccessibilityController.reopen)
 
 export default router

@@ -27,7 +27,7 @@ export default function UnsubscribePage() {
   }
 
   useEffect(() => {
-    if (!u || !t) { setError('El enlace está incompleto.'); setState('error') }
+    if (!u || !t) { setError('El enlace está incompleto. Ábrelo de nuevo desde el correo o, si ya iniciaste sesión, desactiva los recordatorios en tu perfil.'); setState('error') }
   }, [u, t])
 
   const text = isDark ? '#EEF3FC' : '#0A1545'

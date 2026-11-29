@@ -132,7 +132,7 @@ export default function TrialLabPage() {
             } as React.CSSProperties}
           >
             <h1
-              className="font-display mb-5"
+              className="font-display mb-5 [overflow-wrap:anywhere]"
               style={{ fontSize: 'clamp(1.8rem, 6vw, 2.5rem)', lineHeight: 1.15, color: textMain }}
             >
               Fundamentos de <span style={{ color: '#2596be' }}>Ciberseguridad</span>

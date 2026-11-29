@@ -48,6 +48,7 @@ Rutas fijas:
 - /about — Acerca de RutSeg
 - /privacy-policy — Política de privacidad
 - /terms-of-use — Términos de uso
+- /accesibilidad — Accesibilidad: qué se puede ajustar en el menú Accesibilidad y formulario para reportar barreras
 - /login — Iniciar sesión
 - /register — Crear cuenta
 - /forgot-password — Recuperar contraseña
@@ -107,6 +108,7 @@ RUTAS = [
     (r"/aprende(?:/.*)?", "/aprende/*", "el catálogo público de cursos"),
     (r"/privacy-policy", "/privacy-policy", "la Política de privacidad"),
     (r"/terms-of-use", "/terms-of-use", "los Términos de uso"),
+    (r"/accesibilidad", "/accesibilidad", "la página de Accesibilidad"),
     (r"/login", "/login", "Iniciar sesión"),
     (r"/register", "/register", "Crear cuenta"),
     (r"/forgot-password", "/forgot-password", "Recuperar contraseña"),

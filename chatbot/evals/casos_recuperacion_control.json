@@ -221,5 +221,23 @@
     "esperados": [
       "faq:foro-imagenes"
     ]
+  },
+  {
+    "pregunta": "soy daltónico, ¿puedo cambiar los colores de la página?",
+    "esperados": [
+      "faq:accesibilidad"
+    ]
+  },
+  {
+    "pregunta": "¿cómo hago la letra más grande?",
+    "esperados": [
+      "faq:accesibilidad"
+    ]
+  },
+  {
+    "pregunta": "uso lector de pantalla y un botón no se lee, ¿a quién le aviso?",
+    "esperados": [
+      "faq:accesibilidad"
+    ]
   }
 ]

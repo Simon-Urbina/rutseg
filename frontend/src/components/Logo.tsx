@@ -22,7 +22,8 @@ export function LogoName({ isDark = true, className = 'h-9 w-auto' }: { isDark?:
 }
 
 /** Escudo + nombre: encabezado, pie de página y pantallas de acceso. */
-export function LogoWordmark({ isDark = true, size = 'md' }: { isDark?: boolean; size?: 'sm' | 'md' | 'lg' }) {
+/** `compact`: en pantallas de menos de 400 px (o con mucho zoom) solo se ve el escudo. */
+export function LogoWordmark({ isDark = true, size = 'md', compact = false }: { isDark?: boolean; size?: 'sm' | 'md' | 'lg'; compact?: boolean }) {
   const icon = { sm: 'w-8 h-8', md: 'w-9 h-9', lg: 'w-11 h-11' }[size]
   const name = { sm: 'h-8 w-auto', md: 'h-9 w-auto', lg: 'h-10 w-auto' }[size]
   return (
@@ -30,7 +31,7 @@ export function LogoWordmark({ isDark = true, size = 'md' }: { isDark?: boolean;
       <Boop rotation={12} scale={1.12}>
         <LogoIcon className={icon} />
       </Boop>
-      <LogoName isDark={isDark} className={name} />
+      <LogoName isDark={isDark} className={compact ? `${name} max-[399px]:hidden` : name} />
     </div>
   )
 }

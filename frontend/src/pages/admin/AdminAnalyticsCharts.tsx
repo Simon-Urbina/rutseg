@@ -1,54 +1,49 @@
 import type { CSSProperties, ReactNode } from 'react'
 import {
-  AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell,
+  AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
 } from 'recharts'
+import { prefersReducedMotion } from '../../lib/a11y'
 
 /**
- * Paleta categórica para las gráficas del panel de analíticas, validada con la
- * skill `dataviz` (node scripts/validate_palette.js) contra los dos tokens de
- * fondo de card usados en RutSeg — rgba(13,27,70,0.85) oscuro (compuesto sobre
- * el fondo de página #060D1F ≈ #0C1940 opaco) y #f8faff claro — en modo claro
- * y oscuro, con el modo de validación "adjacent" (el correcto para
- * bar/area/stacked charts, según la skill).
+ * Paleta categórica de las gráficas (§11, daltonismo): los tonos de Okabe-Ito (azul, naranja,
+ * verde, púrpura, ocre), con la luminosidad ajustada por tema para que cada color pase los seis
+ * chequeos de la skill `dataviz` (scripts/validate_palette.js) contra el fondo de las tarjetas:
  *
- * Dos colores no pasaron la validación tal cual estaban y dos SÍ:
- *   - cian            #2596be  (teal-500)    → sin cambios, PASS
- *   - azul            #2451C8  (rosewood-400) → cambiado desde #1A3F96: el
- *     original tenía L=0.398 (OKLCH), fuera de la banda de luminosidad
- *     [0.48–0.67] compartida por ambos modos, y contraste 1.79:1 contra el
- *     fondo oscuro (< 3:1). rosewood-400 ya se usa en RutSeg (p. ej. como
- *     AXIS_COLOR_LIGHT más abajo) y sí pasa.
- *   - oro             #998000  (gold-700)    → cambiado desde #F5C500: el
- *     original tenía L=0.842, también fuera de banda, y contraste 1.56:1
- *     contra el fondo claro. gold-700 ya se usa en RutSeg como el tono de oro
- *     legible sobre fondos claros (p. ej. CourseCard, LabPage) y sí pasa.
- *   - morado          #8a5cf6              → sin cambios, PASS
- *   - gris-azulado    #3A5AB8  (violet-600) → cambiado desde #4A70CC: el par
- *     gris-azulado↔morado tenía ΔE 11.8 en OKLab bajo visión normal, por
- *     debajo del piso de 15 (imposible de distinguir incluso con visión de
- *     color normal). violet-600 ya se usa en RutSeg como la variante oscura
- *     de #4A70CC (patrón `isDark ? '#3A5AB8' : '#4A70CC'` repetido en toda la
- *     app) y separa el par a ΔE 15.1.
+ *   node validate_palette.js "#4AA9DD,#D48E00,#00986D,#CC79A7,#A39600" --mode dark  --surface "#0C1940"
+ *   node validate_palette.js "#006BAB,#CA5400,#00885F,#C2709E,#A09300" --mode light --surface "#f8faff"
+ *   → ALL CHECKS PASS en los dos (ΔE CVD adyacente ≥ 9,1 en oscuro y ≥ 9,5 en claro; contraste ≥ 3:1).
+ *   Los tres primeros también pasan con --pairs all: son los que se usan juntos en una misma gráfica.
  *
- * Con esos tres cambios, `validate_palette.js` reporta:
- *   node scripts/validate_palette.js "#2596be,#2451C8,#998000,#8a5cf6,#3A5AB8" --mode light --surface "#f8faff"
- *   node scripts/validate_palette.js "#2596be,#2451C8,#998000,#8a5cf6,#3A5AB8" --mode dark  --surface "#0C1940"
- * → ALL CHECKS PASS en ambos modos (exit 0). En modo oscuro persiste un WARN
- * de contraste (no bloqueante) en azul y gris-azulado, ~2.5–2.7:1 contra el
- * fondo oscuro; la skill documenta ese WARN como legal si hay codificación
- * secundaria (tooltip + etiquetas de eje), que estos componentes ya proveen.
- *
- * Los componentes de este archivo son puramente de presentación y no
- * hardcodean estos valores — quien los use (Task 8) debe pasar esta paleta
- * corregida vía las props `color` / `colorMap` / `defaultColor`.
+ * Reglas: el orden es fijo (el color sigue a la serie, nunca a su posición) y ninguna gráfica
+ * depende solo del color: las de varias series llevan leyenda, textura (CHART_TEXTURE) y una
+ * tabla con los mismos números; las de barras muestran el valor sobre cada barra.
  */
-export const VALIDATED_CHART_PALETTE = {
-  cian: '#2596be',
-  azul: '#2451C8',
-  oro: '#998000',
-  morado: '#8a5cf6',
-  grisAzulado: '#3A5AB8',
-} as const
+export type ChartPalette = { azul: string; naranja: string; verde: string; purpura: string; ocre: string }
+
+export function chartPalette(isDark: boolean): ChartPalette {
+  return isDark
+    ? { azul: '#4AA9DD', naranja: '#D48E00', verde: '#00986D', purpura: '#CC79A7', ocre: '#A39600' }
+    : { azul: '#006BAB', naranja: '#CA5400', verde: '#00885F', purpura: '#C2709E', ocre: '#A09300' }
+}
+
+/**
+ * Texturas para la 2.ª y 3.ª serie (rayas a 45° y a 135°), dibujadas con el color de fondo
+ * sobre el de la serie: así se distinguen también en escala de grises, al imprimir o con
+ * colores forzados. Se ponen como hijo del gráfico y se usan con fill="url(#id)".
+ */
+export function ChartTextures({ isDark, colors }: { isDark: boolean; colors: { id: string; color: string; angle: 45 | 135 }[] }) {
+  const line = isDark ? 'rgba(6,13,31,0.55)' : 'rgba(255,255,255,0.75)'
+  return (
+    <defs>
+      {colors.map(c => (
+        <pattern key={c.id} id={c.id} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform={`rotate(${c.angle})`}>
+          <rect width="6" height="6" fill={c.color} />
+          <line x1="0" y1="0" x2="0" y2="6" stroke={line} strokeWidth="2" />
+        </pattern>
+      ))}
+    </defs>
+  )
+}
 
 export const AXIS_COLOR_DARK = '#4A70CC'
 export const AXIS_COLOR_LIGHT = '#2451C8'
@@ -122,7 +117,7 @@ export function TimeSeriesAreaChart({
             stroke={color}
             fill={`url(#${gradientId})`}
             strokeWidth={2}
-            animationDuration={700}
+            isAnimationActive={!prefersReducedMotion()} animationDuration={700}
             animationEasing="ease-out"
           />
         </AreaChart>
@@ -145,15 +140,16 @@ export function CategoryBarChart({
   return (
     <ChartCard isDark={isDark} title={title}>
       <ResponsiveContainer width="100%" height={220}>
-        <BarChart data={data} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
+        <BarChart data={data} margin={{ top: 18, right: 8, left: -16, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={isDark ? GRID_COLOR_DARK : GRID_COLOR_LIGHT} vertical={false} />
           <XAxis dataKey={xKey} tick={{ fill: isDark ? AXIS_COLOR_DARK : AXIS_COLOR_LIGHT, fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fill: isDark ? AXIS_COLOR_DARK : AXIS_COLOR_LIGHT, fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
           <Tooltip {...tooltipStyle(isDark)} />
-          <Bar dataKey={yKey} radius={[6, 6, 0, 0]} animationDuration={700} animationEasing="ease-out">
+          <Bar dataKey={yKey} radius={[6, 6, 0, 0]} isAnimationActive={!prefersReducedMotion()} animationDuration={700} animationEasing="ease-out">
             {data.map((entry, i) => (
               <Cell key={i} fill={(colorMap && colorMap[String(entry[xKey])]) || defaultColor} />
             ))}
+            <LabelList dataKey={yKey} position="top" style={{ fill: isDark ? '#C8D5EE' : '#0A1545', fontSize: 11 }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -176,7 +172,7 @@ export function RankedHorizontalBarChart({
   return (
     <ChartCard isDark={isDark} title={title}>
       <ResponsiveContainer width="100%" height={height}>
-        <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, left: 8, bottom: 0 }}>
+        <BarChart data={data} layout="vertical" margin={{ top: 4, right: 40, left: 8, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={isDark ? GRID_COLOR_DARK : GRID_COLOR_LIGHT} horizontal={false} />
           <XAxis type="number" tick={{ fill: isDark ? AXIS_COLOR_DARK : AXIS_COLOR_LIGHT, fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
           <YAxis
@@ -199,7 +195,10 @@ export function RankedHorizontalBarChart({
               return typeof enrolledCount === 'number' ? `${formatted} (${enrolledCount} inscritos)` : formatted
             }}
           />
-          <Bar dataKey={yKey} fill={color} radius={[0, 6, 6, 0]} animationDuration={700} animationEasing="ease-out" />
+          <Bar dataKey={yKey} fill={color} radius={[0, 6, 6, 0]} isAnimationActive={!prefersReducedMotion()} animationDuration={700} animationEasing="ease-out">
+            <LabelList dataKey={yKey} position="right" formatter={(v: unknown) => (valueFormatter && typeof v === 'number' ? valueFormatter(v) : String(v ?? ''))}
+              style={{ fill: isDark ? '#C8D5EE' : '#0A1545', fontSize: 11 }} />
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

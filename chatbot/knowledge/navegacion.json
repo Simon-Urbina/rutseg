@@ -190,5 +190,13 @@
     "pide_sesion": false,
     "texto": "Están en el pie de cada página: Política de privacidad (/privacy-policy) y Términos de uso (/terms-of-use). El aviso de cookies, que aparece la primera vez, también enlaza a la política y tiene la opción Solo esenciales.",
     "preguntas": ["privacidad", "términos y condiciones", "cookies", "tratamiento de datos"]
+  },
+  {
+    "id": "nav:accesibilidad",
+    "titulo": "Accesibilidad",
+    "ruta": "/accesibilidad",
+    "pide_sesion": false,
+    "texto": "El menú Accesibilidad está arriba, en el ícono de la persona dentro de un círculo (en el celular, junto al botón del menú). La página Accesibilidad (/accesibilidad, también en el pie de página) explica qué se puede ajustar, lo que todavía falta y tiene un formulario para reportar barreras; desde el menú, el enlace \"¿Algo no te funciona? Cuéntanos\" lleva directo al formulario.",
+    "preguntas": ["accesibilidad", "reportar un problema de accesibilidad", "letra más grande", "modo daltónico", "lector de pantalla"]
   }
 ]

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { notifyProgress } from '../lib/celebrate'
 import useSound from 'use-sound'
+import { useSoundsMuted } from '../lib/a11y'
 import risingPercent from '../sounds/rising-percent.wav'
 import labFail from '../sounds/lab-fail.wav'
 import labSuccess from '../sounds/success.wav'
@@ -801,9 +802,10 @@ export default function LabPage() {
   const [historyOpen, setHistoryOpen] = useState(false)
 
   // Sounds — hoisted here so they fire within the user gesture chain
-  const [playRising, { stop: stopRising }] = useSound(risingPercent, { volume: 0.3 })
-  const [playFail] = useSound(labFail, { volume: 0.6 })
-  const [playSuccess] = useSound(labSuccess, { volume: 0.6 })
+  const muted = useSoundsMuted()
+  const [playRising, { stop: stopRising }] = useSound(risingPercent, { volume: 0.3, soundEnabled: !muted })
+  const [playFail] = useSound(labFail, { volume: 0.6, soundEnabled: !muted })
+  const [playSuccess] = useSound(labSuccess, { volume: 0.6, soundEnabled: !muted })
 
   useEffect(() => {
     if (!result) return

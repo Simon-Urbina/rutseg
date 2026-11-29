@@ -211,21 +211,10 @@ export default function ProfileEditModal({ open, onClose, initialProfile, onUpda
     setAvatarLoading(true)
 
     try {
-      const token = localStorage.getItem('token')
-      const base = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
       const formData = new FormData()
       formData.append('avatar', file)
-      const res = await fetch(`${base}/api/users/me/avatar`, {
-        method: 'POST',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        body: formData,
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? 'Error al subir la foto.')
-
-      const updated = await (await fetch(`${base}/api/users/me`, {
-        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      })).json()
+      await api.postForm('/api/users/me/avatar', formData)
+      const updated = await api.get<typeof initialProfile>('/api/users/me')
       onUpdated(updated)
       setHeaderAvatar(updated.profileImage ? `data:image/jpeg;base64,${updated.profileImage}` : null)
     } catch (err: any) {

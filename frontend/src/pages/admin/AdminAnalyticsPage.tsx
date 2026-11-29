@@ -5,7 +5,7 @@ import { adminApi, type AdminAnalytics, type AnalyticsRange, type AnalyticsReten
 import { STUDIES, INTERESTS, LEVELS } from '../../lib/survey'
 import { ErrorBanner } from './AdminFormControls'
 import { PageShell, Breadcrumb } from './AdminCourseDetailPage'
-import { TimeSeriesAreaChart, CategoryBarChart, RankedHorizontalBarChart, VALIDATED_CHART_PALETTE } from './AdminAnalyticsCharts'
+import { TimeSeriesAreaChart, CategoryBarChart, RankedHorizontalBarChart, chartPalette, type ChartPalette } from './AdminAnalyticsCharts'
 
 // Los tipos `Analytics*` de adminApi.ts son `interface`s sin índice de firma, mientras
 // que los props `data` de los componentes de gráfica exigen un índice de firma
@@ -31,17 +31,9 @@ const RANGE_OPTIONS: { value: AnalyticsRange; label: string }[] = [
   { value: '5y', label: '5 años' },
 ]
 
-const DIFFICULTY_COLORS: Record<string, string> = {
-  principiante: VALIDATED_CHART_PALETTE.cian,
-  intermedio: VALIDATED_CHART_PALETTE.oro,
-  avanzado: VALIDATED_CHART_PALETTE.azul,
-}
-
-const AUTH_METHOD_COLORS: Record<string, string> = {
-  password: VALIDATED_CHART_PALETTE.grisAzulado,
-  google: VALIDATED_CHART_PALETTE.cian,
-  microsoft: VALIDATED_CHART_PALETTE.morado,
-}
+// Colores fijos por categoría (las tres primeras de la paleta: se distinguen entre sí con daltonismo)
+const difficultyColors = (p: ChartPalette): Record<string, string> => ({ principiante: p.azul, intermedio: p.naranja, avanzado: p.verde })
+const authMethodColors = (p: ChartPalette): Record<string, string> => ({ password: p.azul, google: p.naranja, microsoft: p.verde })
 
 function KpiTile({ isDark, label, value }: { isDark: boolean; label: string; value: number }) {
   return (
@@ -71,8 +63,8 @@ function RetentionSection({ isDark, data }: { isDark: boolean; data: AnalyticsRe
   } as React.CSSProperties
   const { withStreak, withoutStreak } = data.streakEffect
   const bars = [
-    { label: 'Con racha en su primera semana', ...withStreak, color: VALIDATED_CHART_PALETTE.cian },
-    { label: 'Sin racha', ...withoutStreak, color: VALIDATED_CHART_PALETTE.grisAzulado },
+    { label: 'Con racha en su primera semana', ...withStreak, color: chartPalette(isDark).azul },
+    { label: 'Sin racha', ...withoutStreak, color: chartPalette(isDark).naranja },
   ]
   return (
     <section className="mb-12">
@@ -163,6 +155,7 @@ function SurveySection({ isDark, data }: { isDark: boolean; data: AnalyticsSurve
 export default function AdminAnalyticsPage() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
+  const pal = chartPalette(isDark)
 
   const [range, setRange] = useState<AnalyticsRange>('1m')
   const [data, setData] = useState<AdminAnalytics | null>(null)
@@ -234,10 +227,10 @@ export default function AdminAnalyticsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 transition-opacity" style={{ opacity: loading ? 0.6 : 1 }}>
-            <TimeSeriesAreaChart isDark={isDark} title="Registros de usuarios nuevos" data={asBucketData(data.timeSeries.newUsers)} dataKey="count" color={VALIDATED_CHART_PALETTE.cian} bucketUnit={bucketUnit} />
-            <TimeSeriesAreaChart isDark={isDark} title="Laboratorios completados" data={asBucketData(data.timeSeries.labsCompleted)} dataKey="count" color={VALIDATED_CHART_PALETTE.azul} bucketUnit={bucketUnit} />
-            <TimeSeriesAreaChart isDark={isDark} title="Puntos otorgados" data={asBucketData(data.timeSeries.pointsAwarded)} dataKey="points" color={VALIDATED_CHART_PALETTE.oro} bucketUnit={bucketUnit} />
-            <TimeSeriesAreaChart isDark={isDark} title="Comentarios del foro" data={asBucketData(data.timeSeries.forumComments)} dataKey="count" color={VALIDATED_CHART_PALETTE.morado} bucketUnit={bucketUnit} />
+            <TimeSeriesAreaChart isDark={isDark} title="Registros de usuarios nuevos" data={asBucketData(data.timeSeries.newUsers)} dataKey="count" color={pal.azul} bucketUnit={bucketUnit} />
+            <TimeSeriesAreaChart isDark={isDark} title="Laboratorios completados" data={asBucketData(data.timeSeries.labsCompleted)} dataKey="count" color={pal.verde} bucketUnit={bucketUnit} />
+            <TimeSeriesAreaChart isDark={isDark} title="Puntos otorgados" data={asBucketData(data.timeSeries.pointsAwarded)} dataKey="points" color={pal.naranja} bucketUnit={bucketUnit} />
+            <TimeSeriesAreaChart isDark={isDark} title="Comentarios del foro" data={asBucketData(data.timeSeries.forumComments)} dataKey="count" color={pal.purpura} bucketUnit={bucketUnit} />
           </div>
 
           {data.retention && <RetentionSection isDark={isDark} data={data.retention} />}
@@ -248,26 +241,26 @@ export default function AdminAnalyticsPage() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <CategoryBarChart isDark={isDark} title="Distribución de puntos entre usuarios" data={asCategoryData(data.pointsDistribution)} xKey="range" yKey="count" defaultColor={VALIDATED_CHART_PALETTE.cian} />
-            <CategoryBarChart isDark={isDark} title="Cursos por dificultad" data={asCategoryData(data.coursesByDifficulty)} xKey="difficulty" yKey="count" colorMap={DIFFICULTY_COLORS} defaultColor={VALIDATED_CHART_PALETTE.cian} />
-            <CategoryBarChart isDark={isDark} title="Usuarios inscritos por dificultad" data={asCategoryData(data.enrollmentsByDifficulty)} xKey="difficulty" yKey="count" colorMap={DIFFICULTY_COLORS} defaultColor={VALIDATED_CHART_PALETTE.cian} />
-            <CategoryBarChart isDark={isDark} title="Usuarios registrados por método" data={asCategoryData(data.usersByAuthMethod)} xKey="method" yKey="count" colorMap={AUTH_METHOD_COLORS} defaultColor={VALIDATED_CHART_PALETTE.grisAzulado} />
+            <CategoryBarChart isDark={isDark} title="Distribución de puntos entre usuarios" data={asCategoryData(data.pointsDistribution)} xKey="range" yKey="count" defaultColor={pal.azul} />
+            <CategoryBarChart isDark={isDark} title="Cursos por dificultad" data={asCategoryData(data.coursesByDifficulty)} xKey="difficulty" yKey="count" colorMap={difficultyColors(pal)} defaultColor={pal.azul} />
+            <CategoryBarChart isDark={isDark} title="Usuarios inscritos por dificultad" data={asCategoryData(data.enrollmentsByDifficulty)} xKey="difficulty" yKey="count" colorMap={difficultyColors(pal)} defaultColor={pal.azul} />
+            <CategoryBarChart isDark={isDark} title="Usuarios registrados por método" data={asCategoryData(data.usersByAuthMethod)} xKey="method" yKey="count" colorMap={authMethodColors(pal)} defaultColor={pal.azul} />
             <CategoryBarChart
               isDark={isDark}
               title="Distribución de puntajes de quiz"
               data={asCategoryData(data.quizScoreDistribution.map(q => ({ scorePercent: `${q.scorePercent}%`, count: q.count })))}
               xKey="scorePercent"
               yKey="count"
-              defaultColor={VALIDATED_CHART_PALETTE.cian}
+              defaultColor={pal.azul}
             />
-            <RankedHorizontalBarChart isDark={isDark} title="Cursos por matrícula" data={asCategoryData(data.enrollmentsByCourse)} xKey="title" yKey="enrollments" color={VALIDATED_CHART_PALETTE.azul} />
+            <RankedHorizontalBarChart isDark={isDark} title="Cursos por matrícula" data={asCategoryData(data.enrollmentsByCourse)} xKey="title" yKey="enrollments" color={pal.azul} />
             <RankedHorizontalBarChart
               isDark={isDark}
               title="Tasa de finalización por curso"
               data={asCategoryData(data.completionRateByCourse)}
               xKey="title"
               yKey="ratePercent"
-              color={VALIDATED_CHART_PALETTE.oro}
+              color={pal.naranja}
               valueFormatter={v => `${v}%`}
             />
           </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import useSound from 'use-sound'
+import { useSoundsMuted } from '../lib/a11y'
 import popDown from '../sounds/pop-down.wav'
 import popUpOn from '../sounds/pop-up-on.wav'
 import popUpOff from '../sounds/pop-up-off.wav'
@@ -96,9 +97,10 @@ export default function RegisterPage() {
   const [resendCooldown, setResendCooldown] = useState(0)
   const [privacyAccepted, setPrivacyAccepted] = useState(false)
   // Ref: https://www.joshwcomeau.com/react/announcing-use-sound-react-hook/
-  const [playActive] = useSound(popDown, { volume: 0.25 })
-  const [playOn] = useSound(popUpOn, { volume: 0.25 })
-  const [playOff] = useSound(popUpOff, { volume: 0.25 })
+  const muted = useSoundsMuted()
+  const [playActive] = useSound(popDown, { volume: 0.25, soundEnabled: !muted })
+  const [playOn] = useSound(popUpOn, { volume: 0.25, soundEnabled: !muted })
+  const [playOff] = useSound(popUpOff, { volume: 0.25, soundEnabled: !muted })
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()

@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { UserController } from '../controllers/UserController.js'
 import { GrowthController } from '../controllers/GrowthController.js'
+import { AccessibilityController } from '../controllers/AccessibilityController.js'
 import { requireAuth, optionalAuth } from '../middleware/auth.js'
 
 const router = new Hono()
@@ -18,6 +19,9 @@ router.post('/me/challenge', requireAuth, GrowthController.answerChallenge)
 router.get('/me/survey', requireAuth, GrowthController.getSurvey)
 router.put('/me/survey', requireAuth, GrowthController.saveSurvey)
 router.put('/me/email-reminders', requireAuth, GrowthController.setEmailReminders)
+// §11 Preferencias del menú Accesibilidad guardadas en el perfil
+router.get('/me/accessibility', requireAuth, AccessibilityController.getPrefs)
+router.put('/me/accessibility', requireAuth, AccessibilityController.savePrefs)
 router.post('/unsubscribe', GrowthController.unsubscribe)
 router.get('/:username', optionalAuth, UserController.getPublicProfile)
 

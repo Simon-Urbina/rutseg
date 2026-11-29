@@ -47,7 +47,7 @@ export default function GoogleLinkButton<T>({ isDark, onLinked }: { isDark: bool
           })
         }
       })
-      .catch(() => setError('No se pudo cargar el botón de Google.'))
+      .catch(() => setError('No se pudo cargar el botón de Google. Revisa tu conexión o desactiva el bloqueador de anuncios en este sitio y recarga la página.'))
 
     return () => { cancelled = true }
   }, [isDark])

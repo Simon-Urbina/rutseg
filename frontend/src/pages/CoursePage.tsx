@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
-import { api } from '../lib/api'
+import { api, NETWORK_ERROR, friendlyError } from '../lib/api'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 
@@ -99,10 +99,10 @@ export default function CoursePage() {
     try {
       const res = await fetch(`${BASE_URL}/api/courses/${slug}/certificate`, {
         headers: { Authorization: `Bearer ${token}` },
-      })
+      }).catch(() => { throw new Error(NETWORK_ERROR) })
       if (!res.ok) {
         const data = await res.json().catch(() => null)
-        throw new Error(data?.error ?? 'No se pudo generar el certificado.')
+        throw new Error(friendlyError(res.status, data?.error ?? 'No se pudo generar el certificado. Inténtalo de nuevo en un momento.', true))
       }
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
@@ -196,7 +196,7 @@ export default function CoursePage() {
             </button>
 
             {/* Badges */}
-            <div className="flex items-center gap-3 mb-5 animate-fade-up-1">
+            <div className="flex flex-wrap items-center gap-3 mb-5 animate-fade-up-1">
               <span
                 className="font-mono text-[0.625rem] tracking-[0.22em] px-3 py-1.5 rounded"
                 style={{ color: isDark ? diff.color : diff.textColor, background: `${diff.color}12`, border: `1px solid ${diff.color}30` }}
@@ -483,7 +483,7 @@ function LabPath({ labs, course, isDark, onLabClick }: {
     <div className="relative">
       {/* Dashed vertical spine */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0"
+        className="absolute left-1/2 max-[479px]:left-[40px] -translate-x-1/2 top-0 bottom-0"
         style={{
           width: '2px',
           background: isDark
@@ -542,12 +542,14 @@ function LabRow({ lab, status, isLeft, isDark, onClick }: {
     : st.glow !== 'none' ? `0 0 18px ${st.glow}, 0 0 36px ${st.glow}44` : 'none'
 
   return (
+    // Zigzag en pantallas anchas; con menos de 480 px (celular pequeño o zoom alto) una sola
+    // columna: el nodo a la izquierda y la tarjeta a la derecha (§11, reflow sin desplazamiento lateral)
     <div
-      className="relative grid items-center"
-      style={{ gridTemplateColumns: '1fr 80px 1fr', gap: '0 24px', minHeight: '96px' }}
+      className="relative grid items-center grid-cols-[minmax(0,1fr)_80px_minmax(0,1fr)] max-[479px]:grid-cols-[80px_minmax(0,1fr)]"
+      style={{ gap: '0 24px', minHeight: '96px' }}
     >
       {/* Left info */}
-      <div className="flex justify-end">
+      <div className={`flex justify-end ${isLeft ? 'max-[479px]:hidden' : 'max-[479px]:col-start-2 max-[479px]:row-start-1 max-[479px]:justify-start'}`}>
         {!isLeft && (
           <LabCard
             lab={lab} status={status} fg={fg} isDark={isDark}
@@ -558,7 +560,7 @@ function LabRow({ lab, status, isLeft, isDark, onClick }: {
       </div>
 
       {/* Node */}
-      <div className="relative flex items-center justify-center" style={{ zIndex: 10 }}>
+      <div className="relative flex items-center justify-center max-[479px]:col-start-1 max-[479px]:row-start-1" style={{ zIndex: 10 }}>
         {/* Duplica la tarjeta del lab (que es el botón accesible): fuera del teclado y del lector */}
         <button
           tabIndex={-1}
@@ -598,7 +600,7 @@ function LabRow({ lab, status, isLeft, isDark, onClick }: {
       </div>
 
       {/* Right info */}
-      <div className="flex justify-start">
+      <div className={`flex justify-start ${isLeft ? 'max-[479px]:col-start-2 max-[479px]:row-start-1' : 'max-[479px]:hidden'}`}>
         {isLeft && (
           <LabCard
             lab={lab} status={status} fg={fg} isDark={isDark}
@@ -675,7 +677,7 @@ function LabCard({ lab, status, fg, isDark, clickable, hovered, onHover, onClick
         {lab.title}
       </p>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <span className="flex items-center gap-1.5 font-mono text-[0.6875rem]" style={{ color: isDark ? '#F5C500' : '#7A6500' }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>

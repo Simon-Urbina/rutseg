@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import A11yProfileSync from './components/A11yProfileSync'
 import Header from './components/Header'
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
@@ -17,6 +18,7 @@ import VerifyCertificatePage from './pages/VerifyCertificatePage'
 import AboutPage from './pages/AboutPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsOfUsePage from './pages/TermsOfUsePage'
+import AccessibilityPage from './pages/AccessibilityPage'
 import ForumPage from './pages/ForumPage'
 import DonatePage from './pages/DonatePage'
 import DonationResultPage from './pages/DonationResultPage'
@@ -36,6 +38,7 @@ import WelcomeSurveyPage from './pages/WelcomeSurveyPage'
 import UnsubscribePage from './pages/UnsubscribePage'
 import AdminFunnelPage from './pages/admin/AdminFunnelPage'
 import AdminForumPage from './pages/admin/AdminForumPage'
+import AdminAccessibilityPage from './pages/admin/AdminAccessibilityPage'
 import LeaguePage from './pages/LeaguePage'
 import BadgeCelebration from './components/BadgeCelebration'
 
@@ -167,6 +170,7 @@ function AppShell() {
         <Route path="/admin/courses/:courseSlug/:moduleSlug/:labSlug" element={<AdminRoute><AdminLabEditorPage /></AdminRoute>} />
         <Route path="/admin/users" element={<AdminRoute><AdminUsersPage /></AdminRoute>} />
         <Route path="/admin/foro" element={<AdminRoute><AdminForumPage /></AdminRoute>} />
+        <Route path="/admin/accesibilidad" element={<AdminRoute><AdminAccessibilityPage /></AdminRoute>} />
         <Route path="/admin/users/:id" element={<AdminRoute><AdminUserDetailPage /></AdminRoute>} />
         <Route path="/admin/analytics" element={<AdminRoute><AdminAnalyticsPage /></AdminRoute>} />
         <Route path="/admin/analytics/abandono" element={<AdminRoute><AdminFunnelPage /></AdminRoute>} />
@@ -193,6 +197,9 @@ function AppShell() {
         {/* Privacy policy */}
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
 
+        {/* Accesibilidad (§11): qué se ofrece y reporte de barreras */}
+        <Route path="/accesibilidad" element={<AccessibilityPage />} />
+
         {/* Terms of use */}
         <Route path="/terms-of-use" element={<TermsOfUsePage />} />
 
@@ -204,6 +211,7 @@ function AppShell() {
       </Routes>
       <ChatWidget />
       <BadgeCelebration />
+      <A11yProfileSync />
       <CookieBanner />
     </div>
   )

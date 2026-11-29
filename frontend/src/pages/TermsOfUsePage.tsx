@@ -188,7 +188,7 @@ const SECTIONS = [
             <p key={k} className="font-mono text-[0.8125rem]">
               <span style={{ color: '#2596be' }}>{k}</span>
               <span style={{ color: 'inherit' }}>: </span>
-              <span>{v}</span>
+              <span className="[overflow-wrap:anywhere]">{v}</span>
             </p>
           ))}
         </div>
@@ -277,7 +277,7 @@ export default function TermsOfUsePage() {
                   {label}
                 </span>
                 <h2
-                  className="font-display"
+                  className="font-display min-w-0 [overflow-wrap:anywhere]"
                   style={{
                     fontSize: '1.25rem',
                     color: isDark ? '#C8D5EE' : '#0A1545',

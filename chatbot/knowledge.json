@@ -275,6 +275,11 @@
     "a": "Sí: con \"+ Imagen\" adjuntas hasta 2 por comentario o respuesta (JPG, PNG, WebP o GIF, de hasta 5 MB cada una). Debes escribir una descripción corta de cada imagen para quien no la puede ver; sin ella no se publica. RutSeg la convierte a WebP, la reduce a 1600 px como máximo y le quita los metadatos (como la ubicación GPS). No subas capturas con contraseñas, datos personales ni información de sistemas reales de otras personas."
   },
   {
+    "id": "faq:accesibilidad",
+    "q": "¿RutSeg es accesible? ¿Cómo agrando la letra, cambio los colores para daltonismo, quito los sonidos o reporto un problema de accesibilidad?",
+    "a": "En el botón Accesibilidad del menú de arriba (el ícono de la persona dentro de un círculo) puedes cambiar el tamaño de letra (cuatro niveles), corregir los colores para protanopía, deuteranopía o tritanopía, subir el contraste, agrandar los botones, usar la letra Atkinson Hyperlegible o Lexend, dar más espacio al texto, subrayar los enlaces, reducir las animaciones y silenciar los sonidos. Si iniciaste sesión, se guardan en tu cuenta y se aplican en tus otros equipos. Todo se puede usar con el teclado (Tab, Enter y Escape) y con lector de pantalla. Si algo no te funciona, cuéntalo en la página Accesibilidad (/accesibilidad, también en el pie de página): lo lee una persona."
+  },
+  {
     "id": "faq:certificado",
     "q": "¿Cómo obtengo o descargo el certificado de un curso?",
     "a": "Cuando completas todos los laboratorios publicados de un curso, en la página de ese curso, debajo de tu barra de progreso, aparece el botón Descargar certificado. Descargas un PDF con tu username, el curso, la fecha y un código de verificación. Antes de descargarlo, conviene poner tu nombre real en el username (Dashboard, Editar perfil)."

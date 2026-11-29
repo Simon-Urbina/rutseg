@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 /**
  * Preferencias de accesibilidad guardadas en el navegador (menú "Accesibilidad" del encabezado).
  *
@@ -21,6 +23,8 @@ export interface A11yPrefs {
   typeface: Typeface
   wideSpacing: boolean
   underlineLinks: boolean
+  /** Silencia los sonidos de los labs y del registro (§11). */
+  muteSounds: boolean
 }
 
 export const FONT_SIZES: { id: FontSize; label: string; name: string; percent: string }[] = [
@@ -57,13 +61,15 @@ export const cvdFilterId = (cv: ColorVision) => (cv === 'none' ? null : `rutseg-
 
 const DEFAULT_PREFS: A11yPrefs = {
   colorVision: 'none', highContrast: false, largeTargets: false,
-  typeface: 'rutseg', wideSpacing: false, underlineLinks: false,
+  typeface: 'rutseg', wideSpacing: false, underlineLinks: false, muteSounds: false,
 }
 
 const FONT_KEY = 'a11y_font_size'
 const MOTION_KEY = 'a11y_motion'
 const PREFS_KEY = 'a11y_prefs'
 export const A11Y_EVENT = 'rutseg:a11y'
+/** Solo cuando la persona cambia algo en el menú (no al aplicar): lo escucha la sincronización con el perfil. */
+export const A11Y_CHANGE_EVENT = 'rutseg:a11y-change'
 
 const systemReduce = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -158,10 +164,31 @@ export function applyA11y() {
   window.dispatchEvent(new Event(A11Y_EVENT))
 }
 
-export function setFontSize(size: FontSize) { write(FONT_KEY, size); applyA11y() }
-export function setMotion(pref: MotionPref) { write(MOTION_KEY, pref); applyA11y() }
+const changed = () => window.dispatchEvent(new Event(A11Y_CHANGE_EVENT))
+
+export function setFontSize(size: FontSize) { write(FONT_KEY, size); applyA11y(); changed() }
+export function setMotion(pref: MotionPref) { write(MOTION_KEY, pref); applyA11y(); changed() }
 export function setPref<K extends keyof A11yPrefs>(key: K, value: A11yPrefs[K]) {
   write(PREFS_KEY, JSON.stringify({ ...getPrefs(), [key]: value }))
+  applyA11y()
+  changed()
+}
+
+/** Todo lo del menú en un solo objeto plano: es lo que se guarda en el perfil (§11). */
+export type A11ySnapshot = A11yPrefs & { fontSize: FontSize; motion: MotionPref }
+export function exportA11y(): A11ySnapshot {
+  return { fontSize: getFontSize(), motion: getMotion(), ...getPrefs() }
+}
+/** Aplica lo que venga del perfil (los valores desconocidos se ignoran) sin avisar de un cambio. */
+export function importA11y(s: Partial<Record<string, unknown>>) {
+  const { fontSize, motion, ...rest } = s
+  if (FONT_SIZES.some(f => f.id === fontSize)) write(FONT_KEY, fontSize as string); else remove(FONT_KEY)
+  if (motion === 'reduce' || motion === 'full') write(MOTION_KEY, motion); else remove(MOTION_KEY)
+  const prefs: Partial<A11yPrefs> = {}
+  for (const k of Object.keys(DEFAULT_PREFS) as (keyof A11yPrefs)[]) {
+    if (k in rest && typeof rest[k] === typeof DEFAULT_PREFS[k]) (prefs as Record<string, unknown>)[k] = rest[k]
+  }
+  write(PREFS_KEY, JSON.stringify(prefs))
   applyA11y()
 }
 
@@ -174,10 +201,20 @@ export function hasCustomA11y(): boolean {
 export function resetA11y() {
   remove(FONT_KEY); remove(MOTION_KEY); remove(PREFS_KEY)
   applyA11y()
+  changed()
 }
 
 /** Aplica al cargar y sigue los cambios del sistema mientras la preferencia sea "auto". */
 export function initA11y() {
   applyA11y()
   window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', applyA11y)
+}
+
+/** ¿Están silenciados los sonidos? Se actualiza al cambiar la preferencia. */
+export function useSoundsMuted(): boolean {
+  return useSyncExternalStore(
+    cb => { window.addEventListener(A11Y_EVENT, cb); return () => window.removeEventListener(A11Y_EVENT, cb) },
+    () => getPrefs().muteSounds,
+    () => false,
+  )
 }

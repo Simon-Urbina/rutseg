@@ -59,6 +59,12 @@ const CARDS = [
     icon: <IconUsers />,
   },
   {
+    to: '/admin/accesibilidad',
+    title: 'Accesibilidad',
+    description: 'Barreras que reportan las personas desde la página de Accesibilidad.',
+    icon: <IconUsers />,
+  },
+  {
     to: '/admin/analytics/abandono',
     title: 'Abandono',
     description: 'En qué laboratorio se quedan los estudiantes y qué preguntas les cuestan más.',

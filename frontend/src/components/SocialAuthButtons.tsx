@@ -69,7 +69,7 @@ export default function SocialAuthButtons() {
           })
         }
       })
-      .catch(() => setError('No se pudo cargar el botón de Google.'))
+      .catch(() => setError('No se pudo cargar el botón de Google. Revisa tu conexión o desactiva el bloqueador de anuncios en este sitio; también puedes usar tu correo y contraseña.'))
 
     return () => { cancelled = true }
   }, [isDark])

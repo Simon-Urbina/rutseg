@@ -72,3 +72,13 @@ export const authAccountLimiter = rateLimiter({
   skip: async (c) => (await getRequestEmail(c)) === undefined,
   message: { error: 'Demasiados intentos para esta cuenta. Intenta de nuevo en unos minutos.' },
 })
+
+// Reportes de barreras de accesibilidad (§11): el formulario es público, así que sin sesión
+// solo lo frena la IP. 5 por hora alcanza para reportar varias cosas y corta el spam.
+export const a11yReportLimiter = rateLimiter({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  keyGenerator: getClientIp,
+  message: { error: 'Ya enviaste varios reportes en la última hora. Intenta más tarde o escríbenos al correo de contacto.' },
+})

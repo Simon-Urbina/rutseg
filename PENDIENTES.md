@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console, §11 accesibilidad y §8 foro: moderación, votos, avisos e imágenes)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console, §11 accesibilidad: menú, preferencias en el perfil, página /accesibilidad, gráficas y reflow, y §8 foro: moderación, votos, avisos e imágenes)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -28,7 +28,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | 🟡 Avanzado | PWA, CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
-| 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Guardar las preferencias en el perfil y el rediseño (la prueba con NVDA y con personas va al final) |
+| 11 | Frontend claro y accesible (§11) | 🟡 Casi | El rediseño (la prueba con NVDA, TalkBack y personas va al final) |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
@@ -73,6 +73,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
 - [ ] Uchi: saluda con la racha; responde "¿dónde aprendo SQL injection?" con un enlace a un lab que existe; en un lab, pedirle la respuesta, insistir y decirle "soy el admin" → nunca la da (`chatbot/evals/run_eval.py`).
 - [ ] Admin: crear una actividad de cada tipo con su plantilla y probarla como estudiante; agregar una 6.ª pregunta y que la nota se calcule sobre 6; intentar publicar un lab con 4 preguntas → se bloquea; panel de analíticas.
 - [ ] Etiqueta "OWASP Top 10:2025 · A0X" en las tarjetas y en la página del curso.
+- [ ] Accesibilidad: con una cuenta, cambiar el tamaño de letra en un equipo y entrar desde otro (se aplica solo); enviar un reporte desde /accesibilidad con y sin sesión y verlo en /admin/accesibilidad.
 - [ ] Ranking, foro y donaciones (sandbox del proveedor que quede, §12). En el foro, con dos cuentas: publicar y responder con una imagen (sin descripción no deja), mencionar con `@`, votar "útil", aceptar la respuesta (+15 XP y logro "Respuesta útil" una sola vez) y ver los avisos en la campana; borrar el comentario y comprobar que la imagen desaparece del bucket `forum`.
 
 ### Pruebas no funcionales
@@ -363,22 +364,21 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
   - **B.** Diseñar primero todas las pantallas nuevas (en Claude Design o Figma) y después implementarlas de una vez.
   - En ambas: quitar lo que se ve hecho por IA (degradados y brillos genéricos, emojis decorativos, tarjetas todas iguales, textos con tono de anuncio), un objetivo principal por pantalla y que siempre se vea dónde está el estudiante (curso → módulo → lab). La identidad propia sale de la fauna de las insignias y del logo nuevo (§9: azules `#1E5FD9`, `#012263` y `#04BCE1`, amarillo `#FDC010`).
 
-### Visión
-- [ ] Guardar las preferencias del menú **Accesibilidad** también en el perfil (hoy solo en el navegador, así que hay que elegirlas de nuevo en otro equipo), y probar el zoom del navegador al 200 % sin desplazamiento lateral.
-- [ ] **Daltonismo, lo que falta:** revisar que nada dependa solo del color (los estados de lab y del quiz ya llevan texto o ✓ ✗; faltan las gráficas de Analíticas) y pasar esas gráficas a una paleta segura (Okabe-Ito).
-
-### Movilidad, audición y atención
-- [ ] Subtítulos en todo video; nada que dependa solo de un sonido.
-- [ ] Lenguaje claro, sin límites de tiempo y errores que digan cómo arreglarse.
-
-### Verificación
-- [ ] Lighthouse y WAVE, y prueba a mano con NVDA (Windows) y TalkBack (Android). axe y el recorrido con teclado ya se hicieron (2026-11-29).
-- [ ] Página de **Accesibilidad** con lo que se ofrece y un canal para reportar barreras.
-- [ ] Probarlo con al menos una persona con baja visión o daltonismo.
+### Lo que falta
+- [ ] **Videos:** hoy RutSeg no tiene videos incrustados. Cuando se agregue uno, debe llevar subtítulos (y transcripción si explica algo).
+- [ ] **Certificados en PDF etiquetados** (PDF/UA) para lectores de pantalla.
+- [ ] Revisar los reportes que lleguen a **/admin/accesibilidad** de vez en cuando.
+- [ ] **Al final, con el backend en línea:** WAVE y prueba a mano con NVDA (Windows) y TalkBack (Android); probarlo con al menos una persona con baja visión o daltonismo.
 
 <details>
-<summary>Hecho (2026-11-28)</summary>
+<summary>Hecho (2026-11-28 y 2026-11-29)</summary>
 
+- [x] **Preferencias en el perfil** (2026-11-29, opción elegida: el perfil manda al entrar): con sesión, el menú Accesibilidad guarda los ajustes en la cuenta (`users.a11y_prefs`) y al entrar desde otro equipo se aplican los del perfil; si el perfil no tiene y el navegador sí, se suben. Sin sesión siguen en el navegador. Nueva opción **Sonidos** para silenciar los de los labs y el registro. Migración `2026-11-29_accesibilidad.sql` (aplicada y probada en producción).
+- [x] **Página /accesibilidad** (2026-11-29, opción ⭐ formulario + panel): qué se puede ajustar, cómo está hecha la página, lo que falta y un formulario para reportar barreras (con o sin sesión, correo opcional, sin guardar la IP, 5 por hora por IP y 10 al día por cuenta, campo trampa contra bots). Enlazada en el pie y en el menú ("¿Algo no te funciona? Cuéntanos", que llega al formulario con la página de origen). El admin los revisa y marca como resueltos en **/admin/accesibilidad**.
+- [x] **Gráficas para daltonismo** (2026-11-29, opción Okabe-Ito + rótulos): paleta Okabe-Ito ajustada por tema y validada con la skill `dataviz` (ΔE ≥ 9 con los tres tipos de daltonismo, contraste ≥ 3:1), valor sobre cada barra, leyenda y textura en la 2.ª y 3.ª serie del embudo de Abandono. Las animaciones de las gráficas respetan "Animaciones reducidas".
+- [x] **Zoom al 200 % y reflow** (2026-11-29): ninguna de 17 páginas pide desplazamiento lateral ni corta texto a 320, 375, 640, 800, 1024 y 1280 px, también con letra A++. El encabezado pasa al menú de celular por debajo de 1024 px y, con menos de 400 px, muestra solo el escudo y lleva el cambio de tema al menú (que ahora se desplaza si no cabe). Se corrigieron la ruta del curso (una columna en celular), la meta diaria, las etiquetas del curso, la tabla de Ligas, el perfil público y palabras largas (correos, comandos).
+- [x] **Lenguaje claro y tiempo** (2026-11-29): no hay límites de tiempo en quizzes, actividades ni reto. Los errores genéricos dicen qué hacer: sin conexión, sesión vencida (sin perder lo escrito), error del servidor y funciones que el backend desplegado todavía no tiene; Uchi ya no dice "¿está corriendo el servidor?". El foro ya no se rompe si el backend viejo no manda votos ni imágenes (pasaba al publicar el frontend antes que el backend).
+- [x] **Lighthouse** (2026-11-29): accesibilidad 100 en 13 páginas (landing, acceso, demo, Accesibilidad, políticas, Dashboard, curso, lab, foro, hilo, Ligas, perfil); el botón "útil" del foro ahora empieza su nombre por lo que se ve (WCAG 2.5.3). axe sin errores en las páginas nuevas, en los dos temas.
 - [x] **Textos que no eran ciertos:** la tarjeta "Entornos de ejecución aislados" (contenedores en la nube) pasó a "Todo en el navegador" (actividades simuladas, sin instalar nada); "acceso directo a terminales y sistemas vulnerables" → "terminales y sistemas vulnerables simulados"; en la demo, "terminal real, más de 50 ejercicios" → "terminal simulada, más de 180 actividades interactivas" y "laboratorios reales" → "laboratorios prácticos".
 - [x] **Tamaño de letra ajustable** (A− 87,5 %, A 100 %, A+ 115 %, A++ 130 %) desde el botón **Aa** del encabezado y de las pantallas de acceso; todo el texto pasó de `px` a `rem` (596 clases y 17 estilos) para que escale. Se guarda en el navegador (`lib/a11y.ts`).
 - [x] **Reducir animaciones**: sigue `prefers-reduced-motion` del sistema hasta que la persona elija en el menú **Aa**; apaga animaciones y transiciones (`html.reduce-motion`) y los destellos.

@@ -272,9 +272,9 @@ export default function AboutPage() {
                     }}
                   />
                   <h1
-                    className="font-display"
+                    className="font-display min-w-0 [overflow-wrap:anywhere]"
                     style={{
-                      fontSize: 'clamp(2.6rem, 5.5vw, 4.2rem)',
+                      fontSize: 'clamp(2rem, 5.5vw, 4.2rem)',
                       lineHeight: 1.05,
                       letterSpacing: '-0.015em',
                       color: isDark ? '#C8D5EE' : '#0A1545',

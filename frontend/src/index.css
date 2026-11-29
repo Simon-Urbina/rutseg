@@ -347,6 +347,7 @@ html:not(.dark) .tech-terminal {
 .lab-prose[data-dark="false"] em { color: #1E7DA0; font-style: italic; }
 
 .md-inline {
+  overflow-wrap: anywhere; /* §11 reflow: un comando largo no empuja la página hacia la derecha */
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.85em;
   padding: 0.1em 0.4em;
