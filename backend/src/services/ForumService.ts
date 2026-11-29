@@ -3,6 +3,8 @@ import { ForumModerationDAO, REPORT_REASONS, type ReportReason } from '../daos/F
 import { ForumComment } from '../models/ForumComment.js'
 import { NotFoundError, ForbiddenError, BadRequestError, ValidationError, TooManyRequestsError } from '../utils/errors.js'
 import { UserDAO } from '../daos/UserDAO.js'
+import { NotificationDAO } from '../daos/NotificationDAO.js'
+import { IMAGE_LIMITS, deleteImages, imagesEnabled, processImage, publicUrl, uploadImage, type ProcessedImage } from '../utils/forumImages.js'
 import type { UserRole } from '../types.js'
 
 /** Límite de publicaciones (comentarios y respuestas juntos). Las cuentas nuevas tienen uno más bajo. */
@@ -13,6 +15,29 @@ export const FORUM_LIMITS = {
 }
 
 interface Viewer { id: string | null; isAdmin: boolean }
+
+/** Imagen que llega con un comentario: el archivo y su texto alternativo (obligatorio). */
+export interface IncomingImage { file: File; alt: string }
+
+/** Errores de los triggers (23514) como mensajes para la persona. */
+function dbRule<T>(p: Promise<T>): Promise<T> {
+  return p.catch((e: unknown) => {
+    const err = e as { code?: string; message?: string }
+    if (err?.code === '23514' && err.message) throw new BadRequestError(err.message)
+    throw e
+  })
+}
+
+/** @usuario en el texto, fuera de bloques e incisos de código. Máximo 5 por comentario. */
+export function extractMentions(content: string): string[] {
+  const text = content.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ')
+  const found = new Set<string>()
+  for (const m of text.matchAll(/(?:^|[^\w@/])@([A-Za-z0-9_.-]{3,50})/g)) {
+    found.add(m[1].replace(/[.-]+$/, '').toLowerCase())
+    if (found.size >= 5) break
+  }
+  return [...found]
+}
 
 function toPublic(row: ForumRow, viewer: Viewer) {
   const tag = row.courseSlug
@@ -31,7 +56,12 @@ function toPublic(row: ForumRow, viewer: Viewer) {
     createdAt: row.createdAt,
     tag,
     reportedByMe: row.reportedByMe,
+    votes: row.votes,
+    votedByMe: row.votedByMe,
+    acceptedReplyId: row.acceptedReplyId,
+    images: [] as { id: string; url: string; alt: string; width: number; height: number }[],
   }
+  const images = row.images.map(i => ({ id: i.id, url: publicUrl(i.path), alt: i.alt, width: i.width, height: i.height }))
   if (row.deletedAt) {
     return { ...base, content: '[comentario eliminado]', author: null, authorId: null, isDeleted: true, isHidden: false }
   }
@@ -42,10 +72,10 @@ function toPublic(row: ForumRow, viewer: Viewer) {
     // Oculto mientras se revisa: el autor y el admin lo siguen viendo; los demás, solo el aviso
     const canSee = viewer.isAdmin || (viewer.id !== null && viewer.id === row.userId)
     return canSee
-      ? { ...base, content: row.content, author, authorId: row.userId, isDeleted: false, isHidden: true }
+      ? { ...base, images, content: row.content, author, authorId: row.userId, isDeleted: false, isHidden: true }
       : { ...base, content: '', author: null, authorId: null, isDeleted: false, isHidden: true }
   }
-  return { ...base, content: row.content, author, authorId: row.userId, isDeleted: false, isHidden: false }
+  return { ...base, images, content: row.content, author, authorId: row.userId, isDeleted: false, isHidden: false }
 }
 
 export class ForumService {
@@ -71,12 +101,12 @@ export class ForumService {
     return courses
   }
 
-  static async listRoots(page: number, query: { curso?: string; lab?: string; q?: string }, viewer: Viewer) {
+  static async listRoots(page: number, query: { curso?: string; lab?: string; q?: string; orden?: string }, viewer: Viewer) {
     const p = Math.max(1, Math.floor(page) || 1)
     const q = query.q?.trim().slice(0, 80) || null
     const tag = await ForumService.resolveTag(query.curso, query.lab)
     if (!tag) return { comments: [], total: 0, page: p, totalPages: 0 }
-    const filters: ForumFilters = { courseId: tag.courseId, labId: tag.labId, q }
+    const filters: ForumFilters = { courseId: tag.courseId, labId: tag.labId, q, sort: query.orden === 'utiles' ? 'utiles' : 'recientes' }
     const { rows, total } = await ForumCommentDAO.findRoots(p, filters, viewer.id)
     return {
       comments: rows.map(r => toPublic(r, viewer)),
@@ -84,6 +114,16 @@ export class ForumService {
       page: p,
       totalPages: Math.ceil(total / PAGE_SIZE),
     }
+  }
+
+  /** Un hilo suelto (para abrirlo desde un aviso). Si llega el id de una respuesta, devuelve su hilo. */
+  static async getThread(id: string, viewer: Viewer) {
+    const row = await ForumCommentDAO.findById(id)
+    if (!row) throw new NotFoundError('Ese comentario ya no existe.')
+    const rootId = row.parentId ?? row.id
+    const root = await ForumCommentDAO.findRowById(rootId, viewer.id)
+    if (!root) throw new NotFoundError('Ese comentario ya no existe.')
+    return toPublic(root, viewer)
   }
 
   static async listReplies(parentId: string, viewer: Viewer) {
@@ -102,6 +142,7 @@ export class ForumService {
     return {
       ban: ban ? { reason: ban.reason, endsAt: ban.endsAt } : null,
       limits: role === 'admin' ? null : { ...limits, usedToday: lastDay },
+      images: imagesEnabled() ? { perComment: IMAGE_LIMITS.perComment, maxMb: IMAGE_LIMITS.maxUploadBytes / 1048576 } : null,
     }
   }
 
@@ -130,25 +171,95 @@ export class ForumService {
       )
   }
 
-  static async createComment(userId: string, role: UserRole, content: string, courseSlug?: string | null, labSlug?: string | null) {
+  /** Valida, re-codifica y sube las imágenes ANTES de crear el comentario (si algo falla, no queda nada a medias). */
+  private static async prepareImages(userId: string, images: IncomingImage[]) {
+    if (images.length === 0) return []
+    if (!imagesEnabled()) throw new BadRequestError('Las imágenes del foro no están activadas todavía.')
+    if (images.length > IMAGE_LIMITS.perComment) throw new BadRequestError(`Puedes adjuntar hasta ${IMAGE_LIMITS.perComment} imágenes por comentario.`)
+    for (const img of images) {
+      const alt = img.alt.trim()
+      if (alt.length < 1 || alt.length > 200) throw new BadRequestError('Cada imagen necesita una descripción corta (texto alternativo) de hasta 200 caracteres.')
+    }
+    const processed: (ProcessedImage & { alt: string })[] = []
+    for (const img of images) processed.push({ ...(await processImage(img.file)), alt: img.alt.trim() })
+    const uploaded: { path: string; alt: string; width: number; height: number; bytes: number }[] = []
+    try {
+      for (const p of processed) uploaded.push({ path: await uploadImage(p, userId), alt: p.alt, width: p.width, height: p.height, bytes: p.bytes })
+    } catch (e) {
+      await deleteImages(uploaded.map(u => u.path))
+      throw e
+    }
+    return uploaded
+  }
+
+  /** Crea el comentario, le pega las imágenes y avisa (respuesta al hilo y menciones). */
+  private static async publish(userId: string, role: UserRole, data: {
+    content: string; parentId: string | null; courseId?: string | null; labId?: string | null; images: IncomingImage[]
+  }, threadAuthorId: string | null) {
+    await ForumService.checkCanPost(userId, role)
+    const uploaded = await ForumService.prepareImages(userId, data.images)
+    let row
+    try {
+      row = await ForumCommentDAO.create({ userId, content: data.content.trim(), parentId: data.parentId, courseId: data.courseId, labId: data.labId })
+      await ForumCommentDAO.addImages(row.id, uploaded)
+    } catch (e) {
+      await deleteImages(uploaded.map(u => u.path))
+      throw e
+    }
+    const threadId = data.parentId ?? row.id
+    const notified = new Set<string>()
+    if (data.parentId && threadAuthorId && threadAuthorId !== userId) {
+      await NotificationDAO.create({ userId: threadAuthorId, kind: 'respuesta', actorId: userId, commentId: row.id, threadId })
+      notified.add(threadAuthorId)
+    }
+    for (const u of await ForumCommentDAO.usersByUsernames(extractMentions(data.content))) {
+      if (u.id === userId || notified.has(u.id)) continue
+      await NotificationDAO.create({ userId: u.id, kind: 'mencion', actorId: userId, commentId: row.id, threadId })
+    }
+    return toPublic((await ForumCommentDAO.findRowById(row.id, userId))!, { id: userId, isAdmin: role === 'admin' })
+  }
+
+  static async createComment(userId: string, role: UserRole, content: string, courseSlug?: string | null, labSlug?: string | null, images: IncomingImage[] = []) {
     const errors = ForumComment.validate({ content })
     if (errors.length) throw new ValidationError(errors)
     const tag = await ForumService.resolveTag(courseSlug, labSlug)
     if (!tag) throw new BadRequestError('El curso o el laboratorio elegido no existe.')
-    await ForumService.checkCanPost(userId, role)
-    const row = await ForumCommentDAO.create({ userId, content: content.trim(), parentId: null, courseId: tag.courseId, labId: tag.labId })
-    return toPublic((await ForumCommentDAO.findRowById(row.id, userId))!, { id: userId, isAdmin: role === 'admin' })
+    return ForumService.publish(userId, role, { content, parentId: null, courseId: tag.courseId, labId: tag.labId, images }, null)
   }
 
-  static async createReply(userId: string, role: UserRole, parentId: string, content: string) {
+  static async createReply(userId: string, role: UserRole, parentId: string, content: string, images: IncomingImage[] = []) {
     const errors = ForumComment.validate({ content })
     if (errors.length) throw new ValidationError(errors)
     const parent = await ForumCommentDAO.findById(parentId)
     if (!parent || parent.deletedAt) throw new NotFoundError('Comentario no encontrado.')
     if (parent.parentId !== null) throw new BadRequestError('No se puede responder a una respuesta.')
-    await ForumService.checkCanPost(userId, role)
-    const row = await ForumCommentDAO.create({ userId, content: content.trim(), parentId })
-    return toPublic((await ForumCommentDAO.findRowById(row.id, userId))!, { id: userId, isAdmin: role === 'admin' })
+    return ForumService.publish(userId, role, { content, parentId, images }, parent.userId)
+  }
+
+  /** Voto "útil" (poner o quitar). No en lo propio, ni en lo borrado u oculto. */
+  static async vote(commentId: string, userId: string) {
+    const row = await ForumCommentDAO.findById(commentId)
+    if (!row || row.deletedAt || row.hiddenAt) throw new NotFoundError('Comentario no encontrado.')
+    if (row.userId === userId) throw new BadRequestError('No puedes votar tu propio comentario.')
+    const result = await dbRule(ForumCommentDAO.toggleVote(commentId, userId))
+    if (result.voted && row.userId) {
+      await NotificationDAO.create({ userId: row.userId, kind: 'voto', actorId: userId, commentId, threadId: row.parentId ?? row.id })
+    }
+    return result
+  }
+
+  /** Marca (o quita) la respuesta aceptada: solo el autor del hilo o el admin. */
+  static async accept(threadId: string, replyId: string | null, requesterId: string, role: UserRole) {
+    const thread = await ForumCommentDAO.findById(threadId)
+    if (!thread || thread.deletedAt || thread.parentId !== null) throw new NotFoundError('Hilo no encontrado.')
+    if (role !== 'admin' && thread.userId !== requesterId)
+      throw new ForbiddenError('Solo quien abrió el hilo puede elegir la respuesta aceptada.')
+    await dbRule(ForumCommentDAO.setAccepted(threadId, replyId))
+    if (replyId) {
+      const reply = await ForumCommentDAO.findById(replyId)
+      if (reply?.userId) await NotificationDAO.create({ userId: reply.userId, kind: 'aceptada', actorId: requesterId, commentId: replyId, threadId })
+    }
+    return { acceptedReplyId: replyId }
   }
 
   static async report(commentId: string, reporterId: string, reason: unknown, detail: unknown) {
@@ -169,6 +280,7 @@ export class ForumService {
     if (requesterRole !== 'admin' && row.userId !== requesterId)
       throw new ForbiddenError('No tienes permiso para eliminar este comentario.')
     await ForumCommentDAO.softDelete(commentId)
+    await deleteImages(await ForumCommentDAO.removeImages(commentId))
     if (requesterRole === 'admin') await ForumModerationDAO.resolveReports(commentId, 'borrado', requesterId)
   }
 
@@ -189,6 +301,7 @@ export class ForumService {
     const row = await ForumCommentDAO.findById(commentId)
     if (!row) throw new NotFoundError('Comentario no encontrado.')
     if (!row.deletedAt) await ForumCommentDAO.softDelete(commentId)
+    await deleteImages(await ForumCommentDAO.removeImages(commentId))
     await ForumModerationDAO.resolveReports(commentId, 'borrado', adminId)
   }
 

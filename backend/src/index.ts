@@ -11,6 +11,7 @@ import rankingRoutes from './routes/ranking.js'
 import adminRoutes from './routes/admin.js'
 import statsRoutes from './routes/stats.js'
 import forumRoutes from './routes/forum.js'
+import notificationRoutes from './routes/notifications.js'
 import certificateRoutes from './routes/certificates.js'
 import donationRoutes from './routes/donations.js'
 import leagueRoutes from './routes/leagues.js'
@@ -48,6 +49,7 @@ app.route('/api/ranking', rankingRoutes)
 app.route('/api/admin', adminRoutes)
 app.route('/api/stats', statsRoutes)
 app.route('/api/forum', forumRoutes)
+app.route('/api/notifications', notificationRoutes)
 app.route('/api/certificates', certificateRoutes)
 app.route('/api/donations', donationRoutes)
 app.route('/api/leagues', leagueRoutes)

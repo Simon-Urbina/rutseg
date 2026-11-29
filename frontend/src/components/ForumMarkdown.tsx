@@ -81,11 +81,19 @@ function Spoiler({ children }: { children: ReactNode }) {
 const heading = ({ children }: { children?: ReactNode }) => <p className="font-semibold mt-3 mb-1">{children}</p>
 
 const components: Components = {
-  a: ({ href, children }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc">{children}</a>
-  ),
+  // Las menciones (/u/usuario) son enlaces internos; los demás abren en otra pestaña
+  a: ({ href, children }) => (href?.startsWith('/u/')
+    ? <a href={href} className="forum-mention">{children}</a>
+    : <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc">{children}</a>),
   span: ({ className, children }) => (className === 'spoiler' ? <Spoiler>{children}</Spoiler> : <span className={className}>{children}</span>),
   h1: heading, h2: heading, h3: heading, h4: heading, h5: heading, h6: heading,
+}
+
+/** @usuario → enlace a su perfil, sin tocar los bloques ni los incisos de código. */
+export function linkMentions(md: string): string {
+  return md.split(/(```[\s\S]*?```|`[^`\n]*`)/g)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/(^|[^\w@/\[])@([A-Za-z0-9_][A-Za-z0-9_.-]{1,48}[A-Za-z0-9_])/g, '$1[@$2](/u/$2)')))
+    .join('')
 }
 
 export default function ForumMarkdown({ content, isDark }: { content: string; isDark: boolean }) {
@@ -96,7 +104,7 @@ export default function ForumMarkdown({ content, isDark }: { content: string; is
         rehypePlugins={[[rehypeSanitize, schema], [rehypeHighlight, { languages: LANGUAGES, aliases: ALIASES, detect: false }]]}
         components={components}
       >
-        {content}
+        {linkMentions(content)}
       </ReactMarkdown>
     </div>
   )

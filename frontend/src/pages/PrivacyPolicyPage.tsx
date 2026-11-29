@@ -55,7 +55,7 @@ const SECTIONS = [
             },
             {
               cat: 'Datos de actividad',
-              items: ['Comentarios y respuestas del foro, con la etiqueta de curso o laboratorio que les pongas', 'Reportes que haces en el foro (motivo y detalle) y, si te suspenden del foro, el motivo y la duración. Quien escribió un comentario no ve quién lo reportó', 'Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día'],
+              items: ['Comentarios y respuestas del foro, con la etiqueta de curso o laboratorio que les pongas, y las imágenes que adjuntes con su descripción. Las imágenes se re-codifican en el servidor y se les quitan los metadatos (EXIF, como la ubicación GPS o el modelo de la cámara) antes de guardarlas; son públicas como el resto del foro', 'Votos de "útil" que das en el foro (quien escribió el comentario recibe un aviso con tu nombre de usuario; el resto solo ve el total) y qué respuesta marcas como aceptada en tus hilos', 'Avisos dentro de RutSeg (respuestas a tus hilos, menciones con @usuario, respuesta aceptada y votos): quién hizo la acción, en qué comentario y si ya lo leíste. No se envían por correo', 'Reportes que haces en el foro (motivo y detalle) y, si te suspenden del foro, el motivo y la duración. Quien escribió un comentario no ve quién lo reportó', 'Puntos acumulados por completar laboratorios', 'Progreso en cursos, módulos y laboratorios', 'Respuestas enviadas en quizzes (historial de submissions)', 'Intentos en actividades prácticas', 'Laboratorios que abres y cuándo, e inscripciones y retiros de cursos (para medir en qué parte de los cursos se detiene la gente)', 'XP por día, racha y respuestas al reto del día'],
             },
             {
               cat: 'Datos técnicos',
@@ -125,7 +125,7 @@ const SECTIONS = [
             {
               name: 'Supabase (PostgreSQL)',
               role: 'Base de datos principal',
-              desc: 'Almacena todos los datos de cuenta, perfil, progreso y submissions. Los servidores se ubican en AWS (us-west-2, Oregón, EE. UU.). Supabase cumple con SOC 2 Type II.',
+              desc: 'Almacena todos los datos de cuenta, perfil, progreso y submissions, y las imágenes del foro (Supabase Storage). Los servidores se ubican en AWS (us-west-2, Oregón, EE. UU.). Supabase cumple con SOC 2 Type II.',
               url: 'https://supabase.com/privacy',
             },
             {
@@ -399,7 +399,7 @@ export default function PrivacyPolicyPage() {
             <div className="flex flex-wrap gap-6 animate-fade-up-4">
               {[
                 { label: 'Última actualización', value: '29 de noviembre de 2026' },
-                { label: 'Versión', value: '1.3' },
+                { label: 'Versión', value: '1.4' },
                 { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
               ].map(({ label, value }) => (
                 <div key={label}>

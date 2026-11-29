@@ -64,6 +64,8 @@ const SECTIONS = [
             'Publicar o distribuir contenido ofensivo, discriminatorio o que infrinja derechos de terceros.',
             'Automatizar el envío de respuestas o manipular el sistema de puntuación con herramientas externas.',
             'Publicar en el foro spam o publicidad, o las respuestas de los quizzes y actividades sin ocultarlas con ||spoiler||.',
+            'Subir al foro imágenes con datos personales, credenciales o información de sistemas reales de terceros, o imágenes sin una descripción que corresponda a su contenido.',
+            'Coordinar votos de "útil" o cuentas para inflar los puntos de experiencia de una persona.',
           ].map((item, i) => (
             <li key={i} className="flex items-start gap-3">
               <span className="font-mono text-[0.6875rem] mt-0.5 shrink-0" style={{ color: '#e05c5c' }}>✕</span>
@@ -80,7 +82,7 @@ const SECTIONS = [
           reportan, se oculta hasta que un administrador lo revise. El administrador puede borrar comentarios y
           suspender la participación en el foro por 1, 7 o 30 días o de forma permanente, indicando el motivo; la
           suspensión no afecta los cursos ni el progreso. Para evitar el spam, cada cuenta puede publicar hasta 3
-          veces por minuto y 30 veces al día (las cuentas del primer día, 1 por minuto y 10 al día).
+          veces por minuto y 30 veces al día (las cuentas del primer día, 1 por minuto y 10 al día). Cada comentario puede llevar hasta 2 imágenes; la respuesta que el autor de un hilo marca como aceptada da 15 XP a quien la escribió, hasta 3 veces al día.
         </p>
       </>
     ),

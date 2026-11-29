@@ -46,7 +46,7 @@ export default function SocialAuthButtons() {
             try {
               const res = await api.post<AuthResponse>('/api/auth/google', {
                 idToken: response.credential,
-                privacyPolicyVersion: '1.3',
+                privacyPolicyVersion: '1.4',
               })
               finishAuth(res)
             } catch (err: any) {

@@ -82,6 +82,7 @@ frontend/
 │   │   ├── Boop.tsx               ← Hook useBoop + componente de wiggle en hover para el logo
 │   │   ├── Sparkles.tsx           ← Hook useRandomInterval + destellos animados para ResultModal
 │   │   ├── Header.tsx           ← Barra de navegación superior (incluye enlace "Foro")
+│   │   ├── NotificationBell.tsx ← Campana de avisos del foro (solo con sesión)
 │   │   ├── Footer.tsx           ← Pie de página con columnas Plataforma y Legal
 │   │   ├── Logo.tsx             ← Logo SVG con enlace a la raíz
 │   │   ├── ThemeToggle.tsx      ← Botón para alternar tema
@@ -362,6 +363,12 @@ Comportamiento clave:
 - **Soft-delete**: Los comentarios eliminados muestran `[comentario eliminado]` en lugar del contenido y no muestran autor.
 - **Autorización de borrado**: El botón de eliminar aparece solo si `!comment.isDeleted && (usuario es admin || el comentario tiene autor y el usuario actual es el autor)`.
 - **Invitados**: En lugar del compositor, se muestra un enlace "Inicia sesión para comentar".
+- **Votos y respuesta aceptada**: `VoteButton` pone o quita el voto de "útil" (`aria-pressed`; en los comentarios propios solo muestra el total). El autor del hilo ve "✓ marcar como respuesta aceptada" en cada respuesta; la aceptada sale primero, con borde y etiqueta verde. El selector "Orden" cambia entre "Más recientes" y "Más útiles".
+- **Imágenes**: `ImagePicker` adjunta hasta 2 imágenes con vista previa y un campo obligatorio "Describe la imagen" (texto alternativo). Con imágenes, el envío va como `FormData` (`postForm` en `lib/api.ts`); sin ellas, JSON. `CommentImages` las muestra con su `alt`, `width`/`height` y `loading="lazy"`.
+- **Menciones**: `ForumMarkdown` convierte `@usuario` (fuera del código) en un enlace interno a `/u/usuario`.
+- **Abrir un hilo desde un aviso**: `/forum?hilo=<id>&c=<comentario>` carga solo ese hilo (`GET /api/forum/:id`), lo despliega, centra el comentario y muestra "Ver todo el foro".
+
+`NotificationBell` (en el header de PC y celular) consulta `/api/notifications/unread` cada minuto con la pestaña visible y al cambiar de página; el panel lista los avisos, "Marcar todo como leído" y, al hacer clic, marca el aviso y navega al comentario. Escape lo cierra y devuelve el foco a la campana.
 
 El widget detecta en qué página está el usuario (`pathname`) y construye un objeto `context` que se envía junto con cada mensaje:
 

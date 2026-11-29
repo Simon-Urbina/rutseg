@@ -26,7 +26,7 @@ export const LEAGUE_EMBLEMS: Record<number, string> = {
 }
 
 /** Logros que todavía no tienen ilustración: muestran el marcador "en camino". */
-const BADGES_WITHOUT_ART = new Set(['guacharaca-madrugadora', 'mono-nocturno'])
+const BADGES_WITHOUT_ART = new Set(['guacharaca-madrugadora', 'mono-nocturno', 'respuesta-util'])
 
 /** Ruta de la ilustración de una insignia (WEBP en /public/insignias/webp, con el nombre del slug). */
 export function badgeImage(slug: string): string {

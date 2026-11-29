@@ -21,4 +21,16 @@ export const api = {
   put:    <T>(path: string, body: unknown) => request<T>(path, { method: 'PUT', body: JSON.stringify(body) }),
   patch:  <T>(path: string, body: unknown) => request<T>(path, { method: 'PATCH', body: JSON.stringify(body) }),
   delete: <T>(path: string) => request<T>(path, { method: 'DELETE' }),
+  /** Formulario con archivos: sin Content-Type, para que el navegador ponga el boundary. */
+  postForm: async <T>(path: string, form: FormData): Promise<T> => {
+    const token = localStorage.getItem('token')
+    const res = await fetch(`${BASE_URL}${path}`, {
+      method: 'POST',
+      body: form,
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error((data as { error?: string }).error ?? 'Error desconocido')
+    return data as T
+  },
 }

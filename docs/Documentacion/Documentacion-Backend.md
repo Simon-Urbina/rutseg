@@ -876,13 +876,21 @@ El body es un JSON libre que representa la acción del usuario. El servidor lo c
 
 | Método | Ruta | Auth | Descripción |
 |---|---|---|---|
-| GET | `/` | Opcional | Comentarios raíz paginados (20/página), incluye `replyCount` y autor |
-| GET | `/:id/replies` | Opcional | Todas las respuestas de un comentario raíz |
-| POST | `/` | ✅ | Crear comentario raíz |
-| POST | `/:id/replies` | ✅ | Responder a un comentario raíz |
-| DELETE | `/:id` | ✅ | Eliminar comentario propio (o cualquiera si `admin`) |
+| GET | `/` | Opcional | Hilos paginados (20/página), con `replyCount`, autor, votos, respuesta aceptada e imágenes |
+| GET | `/tags` | — | Cursos y labs publicados, para etiquetar y filtrar |
+| GET | `/me` | ✅ | Baneo del foro, publicaciones que quedan hoy y límites de imágenes |
+| GET | `/:id` | Opcional | Un hilo (para abrirlo desde un aviso) |
+| GET | `/:id/replies` | Opcional | Respuestas de un hilo; la aceptada primero |
+| POST | `/` | ✅ | Crear hilo (JSON, o `multipart/form-data` con hasta 2 imágenes y su descripción) |
+| POST | `/:id/replies` | ✅ | Responder a un hilo (mismo formato) |
+| POST | `/:id/report` | ✅ | Reportar un comentario |
+| POST | `/:id/vote` | ✅ | Poner o quitar el voto de "útil" |
+| POST | `/:id/accept` | ✅ | Marcar o quitar la respuesta aceptada (autor del hilo o admin; 15 XP, máx. 3 al día) |
+| DELETE | `/:id` | ✅ | Eliminar comentario propio (o cualquiera si `admin`), con sus imágenes |
 
-**Query params de `GET /api/forum`:** `?page=1` (defecto). Devuelve:
+Los avisos de la campana están en `/api/notifications` (`GET /`, `GET /unread`, `POST /read`). El detalle de cada campo, la moderación (`/api/admin/forum/*`) y las tablas están en `TECNICO.md`.
+
+**Query params de `GET /api/forum`:** `?page=1` (defecto), `curso`, `lab`, `q` y `orden=utiles`. Devuelve (resumido):
 ```json
 {
   "comments": [
@@ -893,7 +901,11 @@ El body es un JSON libre que representa la acción del usuario. El servidor lo c
       "parentId": null,
       "replyCount": 3,
       "createdAt": "2026-05-16T12:00:00Z",
-      "isDeleted": false
+      "isDeleted": false,
+      "votes": 4,
+      "votedByMe": true,
+      "acceptedReplyId": null,
+      "images": [{ "id": "uuid", "url": "https://…/forum/…webp", "alt": "Descripción", "width": 1200, "height": 630 }]
     }
   ],
   "total": 42,

@@ -27,6 +27,10 @@ interface Comment {
   isHidden: boolean
   tag: Tag | null
   reportedByMe: boolean
+  votes: number
+  votedByMe: boolean
+  acceptedReplyId: string | null
+  images: { id: string; url: string; alt: string; width: number; height: number }[]
 }
 
 interface ForumResponse { comments: Comment[]; total: number; page: number; totalPages: number }
@@ -34,7 +38,13 @@ interface TagCourse { slug: string; title: string; labs: { slug: string; title: 
 interface MyStatus {
   ban: { reason: string; endsAt: string | null } | null
   limits: { perMinute: number; perDay: number; usedToday: number; isNewAccount: boolean } | null
+  images: { perComment: number; maxMb: number } | null
 }
+
+/** Lo que el formulario de publicar necesita saber de la persona. */
+interface PostCtx { canPost: boolean; blockedReason: string | null; images: MyStatus['images'] }
+
+interface Draft { file: File; alt: string; preview: string }
 
 
 // ── Utilidades ────────────────────────────────────────────────────────────────
@@ -111,6 +121,116 @@ function Avatar({ author, size = 36, isDark }: { author: Author | null; size?: n
       )}
     </div>
   )
+}
+
+function CommentImages({ images }: { images: Comment['images'] }) {
+  if (images.length === 0) return null
+  return (
+    <div className="flex flex-wrap gap-2 mt-3">
+      {images.map(img => (
+        <a key={img.id} href={img.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden"
+          aria-label={`Ver imagen completa: ${img.alt}`}>
+          <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy"
+            className="block max-h-72 w-auto max-w-full object-contain" style={{ aspectRatio: `${img.width} / ${img.height}` }} />
+        </a>
+      ))}
+    </div>
+  )
+}
+
+/** Botón "útil": un voto por persona, que se puede quitar. */
+function VoteButton({ comment, isDark, canVote }: { comment: Comment; isDark: boolean; canVote: boolean }) {
+  const pal = usePalette(isDark)
+  const [votes, setVotes] = useState(comment.votes)
+  const [voted, setVoted] = useState(comment.votedByMe)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function toggle() {
+    setBusy(true); setError('')
+    try {
+      const r = await api.post<{ voted: boolean; votes: number }>(`/api/forum/${comment.id}/vote`, {})
+      setVoted(r.voted); setVotes(r.votes)
+    } catch (e: unknown) { setError(e instanceof Error ? e.message : 'No se pudo votar.') }
+    setBusy(false)
+  }
+  const label = `${votes} ${votes === 1 ? 'persona lo encontró útil' : 'personas lo encontraron útil'}`
+  if (!canVote) {
+    return votes > 0
+      ? <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }} aria-label={label}>▲ {votes} útil</span>
+      : null
+  }
+  return (
+    <>
+      <button type="button" onClick={toggle} disabled={busy} aria-pressed={voted}
+        aria-label={voted ? `Quitar "útil" (${label})` : `Marcar como útil (${label})`}
+        className="font-mono text-[0.6875rem] px-2 py-0.5 rounded-md border transition-colors"
+        style={{ color: voted ? '#fff' : pal.secondary, background: voted ? '#1A3F96' : 'transparent', borderColor: voted ? '#1A3F96' : pal.chipBorder }}>
+        ▲ {votes} útil
+      </button>
+      {error && <span className="font-mono text-[0.6875rem]" role="alert" style={{ color: pal.error }}>{error}</span>}
+    </>
+  )
+}
+
+/** Adjuntar imágenes con su texto alternativo (obligatorio, para lectores de pantalla). */
+function ImagePicker({ drafts, setDrafts, max, maxMb, isDark, idPrefix }: {
+  drafts: Draft[]; setDrafts: (d: Draft[]) => void; max: number; maxMb: number; isDark: boolean; idPrefix: string
+}) {
+  const pal = usePalette(isDark)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [error, setError] = useState('')
+  function add(files: FileList | null) {
+    setError('')
+    if (!files) return
+    const next = [...drafts]
+    for (const f of Array.from(files)) {
+      if (next.length >= max) { setError(`Máximo ${max} imágenes por comentario.`); break }
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) { setError('Solo PNG, JPG, WebP o GIF.'); continue }
+      if (f.size > maxMb * 1048576) { setError(`Cada imagen puede pesar hasta ${maxMb} MB.`); continue }
+      next.push({ file: f, alt: '', preview: URL.createObjectURL(f) })
+    }
+    setDrafts(next)
+    if (inputRef.current) inputRef.current.value = ''
+  }
+  return (
+    <div className="space-y-2">
+      {drafts.map((d, i) => (
+        <div key={d.preview} className="flex items-start gap-3 rounded-lg p-2" style={{ border: `1px solid ${pal.border}` }}>
+          <img src={d.preview} alt="" className="w-16 h-16 object-cover rounded" />
+          <label className="flex-1 text-[0.75rem]" style={{ color: pal.muted }}>
+            Describe la imagen (para quien no la ve)
+            <input value={d.alt} maxLength={200} required onChange={e => setDrafts(drafts.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)))}
+              placeholder="p. ej. Salida de nmap con los puertos 22 y 80 abiertos" id={`${idPrefix}-alt-${i}`}
+              className="tech-input mt-1 px-3 py-1.5 text-[0.8125rem]" style={{ background: pal.field, color: pal.text }} />
+          </label>
+          <button type="button" onClick={() => { URL.revokeObjectURL(d.preview); setDrafts(drafts.filter((_, j) => j !== i)) }}
+            aria-label={`Quitar la imagen ${i + 1}`} className="w-8 h-8 rounded-lg shrink-0" style={{ color: pal.error, border: `1px solid ${pal.border}` }}>✕</button>
+        </div>
+      ))}
+      {drafts.length < max && (
+        <>
+          <input ref={inputRef} id={`${idPrefix}-file`} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only"
+            onChange={e => add(e.target.files)} />
+          <label htmlFor={`${idPrefix}-file`} className="inline-flex items-center gap-1.5 cursor-pointer font-mono text-[0.75rem] px-3 py-1.5 rounded-lg border"
+            style={{ color: pal.secondary, borderColor: pal.chipBorder }}
+            tabIndex={0} role="button" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click() } }}>
+            ＋ Imagen <span style={{ color: pal.muted }}>({drafts.length}/{max}, hasta {maxMb} MB)</span>
+          </label>
+        </>
+      )}
+      {error && <p className="text-[0.75rem]" role="alert" style={{ color: pal.error }}>{error}</p>}
+    </div>
+  )
+}
+
+/** Envía un comentario o una respuesta: JSON, o formulario si lleva imágenes. */
+async function sendPost<T>(path: string, fields: Record<string, string | null>, drafts: Draft[]): Promise<T> {
+  if (drafts.length === 0) return api.post<T>(path, fields)
+  if (drafts.some(d => !d.alt.trim())) throw new Error('Escribe la descripción de cada imagen.')
+  const form = new FormData()
+  for (const [k, v] of Object.entries(fields)) if (v) form.append(k, v)
+  for (const d of drafts) { form.append('images', d.file); form.append('alts', d.alt.trim()) }
+  return api.postForm<T>(path, form)
 }
 
 function TagChip({ tag, isDark }: { tag: Tag; isDark: boolean }) {
@@ -210,11 +330,12 @@ function HiddenNotice({ comment, isDark }: { comment: Comment; isDark: boolean }
 
 /** Un comentario o una respuesta: autor, fecha, acciones, etiqueta y contenido. */
 function CommentItem({
-  comment, isDark, small, currentUserId, currentUserRole, onDelete,
+  comment, isDark, small, currentUserId, currentUserRole, onDelete, accepted, acceptControl, highlight,
 }: {
   comment: Comment; isDark: boolean; small?: boolean
   currentUserId: string | null; currentUserRole: string | null
   onDelete: (id: string) => void
+  accepted?: boolean; acceptControl?: React.ReactNode; highlight?: boolean
 }) {
   const pal = usePalette(isDark)
   const [deleting, setDeleting] = useState(false)
@@ -222,6 +343,7 @@ function CommentItem({
   const mine = currentUserId !== null && comment.authorId === currentUserId
   const canDelete = !comment.isDeleted && (currentUserRole === 'admin' || mine)
   const canReport = !!currentUserId && !comment.isDeleted && !mine && !(comment.isHidden && comment.content === '')
+  const canVote = !!currentUserId && !mine && !comment.isDeleted && !comment.isHidden
 
   async function handleDelete() {
     if (!confirm(small ? '¿Eliminar esta respuesta?' : '¿Eliminar este comentario?')) return
@@ -236,7 +358,8 @@ function CommentItem({
   }
 
   return (
-    <div className="flex items-start gap-3">
+    <div id={`c-${comment.id}`} className={`flex items-start gap-3 ${highlight ? 'rounded-xl p-2 -m-2' : ''}`}
+      style={highlight ? { outline: `2px solid ${pal.accent}`, outlineOffset: 2 } : undefined}>
       <Avatar author={comment.author} size={small ? 28 : 36} isDark={isDark} />
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-x-3 gap-y-1 mb-1.5 flex-wrap">
@@ -254,10 +377,25 @@ function CommentItem({
             )}
           </div>
         </div>
+        {accepted && (
+          <p className="inline-flex items-center gap-1 mb-2 px-2 py-0.5 rounded-md text-[0.75rem] font-semibold"
+            style={{ background: isDark ? 'rgba(74,222,128,0.12)' : 'rgba(26,107,53,0.10)', color: isDark ? '#4ade80' : '#1A6B35', border: `1px solid ${isDark ? 'rgba(74,222,128,0.35)' : 'rgba(26,107,53,0.35)'}` }}>
+            ✓ Respuesta aceptada
+          </p>
+        )}
         {comment.tag && !small && <div className="mb-2"><TagChip tag={comment.tag} isDark={isDark} /></div>}
         {comment.isHidden && <HiddenNotice comment={comment} isDark={isDark} />}
         {(!comment.isHidden || comment.content !== '') && (
-          <CommentBody content={comment.content} isDeleted={comment.isDeleted} isDark={isDark} small={small} />
+          <>
+            <CommentBody content={comment.content} isDeleted={comment.isDeleted} isDark={isDark} small={small} />
+            {!comment.isDeleted && <CommentImages images={comment.images} />}
+          </>
+        )}
+        {!comment.isDeleted && (
+          <div className="flex flex-wrap items-center gap-3 mt-2">
+            <VoteButton comment={comment} isDark={isDark} canVote={canVote} />
+            {acceptControl}
+          </div>
         )}
         {error && <p className="font-mono text-[0.6875rem] mt-1" style={{ color: pal.error }}>{error}</p>}
       </div>
@@ -266,28 +404,57 @@ function CommentItem({
 }
 
 function CommentCard({
-  comment, isDark, currentUserId, currentUserRole, canPost, blockedReason, onDeleted,
+  comment, isDark, currentUserId, currentUserRole, post, onDeleted, startExpanded, highlightId,
 }: {
   comment: Comment; isDark: boolean
   currentUserId: string | null; currentUserRole: string | null
-  canPost: boolean; blockedReason: string | null
+  post: PostCtx
   onDeleted: (id: string) => void
+  startExpanded?: boolean; highlightId?: string | null
 }) {
   const pal = usePalette(isDark)
   const [expanded, setExpanded] = useState(false)
   const [replies, setReplies] = useState<Comment[]>([])
   const [loadingReplies, setLoadingReplies] = useState(false)
   const [replyText, setReplyText] = useState('')
+  const [drafts, setDrafts] = useState<Draft[]>([])
   const [submittingReply, setSubmittingReply] = useState(false)
   const [replyError, setReplyError] = useState<string | null>(null)
+  const [acceptedId, setAcceptedId] = useState<string | null>(comment.acceptedReplyId)
+  const [acceptError, setAcceptError] = useState('')
+  const canPost = post.canPost
+  const blockedReason = post.blockedReason
+  const isThreadOwner = currentUserId !== null && comment.authorId === currentUserId
+  const canAccept = !comment.isDeleted && (isThreadOwner || currentUserRole === 'admin')
+
+  async function loadReplies() {
+    setLoadingReplies(true)
+    try { setReplies(await api.get<Comment[]>(`/api/forum/${comment.id}/replies`)) } catch { /* sin respuestas */ }
+    setLoadingReplies(false)
+  }
 
   async function toggleReplies() {
-    if (!expanded) {
-      setLoadingReplies(true)
-      try { setReplies(await api.get<Comment[]>(`/api/forum/${comment.id}/replies`)) } catch { /* sin respuestas */ }
-      setLoadingReplies(false)
-    }
+    if (!expanded) await loadReplies()
     setExpanded(e => !e)
+  }
+
+  // Abierto desde un aviso: respuestas visibles y la señalada a la vista
+  useEffect(() => {
+    if (!startExpanded) return
+    loadReplies().then(() => {
+      setExpanded(true)
+      if (highlightId) requestAnimationFrame(() => document.getElementById(`c-${highlightId}`)?.scrollIntoView({ block: 'center' }))
+    })
+  }, [startExpanded]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function setAccepted(replyId: string | null) {
+    setAcceptError('')
+    try {
+      await api.post(`/api/forum/${comment.id}/accept`, { replyId })
+      setAcceptedId(replyId)
+      // La aceptada pasa arriba
+      setReplies(rs => [...rs].sort((a, b) => (a.id === replyId ? -1 : b.id === replyId ? 1 : new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())))
+    } catch (e: unknown) { setAcceptError(e instanceof Error ? e.message : 'No se pudo marcar.') }
   }
 
   async function submitReply(e: React.FormEvent) {
@@ -295,9 +462,10 @@ function CommentCard({
     if (!replyText.trim()) return
     setSubmittingReply(true); setReplyError(null)
     try {
-      const newReply = await api.post<Comment>(`/api/forum/${comment.id}/replies`, { content: replyText.trim() })
+      const newReply = await sendPost<Comment>(`/api/forum/${comment.id}/replies`, { content: replyText.trim() }, drafts)
       setReplies(r => [...r, newReply])
       setReplyText('')
+      drafts.forEach(d => URL.revokeObjectURL(d.preview)); setDrafts([])
     } catch (err: unknown) {
       setReplyError(err instanceof Error ? err.message : 'Error al enviar la respuesta.')
     } finally {
@@ -314,7 +482,8 @@ function CommentCard({
     <article className="hud-panel hud-static" aria-label={`Comentario de ${comment.author?.username ?? 'usuario'}`}
       style={{ background: cardBg, '--hud-border': pal.border, '--hud-border-hover': pal.border } as React.CSSProperties}>
       <div className="p-5">
-        <CommentItem comment={comment} isDark={isDark} currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={onDeleted} />
+        <CommentItem comment={comment} isDark={isDark} currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={onDeleted}
+          highlight={highlightId === comment.id} />
         {!comment.isDeleted && (
           <button onClick={toggleReplies} aria-expanded={expanded}
             className="mt-3 ml-[48px] font-mono text-[0.75rem] hover:underline" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
@@ -326,10 +495,21 @@ function CommentCard({
       {expanded && (
         <div className="border-t px-5 pt-4 pb-5 space-y-4"
           style={{ borderColor: pal.border, background: isDark ? 'rgba(6,13,31,0.4)' : 'rgba(26,63,150,0.03)' }}>
-          {replies.map(reply => (
-            <CommentItem key={reply.id} comment={reply} isDark={isDark} small
-              currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={markDeleted} />
-          ))}
+          {acceptError && <p className="text-[0.75rem]" role="alert" style={{ color: pal.error }}>{acceptError}</p>}
+          {replies.map(reply => {
+            const isAccepted = reply.id === acceptedId
+            const canMark = canAccept && !reply.isDeleted && reply.authorId !== comment.authorId
+            return (
+              <CommentItem key={reply.id} comment={reply} isDark={isDark} small accepted={isAccepted} highlight={reply.id === highlightId}
+                currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={markDeleted}
+                acceptControl={canMark ? (
+                  <button type="button" onClick={() => setAccepted(isAccepted ? null : reply.id)}
+                    className="font-mono text-[0.6875rem] hover:underline" style={{ color: isDark ? '#4ade80' : '#1A6B35' }}>
+                    {isAccepted ? 'quitar aceptada' : '✓ marcar como respuesta aceptada'}
+                  </button>
+                ) : null} />
+            )
+          })}
 
           {!currentUserId ? (
             <p className="text-[0.8125rem] mt-2" style={{ color: pal.muted }}>
@@ -338,14 +518,19 @@ function CommentCard({
           ) : !canPost ? (
             <p className="text-[0.8125rem] mt-2" style={{ color: pal.muted }}>{blockedReason}</p>
           ) : (
-            <form onSubmit={submitReply} className="flex gap-2 mt-2">
-              <input value={replyText} onChange={e => setReplyText(e.target.value)} placeholder="Escribe una respuesta…" maxLength={2000}
-                aria-label="Tu respuesta" className="tech-input flex-1 min-w-0 px-4 py-2 text-[0.8125rem]" style={{ background: pal.field, color: pal.text }} />
-              <button type="submit" disabled={submittingReply || !replyText.trim()}
-                className="px-4 py-2 rounded-xl font-mono text-[0.75rem] font-medium transition-all disabled:opacity-40"
-                style={{ background: '#1A3F96', color: '#fff' }}>
-                {submittingReply ? '…' : 'Responder'}
-              </button>
+            <form onSubmit={submitReply} className="space-y-2 mt-2">
+              <div className="flex gap-2">
+                <input value={replyText} onChange={e => setReplyText(e.target.value)} placeholder="Escribe una respuesta… (menciona con @usuario)" maxLength={2000}
+                  aria-label="Tu respuesta" className="tech-input flex-1 min-w-0 px-4 py-2 text-[0.8125rem]" style={{ background: pal.field, color: pal.text }} />
+                <button type="submit" disabled={submittingReply || !replyText.trim()}
+                  className="px-4 py-2 rounded-xl font-mono text-[0.75rem] font-medium transition-all disabled:opacity-40"
+                  style={{ background: '#1A3F96', color: '#fff' }}>
+                  {submittingReply ? '…' : 'Responder'}
+                </button>
+              </div>
+              {post.images && (
+                <ImagePicker drafts={drafts} setDrafts={setDrafts} max={post.images.perComment} maxMb={post.images.maxMb} isDark={isDark} idPrefix={`r-${comment.id}`} />
+              )}
             </form>
           )}
           {replyError && <p className="text-[0.75rem] mt-1" role="alert" style={{ color: pal.error }}>{replyError}</p>}
@@ -366,6 +551,9 @@ export default function ForumPage() {
   const curso = params.get('curso') ?? ''
   const lab = params.get('lab') ?? ''
   const q = params.get('q') ?? ''
+  const orden = params.get('orden') === 'utiles' ? 'utiles' : ''
+  const hilo = params.get('hilo') ?? ''
+  const marca = params.get('c') ?? ''
 
   const [tags, setTags] = useState<TagCourse[]>([])
   const [status, setStatus] = useState<MyStatus | null>(null)
@@ -375,6 +563,8 @@ export default function ForumPage() {
   const [error, setError] = useState<string | null>(null)
   const [search, setSearch] = useState(q)
 
+  const [thread, setThread] = useState<Comment | null>(null)
+  const [drafts, setDrafts] = useState<Draft[]>([])
   const [newComment, setNewComment] = useState('')
   const [postCourse, setPostCourse] = useState(curso)
   const [postLab, setPostLab] = useState(lab)
@@ -393,21 +583,32 @@ export default function ForumPage() {
     if (curso) p.set('curso', curso)
     if (lab) p.set('lab', lab)
     if (q) p.set('q', q)
+    if (orden) p.set('orden', orden)
     return `/api/forum?${p.toString()}`
   }
 
   useEffect(() => {
     setLoading(true); setError(null)
+    if (hilo) {
+      // Un hilo suelto (desde un aviso o un enlace)
+      api.get<Comment>(`/api/forum/${hilo}`)
+        .then(t => { setThread(t); setData(null) })
+        .catch(err => setError(err instanceof Error ? err.message : 'No se pudo abrir el hilo.'))
+        .finally(() => setLoading(false))
+      return
+    }
+    setThread(null)
     api.get<ForumResponse>(query(1))
       .then(setData)
       .catch(err => setError(err instanceof Error ? err.message : 'Error al cargar el foro.'))
       .finally(() => setLoading(false))
     // Al llegar desde un lab, el nuevo hilo queda etiquetado con ese lab
     setPostCourse(curso); setPostLab(lab); setSearch(q)
-  }, [curso, lab, q]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [curso, lab, q, orden, hilo]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  function setFilter(next: { curso?: string; lab?: string; q?: string }) {
+  function setFilter(next: { curso?: string; lab?: string; q?: string; orden?: string }) {
     const p = new URLSearchParams(params)
+    p.delete('hilo'); p.delete('c')
     for (const [k, v] of Object.entries(next)) { if (v) p.set(k, v); else p.delete(k) }
     if (next.curso !== undefined && next.curso !== curso) p.delete('lab')
     setParams(p, { replace: true })
@@ -428,11 +629,12 @@ export default function ForumPage() {
     if (!newComment.trim()) return
     setSubmitting(true); setSubmitError(null)
     try {
-      const created = await api.post<Comment>('/api/forum', {
+      const created = await sendPost<Comment>('/api/forum', {
         content: newComment.trim(), courseSlug: postCourse || null, labSlug: postCourse && postLab ? postLab : null,
-      })
+      }, drafts)
       setData(prev => prev ? { ...prev, comments: [created, ...prev.comments], total: prev.total + 1 } : null)
       setNewComment('')
+      drafts.forEach(d => URL.revokeObjectURL(d.preview)); setDrafts([])
       loadStatus()
     } catch (err: unknown) {
       setSubmitError(err instanceof Error ? err.message : 'Error al publicar.')
@@ -456,6 +658,7 @@ export default function ForumPage() {
   const reachedDay = !!limits && limits.usedToday >= limits.perDay
   const canPost = !!user && !ban && !reachedDay
   const blockedReason = ban ? banText(ban) : reachedDay ? `Llegaste al límite de ${limits!.perDay} publicaciones en 24 horas. Vuelve más tarde.` : null
+  const post: PostCtx = { canPost, blockedReason, images: status?.images ?? null }
 
   const bg = isDark ? '#060D1F' : '#EEF3FC'
   const heroBg = isDark ? 'linear-gradient(160deg, #0D1630 0%, #060D1F 100%)' : 'linear-gradient(160deg, #E8EEFA 0%, #EEF3FC 100%)'
@@ -501,8 +704,11 @@ export default function ForumPage() {
             ) : (
               <form onSubmit={submitComment} className="space-y-3">
                 <textarea ref={textareaRef} value={newComment} onChange={e => setNewComment(e.target.value)}
-                  placeholder="Escribe tu comentario aquí…" rows={4} maxLength={2000} aria-label="Tu comentario"
+                  placeholder="Escribe tu comentario aquí… (menciona a alguien con @usuario)" rows={4} maxLength={2000} aria-label="Tu comentario"
                   className="tech-input w-full px-4 py-3 text-[0.875rem] resize-none" style={{ background: pal.field, color: pal.text }} />
+                {post.images && (
+                  <ImagePicker drafts={drafts} setDrafts={setDrafts} max={post.images.perComment} maxMb={post.images.maxMb} isDark={isDark} idPrefix="nuevo" />
+                )}
                 <div className="grid sm:grid-cols-2 gap-2">
                   <label className="text-[0.75rem]" style={{ color: pal.muted }}>
                     Curso (opcional)
@@ -555,6 +761,14 @@ export default function ForumPage() {
                 {filterCourse?.labs.map(l => <option key={l.slug} value={l.slug}>{l.title}</option>)}
               </select>
             </label>
+            <label className="text-[0.75rem] sm:w-40" style={{ color: pal.muted }}>
+              Orden
+              <select value={orden} onChange={e => setFilter({ orden: e.target.value })}
+                className="tech-input mt-1 px-3 py-2 text-[0.8125rem]" style={selectStyle}>
+                <option value="">Más recientes</option>
+                <option value="utiles">Más útiles</option>
+              </select>
+            </label>
             <form role="search" className="flex-1 flex gap-2" onSubmit={e => { e.preventDefault(); setFilter({ q: search.trim() }) }}>
               <label className="flex-1 text-[0.75rem]" style={{ color: pal.muted }}>
                 Buscar
@@ -590,6 +804,18 @@ export default function ForumPage() {
 
           {error && <p className="text-sm text-error" role="alert">{error}</p>}
 
+          {!loading && !error && thread && (
+            <div className="space-y-4">
+              <p className="text-[0.8125rem]" style={{ color: pal.secondary }}>
+                Estás viendo un hilo ·{' '}
+                <Link to="/forum" className="underline underline-offset-2" style={{ color: pal.accent }}>Ver todo el foro</Link>
+              </p>
+              <CommentCard key={thread.id} comment={thread} isDark={isDark} currentUserId={user?.id ?? null} currentUserRole={user?.role ?? null}
+                post={post} onDeleted={() => setThread(t => t && { ...t, isDeleted: true, content: '[comentario eliminado]', author: null, authorId: null })}
+                startExpanded highlightId={marca || null} />
+            </div>
+          )}
+
           {!loading && !error && data && (
             <div className="space-y-4">
               {data.comments.length === 0 ? (
@@ -605,7 +831,7 @@ export default function ForumPage() {
                 data.comments.map(comment => (
                   <CommentCard key={comment.id} comment={comment} isDark={isDark}
                     currentUserId={user?.id ?? null} currentUserRole={user?.role ?? null}
-                    canPost={canPost} blockedReason={blockedReason} onDeleted={handleDeleted} />
+                    post={post} onDeleted={handleDeleted} />
                 ))
               )}
 

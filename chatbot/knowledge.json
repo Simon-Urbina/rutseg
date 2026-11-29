@@ -260,6 +260,21 @@
     "a": "Con el enlace \"reportar\" de cada comentario eliges el motivo (spam, ofensivo, da la respuesta de un quiz, fuera de tema u otro); lo revisa un administrador y quien lo escribió no ve quién lo reportó. Si 3 personas distintas reportan un comentario, se oculta mientras se revisa. Si no puedes publicar, puede ser por el límite contra el spam (3 publicaciones por minuto y 30 al día; el primer día de la cuenta, 1 por minuto y 10 al día) o porque un administrador suspendió tu participación en el foro: el aviso dice el motivo y hasta cuándo. Esa suspensión no afecta tus cursos ni tu progreso."
   },
   {
+    "id": "faq:foro-votos",
+    "q": "¿Cómo funcionan los votos de \"útil\" y la respuesta aceptada del foro? ¿Ganas XP?",
+    "a": "Con el botón \"▲ útil\" marcas que un comentario te sirvió (no puedes votar los tuyos y lo puedes quitar con otro clic); el orden \"Más útiles\" pone arriba los hilos con más votos. Quien abrió un hilo puede marcar una de sus respuestas como \"respuesta aceptada\": sale primero, con un borde y la etiqueta verde, y quien la escribió gana 15 XP (hasta 3 respuestas aceptadas al día suman XP) y el logro \"Respuesta útil\" la primera vez. Si el autor cambia de opinión puede quitarla o elegir otra, pero el XP ya ganado no se pierde."
+  },
+  {
+    "id": "faq:foro-avisos",
+    "q": "¿Cómo menciono o etiqueto a alguien (con @, arroba) en el foro? ¿Dónde veo mis avisos o notificaciones?",
+    "a": "Escribe @ y el nombre de usuario (por ejemplo @ana) en tu comentario; se vuelve un enlace a su perfil y le llega un aviso (hasta 5 menciones por comentario). Los avisos salen en la campana del menú de arriba, con un número rojo cuando hay sin leer: te avisan cuando responden a tu hilo, te mencionan, aceptan tu respuesta o a alguien le parece útil tu comentario. Al hacer clic te lleva directo a ese comentario; \"Marcar todo como leído\" los limpia. No llegan por correo."
+  },
+  {
+    "id": "faq:foro-imagenes",
+    "q": "¿Puedo subir imágenes o capturas al foro?",
+    "a": "Sí: con \"+ Imagen\" adjuntas hasta 2 por comentario o respuesta (JPG, PNG, WebP o GIF, de hasta 5 MB cada una). Debes escribir una descripción corta de cada imagen para quien no la puede ver; sin ella no se publica. RutSeg la convierte a WebP, la reduce a 1600 px como máximo y le quita los metadatos (como la ubicación GPS). No subas capturas con contraseñas, datos personales ni información de sistemas reales de otras personas."
+  },
+  {
     "id": "faq:certificado",
     "q": "¿Cómo obtengo o descargo el certificado de un curso?",
     "a": "Cuando completas todos los laboratorios publicados de un curso, en la página de ese curso, debajo de tu barra de progreso, aparece el botón Descargar certificado. Descargas un PDF con tu username, el curso, la fecha y un código de verificación. Antes de descargarlo, conviene poner tu nombre real en el username (Dashboard, Editar perfil)."

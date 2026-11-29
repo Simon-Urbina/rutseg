@@ -137,7 +137,11 @@ GOOGLE_CLIENT_ID=xxxxx.apps.googleusercontent.com
 WOMPI_PUBLIC_KEY=pub_test_xxxxxxxx
 WOMPI_INTEGRITY_SECRET=test_integrity_xxxxxxxx
 CRON_SECRET=una_cadena_larga_y_aleatoria
+SUPABASE_URL=https://bmkgvphnziakkalsoaul.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=eyJ...
 ```
+
+> `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → `service_role`; nunca en el frontend) permiten subir las imágenes del foro al bucket público `forum` de Supabase Storage. Si faltan, el foro funciona igual pero sin el botón "+ Imagen".
 
 > `CRON_SECRET` (16 caracteres o más) protege `POST /api/internal/reminders`, que llama el workflow `recordatorios.yml` para enviar los correos de racha y el resumen semanal. Sin él, ese endpoint responde 503.
 
@@ -295,6 +299,7 @@ python evals/run_eval.py http://localhost:8002
 | `drizzle-orm` | ^0.45.1 | ORM (instalado, las queries usan `postgres` directamente) |
 | `pdfkit` | ^0.19.1 | Genera el PDF del certificado de finalización |
 | `svg-to-pdfkit` | ^0.1.8 | Dibuja el logo (SVG) vectorialmente dentro del PDF del certificado |
+| `sharp` | ^0.35.6 | Imágenes del foro: revisa el formato por los bytes, las gira según EXIF, las reduce a 1600 px, las pasa a WebP y descarta los metadatos |
 | `@types/bun` | ^1.3.10 | Tipos de Bun |
 | `@types/jsonwebtoken` | ^9.0.9 | Tipos de jsonwebtoken |
 | `@types/node` | ^24.10.1 | Tipos de Node |
@@ -441,14 +446,25 @@ Las insignias son ilustraciones con transparencia: los PNG fuente están en `des
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| GET | `/api/forum?page=&curso=&lab=&q=` | Opcional | Hilos paginados (20/página), filtrables por curso, lab y texto (en el hilo o sus respuestas). Los ocultos salen como aviso, salvo para su autor y el admin |
+| GET | `/api/forum?page=&curso=&lab=&q=&orden=` | Opcional | Hilos paginados (20/página), filtrables por curso, lab y texto (en el hilo o sus respuestas); `orden=utiles` ordena por votos. Cada comentario trae `votes`, `votedByMe`, `acceptedReplyId` e `images`. Los ocultos salen como aviso, salvo para su autor y el admin |
 | GET | `/api/forum/tags` | — | Cursos y labs publicados, para etiquetar y filtrar |
-| GET | `/api/forum/me` | Bearer | Si la persona está baneada del foro (motivo y fin) y cuántas publicaciones le quedan hoy |
-| GET | `/api/forum/:id/replies` | Opcional | Respuestas de un comentario |
-| POST | `/api/forum` | Bearer | Crear hilo (`content`, `courseSlug` y `labSlug` opcionales). 403 si está baneado, 429 si pasa el límite |
-| POST | `/api/forum/:id/replies` | Bearer | Responder a un hilo (mismo baneo y límite) |
+| GET | `/api/forum/me` | Bearer | Si la persona está baneada del foro (motivo y fin), cuántas publicaciones le quedan hoy y los límites de imágenes (`null` si Storage no está configurado) |
+| GET | `/api/forum/:id` | Opcional | Un hilo (para abrirlo desde un aviso: `/forum?hilo=<id>&c=<comentario>`) |
+| GET | `/api/forum/:id/replies` | Opcional | Respuestas de un comentario; la aceptada sale primero |
+| POST | `/api/forum` | Bearer | Crear hilo (`content`, `courseSlug` y `labSlug` opcionales) en JSON, o en `multipart/form-data` con hasta 2 `images` (JPG, PNG, WebP o GIF, 5 MB c/u) y un `alts` por imagen (1–200 caracteres). Avisa a los @mencionados. 403 si está baneado, 429 si pasa el límite, 413 si el cuerpo pasa de 11 MB |
+| POST | `/api/forum/:id/replies` | Bearer | Responder a un hilo (mismo formato, baneo y límite). Avisa al autor del hilo y a los @mencionados |
+| POST | `/api/forum/:id/vote` | Bearer | Poner o quitar el voto de "útil" (no el propio). Devuelve `{ voted, votes }` y avisa al autor al votar |
+| POST | `/api/forum/:id/accept` | Bearer | `{ replyId }` (o `null` para quitarla): marcar la respuesta aceptada de un hilo. Solo el autor del hilo o un admin; da 15 XP a quien la escribió (máx. 3 al día) y le avisa |
 | POST | `/api/forum/:id/report` | Bearer | Reportar (`reason`: `spam`, `ofensivo`, `spoiler`, `fuera_de_tema` u `otro`; `detail` opcional). Uno por persona; no el propio |
-| DELETE | `/api/forum/:id` | Bearer | Eliminar comentario propio (o cualquiera si `admin`) |
+| DELETE | `/api/forum/:id` | Bearer | Eliminar comentario propio (o cualquiera si `admin`); borra también sus imágenes de Storage |
+
+### Avisos (`/api/notifications`)
+
+| Método | Ruta | Auth | Descripción |
+|--------|------|------|-------------|
+| GET | `/api/notifications` | Bearer | Últimos 20 avisos (`kind`: `respuesta`, `mencion`, `aceptada` o `voto`), con quién, el hilo, el comentario y un extracto; y `unread` |
+| GET | `/api/notifications/unread` | Bearer | Solo el número sin leer (la campana lo consulta cada minuto con la pestaña visible) |
+| POST | `/api/notifications/read` | Bearer | `{ ids }` para marcar unos, o sin `ids` para marcar todos como leídos |
 
 Límite de publicaciones (comentarios y respuestas juntos, el admin no tiene): 3 por minuto y 30 en 24 horas; las cuentas de menos de 24 horas, 1 por minuto y 10 en 24 horas (`FORUM_LIMITS` en `ForumService.ts`).
 
@@ -601,6 +617,10 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel). Los hilos pueden llevar `course_id` y `laboratory_id` (un trigger exige que el lab sea del curso y se los quita a las respuestas). `hidden_at`/`hidden_reason` = oculto mientras se revisa |
 | `forum_reports` | Un reporte por persona y comentario, con motivo y detalle; `resolved_at`/`resolution` (`restaurado`, `borrado`, `descartado`). Un trigger oculta el comentario cuando 3 personas distintas tienen un reporte abierto |
 | `forum_bans` | Baneos solo del foro: motivo, `ends_at` (NULL = permanente) y `lifted_at` si se levantó antes |
+| `forum_votes` | Un voto de "útil" por persona y comentario (un trigger impide votar los propios). La respuesta aceptada vive en `forum_comments.accepted_reply_id` del hilo; un trigger valida que sea una respuesta de ese hilo y de otra persona |
+| `forum_accepted_log` | Cada respuesta aceptada una sola vez, con el XP que dio (15, o 0 si su autor ya llevaba 3 ese día), para no pagarla dos veces |
+| `forum_images` | Imágenes de un comentario (máx. 2): ruta en el bucket público `forum` de Supabase Storage, texto alternativo, ancho, alto y bytes |
+| `notifications` | Avisos de la campana: `kind`, quién lo causó, comentario e hilo y `read_at`. Único por (usuario, tipo, comentario, autor) para no repetir |
 | `user_oauth_accounts` | Cuentas externas vinculadas (Google) para el login social |
 | `daily_challenge_answers` | Respuesta de cada usuario al reto del día (una por día de Colombia); un trigger calcula si acertó y el XP (20 / 5) y otro lo suma con `add_daily_xp` |
 | `user_profile_survey` | Test de perfil del registro: qué estudia, qué le interesa y cuánto sabe (o si lo saltó). Las analíticas solo muestran conteos |
@@ -613,6 +633,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 3. `user_laboratory_progress` cambia a `completed` (primera vez, con nota ≥ 60 %) → suma `laboratories.points` a `users.points`
 4. XP diario (`add_daily_xp`): +10 por el primer quiz del día en un lab, +10 por actividad lograda y +30 por lab aprobado. Al sumar XP también se asigna el grupo de la liga semanal y se otorgan los logros (`award_achievements`)
 5. `*_updated_at_trg` → mantiene `updated_at` en las tablas principales
+6. `forum_comments.accepted_reply_id` cambia → `trg_forum_accept_reward` paga 15 XP con `add_daily_xp` (máx. 3 respuestas al día) y otorga el logro `respuesta-util`
 
 Funciones de contenido: `sync_course_content(jsonb)` (sincroniza un curso desde su definición, solo la ejecuta el dueño de la base), `estimate_lab_minutes` y `recommended_lab_points`.
 
@@ -640,6 +661,8 @@ GOOGLE_CLIENT_ID
 WOMPI_PUBLIC_KEY
 WOMPI_INTEGRITY_SECRET
 CRON_SECRET
+SUPABASE_URL
+SUPABASE_SERVICE_ROLE_KEY
 ```
 
 > Los recordatorios salen del workflow `.github/workflows/recordatorios.yml` (racha a las 7:07 p. m. y resumen los domingos a las 6:13 p. m., hora de Colombia), que necesita los secrets `API_URL` (URL pública del backend, sin `/api`) y `CRON_SECRET` (el mismo del backend). Si faltan, el workflow termina sin hacer nada.
@@ -712,7 +735,7 @@ La hoja de ruta y el estado de cada cambio están en [`PENDIENTES.md`](../PENDIE
 
 Según la última auditoría (`Documentacion-Seguridad.md`, actualizada 2026-08-15):
 
-- ✅ **Rate limiting** — implementado en backend (`hono-rate-limiter`) y chatbot (`slowapi`). En `/api/auth/*` el límite es **por cuenta** (IP + email), no solo por IP, para que un grupo grande de personas en la misma red (ej. una demo en vivo) no se bloquee entre sí, mientras cada cuenta sigue protegida contra fuerza bruta. Pendiente: límite de tamaño de body.
+- ✅ **Rate limiting** — implementado en backend (`hono-rate-limiter`) y chatbot (`slowapi`). En `/api/auth/*` el límite es **por cuenta** (IP + email), no solo por IP, para que un grupo grande de personas en la misma red (ej. una demo en vivo) no se bloquee entre sí, mientras cada cuenta sigue protegida contra fuerza bruta. Límite de tamaño de body: solo en las rutas del foro que aceptan imágenes (11 MB); falta uno general.
 - ✅ **Row Level Security (RLS)** — verificado en producción el 2026-11-26: activo en todas las tablas. `schema.sql` también lo activa, y las funciones de trigger tienen `search_path` fijo.
 - 🟡 **Sin registro de intentos de ataque** (auth fallida repetida, 403 en rutas admin, etc.) — no hay logging dedicado a detectar abuso.
 

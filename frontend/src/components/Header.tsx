@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { LogoWordmark } from './Logo'
 import ThemeToggle from './ThemeToggle'
 import AccessibilityMenu from './AccessibilityMenu'
+import NotificationBell from './NotificationBell'
 import PixelHeart from './PixelHeart'
 
 function AvatarCircle({ avatarImage, isDark, size = 28 }: { avatarImage: string | null; isDark: boolean; size?: number }) {
@@ -109,6 +110,7 @@ export default function Header() {
           )}
 
           <AccessibilityMenu showLabel />
+          {user && <NotificationBell />}
           <ThemeToggle />
 
           {user ? (
@@ -163,6 +165,7 @@ export default function Header() {
 
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-3">
+          {user && <NotificationBell />}
           <AccessibilityMenu />
           <ThemeToggle />
           <button

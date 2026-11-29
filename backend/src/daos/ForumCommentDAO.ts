@@ -14,12 +14,17 @@ export interface ForumRow extends ForumComment {
   labTitle: string | null
   moduleSlug: string | null
   reportedByMe: boolean
+  votes: number
+  votedByMe: boolean
+  acceptedReplyId: string | null
+  images: { id: string; path: string; alt: string; width: number; height: number }[]
 }
 
 export interface ForumFilters {
   courseId?: string | null
   labId?: string | null
   q?: string | null
+  sort?: 'recientes' | 'utiles'
 }
 
 /** Para buscar con ILIKE: el texto de la persona no puede traer comodines. */
@@ -36,7 +41,14 @@ const selectRow = (viewerId: string | null) => sql`
          l.slug  AS lab_slug,    l.title AS lab_title, m.slug AS module_slug,
          ${viewerId
            ? sql`EXISTS (SELECT 1 FROM forum_reports fr WHERE fr.comment_id = fc.id AND fr.reporter_id = ${viewerId})`
-           : sql`FALSE`} AS reported_by_me
+           : sql`FALSE`} AS reported_by_me,
+         (SELECT count(*) FROM forum_votes v WHERE v.comment_id = fc.id)::int AS votes,
+         ${viewerId
+           ? sql`EXISTS (SELECT 1 FROM forum_votes v WHERE v.comment_id = fc.id AND v.user_id = ${viewerId})`
+           : sql`FALSE`} AS voted_by_me,
+         COALESCE((SELECT json_agg(json_build_object('id', fi.id, 'path', fi.storage_path, 'alt', fi.alt,
+                                                    'width', fi.width, 'height', fi.height) ORDER BY fi.position)
+                     FROM forum_images fi WHERE fi.comment_id = fc.id), '[]'::json) AS images
     FROM forum_comments fc
     LEFT JOIN users u          ON u.id = fc.user_id AND u.deleted_at IS NULL
     LEFT JOIN courses c        ON c.id = fc.course_id
@@ -61,7 +73,9 @@ export class ForumCommentDAO {
     const rows = await sql<ForumRow[]>`
       ${selectRow(viewerId)}
       WHERE ${where}
-      ORDER BY fc.created_at DESC
+      ORDER BY ${filters.sort === 'utiles'
+        ? sql`(SELECT count(*) FROM forum_votes v WHERE v.comment_id = fc.id) DESC, fc.created_at DESC`
+        : sql`fc.created_at DESC`}
       LIMIT ${PAGE_SIZE} OFFSET ${offset}
     `
     const [{ count }] = await sql<[{ count: string }]>`
@@ -70,11 +84,12 @@ export class ForumCommentDAO {
     return { rows, total: Number(count) }
   }
 
+  /** Respuestas: primero la aceptada, luego en orden de llegada. */
   static async findReplies(parentId: string, viewerId: string | null): Promise<ForumRow[]> {
     return sql<ForumRow[]>`
       ${selectRow(viewerId)}
       WHERE fc.parent_id = ${parentId}
-      ORDER BY fc.created_at ASC
+      ORDER BY (fc.id = (SELECT accepted_reply_id FROM forum_comments WHERE id = ${parentId})) DESC NULLS LAST, fc.created_at ASC
     `
   }
 
@@ -111,6 +126,41 @@ export class ForumCommentDAO {
       SET deleted_at = now(), content = '[comentario eliminado]'
       WHERE id = ${id}
     `
+  }
+
+  /** Voto "útil": lo pone si no estaba y lo quita si estaba. Devuelve el estado y el total. */
+  static async toggleVote(commentId: string, userId: string): Promise<{ voted: boolean; votes: number }> {
+    const removed = await sql`DELETE FROM forum_votes WHERE comment_id = ${commentId} AND user_id = ${userId} RETURNING 1`
+    if (removed.length === 0) await sql`INSERT INTO forum_votes (comment_id, user_id) VALUES (${commentId}, ${userId}) ON CONFLICT DO NOTHING`
+    const [{ votes }] = await sql<[{ votes: number }]>`SELECT count(*)::int AS votes FROM forum_votes WHERE comment_id = ${commentId}`
+    return { voted: removed.length === 0, votes }
+  }
+
+  /** Marca (o quita, con null) la respuesta aceptada. Los triggers validan y dan el XP. */
+  static async setAccepted(threadId: string, replyId: string | null): Promise<void> {
+    await sql`UPDATE forum_comments SET accepted_reply_id = ${replyId} WHERE id = ${threadId}`
+  }
+
+  static async addImages(commentId: string, images: { path: string; alt: string; width: number; height: number; bytes: number }[]): Promise<void> {
+    for (const [i, img] of images.entries()) {
+      await sql`
+        INSERT INTO forum_images (comment_id, storage_path, alt, width, height, bytes, position)
+        VALUES (${commentId}, ${img.path}, ${img.alt}, ${img.width}, ${img.height}, ${img.bytes}, ${i + 1})
+      `
+    }
+  }
+
+  /** Quita las imágenes de un comentario y devuelve sus rutas para borrarlas del bucket. */
+  static async removeImages(commentId: string): Promise<string[]> {
+    const rows = await sql<{ storagePath: string }[]>`DELETE FROM forum_images WHERE comment_id = ${commentId} RETURNING storage_path`
+    return rows.map(r => r.storagePath)
+  }
+
+  /** Usuarios existentes con esos nombres (sin distinguir mayúsculas), para las menciones. */
+  static async usersByUsernames(usernames: string[]): Promise<{ id: string; username: string }[]> {
+    if (usernames.length === 0) return []
+    const lower = usernames.map(u => u.toLowerCase())
+    return sql`SELECT id, username FROM users WHERE deleted_at IS NULL AND lower(username) = ANY(${lower})`
   }
 
   static async unhide(id: string): Promise<void> {

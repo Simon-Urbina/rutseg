@@ -107,7 +107,7 @@ export default function RegisterPage() {
     try {
       const res = await api.post<{ message: string; email: string }>('/api/auth/register', {
         ...form,
-        privacyPolicyVersion: '1.3',
+        privacyPolicyVersion: '1.4',
       })
       setPendingEmail(res.email)
       setStep('verify')
