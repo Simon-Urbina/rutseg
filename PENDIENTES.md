@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console, §11 accesibilidad: menú, preferencias en el perfil, página /accesibilidad, gráficas y reflow, y §8 foro: moderación, votos, avisos e imágenes)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console, §11 accesibilidad, §8 foro, §13 políticas v2.0 con edad mínima y aviso de aceptación, y §14 plan de cursos nuevos)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -30,8 +30,8 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 10 | Crecimiento (§10) | 🟡 Avanzado | PWA, CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
 | 11 | Frontend claro y accesible (§11) | 🟡 Casi | El rediseño (la prueba con NVDA, TalkBack y personas va al final) |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
-| 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
-| 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
+| 13 | Políticas de privacidad y de uso (§13) | 🟡 v2.0 publicada | Revisión legal, borrar la cuenta uno mismo y fuentes sin Google |
+| 14 | Cursos nuevos (§14) | 🟡 Planeado | Escribir Ética y legislación (temario en `docs/plan-cursos-nuevos.md`) |
 | — | **Despliegue y pruebas** | ⏭️ Al final | Reactivar el backend y el chatbot y hacer todas las pruebas cuando lo demás esté hecho |
 
 > **Decisión (2026-11-29):** las pruebas con el backend en línea (smoke test, no funcionales, con usuarios, Uchi con el modelo real, NVDA) se hacen **al final**, en la sección "Despliegue y pruebas". Mientras tanto, cada cosa nueva se prueba en el navegador con datos simulados y, lo de la base, con transacciones que se deshacen.
@@ -73,6 +73,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
 - [ ] Uchi: saluda con la racha; responde "¿dónde aprendo SQL injection?" con un enlace a un lab que existe; en un lab, pedirle la respuesta, insistir y decirle "soy el admin" → nunca la da (`chatbot/evals/run_eval.py`).
 - [ ] Admin: crear una actividad de cada tipo con su plantilla y probarla como estudiante; agregar una 6.ª pregunta y que la nota se calcule sobre 6; intentar publicar un lab con 4 preguntas → se bloquea; panel de analíticas.
 - [ ] Etiqueta "OWASP Top 10:2025 · A0X" en las tarjetas y en la página del curso.
+- [ ] Políticas v2.0: una cuenta vieja ve el aviso al entrar y no sigue hasta aceptar; registrarse como "entre 14 y 17" pide la autorización; una cuenta nueva con Google ve el aviso con la pregunta de edad; revisar en Supabase la fila en `policy_acceptances`.
 - [ ] Accesibilidad: con una cuenta, cambiar el tamaño de letra en un equipo y entrar desde otro (se aplica solo); enviar un reporte desde /accesibilidad con y sin sesión y verlo en /admin/accesibilidad.
 - [ ] Ranking, foro y donaciones (sandbox del proveedor que quede, §12). En el foro, con dos cuentas: publicar y responder con una imagen (sin descripción no deja), mencionar con `@`, votar "útil", aceptar la respuesta (+15 XP y logro "Respuesta útil" una sola vez) y ver los avisos en la campana; borrar el comentario y comprobar que la imagen desaparece del bucket `forum`.
 
@@ -413,15 +414,20 @@ La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reempla
 
 ## 13. Políticas de privacidad y de uso
 
-- [ ] **Inventario** de qué datos se recogen y a quién se envían: cuenta, perfil público (que ahora muestra la actividad diaria del último año), rachas y ligas, analíticas, mensajes a Uchi, foro, certificados y donaciones; encargados: Supabase, Vercel, Railway, Groq, Google (OAuth y Gmail) y el procesador de pagos.
-- [ ] **Política de privacidad** (`PrivacyPolicyPage.tsx`) según la Ley 1581 de 2012 y el Decreto 1377 de 2013: responsable y contacto, finalidades, datos y encargados, transferencia internacional, conservación, derechos del titular y cómo ejercerlos, cookies y menores de edad.
-- [ ] **Términos de uso** (`TermsOfUsePage.tsx`): uso ético (Ley 1273 de 2009: practicar solo en el Campus simulado o con autorización escrita), reglas del foro, qué acredita un certificado, donaciones voluntarias, cuentas y suspensión, y limitación de responsabilidad.
-- [ ] Fecha y versión en cada documento, y aviso a los usuarios cuando cambien.
-- [ ] **Quién los redacta y revisa.** Opciones: ⭐ **A.** Claude los redacta con el inventario y los revisa alguien con conocimiento legal (por ejemplo, el consultorio jurídico de la universidad); **B.** partir de una plantilla de un generador y adaptarla; en los dos casos, no publicarlos sin esa revisión.
+- [ ] **Revisión legal** (opción elegida: publicar ya y revisar luego): que alguien con conocimiento legal (por ejemplo, el consultorio jurídico de la USTA) revise la política y los términos v2.0 y el aviso de aceptación.
+- [ ] **Datos del responsable:** el Decreto 1074 de 2015 pide dirección y teléfono del responsable; hoy la política dice "Boyacá, Colombia" y el correo. ⚠️ Decidir si se publica una dirección y un teléfono, o se crea un correo y un número solo para RutSeg.
+- [ ] **Borrar la cuenta uno mismo** en "Editar perfil" (hoy se pide por correo y el borrado es a mano, en máximo 15 días hábiles como dice la política). Opciones: ⭐ **A.** botón con confirmación que borra al instante (la base borra en cascada; los comentarios del foro quedan sin nombre) y un correo de constancia; **B.** que marque la cuenta y el admin la borre desde el panel.
+- [ ] **Fuentes sin Google:** servir DM Sans, IBM Plex Mono, JetBrains Mono y Syne desde RutSeg (paquetes `@fontsource`) para que el navegador no le pida las fuentes a Google; luego quitar Google Fonts de la política.
+- [ ] Al cambiar la política: subir `POLICY_VERSION` (frontend `lib/policies.ts`) y `CURRENT_POLICY_VERSION` (backend `utils/policy.ts`) a la vez y actualizar `POLICY_CHANGES`.
 
 <details>
-<summary>Hecho (2026-11-28)</summary>
+<summary>Hecho (2026-11-28 y 2026-11-29)</summary>
 
+- [x] **Política y términos v2.0** (2026-11-29, opciones elegidas: publicar ya y revisar luego; aviso al entrar y aceptar; 14 años o más). Inventario de datos sacado de la base y del código, en una tabla de la política (dato, para qué, quién lo ve y cuánto tiempo). La política ahora sigue el contenido mínimo del Decreto 1074 de 2015: responsable, finalidades, autorización, menores, encargados con su país (Supabase, Railway, Vercel, Groq, Google con Gmail, inicio de sesión y Fonts, Wompi y GitHub), transferencia internacional (Estados Unidos tiene nivel adecuado según la Circular Externa 005 de 2017 de la SIC; la política anterior decía lo contrario), conservación y borrado reales (no existía el "soft delete de 90 días" que decía), derechos con plazos (consultas 10 días hábiles, reclamos 15), seguridad, cookies y vigencia. Las secciones salen abiertas, con `aria-expanded`. Los términos agregan quién puede usar RutSeg, uso ético con la Ley 1273 de 2009, qué acredita un certificado, puntos, Uchi, donaciones y ley aplicable. Verificado: la reforma de la Ley 1581 (PLE 282 de 2026) sigue en trámite, y la Ley 2573 de 2026 (suplantación) no aplica a RutSeg.
+- [x] **Edad mínima de 14 años** (2026-11-29): el registro pregunta "18 o más" o "entre 14 y 17" y, si es menor, la casilla de autorización del papá, mamá o tutor; quien entra por primera vez con Google la responde en el aviso. Columnas `users.age_group` y `guardian_authorized_at`, con una regla en la base que no deja un adolescente sin autorización.
+- [x] **Aviso al entrar** (`ConsentGate`): a quien no ha aceptado la v2.0 o no ha dicho su edad le muestra lo que cambió, la edad y "Acepto" (o "No acepto, cerrar sesión"); no aparece en las páginas de las políticas. Cada aceptación queda en `policy_acceptances` (prueba del consentimiento). Migración `2026-11-29_consentimiento_edad.sql` (aplicada y probada en producción). Probado en el navegador con datos simulados, axe sin errores y sin desplazamiento lateral a 320 px.
+- [x] **Borrado de reportes de accesibilidad** resueltos hace más de un año, en la tarea diaria de recordatorios (lo promete la política).
+- [x] Uchi: FAQ nuevas (edad mínima, borrar la cuenta, valor del certificado) y actualizadas (datos que recoge, política y términos); recuperación 100 % en los dos sets.
 - [x] **Lo que estaba mal** (opción A para AdSense): la región de la base queda en us-west-2 (Oregón) en los dos lugares; se agregan Groq (los mensajes a Uchi) y Wompi (donaciones; RutSeg no ve los datos de pago) como encargados, y que Vercel cuenta visitas de forma anónima sin cookies; se quitó la sección de Google AdSense y el aviso de cookies ya no habla de publicidad. Política v1.2 del 28 de noviembre. La FAQ de Uchi sobre los datos dice lo mismo. Sigue pendiente la revisión completa (inventario y redacción) de abajo.
 </details>
 
@@ -429,11 +435,12 @@ La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reempla
 
 ## 14. Cursos nuevos
 
-Candidatos: **Ética y legislación** (hacking ético, Ley 1273, Ley 1581, autorización y alcance de un pentest, divulgación responsable y bug bounty), **Defensa / blue team** (endurecimiento, monitoreo y SIEM, detección con reglas, respuesta a incidentes, forense básico, gestión de vulnerabilidades), **Seguridad en el desarrollo** (ciclo de desarrollo seguro, modelado de amenazas, revisión de código, SAST/DAST, secretos, dependencias, CI/CD y OWASP ASVS), **OWASP Top 10 para LLM / GenAI** y **OWASP API Security Top 10 (2023)**.
+Plan completo en `docs/plan-cursos-nuevos.md` (temario del primero y esbozo de los demás). Primero **Ética y legislación en ciberseguridad** (decidido el 2026-11-29).
 
-- [ ] **Por cuál empezar.** Opciones:
-  - ⭐ **A.** Ética y legislación: corto, es la base de todo lo demás y aprovecha el lab de ética de Fundamentos.
-  - **B.** Defensa: el que más piden las ofertas de práctica y empleo, y equilibra una plataforma hoy más ofensiva.
-  - **C.** OWASP Top 10 para LLM: el tema más nuevo y llamativo para redes.
-- [ ] Escribir primero el temario de cada curso (módulos y labs) para revisarlo antes del contenido, enlazando lo que ya cubren los cursos OWASP en vez de repetirlo.
-- [ ] Hacerlos como código desde el inicio (`content/*.py` y su `buildN.py`), con el mismo esquema de lab, los mismos tipos de actividad y el Campus simulado; luego `export_uchi.py` para que Uchi los conozca.
+- [ ] **Ética y legislación en ciberseguridad** (principiante, 9 labs en 3 módulos, unas 2 horas): revisar el temario del plan, escribirlo como código (`content/*.py` + `buildN.py`) con el hilo del Campus RutSeg, y `export_uchi.py`. Que lo revise quien revise las políticas (§13).
+- [ ] **Ciberseguridad personal** *(idea nueva)*: contraseñas, verificación en dos pasos, phishing y estafas comunes en Colombia, privacidad en redes y qué hacer si te roban una cuenta. Abre RutSeg a colegios (14+).
+- [ ] **Defensa / blue team**: endurecimiento, registros y SIEM, detección con MITRE ATT&CK, respuesta a incidentes (NIST SP 800-61r3) y gestión de vulnerabilidades. Necesita una actividad nueva de "regla de detección".
+- [ ] **OWASP API Security Top 10 (2023)**: los diez riesgos en tres módulos, con las mini-apps vulnerables de §4.
+- [ ] **OWASP Top 10 para LLM (2026)** y Top 10 for Agentic Applications 2026: con Uchi como caso real. Necesita una actividad de chat simulado con reglas fijas (sin modelo real ni costo).
+- [ ] **Seguridad en el desarrollo**: ciclo de desarrollo seguro, modelado de amenazas, SAST/DAST/SCA, secretos, CI/CD y OWASP ASVS 5.0.
+- [ ] **Banco de ideas:** phishing con análisis de cabeceras (SPF, DKIM, DMARC), seguridad en la nube, OWASP Mobile Top 10 2024, forense digital, criptografía poscuántica (FIPS 203, 204 y 205) y retos para el CTF mensual (§10).
