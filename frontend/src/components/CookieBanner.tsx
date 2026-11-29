@@ -52,8 +52,8 @@ export default function CookieBanner() {
               cookies & almacenamiento local
             </p>
             <p className="text-[13px] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>
-              Usamos <strong>localStorage</strong> para mantener tu sesión y preferencia de tema, y cookies de terceros
-              para analítica y publicidad (Google AdSense). Consulta nuestra{' '}
+              Usamos <strong>localStorage</strong> para mantener tu sesión y tus preferencias, y contamos las visitas de
+              forma anónima, sin cookies. No hay publicidad. Consulta nuestra{' '}
               <Link
                 to="/privacy-policy"
                 className="font-semibold hover:underline"

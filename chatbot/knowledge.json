@@ -227,7 +227,7 @@
   {
     "id": "faq:datos-que-recopila",
     "q": "¿Qué datos recopila RutSeg sobre mí?",
-    "a": "Los de tu cuenta (username, correo y contraseña guardada como hash, nunca en texto plano), tu perfil (foto, bio y si es público), tu progreso (inscripciones, actividades, intentos de quiz, puntos, XP, racha, liga e insignias), lo que publicas en el foro y datos de uso de la plataforma para mejorarla. Si entras con Google, recibimos tu nombre y tu correo verificado. El detalle está en /privacy-policy."
+    "a": "Los de tu cuenta (username, correo y contraseña guardada como hash, nunca en texto plano), tu perfil (foto, bio y si es público), tu progreso (inscripciones, actividades, intentos de quiz, puntos, XP, racha, liga e insignias), lo que publicas en el foro y datos de uso de la plataforma para mejorarla. Si entras con Google, recibimos tu nombre y tu correo verificado. Lo que me escribes a mí (Uchi) se envía a Groq para generar la respuesta, así que no pongas datos personales en el chat. No hay publicidad ni cookies de publicidad. El detalle, con todos los proveedores, está en /privacy-policy."
   },
   {
     "id": "faq:tecnologias",

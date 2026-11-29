@@ -134,8 +134,20 @@ const SECTIONS = [
             {
               name: 'Vercel',
               role: 'Alojamiento del frontend',
-              desc: 'Sirve la aplicación React compilada. No almacena datos de usuario directamente. Usa CDN global para distribución.',
+              desc: 'Sirve la aplicación React compilada y cuenta las visitas de forma anónima (Vercel Web Analytics y Speed Insights, sin cookies). No almacena datos de tu cuenta.',
               url: 'https://vercel.com/legal/privacy-policy',
+            },
+            {
+              name: 'Groq',
+              role: 'Modelo de lenguaje de Uchi',
+              desc: 'Cuando le escribes a Uchi, tu mensaje (junto con la lección o la parte de la guía que sirve para responderte) se envía a Groq para generar la respuesta. No escribas datos personales en el chat.',
+              url: 'https://groq.com/privacy-policy',
+            },
+            {
+              name: 'Wompi',
+              role: 'Donaciones con tarjeta, PSE o Nequi',
+              desc: 'Si donas con Wompi, el pago se hace en su página segura: RutSeg no recibe ni guarda los datos de tu tarjeta o cuenta, solo si el pago fue aprobado. Las donaciones con la llave Bre-B se hacen desde tu banco, fuera de RutSeg.',
+              url: 'https://wompi.co/politica-de-privacidad/',
             },
             {
               name: 'Google (Gmail API)',
@@ -173,7 +185,7 @@ const SECTIONS = [
           <div className="rounded-xl px-5 py-4" style={{ background: 'rgba(26,63,150,0.06)', border: '1px solid rgba(26,63,150,0.14)' }}>
             <p className="font-mono text-[11px] tracking-[0.14em] uppercase mb-2" style={{ color: '#F5C500' }}>// transferencia internacional de datos</p>
             <p className="text-[14px] leading-relaxed" style={{ color: '#6b7280' }}>
-              Los servidores de Supabase (AWS us-east-1), Railway y Vercel se encuentran en Estados Unidos,
+              Los servidores de Supabase (AWS us-west-2, Oregón), Railway, Vercel y Groq se encuentran en Estados Unidos,
               país que no cuenta con declaración de adecuación por parte de Colombia. La transferencia
               internacional de tus datos se realiza sobre la base de la <strong>autorización expresa</strong> que
               otorgas al aceptar esta política durante el registro —ya sea completando el formulario propio
@@ -194,38 +206,8 @@ const SECTIONS = [
     ),
   },
   {
-    id: 'publicidad',
-    label: '05',
-    title: 'Publicidad (Google AdSense)',
-    content: (
-      <>
-        <div className="rounded-xl px-5 py-4 mb-4" style={{ background: 'rgba(245,197,0,0.06)', border: '1px solid rgba(245,197,0,0.20)' }}>
-          <p className="font-mono text-[11px] tracking-[0.14em] uppercase mb-1" style={{ color: '#F5C500' }}>// estado actual</p>
-          <p className="text-[14px]">
-            En este momento, RutSeg <strong>no muestra publicidad</strong>. Este apartado describe el comportamiento previsto si la plataforma integra Google AdSense en el futuro.
-          </p>
-        </div>
-        <p>
-          Si se habilita Google AdSense, Google podrá utilizar cookies para mostrar anuncios personalizados basados en tus visitas a este y otros sitios. Puedes consultar y gestionar tus preferencias en{' '}
-          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="transition-colors" style={{ color: '#2596be' }}>
-            adssettings.google.com
-          </a>.
-        </p>
-        <p className="mt-3">
-          Los anuncios solo se mostrarán en páginas públicas (landing page, perfiles públicos). Las páginas de contenido educativo dentro del dashboard no incluirán publicidad intrusiva.
-        </p>
-        <p className="mt-3">
-          Google AdSense puede recopilar datos técnicos como dirección IP, tipo de navegador y páginas visitadas para medir el rendimiento de los anuncios, de acuerdo con la{' '}
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="transition-colors" style={{ color: '#2596be' }}>
-            Política de Privacidad de Google
-          </a>.
-        </p>
-      </>
-    ),
-  },
-  {
     id: 'derechos',
-    label: '06',
+    label: '05',
     title: 'Tus Derechos (Ley 1581 de 2012)',
     content: (
       <>
@@ -258,7 +240,7 @@ const SECTIONS = [
   },
   {
     id: 'seguridad',
-    label: '07',
+    label: '06',
     title: 'Seguridad de los Datos',
     content: (
       <>
@@ -289,7 +271,7 @@ const SECTIONS = [
   },
   {
     id: 'menores',
-    label: '08',
+    label: '07',
     title: 'Menores de Edad',
     content: (
       <>
@@ -307,7 +289,7 @@ const SECTIONS = [
   },
   {
     id: 'cambios',
-    label: '09',
+    label: '08',
     title: 'Cambios a esta Política',
     content: (
       <>
@@ -328,7 +310,7 @@ const SECTIONS = [
   },
   {
     id: 'contacto',
-    label: '10',
+    label: '09',
     title: 'Contacto',
     content: (
       <>
@@ -412,8 +394,8 @@ export default function PrivacyPolicyPage() {
           </p>
           <div className="flex flex-wrap gap-6 animate-fade-up-4">
             {[
-              { label: 'Última actualización', value: '27 de noviembre de 2026' },
-              { label: 'Versión', value: '1.1' },
+              { label: 'Última actualización', value: '28 de noviembre de 2026' },
+              { label: 'Versión', value: '1.2' },
               { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
             ].map(({ label, value }) => (
               <div key={label}>

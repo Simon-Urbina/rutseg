@@ -31,7 +31,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
 | 11 | Frontend claro y accesible (§11) | ⬜ Pendiente | Auditoría y sistema de diseño (con el logo nuevo) |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
-| 13 | Políticas de privacidad y de uso (§13) | ⬜ Pendiente | Inventario de datos y corregir errores actuales |
+| 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
 
 ---
@@ -392,12 +392,17 @@ La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reempla
 
 ## 13. Políticas de privacidad y de uso
 
-- [ ] **Corregir lo que hoy está mal:** la política dice que la base está en us-west-2 en un lugar y en us-east-1 en otro; no menciona Groq (los mensajes a Uchi) ni Wompi; y la política y el aviso de cookies hablan de Google AdSense "a futuro", aunque RutSeg no muestra publicidad y `/donar` dice "sin publicidad". Opciones para AdSense: ⭐ **A.** quitarlo de los dos textos (si algún día se usa, se agrega con su aviso); **B.** dejarlo como está.
 - [ ] **Inventario** de qué datos se recogen y a quién se envían: cuenta, perfil público (que ahora muestra la actividad diaria del último año), rachas y ligas, analíticas, mensajes a Uchi, foro, certificados y donaciones; encargados: Supabase, Vercel, Railway, Groq, Google (OAuth y Gmail) y el procesador de pagos.
 - [ ] **Política de privacidad** (`PrivacyPolicyPage.tsx`) según la Ley 1581 de 2012 y el Decreto 1377 de 2013: responsable y contacto, finalidades, datos y encargados, transferencia internacional, conservación, derechos del titular y cómo ejercerlos, cookies y menores de edad.
 - [ ] **Términos de uso** (`TermsOfUsePage.tsx`): uso ético (Ley 1273 de 2009: practicar solo en el Campus simulado o con autorización escrita), reglas del foro, qué acredita un certificado, donaciones voluntarias, cuentas y suspensión, y limitación de responsabilidad.
 - [ ] Fecha y versión en cada documento, y aviso a los usuarios cuando cambien.
 - [ ] **Quién los redacta y revisa.** Opciones: ⭐ **A.** Claude los redacta con el inventario y los revisa alguien con conocimiento legal (por ejemplo, el consultorio jurídico de la universidad); **B.** partir de una plantilla de un generador y adaptarla; en los dos casos, no publicarlos sin esa revisión.
+
+<details>
+<summary>Hecho (2026-11-28)</summary>
+
+- [x] **Lo que estaba mal** (opción A para AdSense): la región de la base queda en us-west-2 (Oregón) en los dos lugares; se agregan Groq (los mensajes a Uchi) y Wompi (donaciones; RutSeg no ve los datos de pago) como encargados, y que Vercel cuenta visitas de forma anónima sin cookies; se quitó la sección de Google AdSense y el aviso de cookies ya no habla de publicidad. Política v1.2 del 28 de noviembre. La FAQ de Uchi sobre los datos dice lo mismo. Sigue pendiente la revisión completa (inventario y redacción) de abajo.
+</details>
 
 ---
 
