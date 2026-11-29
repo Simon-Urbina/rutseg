@@ -415,6 +415,8 @@ Las insignias son ilustraciones con transparencia: los PNG fuente están en `des
 
 **Logo** (2026-11-28): un escudo con una ruta que sube a una bandera, y el nombre "Rut/Seg". Los PNG originales están en `design/logo/original/` y se vectorizaron con los scripts de `design/logo/vectorizar/` (cada zona del escudo se traza por separado y se le devuelven los degradados). En la web: `frontend/public/logo.svg` (escudo, también favicon), `frontend/public/logo/rutseg-azul.svg` (tema claro) y `rutseg-blanco.svg` (tema oscuro), y `apple-touch-icon.png`; los componentes están en `frontend/src/components/Logo.tsx` (`LogoIcon`, `LogoName`, `LogoWordmark`). El certificado usa la copia `backend/src/assets/logo.svg`, que debe ser igual a `frontend/public/logo.svg`.
 
+**Tarjetas para compartir** (`frontend/public/og/`, 1200 × 630): `og-default.jpg`, `og-certificado.jpg` y `og-liga-1..9.jpg` las genera `design/og/generar_og.py` (Pillow) con el logo de `design/logo/` y las ilustraciones WEBP de las insignias, en las fuentes de la web (`design/og/fuentes/`). Si cambia el logo o una ilustración: `python design/og/generar_og.py`.
+
 **Compartir en redes:** `/s/u/:username` y `/s/c/:username/:slug/:code` los atiende la función de Vercel `frontend/api/share.ts`, que devuelve las etiquetas Open Graph del perfil o del certificado (imagen por liga en `frontend/public/og/`) y redirige a la página real. Usa la variable de entorno `API_URL` (o `VITE_API_URL`) para leer el perfil público del backend.
 
 ### Foro (`/api/forum`)

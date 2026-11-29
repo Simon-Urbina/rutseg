@@ -20,7 +20,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 0 | Base de datos y respaldos (§0) | ✅ Hecho | Revisar de vez en cuando que el backup salga en verde |
 | R | Remodelación de los cursos | ✅ 8 de 8 tandas | — |
 | — | **Despliegue y pruebas** | ⏸️ Bloqueado | **Reactivar el backend y el chatbot**: sin eso no se puede probar ni lanzar nada de lo nuevo |
-| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Dos errores pequeños en Ligas y tarjeta para compartir |
+| 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | Dos errores pequeños en Ligas |
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
@@ -152,9 +152,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 - [ ] **Error en Ligas** (`frontend/src/pages/LeaguePage.tsx`, línea 185): el aviso "En el Nevado, la zona de subida gana la insignia Cima del Nevado" sale en la liga 7 (Amazonía); el Nevado es la 9. Arreglo: comparar con la última liga (`data.leagues.length`) en vez de un número fijo.
 - [ ] Ligas dice "Gana tu primer XP (envía un quiz, haz una actividad de terminal…)": cualquier actividad da XP. Cambiar a "resuelve una actividad".
-- [ ] **Tarjeta genérica para compartir** (`frontend/public/og/og-default.jpg`, la que sale al compartir la página principal): todavía usa los emblemas de la primera versión, no las ilustraciones. Opciones:
-  - ⭐ **A.** Un script (Python con Pillow) en `design/og/` que arme todas las tarjetas (genérica, certificado y las 9 ligas) con las ilustraciones WEBP: se pueden regenerar cuando cambie algo.
-  - **B.** Rehacerla a mano en Canva o Figma.
 - [ ] Captura del README (`docs/img/plataforma.png`): muestra "71 laboratorios" (hoy son 95). Retomarla cuando el backend vuelva, ojalá con un lab de A09 o A10.
 - [ ] **Heatmap de actividad de todo el año** en el perfil, como el de GitHub. Opciones:
   - ⭐ **A.** Componente propio con CSS grid sobre `user_daily_activity` (ya guarda el XP por día): sin dependencias.
@@ -174,6 +171,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] **Ligas "La Ruta"**: 9 ligas del Mar al Nevado (Ballena jorobada, Cangrejo azul, Delfín rosado, Cardenal guajiro, Tití cabeciblanco, Chigüiro, Jaguar, Oso de anteojos y Cóndor), grupos de hasta 20 por semana, sube el 25 % de arriba con ≥ 50 XP y baja el 20 % de abajo (en la primera nadie baja). Página `/ligas`, enlace en el menú y liga en el perfil.
 - [x] **Insignias ilustradas por Simón**: 14 ilustraciones (9 de La Ruta y 5 logros) en `design/insignias/original/`, WEBP de 512 px en la web; insignia por liga superada y "Cima del Nevado".
 - [x] **Las 4 ilustraciones que faltaban** (2026-11-28): tucán (Explorador, aro de bronce), armadillo (Resistente), iguana (Adaptable) y caimán (Guardián), los tres con aro de plata; WEBP de 512 px con el slug y fuera de `BADGES_WITHOUT_ART`. Ya son 18 de 18.
+- [x] **Tarjetas para compartir con el logo nuevo** (2026-11-28, opción A): `design/og/generar_og.py` arma las 11 (genérica con el lema "el camino seguro hacia el aprendizaje de hacking ético", certificado con el escudo y las 9 ligas con su ilustración); se regeneran cuando cambie algo.
 - [x] **9 logros**: Primeros pasos, Colibrí veloz, Destello dorado, Constancia, Explorador, Resistente, Adaptable, Guardián y Logro especial (`award_achievements`). **Celebración** en pantalla al ganar una insignia o subir de liga.
 - [x] **Perfil público** (`/u/usuario`): racha, liga, insignias y cursos completados con su verificación; interruptor de perfil privado; tarjetas propias al compartir (`/s/u/…` y `/s/c/…`, función de Vercel `frontend/api/share.ts`, imágenes en `frontend/public/og/`); "Añadir a LinkedIn" y "Compartir en LinkedIn".
 - [x] El certificado se guarda en la base apenas el curso llega al 100 %.
