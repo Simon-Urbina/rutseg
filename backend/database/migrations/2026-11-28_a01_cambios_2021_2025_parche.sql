@@ -140,7 +140,7 @@ El número cambia, el riesgo no. Cuando leas *"A03"* o *"A10"*, fíjate de qué 
   UPDATE courses SET content_reviewed_at = (now() AT TIME ZONE 'America/Bogota')::date WHERE slug = 'owasp-a01-control-acceso';
 
   -- Verificación: A01 queda con los labs de la definición, en su orden, y el lab nuevo con sus 7 preguntas
-  SELECT array_agg(l.slug ORDER BY cm.position, l.position) = ARRAY['que-cambio-del-2021-al-2025', 'autenticacion-vs-autorizacion', 'modelos-y-politicas-de-acceso', 'idor-referencias-directas', 'escalada-horizontal-vertical', 'bypass-controles-prevencion', 'prevenir-control-acceso-roto', 'ssrf-server-side-request-forgery', 'ssrf-defensa']::text[] INTO v_ok
+  SELECT array_agg(l.slug::text ORDER BY cm.position, l.position) = ARRAY['que-cambio-del-2021-al-2025', 'autenticacion-vs-autorizacion', 'modelos-y-politicas-de-acceso', 'idor-referencias-directas', 'escalada-horizontal-vertical', 'bypass-controles-prevencion', 'prevenir-control-acceso-roto', 'ssrf-server-side-request-forgery', 'ssrf-defensa']::text[] INTO v_ok
   FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id JOIN courses co ON co.id = cm.course_id
   WHERE co.slug = 'owasp-a01-control-acceso';
   IF NOT v_ok THEN RAISE EXCEPTION 'A01 no quedó con los labs de la definición'; END IF;

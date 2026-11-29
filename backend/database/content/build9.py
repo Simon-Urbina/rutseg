@@ -175,7 +175,7 @@ BEGIN
   UPDATE courses SET content_reviewed_at = (now() AT TIME ZONE 'America/Bogota')::date WHERE slug = {lit(c['slug'])};
 
   -- Verificación: A01 queda con los labs de la definición, en su orden, y el lab nuevo con sus {len(lab['questions'])} preguntas
-  SELECT array_agg(l.slug ORDER BY cm.position, l.position) = ARRAY[{', '.join(lit(x) for x in orden)}]::text[] INTO v_ok
+  SELECT array_agg(l.slug::text ORDER BY cm.position, l.position) = ARRAY[{', '.join(lit(x) for x in orden)}]::text[] INTO v_ok
   FROM laboratories l JOIN course_modules cm ON cm.id = l.module_id JOIN courses co ON co.id = cm.course_id
   WHERE co.slug = {lit(c['slug'])};
   IF NOT v_ok THEN RAISE EXCEPTION 'A01 no quedó con los labs de la definición'; END IF;

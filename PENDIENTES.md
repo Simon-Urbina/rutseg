@@ -7,7 +7,7 @@ Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
 
-**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 95 labs, 656 preguntas, 181 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 20 insignias (2 sin ilustración todavía). El backend y el chatbot (Railway) están apagados; la base (Supabase) y el frontend (Vercel) funcionan.
+**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 96 labs, 663 preguntas, 182 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 20 insignias (2 sin ilustración todavía). El backend y el chatbot (Railway) están apagados; la base (Supabase) y el frontend (Vercel) funcionan.
 
 ---
 
@@ -25,7 +25,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
 | 6 | Analíticas (§6) | 🟡 Base y retención | Eventos que faltan |
-| 7 | OWASP visible (§7) | 🟡 Casi | "Qué cambió de 2021 a 2025" |
+| 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | 🟡 Markdown hecho | Moderación, categorías y votos |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
@@ -272,7 +272,6 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 ## 7. Cursos con la versión de OWASP visible
 
-- [~] **"Qué cambió de 2021 a 2025"** (opción A): lab `que-cambio-del-2021-al-2025`, primero del módulo 1 de A01 (`content/a01_cambios.py`, 6 preguntas y una actividad de clasificar, verificado contra la introducción oficial del Top 10:2025). Generado con `build9.py`: migración canónica `2026-11-28_a01_cambios_2021_2025.sql` y parche corto `..._parche.sql`. **Falta aplicarlo en producción**: Supabase pidió confirmación y no se respondió a tiempo. Uchi ya lo conoce (`labs.json`).
 - [ ] Revisión anual del contenido; la próxima edición del Top 10 se espera alrededor de 2029.
 
 <details>
@@ -283,6 +282,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 - [x] SSRF dentro de A01; A03 (cadena de suministro) y A10 (condiciones excepcionales) como categorías nuevas de 2025. Los 10 cursos revisados contra el Top 10:2025 en la remodelación.
 - [x] **Fecha de revisión** (2026-11-28, opción A): `content_reviewed_at` con la fecha de la tanda de cada curso (27 o 28 de noviembre) y `sync_course_content` la pone en el día en que se aplica un curso (hora de Colombia). Migración `2026-11-28_fecha_revision_etiquetas.sql`, aplicada en producción.
 - [x] **Etiqueta de los cursos que no son OWASP** (2026-11-28, opción A): "Punto de partida" en Fundamentos y "Complementario" en Redes y Pentesting, en la base y en sus definiciones (para que un sync no las borre); Uchi ya las conoce.
+- [x] **"Qué cambió de 2021 a 2025"** (2026-11-28, opción A): lab `que-cambio-del-2021-al-2025`, primero del módulo 1 de A01 (`content/a01_cambios.py`: 6 preguntas y una actividad de clasificar, verificado contra la introducción oficial del Top 10:2025). `build9.py` genera la migración canónica y un parche corto, que es el que se aplicó en producción; la base quedó igual a la definición (huellas md5 de lección, preguntas, opciones y actividad). La base le calculó 11 min y 200 puntos. Uchi ya lo conoce.
 </details>
 
 ---
