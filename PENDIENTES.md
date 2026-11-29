@@ -29,7 +29,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 8 | Foro (§8) | ⬜ Pendiente | Markdown, código y spoilers |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
 | 10 | Crecimiento (§10) | ⬜ Pendiente | Correos de racha, PWA, SEO |
-| 11 | Frontend claro y accesible (§11) | ⬜ Pendiente | Auditoría y textos que no son ciertos |
+| 11 | Frontend claro y accesible (§11) | ⬜ Pendiente | Auditoría y sistema de diseño (con el logo nuevo) |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | ⬜ Pendiente | Inventario de datos y corregir errores actuales |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
@@ -341,7 +341,6 @@ Ideas de series: "Hackeo en 60 segundos" con la terminal de RutSeg; "¿Encuentra
 
 Que la página sea más linda, más fácil de entender y "menos IA", y que la pueda usar cualquier persona. Meta: WCAG 2.2 nivel AA.
 
-- [ ] **Textos que no son ciertos** (arreglo directo): la landing promete "contenedores dedicados y seguros en la nube" (los labs son simulados); la demo dice "terminal real" y "más de 50 ejercicios" (hay 181 actividades).
 - [ ] **Rediseño.** Opciones:
   - ⭐ **A.** Auditoría con capturas de las páginas principales (landing, catálogo, curso, lab, perfil, ligas) y un sistema de diseño pequeño (colores, tipografía, espaciado y componentes como variables de Tailwind v4); luego página por página, empezando por el lab, que es donde más tiempo pasa la gente.
   - **B.** Diseñar primero todas las pantallas nuevas (en Claude Design o Figma) y después implementarlas de una vez.
@@ -366,6 +365,13 @@ Que la página sea más linda, más fácil de entender y "menos IA", y que la pu
 - [ ] Lighthouse, axe y WAVE, y prueba a mano con teclado y con NVDA.
 - [ ] Página de **Accesibilidad** con lo que se ofrece y un canal para reportar barreras.
 - [ ] Probarlo con al menos una persona con baja visión o daltonismo.
+
+
+<details>
+<summary>Hecho (2026-11-28)</summary>
+
+- [x] **Textos que no eran ciertos:** la tarjeta "Entornos de ejecución aislados" (contenedores en la nube) pasó a "Todo en el navegador" (actividades simuladas, sin instalar nada); "acceso directo a terminales y sistemas vulnerables" → "terminales y sistemas vulnerables simulados"; en la demo, "terminal real, más de 50 ejercicios" → "terminal simulada, más de 180 actividades interactivas" y "laboratorios reales" → "laboratorios prácticos".
+</details>
 
 ---
 

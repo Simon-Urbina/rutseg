@@ -14,7 +14,7 @@ const FEATURES: FeatureCarouselCard[] = [
     id: 'practica-real',
     title: 'Aprende practicando',
     kicker: '// PRÁCTICA REAL',
-    body: 'Laboratorios interactivos basados en escenarios reales de ciberseguridad. Sin teoría plana ni presentaciones: acceso directo a terminales y sistemas vulnerables.',
+    body: 'Laboratorios interactivos basados en escenarios reales de ciberseguridad. Sin teoría plana ni presentaciones: practicas en terminales y sistemas vulnerables simulados.',
     accent: '#1A3F96',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -53,17 +53,17 @@ const FEATURES: FeatureCarouselCard[] = [
     ),
   },
   {
-    id: 'infraestructura',
-    title: 'Entornos de ejecución aislados',
-    kicker: '// INFRAESTRUCTURA',
-    body: 'Contenedores dedicados y seguros en la nube para ejecutar pruebas de seguridad de la información sin necesidad de configuraciones locales complejas.',
+    id: 'en-el-navegador',
+    title: 'Todo en el navegador',
+    kicker: '// SIN INSTALAR NADA',
+    body: 'Terminal, visor de paquetes, revisión de código y más actividades simuladas en el navegador: practicas sin instalar herramientas ni poner en riesgo tu equipo.',
     accent: '#1A3F96',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
-        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
-        <line x1="6" y1="6" x2="6.01" y2="6"/>
-        <line x1="6" y1="18" x2="6.01" y2="18"/>
+        <rect x="2" y="3" width="20" height="18" rx="2" ry="2"/>
+        <line x1="2" y1="8" x2="22" y2="8"/>
+        <polyline points="7 13 10 15.5 7 18"/>
+        <line x1="12" y1="18" x2="16" y2="18"/>
       </svg>
     ),
   },

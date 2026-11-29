@@ -144,7 +144,7 @@ export default function TrialLabPage() {
                 el conjunto de prácticas para proteger tu información y tus cuentas de quienes no deberían tener acceso a ellas.
               </p>
               <p>
-                En RutSeg aprendes esto de forma práctica, con laboratorios reales — no solo teoría. Este es un mini adelanto:
+                En RutSeg aprendes esto de forma práctica, con laboratorios prácticos — no solo teoría. Este es un mini adelanto:
                 <strong style={{ color: textMain }}> 5 preguntas cortas</strong> sobre conceptos básicos que cualquiera debería conocer.
               </p>
               <p style={{ color: textMuted }}>
@@ -283,8 +283,8 @@ export default function TrialLabPage() {
                 {score === QUESTIONS.length ? '¡Perfecto!' : score >= QUESTIONS.length / 2 ? '¡Bien hecho!' : '¡Buen intento!'}
               </p>
               <p className="text-[14px]" style={{ color: textSub }}>
-                Esto fue solo una muestra. En RutSeg tienes laboratorios completos con terminal real, más de 50 ejercicios
-                prácticos y un ranking para medirte con otros estudiantes.
+                Esto fue solo una muestra. En RutSeg tienes laboratorios completos con terminal simulada, más de 180 actividades
+                interactivas y un ranking para medirte con otros estudiantes.
               </p>
             </div>
 
