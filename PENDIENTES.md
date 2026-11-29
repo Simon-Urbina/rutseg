@@ -19,24 +19,28 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 |---|---------|--------|--------------|
 | 0 | Base de datos y respaldos (§0) | ✅ Hecho | Revisar de vez en cuando que el backup salga en verde |
 | R | Remodelación de los cursos | ✅ 8 de 8 tandas | — |
-| — | **Despliegue y pruebas** | ⏸️ Bloqueado | **Reactivar el backend y el chatbot**: sin eso no se puede probar ni lanzar nada de lo nuevo |
 | 2 | Rachas, ligas, insignias y perfil (§2) | 🟡 Casi | 3 ilustraciones (guacharaca, mono nocturno y respuesta útil) y ligas por institución |
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
-| 5 | Uchi (§5) | 🟡 Casi | Probarlo con el modelo real; ampliar la evaluación |
+| 5 | Uchi (§5) | 🟡 Casi | Ampliar la evaluación (la prueba con el modelo real va al final) |
 | 6 | Analíticas (§6) | 🟡 Base y retención | Eventos que faltan |
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
-| 8 | Foro (§8) | ✅ Casi todo | Probarlo con el backend en línea; revisar si hace falta más anidación o más de 2000 caracteres |
+| 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
-| 10 | Crecimiento (§10) | 🟡 Avanzado | Registrar el sitio en Google Search Console; PWA, CTF mensual, referidos |
-| 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Prueba con NVDA y con personas, guardar las preferencias en el perfil y el rediseño |
+| 10 | Crecimiento (§10) | 🟡 Avanzado | PWA, CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
+| 11 | Frontend claro y accesible (§11) | 🟡 Avanzado | Guardar las preferencias en el perfil y el rediseño (la prueba con NVDA y con personas va al final) |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 Errores corregidos | Inventario de datos y redacción completa |
 | 14 | Cursos nuevos (§14) | ⬜ Pendiente | Elegir el primero y escribir su temario |
+| — | **Despliegue y pruebas** | ⏭️ Al final | Reactivar el backend y el chatbot y hacer todas las pruebas cuando lo demás esté hecho |
+
+> **Decisión (2026-11-29):** las pruebas con el backend en línea (smoke test, no funcionales, con usuarios, Uchi con el modelo real, NVDA) se hacen **al final**, en la sección "Despliegue y pruebas". Mientras tanto, cada cosa nueva se prueba en el navegador con datos simulados y, lo de la base, con transacciones que se deshacen.
 
 ---
 
 ## Despliegue y pruebas (antes de lanzar)
+
+**Se hace al final** (decisión del 2026-11-29), cuando el resto de pendientes esté hecho.
 
 Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, porque Railway está apagado. La base ya tiene todas las migraciones y es compatible con el backend viejo y con el nuevo.
 
