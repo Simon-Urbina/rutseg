@@ -16,6 +16,10 @@ from prompts import build_system_prompt, sanitize_context
 from tutor_guard import guard_stream
 from retriever import build_query, retriever
 from catalog import start_refresh_loop, get_refresh_status
+from analyst import ANALYST_TEMPERATURE, MAX_QUESTION, build_analyst_messages, check_secret, sanitize_analyst_context
+import os
+from fastapi import Header
+from fastapi.responses import JSONResponse
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -131,6 +135,35 @@ async def chat_stream(request: Request, req: ChatRequest):
             "X-Accel-Buffering": "no",
         },
     )
+
+
+class AnalystRequest(BaseModel):
+    question: str
+    history: list[Message] = []
+    context: dict = {}
+
+
+async def stream_analyst(messages: list[dict]):
+    async for text in _model_chunks(messages, temperature=ANALYST_TEMPERATURE):
+        yield f"data: {json.dumps({'chunk': text})}\n\n"
+    yield "data: [DONE]\n\n"
+
+
+@app.post("/admin/analyst/stream")
+@limiter.limit("60/hour")
+async def analyst_stream(request: Request, req: AnalystRequest, x_analyst_secret: str | None = Header(default=None)):
+    """§6: Uchi analista. Solo lo llama el backend (secreto compartido); recibe cifras agregadas."""
+    status = check_secret(x_analyst_secret, os.getenv("ANALYST_SECRET", ""))
+    if status != 200:
+        return JSONResponse({"error": "No autorizado." if status == 401 else "Uchi analista no está configurado."}, status_code=status)
+    question = req.question.strip()
+    if not question or len(question) > MAX_QUESTION:
+        return JSONResponse({"error": "Escribe una pregunta de hasta 500 caracteres."}, status_code=400)
+    # En el registro no queda el texto de la pregunta.
+    logger.info("[Analista] pregunta recibida")
+    messages = build_analyst_messages(question, [m.model_dump() for m in req.history], sanitize_analyst_context(req.context))
+    return StreamingResponse(stream_analyst(messages), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @app.get("/health")
