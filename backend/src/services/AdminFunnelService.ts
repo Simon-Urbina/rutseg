@@ -1,5 +1,6 @@
 import { AdminFunnelDAO, INACTIVE_AFTER_DAYS } from '../daos/AdminFunnelDAO.js'
 import { CourseDAO } from '../daos/CourseDAO.js'
+import { AdminOverviewDAO } from '../daos/AdminOverviewDAO.js'
 import { BadRequestError, NotFoundError } from '../utils/errors.js'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -29,10 +30,14 @@ export class AdminFunnelService {
     const labs = await AdminFunnelDAO.getLabFunnel(courseId)
     const questions = await AdminFunnelDAO.getQuestionErrors(courseId)
     const activities = await AdminFunnelDAO.getActivityFunnel(courseId)
+    // §6: minutos promedio por lab (eventos lab_time) y quiénes se quedaron sin volver (solo para el admin)
+    const times = new Map((await AdminOverviewDAO.getLabTimes(courseId)).map(t => [t.laboratoryId, t.avgMinutes]))
+    const stalled = await AdminOverviewDAO.getStalled(courseId)
     return {
       course: { id: course.id, slug: course.slug, title: course.title },
       inactiveAfterDays: INACTIVE_AFTER_DAYS,
-      labs,
+      labs: labs.map(l => ({ ...l, avgMinutes: times.get(l.laboratoryId) ?? null })),
+      stalled,
       questions,
       activities,
     }

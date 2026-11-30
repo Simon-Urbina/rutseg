@@ -7,7 +7,7 @@ const QUIZ_SCORE_VALUES = [0, 20, 40, 60, 80, 100] as const
 
 // El pool de conexiones (backend/src/db/index.ts) es compartido por toda la
 // app — este endpoint no debe asumir que tiene 12 conexiones libres para sí
-// solo. Corre las 12 queries en tandas de a 4 en vez de las 12 a la vez, para
+// solo. Corre las queries en tandas de a 4 en vez de las 12 a la vez, para
 // que varios admins puedan cargar la página al mismo tiempo sin saturar el
 // pool, y aplica un timeout duro para que, si algo sí se cuelga, la petición
 // falle rápido con un 500 (Hono conserva el header CORS incluso en la
@@ -87,10 +87,6 @@ export class AdminAnalyticsService {
       labsCompleted,
       pointsAwarded,
       forumComments,
-      pointsDistributionRaw,
-      coursesByDifficulty,
-      enrollmentsByDifficulty,
-      usersByAuthMethod,
       enrollmentsByCourse,
       quizScoreDistributionRaw,
       courseCompletionRaw,
@@ -104,10 +100,6 @@ export class AdminAnalyticsService {
           () => AdminAnalyticsDAO.getLabsCompletedByBucket(since, bucketUnit),
           () => AdminAnalyticsDAO.getPointsAwardedByBucket(since, bucketUnit),
           () => AdminAnalyticsDAO.getForumCommentsByBucket(since, bucketUnit),
-          () => AdminAnalyticsDAO.getPointsDistribution(),
-          () => AdminAnalyticsDAO.getCoursesByDifficulty(),
-          () => AdminAnalyticsDAO.getEnrollmentsByDifficulty(),
-          () => AdminAnalyticsDAO.getUsersByAuthMethod(),
           () => AdminAnalyticsDAO.getEnrollmentsByCourse(),
           () => AdminAnalyticsDAO.getQuizScoreDistribution(),
           () => AdminAnalyticsDAO.getCourseCompletionRaw(),
@@ -169,15 +161,6 @@ export class AdminAnalyticsService {
         pointsAwarded,
         forumComments,
       },
-      pointsDistribution: [
-        { range: '0-100', count: pointsDistributionRaw.rangeLow },
-        { range: '100-500', count: pointsDistributionRaw.rangeMid },
-        { range: '500-1000', count: pointsDistributionRaw.rangeHigh },
-        { range: '1000+', count: pointsDistributionRaw.rangeMax },
-      ],
-      coursesByDifficulty,
-      enrollmentsByDifficulty,
-      usersByAuthMethod,
       enrollmentsByCourse,
       quizScoreDistribution,
       completionRateByCourse,
