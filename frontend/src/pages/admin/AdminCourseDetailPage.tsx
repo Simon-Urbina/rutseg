@@ -1,231 +1,137 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useTheme } from '../../context/ThemeContext'
-import Header from '../../components/Header'
 import { adminApi, slugify, type AdminCourse, type AdminModule } from '../../lib/adminApi'
+import AdminShell from './AdminShell'
 import { AdminInput, AdminTextarea, AdminSelect, ErrorBanner } from './AdminFormControls'
-import { IconPlus, IconChevronRight, IconTrash } from './AdminIcons'
-import { StatusBadge } from './AdminCoursesPage'
 import ConfirmDeleteModal from './ConfirmDeleteModal'
+import { DangerZone, InsetForm, Loading, PageTitle, PublishTag, RowLink, RowList, SectionTitle } from './content/ui'
+import { DIFFICULTIES, plural } from './content/labels'
+import { StatusMessage } from './moderation/ui'
+import { useStatusMessage } from './moderation/useStatusMessage'
 
-const DIFFICULTIES = [
-  { value: 'principiante', label: 'Principiante' },
-  { value: 'intermedio', label: 'Intermedio' },
-  { value: 'avanzado', label: 'Avanzado' },
-]
-
-export function PageShell({ isDark, children }: { isDark: boolean; children: React.ReactNode }) {
-  return (
-    <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', minHeight: '100vh' }}>
-      <Header />
-      <main id="contenido" tabIndex={-1} className="max-w-5xl mx-auto px-6 lg:px-10 py-14">{children}</main>
-    </div>
-  )
-}
-
-export function Breadcrumb({ isDark, items }: { isDark: boolean; items: { label: string; to?: string }[] }) {
-  const navigate = useNavigate()
-  return (
-    <div className="flex items-center gap-2 font-mono text-[0.75rem]" style={{ color: isDark ? '#8AA6EA' : '#3A5FBB' }}>
-      {items.map((item, i) => (
-        <span key={i} className="flex items-center gap-2">
-          {i > 0 && <span>/</span>}
-          {item.to ? (
-            <button onClick={() => navigate(item.to!)} className="hover:underline" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-              {item.label}
-            </button>
-          ) : (
-            <span>{item.label}</span>
-          )}
-        </span>
-      ))}
-    </div>
-  )
-}
-
+/** Un curso: sus datos, publicarlo, sus módulos y borrarlo. */
 export default function AdminCourseDetailPage() {
   const { courseSlug } = useParams<{ courseSlug: string }>()
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
   const navigate = useNavigate()
-
   const [course, setCourse] = useState<AdminCourse | null>(null)
   const [modules, setModules] = useState<AdminModule[]>([])
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [showModuleForm, setShowModuleForm] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [status, showStatus] = useStatusMessage()
 
   useEffect(() => {
     if (!courseSlug) return
-    setLoading(true)
+    let alive = true
     Promise.all([adminApi.getCourse(courseSlug), adminApi.listModules(courseSlug)])
-      .then(([c, m]) => { setCourse(c); setModules(m) })
-      .catch(err => setError(err.message))
-      .finally(() => setLoading(false))
+      .then(([c, m]) => { if (alive) { setCourse(c); setModules(m) } })
+      .catch(e => { if (alive) setError((e as Error).message) })
+    return () => { alive = false }
   }, [courseSlug])
 
-  if (loading) return <PageShell isDark={isDark}><p style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>Cargando…</p></PageShell>
-  if (error || !course) return <PageShell isDark={isDark}><ErrorBanner message={error || 'Curso no encontrado.'} isDark={isDark} /></PageShell>
+  const crumbs = [{ label: 'Panel', to: '/admin' }, { label: 'Cursos', to: '/admin/courses' }, ...(course ? [{ label: course.title }] : [])]
+  if (error) return <AdminShell crumbs={crumbs}><div className="mt-6"><ErrorBanner message={error} /></div></AdminShell>
+  if (!course) return <AdminShell crumbs={crumbs}><Loading /></AdminShell>
 
   return (
-    <PageShell isDark={isDark}>
-      <Breadcrumb isDark={isDark} items={[{ label: 'Panel', to: '/admin' }, { label: 'Cursos', to: '/admin/courses' }, { label: course.title }]} />
+    <AdminShell crumbs={crumbs}>
+      <PageTitle
+        title={course.title}
+        tag={<PublishTag published={course.isPublished} />}
+        meta={<>{DIFFICULTIES.find(d => d.value === course.difficulty)?.label} · {plural(course.moduleCount, 'módulo', 'módulos')} · {plural(course.labCount, 'lab', 'labs')} · <span className="font-mono">/{course.slug}</span></>}
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
-        <EditCourseForm isDark={isDark} course={course} onUpdated={setCourse} onDeleteClick={() => setDeleteOpen(true)} />
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-12 mt-10 items-start">
+        <EditCourseForm course={course} onUpdated={(c, msg) => { setCourse(c); showStatus(msg) }} />
 
-        <div>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-display" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-              Módulos
-            </h2>
-            <button onClick={() => setShowModuleForm(s => !s)} className="btn-neon flex items-center gap-2 px-4 py-2 rounded-xl text-[0.8125rem]">
-              <IconPlus size={12} />
-              Nuevo módulo
-            </button>
-          </div>
-
+        <section aria-labelledby="modulos">
+          <SectionTitle id="modulos" action={
+            <button type="button" className="adm-btn-line" aria-expanded={showModuleForm} onClick={() => setShowModuleForm(s => !s)}>{showModuleForm ? 'Cerrar' : 'Nuevo módulo'}</button>
+          }>Módulos</SectionTitle>
           {showModuleForm && (
-            <NewModuleForm
-              isDark={isDark}
-              courseId={course.id}
-              nextPosition={modules.length + 1}
-              onCreated={m => { setModules(prev => [...prev, m]); setShowModuleForm(false) }}
-            />
+            <NewModuleForm courseId={course.id} nextPosition={modules.length + 1}
+              onCreated={m => { setModules(prev => [...prev, m].sort((a, b) => a.position - b.position)); setShowModuleForm(false); showStatus('Módulo creado.') }} />
           )}
-
           {modules.length === 0 && !showModuleForm && (
-            <p className="text-[0.875rem] mt-4" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
-              Este curso todavía no tiene módulos.
-            </p>
+            <p className="mt-4" style={{ color: 'var(--adm-muted)' }}>Este curso todavía no tiene módulos.</p>
           )}
-
-          <div className="flex flex-col gap-3 mt-4">
-            {modules.map(m => (
-              <button
-                key={m.id}
-                onClick={() => navigate(`/admin/courses/${courseSlug}/${m.slug}`)}
-                className="hud-panel flex items-center justify-between gap-4 px-5 py-4 text-left w-full"
-                style={{
-                  background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-                  '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-                  '--hud-border-hover': '#1A3F96',
-                  '--hud-focus': '#2596be',
-                } as React.CSSProperties}
-              >
-                <div>
-                  <p className="font-display" style={{ fontSize: '1rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                    {m.position}. {m.title}
-                  </p>
-                  <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>/{m.slug}</p>
-                </div>
-                <IconChevronRight />
-              </button>
-            ))}
-          </div>
-        </div>
+          {modules.length > 0 && (
+            <RowList label="Módulos del curso">
+              {modules.map(m => (
+                <RowLink key={m.id} to={`/admin/courses/${courseSlug}/${m.slug}`} title={`${m.position}. ${m.title}`} meta={<span className="font-mono">/{m.slug}</span>} />
+              ))}
+            </RowList>
+          )}
+        </section>
       </div>
+
+      <DangerZone id="borrar-curso" title="Borrar el curso" action={<button type="button" className="adm-btn-bad" onClick={() => setDeleteOpen(true)}>Borrar curso…</button>}>
+        Borra {plural(course.moduleCount, 'módulo', 'módulos')} y {plural(course.labCount, 'laboratorio', 'laboratorios')}, con las inscripciones y el progreso de quienes lo estudian.
+      </DangerZone>
 
       <ConfirmDeleteModal
         open={deleteOpen}
         title={`el curso "${course.title}"`}
-        warningDetail={`Esto borrará ${course.moduleCount} módulo(s) y ${course.labCount} laboratorio(s), junto con las inscripciones y el progreso de los estudiantes en este curso.`}
+        warningDetail={`Esto borrará ${plural(course.moduleCount, 'módulo', 'módulos')} y ${plural(course.labCount, 'laboratorio', 'laboratorios')}, junto con las inscripciones y el progreso de los estudiantes en este curso.`}
         requireTypedSlug={course.slug}
         onCancel={() => setDeleteOpen(false)}
         onConfirm={async () => { await adminApi.deleteCourse(course.id); navigate('/admin/courses') }}
       />
-    </PageShell>
+      <StatusMessage message={status} />
+    </AdminShell>
   )
 }
 
-function EditCourseForm({
-  isDark, course, onUpdated, onDeleteClick,
-}: { isDark: boolean; course: AdminCourse; onUpdated: (c: AdminCourse) => void; onDeleteClick: () => void }) {
+function EditCourseForm({ course, onUpdated }: { course: AdminCourse; onUpdated: (c: AdminCourse, message: string) => void }) {
   const [title, setTitle] = useState(course.title)
   const [slug, setSlug] = useState(course.slug)
   const [description, setDescription] = useState(course.description ?? '')
   const [difficulty, setDifficulty] = useState(course.difficulty)
   const [standardReference, setStandardReference] = useState(course.standardReference ?? '')
   const [saving, setSaving] = useState(false)
+  const [publishing, setPublishing] = useState(false)
   const [error, setError] = useState('')
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
-    setError('')
+    setSaving(true); setError('')
     try {
       const updated = await adminApi.updateCourse(course.id, { title, slug, description, difficulty, standardReference })
-      onUpdated({ ...course, ...updated })
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setSaving(false)
-    }
+      onUpdated({ ...course, ...updated }, 'Cambios guardados.')
+    } catch (err) { setError((err as Error).message) } finally { setSaving(false) }
   }
 
   const togglePublish = async () => {
-    setError('')
+    setPublishing(true); setError('')
     try {
       const updated = await adminApi.updateCourse(course.id, { isPublished: !course.isPublished })
-      onUpdated({ ...course, ...updated })
-    } catch (err: any) {
-      setError(err.message)
-    }
+      onUpdated({ ...course, ...updated }, course.isPublished ? 'Curso despublicado: ya no se ve en la página.' : 'Curso publicado.')
+    } catch (err) { setError((err as Error).message) } finally { setPublishing(false) }
   }
 
   return (
-    <form onSubmit={handleSave} className="hud-panel hud-static p-7 space-y-5 h-fit" style={{
-      background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-      '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-      '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-    } as React.CSSProperties}>
-      <div className="flex items-center justify-between">
-        <h2 className="font-display" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-          Editar curso
-        </h2>
-        <StatusBadge published={course.isPublished} />
-      </div>
-
-      <AdminInput label="Título" value={title} onChange={setTitle} isDark={isDark} />
-      <AdminInput label="Slug" value={slug} onChange={setSlug} isDark={isDark} />
-      <AdminTextarea label="Descripción" value={description} onChange={setDescription} isDark={isDark} rows={3} />
-      <AdminSelect label="Dificultad" value={difficulty} onChange={v => setDifficulty(v as AdminCourse['difficulty'])} isDark={isDark} options={DIFFICULTIES} />
-      <AdminInput
-        label="Estándar de referencia"
-        value={standardReference}
-        onChange={setStandardReference}
-        isDark={isDark}
-        placeholder="OWASP Top 10:2025 · A01"
-        hint="Se muestra en la tarjeta y la página del curso. Déjalo vacío si el curso no sigue un estándar."
-      />
-
-      {error && <ErrorBanner message={error} isDark={isDark} />}
-
-      <div className="flex items-center gap-3 flex-wrap">
-        <button type="submit" disabled={saving} className="btn-neon px-6 py-2.5 rounded-xl text-[0.875rem] disabled:opacity-50">
-          {saving ? 'Guardando…' : 'Guardar cambios'}
-        </button>
-        <button type="button" onClick={togglePublish} className="btn-ghost-light px-5 py-2.5 rounded-xl text-[0.875rem]">
-          {course.isPublished ? 'Despublicar' : 'Publicar'}
-        </button>
-        <button
-          type="button"
-          onClick={onDeleteClick}
-          className="ml-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.8125rem] font-medium"
-          style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
-        >
-          <IconTrash size={13} />
-          Borrar curso
-        </button>
-      </div>
-    </form>
+    <section aria-labelledby="datos-curso">
+      <SectionTitle id="datos-curso">Datos del curso</SectionTitle>
+      <form onSubmit={handleSave} className="space-y-4 mt-4">
+        <AdminInput label="Título" value={title} onChange={setTitle} />
+        <AdminInput label="Slug" hint="La dirección del curso. Si la cambias, los enlaces viejos dejan de funcionar." value={slug} onChange={setSlug} />
+        <AdminTextarea label="Descripción" value={description} onChange={setDescription} rows={3} />
+        <AdminSelect label="Dificultad" value={difficulty} onChange={v => setDifficulty(v as AdminCourse['difficulty'])} options={DIFFICULTIES} />
+        <AdminInput label="Estándar de referencia" value={standardReference} onChange={setStandardReference} placeholder="OWASP Top 10:2025 · A01"
+          hint="Se muestra en la tarjeta y la página del curso. Déjalo vacío si el curso no sigue un estándar." />
+        {error && <ErrorBanner message={error} />}
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" disabled={saving} className="adm-button">{saving ? 'Guardando…' : 'Guardar cambios'}</button>
+          <button type="button" disabled={publishing} onClick={togglePublish} className="adm-btn-line">
+            {publishing ? 'Un momento…' : course.isPublished ? 'Despublicar' : 'Publicar'}
+          </button>
+        </div>
+      </form>
+    </section>
   )
 }
 
-function NewModuleForm({
-  isDark, courseId, nextPosition, onCreated,
-}: { isDark: boolean; courseId: string; nextPosition: number; onCreated: (m: AdminModule) => void }) {
+function NewModuleForm({ courseId, nextPosition, onCreated }: { courseId: string; nextPosition: number; onCreated: (m: AdminModule) => void }) {
   const [title, setTitle] = useState('')
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
@@ -234,39 +140,23 @@ function NewModuleForm({
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const handleTitleChange = (v: string) => {
-    setTitle(v)
-    if (!slugTouched) setSlug(slugify(v))
-  }
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
-    setLoading(true)
+    setError(''); setLoading(true)
     try {
-      const module = await adminApi.createModule(courseId, { slug, title, description: description || undefined, position: Number(position) })
-      onCreated(module)
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
-    }
+      const created = await adminApi.createModule(courseId, { slug, title, description: description || undefined, position: Number(position) })
+      onCreated(created)
+    } catch (err) { setError((err as Error).message) } finally { setLoading(false) }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="hud-panel hud-static p-6 space-y-4 mb-4" style={{
-      background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-      '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-      '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-    } as React.CSSProperties}>
-      <AdminInput label="Título" value={title} onChange={handleTitleChange} isDark={isDark} placeholder="Reconocimiento y Escaneo" />
-      <AdminInput label="Slug" value={slug} onChange={v => { setSlug(v); setSlugTouched(true) }} isDark={isDark} />
-      <AdminTextarea label="Descripción" value={description} onChange={setDescription} isDark={isDark} rows={2} />
-      <AdminInput label="Posición" type="number" value={position} onChange={setPosition} isDark={isDark} />
-      {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button type="submit" disabled={loading} className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] disabled:opacity-50">
-        {loading ? 'Creando…' : 'Crear módulo'}
-      </button>
-    </form>
+    <InsetForm label="Nuevo módulo" onSubmit={handleSubmit}>
+      <AdminInput label="Título" value={title} onChange={v => { setTitle(v); if (!slugTouched) setSlug(slugify(v)) }} placeholder="Reconocimiento y escaneo" />
+      <AdminInput label="Slug" value={slug} onChange={v => { setSlug(v); setSlugTouched(true) }} />
+      <AdminTextarea label="Descripción" value={description} onChange={setDescription} rows={2} />
+      <AdminInput label="Posición" type="number" value={position} onChange={setPosition} />
+      {error && <ErrorBanner message={error} />}
+      <button type="submit" disabled={loading || !title.trim() || !slug.trim()} className="adm-button">{loading ? 'Creando…' : 'Crear módulo'}</button>
+    </InsetForm>
   )
 }

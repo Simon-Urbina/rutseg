@@ -1,66 +1,53 @@
 import { useState } from 'react'
 import { adminApi, type AdminQuestion, type AdminOption } from '../../lib/adminApi'
 import { AdminInput, AdminTextarea, AdminSelect, ErrorBanner } from './AdminFormControls'
-import { IconPlus, IconTrash, IconCheck } from './AdminIcons'
+import { IconPlus, IconTrash } from './AdminIcons'
 import ConfirmDeleteModal from './ConfirmDeleteModal'
 
 interface Props {
   order: number
   labId: string
   question: AdminQuestion | null
-  isDark: boolean
+  isDark?: boolean
   onSaved: (q: AdminQuestion) => void
   onDeleted: () => void
+  /** Mensaje corto después de guardar (lo leen los lectores de pantalla). */
+  onStatus?: (message: string) => void
 }
 
 type QuestionType = 'multiple_choice' | 'activity_response'
+const TYPE_LABEL: Record<QuestionType, string> = { multiple_choice: 'Opción múltiple', activity_response: 'Actividad práctica' }
 
-export default function QuestionEditor({ order, labId, question, isDark, onSaved, onDeleted }: Props) {
+function Kicker({ children }: { children: React.ReactNode }) {
+  return <p className="m-0 text-[0.85rem] font-semibold" style={{ color: 'var(--adm-cyan)' }}>{children}</p>
+}
+
+/** Una casilla del quiz: vacía, eligiendo el tipo, nueva, cerrada o abierta para editar. */
+export default function QuestionEditor({ order, labId, question, onSaved, onDeleted, onStatus }: Props) {
   const [collapsed, setCollapsed] = useState(!!question)
   const [pickingType, setPickingType] = useState(false)
   const [draftType, setDraftType] = useState<QuestionType | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
-
-  const boxStyle = {
-    background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-    border: '1px solid rgba(26,63,150,0.14)',
-  }
-  const hudStyle = {
-    background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-    '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-    '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-  } as React.CSSProperties
+  const status = onStatus ?? (() => {})
 
   if (!question && !pickingType) {
     return (
-      <button
-        onClick={() => setPickingType(true)}
-        className="w-full flex items-center justify-center gap-2 px-5 py-6 rounded-xl text-[0.875rem] font-medium transition-all"
-        style={{ ...boxStyle, color: isDark ? '#7B9FE8' : '#1A3F96', borderStyle: 'dashed' }}
-      >
+      <button type="button" onClick={() => setPickingType(true)} className="adm-slot">
         <IconPlus size={13} />
-        Agregar pregunta {order}
+        Agregar la pregunta {order}
       </button>
     )
   }
 
   if (!question && pickingType && !draftType) {
     return (
-      <div className="hud-panel hud-static p-6 space-y-4" style={hudStyle}>
-        <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-          Pregunta {order} — elige el tipo
-        </p>
+      <div className="py-4 px-5 border-l-[3px] border-[var(--adm-cyan)] space-y-3">
+        <p className="m-0 font-semibold" style={{ color: 'var(--adm-text)' }}>Pregunta {order}: ¿de qué tipo?</p>
         <div className="flex gap-3 flex-wrap">
-          <button onClick={() => setDraftType('multiple_choice')} className="btn-ghost-light px-5 py-3 rounded-xl text-[0.875rem]">
-            Opción múltiple
-          </button>
-          <button onClick={() => setDraftType('activity_response')} className="btn-ghost-light px-5 py-3 rounded-xl text-[0.875rem]">
-            Actividad práctica
-          </button>
+          <button type="button" onClick={() => setDraftType('multiple_choice')} className="adm-btn-line">Opción múltiple</button>
+          <button type="button" onClick={() => setDraftType('activity_response')} className="adm-btn-line">Actividad práctica</button>
+          <button type="button" onClick={() => setPickingType(false)} className="adm-text-btn">Cancelar</button>
         </div>
-        <button onClick={() => setPickingType(false)} className="text-[0.8125rem] underline" style={{ color: '#4A70CC' }}>
-          Cancelar
-        </button>
       </div>
     )
   }
@@ -71,55 +58,45 @@ export default function QuestionEditor({ order, labId, question, isDark, onSaved
         labId={labId}
         order={order}
         questionType={draftType}
-        isDark={isDark}
-        onCreated={q => { onSaved(q); setPickingType(false); setDraftType(null) }}
+        onCreated={q => { onSaved(q); setPickingType(false); setDraftType(null); status(`Pregunta ${order} creada.`) }}
         onCancel={() => { setDraftType(null); setPickingType(false) }}
       />
     )
   }
 
   if (question && collapsed) {
+    const incomplete = question.questionType === 'multiple_choice' ? question.options.length < 2 || !question.options.some(o => o.isCorrect) : !question.activity
     return (
-      <div className="hud-panel hud-static flex items-center justify-between gap-4 p-5" style={hudStyle}>
-        <div>
-          <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase mb-1" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-            Pregunta {order} · {question.questionType === 'multiple_choice' ? 'Opción múltiple' : 'Actividad práctica'}
-          </p>
-          <p className="text-[0.875rem]" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>{question.questionText}</p>
+      <div className="adm-card flex items-center justify-between gap-4 px-5 py-4">
+        <div className="min-w-0">
+          <Kicker>Pregunta {order} · {TYPE_LABEL[question.questionType as QuestionType]}{incomplete ? ' · incompleta' : ''}</Kicker>
+          <p className="m-0 mt-0.5 [overflow-wrap:anywhere]" style={{ color: 'var(--adm-text)' }}>{question.questionText}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <button onClick={() => setCollapsed(false)} className="btn-ghost-light px-4 py-2 rounded-lg text-[0.8125rem]">
-            Editar
-          </button>
-          <button
-            onClick={() => setDeleteOpen(true)}
-            className="flex items-center justify-center w-9 h-9 rounded-lg"
-            style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
-          >
+          <button type="button" onClick={() => setCollapsed(false)} className="adm-btn-line" aria-label={`Editar la pregunta ${order}`}>Editar</button>
+          <button type="button" onClick={() => setDeleteOpen(true)} className="adm-icon-btn" data-tone="bad" aria-label={`Borrar la pregunta ${order}`}>
             <IconTrash size={13} />
           </button>
         </div>
         <ConfirmDeleteModal
           open={deleteOpen}
           title={`la pregunta ${order}`}
+          warningDetail="Se borran sus opciones o su actividad, y las respuestas guardadas."
           onCancel={() => setDeleteOpen(false)}
-          onConfirm={async () => { await adminApi.deleteQuestion(question.id); onDeleted() }}
+          onConfirm={async () => { await adminApi.deleteQuestion(question.id); setDeleteOpen(false); onDeleted() }}
         />
       </div>
     )
   }
 
   return (
-    <ExistingQuestionEditor question={question!} order={order} isDark={isDark} onSaved={onSaved} onCollapse={() => setCollapsed(true)} />
+    <ExistingQuestionEditor question={question!} order={order} onSaved={onSaved} onStatus={status} onCollapse={() => setCollapsed(true)} />
   )
 }
 
 function NewQuestionForm({
-  labId, order, questionType, isDark, onCreated, onCancel,
-}: {
-  labId: string; order: number; questionType: QuestionType; isDark: boolean
-  onCreated: (q: AdminQuestion) => void; onCancel: () => void
-}) {
+  labId, order, questionType, onCreated, onCancel,
+}: { labId: string; order: number; questionType: QuestionType; onCreated: (q: AdminQuestion) => void; onCancel: () => void }) {
   const [questionText, setQuestionText] = useState('')
   const [explanation, setExplanation] = useState('')
   const [error, setError] = useState('')
@@ -127,92 +104,62 @@ function NewQuestionForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
-    setLoading(true)
+    setError(''); setLoading(true)
     try {
-      const question = await adminApi.createQuestion(labId, {
-        questionOrder: order, questionType, questionText, explanation: explanation || undefined,
-      })
+      const question = await adminApi.createQuestion(labId, { questionOrder: order, questionType, questionText, explanation: explanation || undefined })
       onCreated({ ...question, options: [], activity: null })
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
-    }
+    } catch (err) { setError((err as Error).message) } finally { setLoading(false) }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="hud-panel hud-static p-6 space-y-4" style={{
-      background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-      '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-      '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-    } as React.CSSProperties}>
-      <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        Pregunta {order} — {questionType === 'multiple_choice' ? 'Opción múltiple' : 'Actividad práctica'}
-      </p>
-      <AdminInput label="Texto de la pregunta" value={questionText} onChange={setQuestionText} isDark={isDark} />
-      <AdminTextarea label="Explicación (se muestra tras responder)" value={explanation} onChange={setExplanation} isDark={isDark} rows={2} />
-      {error && <ErrorBanner message={error} isDark={isDark} />}
-      <div className="flex items-center gap-3">
-        <button type="submit" disabled={loading} className="btn-neon px-5 py-2.5 rounded-xl text-[0.8125rem] disabled:opacity-50">
-          {loading ? 'Creando…' : 'Crear pregunta'}
-        </button>
-        <button type="button" onClick={onCancel} className="text-[0.8125rem] underline" style={{ color: '#4A70CC' }}>
-          Cancelar
-        </button>
+    <form onSubmit={handleSubmit} className="adm-card p-5 space-y-4" aria-label={`Nueva pregunta ${order}`}>
+      <Kicker>Pregunta {order} · {TYPE_LABEL[questionType]}</Kicker>
+      <AdminInput label="Texto de la pregunta" value={questionText} onChange={setQuestionText} />
+      <AdminTextarea label="Explicación" hint="Se muestra después de responder." value={explanation} onChange={setExplanation} rows={2} />
+      {error && <ErrorBanner message={error} />}
+      <div className="flex items-center gap-4">
+        <button type="submit" disabled={loading || !questionText.trim()} className="adm-button">{loading ? 'Creando…' : 'Crear pregunta'}</button>
+        <button type="button" onClick={onCancel} className="adm-text-btn">Cancelar</button>
       </div>
     </form>
   )
 }
 
 function ExistingQuestionEditor({
-  question, order, isDark, onSaved, onCollapse,
-}: { question: AdminQuestion; order: number; isDark: boolean; onSaved: (q: AdminQuestion) => void; onCollapse: () => void }) {
+  question, order, onSaved, onStatus, onCollapse,
+}: { question: AdminQuestion; order: number; onSaved: (q: AdminQuestion) => void; onStatus: (m: string) => void; onCollapse: () => void }) {
   const [questionText, setQuestionText] = useState(question.questionText)
   const [explanation, setExplanation] = useState(question.explanation ?? '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
   const handleSaveText = async () => {
-    setSaving(true)
-    setError('')
+    setSaving(true); setError('')
     try {
       const updated = await adminApi.updateQuestion(question.id, { questionText, explanation })
       onSaved({ ...question, ...updated, options: question.options, activity: question.activity })
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setSaving(false)
-    }
+      onStatus(`Pregunta ${order} guardada.`)
+    } catch (err) { setError((err as Error).message) } finally { setSaving(false) }
   }
 
   return (
-    <div className="hud-panel hud-static p-6 space-y-5" style={{
-      background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-      '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-      '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-    } as React.CSSProperties}>
-      <div className="flex items-center justify-between">
-        <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-          Pregunta {order} · {question.questionType === 'multiple_choice' ? 'Opción múltiple' : 'Actividad práctica'}
-        </p>
-        <button onClick={onCollapse} className="text-[0.8125rem] underline" style={{ color: '#4A70CC' }}>
-          Cerrar
-        </button>
+    <div className="adm-card p-5 space-y-4" role="group" aria-label={`Pregunta ${order}`}>
+      <div className="flex items-center justify-between gap-3">
+        <Kicker>Pregunta {order} · {TYPE_LABEL[question.questionType as QuestionType]}</Kicker>
+        <button type="button" onClick={onCollapse} className="adm-text-btn">Cerrar</button>
       </div>
+      <AdminInput label="Texto de la pregunta" value={questionText} onChange={setQuestionText} />
+      <AdminTextarea label="Explicación" hint="Se muestra después de responder." value={explanation} onChange={setExplanation} rows={2} />
+      {error && <ErrorBanner message={error} />}
+      <button type="button" onClick={handleSaveText} disabled={saving} className="adm-btn-line">{saving ? 'Guardando…' : 'Guardar texto'}</button>
 
-      <AdminInput label="Texto de la pregunta" value={questionText} onChange={setQuestionText} isDark={isDark} />
-      <AdminTextarea label="Explicación" value={explanation} onChange={setExplanation} isDark={isDark} rows={2} />
-      {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button onClick={handleSaveText} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[0.8125rem] disabled:opacity-50">
-        {saving ? 'Guardando…' : 'Guardar texto'}
-      </button>
-
-      {question.questionType === 'multiple_choice' ? (
-        <OptionsEditor question={question} isDark={isDark} onChanged={opts => onSaved({ ...question, options: opts })} />
-      ) : (
-        <ActivityEditor question={question} isDark={isDark} onChanged={activity => onSaved({ ...question, activity })} />
-      )}
+      <div className="pt-4 border-t border-[var(--adm-line)]">
+        {question.questionType === 'multiple_choice' ? (
+          <OptionsEditor question={question} onChanged={opts => onSaved({ ...question, options: opts })} />
+        ) : (
+          <ActivityEditor question={question} onStatus={onStatus} onChanged={activity => onSaved({ ...question, activity })} />
+        )}
+      </div>
     </div>
   )
 }
@@ -230,9 +177,7 @@ function lengthWarning(options: AdminOption[]): string | null {
   return null
 }
 
-function OptionsEditor({
-  question, isDark, onChanged,
-}: { question: AdminQuestion; isDark: boolean; onChanged: (options: AdminOption[]) => void }) {
+function OptionsEditor({ question, onChanged }: { question: AdminQuestion; onChanged: (options: AdminOption[]) => void }) {
   const [error, setError] = useState('')
 
   const handleAdd = async () => {
@@ -242,9 +187,7 @@ function OptionsEditor({
         optionOrder: question.options.length + 1, optionText: 'Nueva opción', isCorrect: question.options.length === 0,
       })
       onChanged([...question.options, option])
-    } catch (err: any) {
-      setError(err.message)
-    }
+    } catch (err) { setError((err as Error).message) }
   }
 
   const handleTextChange = (id: string, text: string) => {
@@ -252,11 +195,8 @@ function OptionsEditor({
   }
 
   const handleTextBlur = async (option: AdminOption) => {
-    try {
-      await adminApi.updateOption(question.id, option.id, { optionText: option.optionText })
-    } catch (err: any) {
-      setError(err.message)
-    }
+    try { await adminApi.updateOption(question.id, option.id, { optionText: option.optionText }) }
+    catch (err) { setError((err as Error).message) }
   }
 
   const handleMarkCorrect = async (id: string) => {
@@ -264,9 +204,7 @@ function OptionsEditor({
     try {
       await adminApi.updateOption(question.id, id, { isCorrect: true })
       onChanged(question.options.map(o => ({ ...o, isCorrect: o.id === id })))
-    } catch (err: any) {
-      setError(err.message)
-    }
+    } catch (err) { setError((err as Error).message) }
   }
 
   const handleDelete = async (id: string) => {
@@ -274,58 +212,34 @@ function OptionsEditor({
     try {
       await adminApi.deleteOption(question.id, id)
       onChanged(question.options.filter(o => o.id !== id))
-    } catch (err: any) {
-      setError(err.message)
-    }
+    } catch (err) { setError((err as Error).message) }
   }
 
+  const warning = lengthWarning(question.options)
   return (
-    <div className="space-y-3 pt-2" style={{ borderTop: `1px solid ${isDark ? 'rgba(26,63,150,0.14)' : 'rgba(26,63,150,0.10)'}` }}>
-      <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        Opciones — marca la correcta
-      </p>
-      {error && <ErrorBanner message={error} isDark={isDark} />}
-      {question.options.map(option => (
+    <fieldset className="border-0 p-0 m-0 space-y-3">
+      <legend className="font-semibold mb-1" style={{ color: 'var(--adm-text)' }}>Opciones</legend>
+      <p className="m-0 text-[0.85rem]" style={{ color: 'var(--adm-muted)' }}>Marca con el círculo la correcta. Los cambios del texto se guardan al salir del campo.</p>
+      {error && <ErrorBanner message={error} />}
+      {question.options.map((option, i) => (
         <div key={option.id} className="flex items-center gap-3">
-          <button
-            onClick={() => handleMarkCorrect(option.id)}
-            aria-label="Marcar como correcta"
-            className="flex items-center justify-center w-6 h-6 rounded-full shrink-0 transition-colors"
-            style={{
-              border: `2px solid ${option.isCorrect ? '#52ad70' : 'rgba(26,63,150,0.35)'}`,
-              color: '#52ad70',
-              background: option.isCorrect ? 'rgba(82,173,112,0.12)' : 'transparent',
-            }}
-          >
-            {option.isCorrect && <IconCheck size={12} />}
+          <button type="button" onClick={() => handleMarkCorrect(option.id)} className="adm-correct" aria-pressed={option.isCorrect}
+            aria-label={`La opción ${i + 1} es la correcta`}>
+            {option.isCorrect && <span aria-hidden="true">✓</span>}
           </button>
-          <input
-            value={option.optionText}
-            onChange={e => handleTextChange(option.id, e.target.value)}
-            onBlur={() => handleTextBlur(option)}
-            className="tech-input flex-1 min-w-0 px-4 py-2 text-[0.875rem]"
-            style={{ background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff', color: isDark ? '#C8D5EE' : '#0A1545' }}
-          />
-          <button
-            onClick={() => handleDelete(option.id)}
-            disabled={question.options.length <= 2}
-            className="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
-            style={{ color: '#c65b5b', background: 'rgba(198,91,91,0.08)', border: '1px solid rgba(198,91,91,0.25)' }}
-          >
+          <input value={option.optionText} onChange={e => handleTextChange(option.id, e.target.value)} onBlur={() => handleTextBlur(option)}
+            aria-label={`Texto de la opción ${i + 1}${option.isCorrect ? ' (correcta)' : ''}`} className="adm-input !mt-0 flex-1 min-w-0" />
+          <button type="button" onClick={() => handleDelete(option.id)} disabled={question.options.length <= 2} className="adm-icon-btn" data-tone="bad"
+            aria-label={`Borrar la opción ${i + 1}`} title={question.options.length <= 2 ? 'Una pregunta necesita al menos 2 opciones' : undefined}>
             <IconTrash size={13} />
           </button>
         </div>
       ))}
-      {lengthWarning(question.options) && (
-        <p className="text-[0.75rem] rounded-lg px-3 py-2" style={{ color: isDark ? '#F5C500' : '#7A6400', background: 'rgba(245,197,0,0.08)', border: '1px solid rgba(245,197,0,0.3)' }}>
-          {lengthWarning(question.options)}
-        </p>
-      )}
-      <button onClick={handleAdd} className="flex items-center gap-2 text-[0.8125rem] font-medium" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        <IconPlus size={12} />
-        Agregar opción
+      {warning && <p className="adm-note m-0 text-[0.9rem]" data-severity="ojo" style={{ color: 'var(--adm-text)' }}>{warning}</p>}
+      <button type="button" onClick={handleAdd} className="adm-text-btn inline-flex items-center gap-2 no-underline">
+        <IconPlus size={12} /> Agregar opción
       </button>
-    </div>
+    </fieldset>
   )
 }
 
@@ -390,8 +304,8 @@ const TYPE_OPTIONS = [
 const pretty = (v: unknown) => JSON.stringify(v ?? {}, null, 2)
 
 function ActivityEditor({
-  question, isDark, onChanged,
-}: { question: AdminQuestion; isDark: boolean; onChanged: (activity: AdminQuestion['activity']) => void }) {
+  question, onChanged, onStatus,
+}: { question: AdminQuestion; onChanged: (activity: AdminQuestion['activity']) => void; onStatus: (m: string) => void }) {
   const activity = question.activity
   const [title, setTitle] = useState(activity?.title ?? '')
   const [instructionsMarkdown, setInstructionsMarkdown] = useState(activity?.instructionsMarkdown ?? '')
@@ -415,8 +329,7 @@ function ActivityEditor({
   }
 
   const handleSave = async () => {
-    setSaving(true)
-    setError('')
+    setSaving(true); setError('')
     try {
       let config: Record<string, unknown> = isTerminal && terminalOutput.trim() ? { output: terminalOutput.replace(/\s+$/, '') } : {}
       let solution: Record<string, unknown> = {}
@@ -435,70 +348,38 @@ function ActivityEditor({
       if (activity) {
         const updated = await adminApi.updateActivity(activity.id, data)
         onChanged({ ...activity, ...updated })
+        onStatus('Actividad guardada.')
       } else {
         const created = await adminApi.createActivity(question.id, data)
         onChanged(created)
+        onStatus('Actividad creada.')
       }
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setSaving(false)
-    }
+    } catch (err) { setError((err as Error).message) } finally { setSaving(false) }
   }
 
   return (
-    <div className="space-y-4 pt-2" style={{ borderTop: `1px solid ${isDark ? 'rgba(26,63,150,0.14)' : 'rgba(26,63,150,0.10)'}` }}>
-      <p className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        Actividad práctica
-      </p>
-      <AdminSelect label="Tipo de actividad" value={activityType} onChange={setActivityType} isDark={isDark} options={TYPE_OPTIONS} />
-      <AdminInput label="Título de la actividad" value={title} onChange={setTitle} isDark={isDark} />
-      <AdminTextarea
-        label="Instrucciones"
-        hint='Admite Markdown: encabezados, bloques de código con ```bash, listas y negrita — igual que el contenido del laboratorio.'
-        value={instructionsMarkdown}
-        onChange={setInstructionsMarkdown}
-        isDark={isDark}
-        rows={5}
-        mono
-      />
+    <div className="space-y-4">
+      <p className="m-0 font-semibold" style={{ color: 'var(--adm-text)' }}>Actividad práctica</p>
+      <AdminSelect label="Tipo de actividad" value={activityType} onChange={setActivityType} options={TYPE_OPTIONS} />
+      <AdminInput label="Título de la actividad" value={title} onChange={setTitle} />
+      <AdminTextarea label="Instrucciones" hint="Admite Markdown, igual que el contenido del laboratorio." value={instructionsMarkdown} onChange={setInstructionsMarkdown} rows={5} mono />
       {isTerminal ? (
         <>
-          <AdminInput label="Comando esperado" value={expectedActionKey} onChange={setExpectedActionKey} isDark={isDark} placeholder="nmap -sV 10.10.10.1" />
-          <AdminTextarea
-            label="Otros comandos válidos"
-            hint="Uno por línea. Por ejemplo, el mismo comando con las opciones en otro orden."
-            value={accepted}
-            onChange={setAccepted}
-            isDark={isDark}
-            rows={3}
-            mono
-          />
-          <AdminTextarea
-            label="Salida simulada del comando (opcional)"
-            hint="Lo que la terminal muestra cuando el comando es correcto, por ejemplo el resultado de nmap. Si queda vacío, solo se muestra el mensaje de éxito."
-            value={terminalOutput}
-            onChange={setTerminalOutput}
-            isDark={isDark}
-            rows={6}
-            mono
-          />
+          <AdminInput label="Comando esperado" value={expectedActionKey} onChange={setExpectedActionKey} placeholder="nmap -sV 10.10.10.1" />
+          <AdminTextarea label="Otros comandos válidos" hint="Uno por línea. Por ejemplo, el mismo comando con las opciones en otro orden." value={accepted} onChange={setAccepted} rows={3} mono />
+          <AdminTextarea label="Salida simulada del comando (opcional)" hint="Lo que muestra la terminal cuando el comando es correcto. Si queda vacía, solo se muestra el mensaje de éxito." value={terminalOutput} onChange={setTerminalOutput} rows={6} mono />
         </>
       ) : (
         <>
-          <button type="button" onClick={useTemplate} className="btn-ghost-light px-4 py-2 rounded-xl text-[0.75rem]">
-            Cargar plantilla de este tipo
-          </button>
-          <AdminTextarea label="Configuración (la ve el estudiante, JSON)" value={configText} onChange={setConfigText} isDark={isDark} rows={8} mono />
-          <AdminTextarea label="Solución (privada, JSON)" hint="Nunca se envía al navegador: solo el servidor la usa para validar." value={solutionText} onChange={setSolutionText} isDark={isDark} rows={6} mono />
+          <button type="button" onClick={useTemplate} className="adm-btn-line">Cargar la plantilla de este tipo</button>
+          <AdminTextarea label="Configuración (JSON)" hint="La ve el estudiante." value={configText} onChange={setConfigText} rows={8} mono />
+          <AdminTextarea label="Solución (JSON, privada)" hint="Nunca se envía al navegador: solo el servidor la usa para validar." value={solutionText} onChange={setSolutionText} rows={6} mono />
         </>
       )}
-      <AdminInput label="Pista (aparece tras 2 intentos fallidos)" value={hint} onChange={setHint} isDark={isDark} placeholder="Revisa qué parte de la URL identifica el recurso." />
-      <AdminInput label="Mensaje de éxito" value={successFeedback} onChange={setSuccessFeedback} isDark={isDark} placeholder="¡Correcto! ..." />
-      {error && <ErrorBanner message={error} isDark={isDark} />}
-      <button onClick={handleSave} disabled={saving} className="btn-ghost-light px-5 py-2 rounded-xl text-[0.8125rem] disabled:opacity-50">
-        {saving ? 'Guardando…' : activity ? 'Guardar actividad' : 'Crear actividad'}
-      </button>
+      <AdminInput label="Pista" hint="Aparece después de 2 intentos fallidos." value={hint} onChange={setHint} placeholder="Revisa qué parte de la URL identifica el recurso." />
+      <AdminInput label="Mensaje de éxito" value={successFeedback} onChange={setSuccessFeedback} placeholder="Correcto: …" />
+      {error && <ErrorBanner message={error} />}
+      <button type="button" onClick={handleSave} disabled={saving} className="adm-button">{saving ? 'Guardando…' : activity ? 'Guardar actividad' : 'Crear actividad'}</button>
     </div>
   )
 }

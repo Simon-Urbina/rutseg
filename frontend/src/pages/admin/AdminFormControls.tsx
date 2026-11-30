@@ -1,94 +1,86 @@
-import type { ChangeEvent } from 'react'
+import { useId, type ChangeEvent } from 'react'
 
+/**
+ * Campos del panel con el estilo nuevo (§6): etiqueta visible unida a su campo, pista debajo de la
+ * etiqueta y colores del tema (`styles/admin.css`). `isDark` se conserva por compatibilidad; los
+ * colores salen de las variables `--adm-*`.
+ */
 interface FieldProps {
   label: string
-  isDark: boolean
+  isDark?: boolean
   hint?: string
 }
 
-export function AdminInput({
-  label, value, onChange, isDark, placeholder, hint, type = 'text',
-}: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; type?: string }) {
+function Label({ id, label, hint }: { id: string; label: string; hint?: string }) {
   return (
-    <div className="space-y-1.5">
-      <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        {label}
-      </label>
+    <>
+      <label htmlFor={id} className="block font-semibold" style={{ color: 'var(--adm-text)' }}>{label}</label>
+      {hint && <p id={`${id}-pista`} className="m-0 text-[0.85rem]" style={{ color: 'var(--adm-muted)' }}>{hint}</p>}
+    </>
+  )
+}
+
+export function AdminInput({
+  label, value, onChange, placeholder, hint, type = 'text',
+}: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; type?: string }) {
+  const id = useId()
+  return (
+    <div className="space-y-1">
+      <Label id={id} label={label} hint={hint} />
       <input
+        id={id}
         type={type}
         value={value}
         onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="tech-input w-full px-4 py-2.5 text-[0.875rem]"
-        style={{
-          background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
-          color: isDark ? '#C8D5EE' : '#0A1545',
-        }}
+        aria-describedby={hint ? `${id}-pista` : undefined}
+        className="adm-input"
       />
-      {hint && <p className="text-[0.75rem]" style={{ color: '#4A70CC' }}>{hint}</p>}
     </div>
   )
 }
 
 export function AdminTextarea({
-  label, value, onChange, isDark, placeholder, hint, rows = 6, mono = false,
+  label, value, onChange, placeholder, hint, rows = 6, mono = false,
 }: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; rows?: number; mono?: boolean }) {
+  const id = useId()
   return (
-    <div className="space-y-1.5">
-      <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        {label}
-      </label>
-      {hint && <p className="text-[0.75rem] mb-1" style={{ color: '#4A70CC' }}>{hint}</p>}
+    <div className="space-y-1">
+      <Label id={id} label={label} hint={hint} />
       <textarea
+        id={id}
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className={`tech-input w-full px-4 py-3 text-[0.875rem] resize-y ${mono ? 'font-mono' : ''}`}
-        style={{
-          background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
-          color: isDark ? '#C8D5EE' : '#0A1545',
-        }}
+        aria-describedby={hint ? `${id}-pista` : undefined}
+        className={`adm-input resize-y ${mono ? 'font-mono text-[0.85rem]' : ''}`}
       />
     </div>
   )
 }
 
 export function AdminSelect({
-  label, value, onChange, isDark, options,
+  label, value, onChange, options, hint,
 }: FieldProps & { value: string; onChange: (v: string) => void; options: { value: string; label: string }[] }) {
+  const id = useId()
   return (
-    <div className="space-y-1.5">
-      <label className="block font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: isDark ? '#7B9FE8' : '#1A3F96' }}>
-        {label}
-      </label>
-      <select
-        value={value}
-        onChange={e => onChange(e.target.value)}
-        className="tech-input w-full px-4 py-2.5 text-[0.875rem]"
-        style={{
-          background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
-          color: isDark ? '#C8D5EE' : '#0A1545',
-        }}
-      >
+    <div className="space-y-1">
+      <Label id={id} label={label} hint={hint} />
+      <select id={id} value={value} onChange={e => onChange(e.target.value)} className="adm-input adm-select"
+        aria-describedby={hint ? `${id}-pista` : undefined}>
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     </div>
   )
 }
 
-export function ErrorBanner({ message, isDark }: { message: string; isDark: boolean }) {
+/** Error de una acción: se anuncia y dice qué pasó, con ícono y texto. */
+export function ErrorBanner({ message }: { message: string; isDark?: boolean }) {
   return (
-    <div
-      className="flex items-start gap-3 px-4 py-3 rounded-xl"
-      style={{
-        background: isDark ? 'rgba(6,13,31,0.6)' : '#eef0f8',
-        border: '1px solid rgba(26,63,150,0.25)',
-        borderLeft: '3px solid #1A3F96',
-      }}
-    >
-      <span className="font-mono text-xs mt-0.5 text-error">ERR</span>
-      <p className="text-[0.875rem]" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>{message}</p>
+    <div role="alert" className="adm-note flex items-start gap-3" data-severity="mal">
+      <span aria-hidden="true" className="adm-tag-icon shrink-0 mt-0.5" style={{ background: 'var(--adm-bad)', color: 'var(--adm-bg)' }}>!</span>
+      <p className="m-0" style={{ color: 'var(--adm-text)' }}>{message}</p>
     </div>
   )
 }

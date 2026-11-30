@@ -188,3 +188,29 @@ html:not(.dark) {
 .adm-bar { height: 8px; border-radius: 999px; background: var(--adm-line); overflow: hidden; }
 .adm-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--adm-cyan); }
 .adm-bar[data-done='true'] > span { background: var(--adm-good); }
+
+/* Contenido (cursos, módulos, labs) */
+html.dark .adm-page { color-scheme: dark; }
+html:not(.dark) .adm-page { color-scheme: light; }
+.adm-select { appearance: auto; }
+.adm-select option { background: var(--adm-surface); color: var(--adm-text); }
+.adm-slot {
+  display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px;
+  padding: 18px; border: 1px dashed var(--adm-line); border-radius: 14px;
+  background: transparent; color: var(--adm-cyan); font-weight: 600;
+}
+.adm-slot:hover { border-color: var(--adm-cyan); }
+.adm-slot:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: 2px; }
+.adm-icon-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border-radius: 10px; border: 1px solid var(--adm-line); background: transparent; color: var(--adm-text);
+}
+.adm-icon-btn[data-tone='bad'] { color: var(--adm-bad); border-color: var(--adm-bad); }
+.adm-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.adm-icon-btn:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: 2px; }
+.adm-correct {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 999px;
+  border: 2px solid var(--adm-line); background: transparent; color: var(--adm-bg); font-weight: 700; font-size: 0.8rem;
+}
+.adm-correct[aria-pressed='true'] { border-color: var(--adm-good); background: var(--adm-good); }
+.adm-correct:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: 2px; }
