@@ -638,14 +638,18 @@ CREATE INDEX IF NOT EXISTS idx_user_laboratory_views_lab ON user_laboratory_view
 CREATE TABLE IF NOT EXISTS learning_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  course_id uuid NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  course_id uuid REFERENCES courses(id) ON DELETE CASCADE,  -- nulo: pregunta a Uchi fuera de un lab
   event_type VARCHAR(30) NOT NULL,
   metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  CONSTRAINT learning_events_type_chk CHECK (event_type IN ('course_enrolled', 'course_abandoned'))
+  CONSTRAINT learning_events_type_chk CHECK (event_type IN (
+    'course_enrolled', 'course_abandoned',
+    -- §6 (2026-11-30): tiempo en el lab, terminal abierta, preguntas a Uchi (sin texto) y pistas mostradas
+    'lab_time', 'terminal_opened', 'uchi_question', 'hint_shown'))
 );
 CREATE INDEX IF NOT EXISTS idx_learning_events_course_type ON learning_events(course_id, event_type);
 CREATE INDEX IF NOT EXISTS idx_learning_events_user ON learning_events(user_id);
+CREATE INDEX IF NOT EXISTS idx_learning_events_type_time ON learning_events(event_type, created_at);
 
 REVOKE ALL ON TABLE user_laboratory_views FROM anon, authenticated;
 REVOKE ALL ON TABLE learning_events FROM anon, authenticated;

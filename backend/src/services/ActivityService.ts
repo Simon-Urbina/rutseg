@@ -1,5 +1,6 @@
 import { QuestionActivityDAO } from '../daos/QuestionActivityDAO.js'
 import { ActivityActionLogDAO } from '../daos/ActivityActionLogDAO.js'
+import { LearningEventDAO } from '../daos/LearningEventDAO.js'
 import { UserActivityProgressDAO } from '../daos/UserActivityProgressDAO.js'
 import { NotFoundError } from '../utils/errors.js'
 import { generateActivityResponse } from '../utils/response.js'
@@ -75,6 +76,8 @@ export class ActivityService {
     if (!isCorrect && activity.hint) {
       const fails = await ActivityActionLogDAO.countFailed(userId, activityId)
       if (fails >= HINT_AFTER_FAILS) hint = activity.hint
+      // §6: se registra solo la primera vez que aparece, para contar cuántas personas la necesitaron
+      if (fails === HINT_AFTER_FAILS) await LearningEventDAO.recordHintShown(userId, activityId)
     }
 
     return { isCorrect, feedback, generatedResponse, alreadyCompleted: false, nearMiss, hint, details }

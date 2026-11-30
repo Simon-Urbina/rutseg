@@ -82,3 +82,13 @@ export const a11yReportLimiter = rateLimiter({
   keyGenerator: getClientIp,
   message: { error: 'Ya enviaste varios reportes en la última hora. Intenta más tarde o escríbenos al correo de contacto.' },
 })
+
+// §6: eventos de uso del navegador. Por usuario (requireAuth va antes), 60 lotes por hora:
+// un lote sale cada 30 s o cada 20 eventos, así que una persona estudiando no llega al tope.
+export const eventsLimiter = rateLimiter({
+  windowMs: 60 * 60 * 1000,
+  limit: 60,
+  standardHeaders: 'draft-7',
+  keyGenerator: (c) => ((c.var as Record<string, unknown>).user as { id?: string } | undefined)?.id ?? getClientIp(c),
+  message: { error: 'Demasiados eventos en la última hora.' },
+})
