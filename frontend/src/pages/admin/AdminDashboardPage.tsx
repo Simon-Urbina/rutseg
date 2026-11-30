@@ -1,134 +1,81 @@
-import { useNavigate } from 'react-router-dom'
-import { useTheme } from '../../context/ThemeContext'
-import { PageShell } from './AdminCourseDetailPage'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import '@fontsource/bricolage-grotesque/600.css'
+import '@fontsource/bricolage-grotesque/800.css'
+import '../../styles/admin.css'
+import Header from '../../components/Header'
+import { api } from '../../lib/api'
+import { adminApi, type AnalyticsOverview } from '../../lib/adminApi'
+import UrgentList, { type UrgentSource } from './home/UrgentList'
+import WeekSummary from './home/WeekSummary'
+import AdminNav, { type PlatformStats } from './home/AdminNav'
+import type { A11yReportLite, Check, ForumReportLite } from './home/summary'
 
-function IconBook() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-  )
+type Source = UrgentSource | 'parte' | 'cifras'
+const LOADING = { status: 'loading' } as const
+
+const FETCH: Record<Source, () => Promise<unknown>> = {
+  foro: () => api.get<ForumReportLite[]>('/api/admin/forum/reports'),
+  accesibilidad: () => api.get<A11yReportLite[]>('/api/admin/accessibility/reports'),
+  parte: () => adminApi.getAnalyticsOverview('semana'),
+  cifras: () => api.get<PlatformStats>('/api/stats'),
 }
 
-function IconUsers() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-    </svg>
-  )
+function today(): string {
+  const parts = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Bogota' }).formatToParts(new Date())
+  const get = (t: string) => parts.find(p => p.type === t)?.value ?? ''
+  const weekday = get('weekday')
+  return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${get('day')} de ${get('month')}`
 }
 
-function IconChart() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 3v18h18" />
-      <rect x="7" y="13" width="3" height="5" />
-      <rect x="12" y="9" width="3" height="9" />
-      <rect x="17" y="5" width="3" height="13" />
-    </svg>
-  )
-}
-
-const CARDS = [
-  {
-    to: '/admin/courses',
-    title: 'Cursos y contenido',
-    description: 'Cursos, módulos, laboratorios y preguntas de los quizzes.',
-    icon: <IconBook />,
-  },
-  {
-    to: '/admin/users',
-    title: 'Usuarios',
-    description: 'Datos de cuenta, rol y contraseña de los usuarios registrados.',
-    icon: <IconUsers />,
-  },
-  {
-    to: '/admin/analytics',
-    title: 'Estadísticas',
-    description: 'Gráficas y KPIs sobre usuarios, puntos, cursos y actividad de la plataforma.',
-    icon: <IconChart />,
-  },
-  {
-    to: '/admin/foro',
-    title: 'Foro',
-    description: 'Reportes pendientes, comentarios ocultos y baneos del foro.',
-    icon: <IconUsers />,
-  },
-  {
-    to: '/admin/accesibilidad',
-    title: 'Accesibilidad',
-    description: 'Barreras que reportan las personas desde la página de Accesibilidad.',
-    icon: <IconUsers />,
-  },
-  {
-    to: '/admin/analytics#ruta',
-    title: 'La Ruta de cada curso',
-    description: 'En qué laboratorio se quedan los estudiantes, quiénes no han vuelto y qué preguntas les cuestan más.',
-    icon: <IconChart />,
-  },
-]
-
+/**
+ * Inicio del panel (§6, paso 2): lo que hay por atender, lo más importante de la semana y el menú.
+ * Cada parte carga por su cuenta: lo urgente aparece apenas llega y el parte cuando esté listo.
+ */
 export default function AdminDashboardPage() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
-  const navigate = useNavigate()
+  const [forum, setForum] = useState<Check<ForumReportLite[]>>(LOADING)
+  const [a11y, setA11y] = useState<Check<A11yReportLite[]>>(LOADING)
+  const [overview, setOverview] = useState<Check<AnalyticsOverview>>(LOADING)
+  const [stats, setStats] = useState<PlatformStats | null>(null)
+  const alive = useRef(true)
+  const [now] = useState(() => new Date())
+
+  const load = useCallback((source: Source) => {
+    const set = (c: Check<unknown>) => {
+      if (!alive.current) return
+      if (source === 'foro') setForum(c as Check<ForumReportLite[]>)
+      else if (source === 'accesibilidad') setA11y(c as Check<A11yReportLite[]>)
+      else if (source === 'parte') setOverview(c as Check<AnalyticsOverview>)
+      else if (c.status === 'ok') setStats(c.data as PlatformStats)
+    }
+    FETCH[source]().then(data => set({ status: 'ok', data }), () => set({ status: 'error' }))
+  }, [])
+
+  useEffect(() => {
+    alive.current = true
+    ;(['foro', 'accesibilidad', 'parte', 'cifras'] as const).forEach(load)
+    return () => { alive.current = false }
+  }, [load])
+
+  const retry = (source: UrgentSource | 'parte') => {
+    if (source === 'foro') setForum(LOADING)
+    else if (source === 'accesibilidad') setA11y(LOADING)
+    else setOverview(LOADING)
+    load(source)
+  }
 
   return (
-    <PageShell isDark={isDark}>
-      <button
-        onClick={() => navigate(-1)}
-        className="flex items-center gap-1.5 font-mono text-[0.6875rem] tracking-[0.18em] uppercase transition-colors mb-6"
-        style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
-        onMouseEnter={e => (e.currentTarget.style.color = '#2596be')}
-        onMouseLeave={e => (e.currentTarget.style.color = isDark ? '#7290DC' : '#3A5FBB')}
-      >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        Volver
-      </button>
-
-      <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-2" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
-        // panel de administración
-      </p>
-      <h1 className="font-display mb-8" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-        ¿Qué quieres administrar?
-      </h1>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {CARDS.map(card => (
-          <button
-            key={card.to}
-            onClick={() => navigate(card.to)}
-            className="hud-panel flex flex-col items-start gap-3 p-8 text-left"
-            style={{
-              background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-              '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-              '--hud-border-hover': '#1A3F96',
-              '--hud-focus': '#2596be',
-            } as React.CSSProperties}
-          >
-            <div className="flex items-center gap-3">
-              <div
-                className="flex items-center justify-center w-12 h-12 rounded-xl shrink-0"
-                style={{ background: isDark ? 'rgba(37,150,190,0.12)' : 'rgba(26,63,150,0.08)', color: isDark ? '#7B9FE8' : '#1A3F96' }}
-              >
-                {card.icon}
-              </div>
-              <h2 className="font-display" style={{ fontSize: '1.3rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                {card.title}
-              </h2>
-            </div>
-            <p className="text-[0.875rem]" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
-              {card.description}
-            </p>
-          </button>
-        ))}
-      </div>
-    </PageShell>
+    <div className="adm-page">
+      <Header />
+      <main id="contenido" tabIndex={-1} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+        <p className="m-0" style={{ color: 'var(--adm-muted)' }}>{today()} · Panel de RutSeg</p>
+        <UrgentList forum={forum} a11y={a11y} now={now} onRetry={retry} />
+        <WeekSummary overview={overview} onRetry={() => retry('parte')} />
+        <AdminNav
+          stats={stats}
+          forumCount={forum.status === 'ok' ? forum.data.length : null}
+          a11yCount={a11y.status === 'ok' ? a11y.data.length : null}
+        />
+      </main>
+    </div>
   )
 }
