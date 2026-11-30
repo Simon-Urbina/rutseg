@@ -324,6 +324,7 @@ python evals/run_eval.py http://localhost:8002
 | `use-sound` | ^5.0.0 | Reproducción de efectos de sonido con React hooks |
 | `@types/howler` | ^2.2.12 | Tipos TypeScript para Howler.js (peer dep de use-sound) |
 | `recharts` | ^3.10.1 | Gráficas del panel de estadísticas admin (`/admin/analytics`) |
+| `@fontsource/bricolage-grotesque` | ^5.3.0 | Títulos del panel de admin, servida desde RutSeg (sin Google Fonts) |
 | `typescript` | ~5.9.3 | Compilador TypeScript |
 | `eslint` | ^9.39.1 | Linter |
 | `typescript-eslint` | ^8.48.0 | Reglas ESLint para TS |
@@ -515,9 +516,11 @@ Límite de publicaciones (comentarios y respuestas juntos, el admin no tiene): 3
 | GET | `/api/admin/accessibility/reports?estado=todos` | Reportes de barreras de accesibilidad: sin resolver (por defecto) o todos los de los últimos 180 días |
 | POST | `/api/admin/accessibility/reports/:id/resolve` | Marcarlo como resuelto, con `note` opcional |
 | POST | `/api/admin/accessibility/reports/:id/reopen` | Volver a abrirlo |
-| GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | KPIs, retención D1/D7/D30 (con el efecto de las rachas) y 11 gráficas del panel de estadísticas (usuarios, puntos, cursos, actividad) |
+| GET | `/api/admin/analytics?range=7d\|1m\|1y\|5y` | Todas las cifras: KPIs, retención D1/D7/D30 (con el efecto de las rachas), test de perfil, series de tiempo, inscritos, terminación y notas de quiz |
+| GET | `/api/admin/analytics/overview?period=semana\|mes\|todo` | El parte del periodo: titular, lecturas automáticas (qué pasó, si es bueno o malo y qué hacer), las cuatro preguntas y La Ruta de cada curso |
+| POST | `/api/admin/analytics/ask` | Pregúntale a Uchi: pasa la pregunta y las cifras agregadas al chatbot (`CHATBOT_URL`, `ANALYST_SECRET`) y devuelve la respuesta en SSE |
 | GET | `/api/admin/analytics/funnel` | Embudo de abandono: estado de cada estudiante por curso y dónde se quedó |
-| GET | `/api/admin/analytics/funnel/:courseId` | Embudo lab por lab, preguntas con más error y éxito de las actividades de un curso |
+| GET | `/api/admin/analytics/funnel/:courseId` | Embudo lab por lab (con minutos promedio), preguntas con más error, éxito de las actividades y quiénes se quedaron y no han vuelto |
 
 ### Donaciones (`/api/donations`)
 
@@ -624,7 +627,7 @@ Jerarquía principal: `courses → course_modules → laboratories → laborator
 | `league_memberships` | XP semanal, posición final y resultado (sube, se queda, baja, cima) de cada usuario por semana; la liga actual está en `users.league_tier` |
 | `badges` / `user_badges` | Catálogo de insignias (`category`: `liga` = La Ruta, `logro` = los 11 logros) y las que ganó cada usuario, con fecha. Los logros los otorga `award_achievements()` cada vez que el usuario gana XP |
 | `user_laboratory_views` | Quién abrió cada laboratorio y cuándo (analíticas de abandono) |
-| `learning_events` | Inscripciones y abandonos de cursos (se conservan aunque se borre la inscripción) |
+| `learning_events` | Inscripciones, abandonos, tiempo en cada lab, terminal abierta, pistas vistas y preguntas a Uchi (sin el texto); llegan en lote por `POST /api/events` |
 | `user_laboratory_progress` | Mejor puntaje y estado por usuario/laboratorio (`completed` solo con nota ≥ 60 %; si no, `in_progress`) |
 | `course_enrollments` | Inscripciones usuario-curso |
 | `forum_comments` | Comentarios del foro comunitario con soft-delete; `parent_id IS NULL` = raíz, `parent_id = <id>` = respuesta (máx. un nivel). Los hilos pueden llevar `course_id` y `laboratory_id` (un trigger exige que el lab sea del curso y se los quita a las respuestas). `hidden_at`/`hidden_reason` = oculto mientras se revisa |

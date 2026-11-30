@@ -5,6 +5,11 @@
  */
 export const POLICY_VERSION = '2.0'
 export const POLICY_DATE = '29 de noviembre de 2026'
+/**
+ * Último ajuste dentro de la misma versión: aclaraciones que no piden aceptar de nuevo. Si un cambio
+ * sí debe avisarse, se sube POLICY_VERSION (y CURRENT_POLICY_VERSION del backend) en vez de esto.
+ */
+export const POLICY_UPDATED = '30 de noviembre de 2026'
 
 /** Lo principal que cambió en esta versión, para el aviso. */
 export const POLICY_CHANGES: string[] = [

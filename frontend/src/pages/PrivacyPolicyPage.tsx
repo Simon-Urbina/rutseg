@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { POLICY_DATE, POLICY_VERSION } from '../lib/policies'
+import { POLICY_DATE, POLICY_UPDATED, POLICY_VERSION } from '../lib/policies'
 
 const CONTACT = 'jacobitourbinalol@gmail.com'
 
@@ -56,7 +56,7 @@ const DATA: { grupo: string; filas: [string, string, string, string][] }[] = [
     filas: [
       ['Inscripciones, progreso, puntos y certificados', 'Llevar tu avance, entregar el certificado y su enlace de verificación', 'Tu perfil (si es público) y quien tenga el enlace del certificado', 'Mientras tengas cuenta'],
       ['Respuestas de quizzes, intentos en actividades y comandos en la terminal simulada', 'Calificar, darte pistas y saber qué preguntas cuestan más', 'Solo tú y el administrador', 'Mientras tengas cuenta'],
-      ['Labs que abres, cuándo, y retiros de cursos', 'Ver en qué parte de los cursos se detiene la gente para mejorarlos', 'Solo el administrador', 'Mientras tengas cuenta'],
+      ['Labs que abres, cuándo y cuánto tiempo pasas en ellos (solo con la pestaña a la vista), si abres la terminal o ves una pista, si le preguntas algo a Uchi (sin guardar lo que escribes) y retiros de cursos', 'Ver en qué parte de los cursos se detiene la gente y qué ayuda les sirve, para mejorarlos', 'Solo el administrador', 'Mientras tengas cuenta'],
       ['XP por día, racha, ligas, insignias y reto del día', 'Las rachas, las ligas semanales y tu actividad del último año', 'Tu perfil (si es público) y tu grupo de liga', 'Mientras tengas cuenta'],
     ],
   },
@@ -74,7 +74,7 @@ const DATA: { grupo: string; filas: [string, string, string, string][] }[] = [
     grupo: 'Comunicaciones y técnicos',
     filas: [
       ['Registro de correos de recordatorio enviados', 'No mandarte dos veces el mismo recordatorio', 'Solo el administrador', 'Mientras tengas cuenta'],
-      ['Mensajes a Uchi', 'Responderte. Se envían a Groq y no se guardan en RutSeg; el chat se borra al recargar la página', 'Nadie en RutSeg', 'No se guardan'],
+      ['Mensajes a Uchi', 'Responderte. Se envían a Groq y no se guardan en RutSeg (solo queda anotado que hiciste una pregunta y desde qué página, sin el texto); el chat se borra al recargar la página', 'Nadie en RutSeg', 'No se guardan'],
       ['Dirección IP', 'Limitar abusos (cuántas peticiones por minuto) y mantener el servicio. No se guarda en la base de datos', 'Nuestros proveedores, en sus registros técnicos', 'Lo que duren esos registros (días)'],
     ],
   },
@@ -364,6 +364,12 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
           <strong>Versión {POLICY_VERSION} ({POLICY_DATE}):</strong> edad mínima de 14 años con autorización para menores de 18, tabla de datos
           con plazos, encargados y país de cada uno, procedimiento y plazos para ejercer tus derechos, y aceptación explícita de cada versión.
         </p>
+        <p className="mt-3">
+          <strong>Último cambio ({POLICY_UPDATED}), dentro de la versión {POLICY_VERSION}:</strong> en la tabla de datos se detalla lo que
+          anotamos de tu aprendizaje para mejorar los cursos: cuánto tiempo pasas en cada lab con la pestaña a la vista, si abres la
+          terminal o ves una pista, y si le preguntas algo a Uchi, sin guardar lo que le escribes. Lo ve solo el administrador y no cambia
+          tus derechos, por eso no tienes que aceptar la política de nuevo.
+        </p>
       </>
     ),
   },
@@ -436,7 +442,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="flex flex-wrap gap-6 animate-fade-up-4">
               {[
-                { label: 'Última actualización', value: POLICY_DATE },
+                { label: 'Última actualización', value: POLICY_UPDATED },
                 { label: 'Versión', value: POLICY_VERSION },
                 { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
               ].map(({ label, value }) => (
