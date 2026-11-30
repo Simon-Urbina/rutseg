@@ -1,0 +1,73 @@
+/*
+ * Estilo del panel de admin (§6). Nace en Analíticas y se lleva al resto del panel.
+ * Oscuro por defecto; html:not(.dark) es el tema claro (ThemeContext pone la clase `dark`).
+ * Estados: siempre con ícono y texto además del color.
+ */
+html.dark {
+  --adm-bg: #0B1B47;
+  --adm-surface: #122660;
+  --adm-line: #2A3F7E;
+  --adm-text: #E6ECFA;
+  --adm-muted: #A9B8E0;
+  --adm-blue: #6E9BF5;
+  --adm-cyan: #04BCE1;
+  --adm-bad: #FF7A6B;
+  --adm-watch: #FDC010;
+  --adm-good: #5FC48D;
+  --adm-info: #A9B8E0;
+  --adm-on-accent: #07122F;
+  --adm-route-sky: #0E2157;
+  --adm-route-hill: #1F3C86;
+  --adm-route-back: #132A68;
+  --adm-snow: #F4F7FD;
+}
+html:not(.dark) {
+  --adm-bg: #EEF3FC;
+  --adm-surface: #FFFFFF;
+  --adm-line: #C9D6F2;
+  --adm-text: #0A1545;
+  --adm-muted: #3A4F86;
+  --adm-blue: #1E5FD9;
+  --adm-cyan: #0A6E8A;
+  --adm-bad: #C2412F;
+  --adm-watch: #8A6400;
+  --adm-good: #1F7A4D;
+  --adm-info: #3A4F86;
+  --adm-on-accent: #FFFFFF;
+  --adm-route-sky: #DCE6FA;
+  --adm-route-hill: #B9CBF2;
+  --adm-route-back: #CCD9F5;
+  --adm-snow: #FFFFFF;
+}
+
+.adm-page { background: var(--adm-bg); color: var(--adm-text); min-height: 100vh; }
+.adm-display { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; letter-spacing: -0.015em; }
+.adm-muted { color: var(--adm-muted); }
+.adm-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: 16px;
+}
+.adm-note { border-left: 3px solid var(--adm-info); padding: 2px 0 2px 14px; }
+.adm-note[data-severity='mal'] { border-color: var(--adm-bad); }
+.adm-note[data-severity='ojo'] { border-color: var(--adm-watch); }
+.adm-note[data-severity='bien'] { border-color: var(--adm-good); }
+.adm-chip {
+  border: 1px solid var(--adm-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  color: var(--adm-muted);
+  background: transparent;
+}
+.adm-chip[aria-pressed='true'] { background: var(--adm-text); color: var(--adm-bg); border-color: var(--adm-text); font-weight: 700; }
+.adm-chip:focus-visible, .adm-link:focus-visible, .adm-button:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: 2px; }
+.adm-button {
+  border-radius: 10px;
+  background: var(--adm-cyan);
+  color: var(--adm-on-accent);
+  font-weight: 700;
+  padding: 8px 14px;
+}
+.adm-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.adm-link { color: var(--adm-cyan); text-decoration: underline; text-underline-offset: 3px; }
