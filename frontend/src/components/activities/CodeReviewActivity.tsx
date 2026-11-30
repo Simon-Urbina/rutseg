@@ -1,25 +1,29 @@
 import { useState } from 'react'
 import type { ActivityBodyProps } from './types'
 
-/** Revisión de código: clic en la línea vulnerable y elegir el arreglo. */
+/** Revisión de código (o de un texto, como una carta o un informe): clic en la línea con el problema y elegir el arreglo. */
 export default function CodeReviewActivity({ config, pal, busy, done, submit, last }: ActivityBodyProps) {
   const lines: string[] = String(config.code ?? '').split('\n')
   const fixes: { id: string; text: string }[] = config.fixes ?? []
   const [line, setLine] = useState<number | null>(null)
   const [fix, setFix] = useState<string | null>(null)
   const lineOk = last?.details?.lineOk
+  // Para revisar textos: rótulos propios y líneas que se ajustan al ancho
+  const lineLabel: string = config.lineLabel || 'Haz clic en la línea vulnerable'
+  const fixLabel: string = config.fixLabel || 'Elige el arreglo correcto'
+  const wrap = config.wrap === true
 
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[0.8125rem] font-semibold mb-2" style={{ color: pal.text }}>1. Haz clic en la línea vulnerable</p>
+        <p className="text-[0.8125rem] font-semibold mb-2" style={{ color: pal.text }}>1. {lineLabel}</p>
         <div className="rounded-lg overflow-x-auto font-mono text-[0.7812rem]" style={{ background: pal.code, border: `1px solid ${pal.border}` }}>
           {config.language && (
             <div className="px-3 py-1.5 text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: pal.faint, borderBottom: `1px solid ${pal.border}` }}>
               {config.language}
             </div>
           )}
-          <ol className="py-1" aria-label="Código para revisar">
+          <ol className="py-1" aria-label={wrap ? 'Texto para revisar' : 'Código para revisar'}>
             {lines.map((text, i) => {
               const n = i + 1
               const active = line === n
@@ -39,7 +43,7 @@ export default function CodeReviewActivity({ config, pal, busy, done, submit, la
                     }}
                   >
                     <span className="select-none w-6 text-right shrink-0" style={{ color: pal.faint }}>{n}</span>
-                    <span className="whitespace-pre">{text || ' '}</span>
+                    <span className={wrap ? 'whitespace-pre-wrap break-words min-w-0' : 'whitespace-pre'}>{text || ' '}</span>
                   </button>
                 </li>
               )
@@ -49,7 +53,7 @@ export default function CodeReviewActivity({ config, pal, busy, done, submit, la
       </div>
 
       <fieldset disabled={done}>
-        <legend className="text-[0.8125rem] font-semibold mb-2" style={{ color: pal.text }}>2. Elige el arreglo correcto</legend>
+        <legend className="text-[0.8125rem] font-semibold mb-2" style={{ color: pal.text }}>2. {fixLabel}</legend>
         <div className="space-y-2">
           {fixes.map(f => (
             <label

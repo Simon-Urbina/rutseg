@@ -257,5 +257,43 @@
     "esperados": [
       "faq:certificado-valor"
     ]
+  },
+  {
+    "pregunta": "¿dónde veo qué dice la Ley 1273 de delitos informáticos?",
+    "esperados": [
+      "lab:etica-legislacion-ciberseguridad/ley-1273-articulo-por-articulo",
+      "lab:fundamentos-ciberseguridad/etica-y-ley",
+      "curso:etica-legislacion-ciberseguridad"
+    ]
+  },
+  {
+    "pregunta": "¿qué debe tener una carta de autorización para un pentest?",
+    "esperados": [
+      "lab:etica-legislacion-ciberseguridad/carta-de-autorizacion"
+    ]
+  },
+  {
+    "pregunta": "quiero aprender cómo funcionan los programas de bug bounty",
+    "esperados": [
+      "lab:etica-legislacion-ciberseguridad/bug-bounty-y-puerto-seguro"
+    ]
+  },
+  {
+    "pregunta": "¿qué hago si en una prueba encuentro datos personales?",
+    "esperados": [
+      "lab:etica-legislacion-ciberseguridad/datos-personales-en-pruebas"
+    ]
+  },
+  {
+    "pregunta": "¿qué es un CVE y quién lo asigna?",
+    "esperados": [
+      "lab:etica-legislacion-ciberseguridad/divulgacion-coordinada"
+    ]
+  },
+  {
+    "pregunta": "¿hay algún curso sobre ética y leyes de ciberseguridad?",
+    "esperados": [
+      "curso:etica-legislacion-ciberseguridad"
+    ]
   }
 ]

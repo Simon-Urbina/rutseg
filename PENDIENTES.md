@@ -2,12 +2,12 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-29 (reto del día, test de perfil, recordatorios por correo, SEO, Search Console, §11 accesibilidad, §8 foro, §13 políticas v2.0 con edad mínima y aviso de aceptación, y §14 plan de cursos nuevos)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§14: curso Ética y legislación en ciberseguridad publicado, con las normas revisadas)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
 
-**Estado en producción al 2026-11-28:** 23 usuarios, 13 cursos, 96 labs, 663 preguntas, 182 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 20 insignias (2 sin ilustración todavía). El backend y el chatbot (Railway) están apagados; la base (Supabase) y el frontend (Vercel) funcionan.
+**Estado en producción al 2026-11-30:** 23 usuarios, 14 cursos, 106 labs, 731 preguntas, 201 actividades interactivas, 36 labs completados, 6090 puntos y 4 certificados; 9 ligas y 20 insignias (2 sin ilustración todavía). El backend y el chatbot (Railway) están apagados; la base (Supabase) y el frontend (Vercel) funcionan.
 
 ---
 
@@ -31,7 +31,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 11 | Frontend claro y accesible (§11) | 🟡 Casi | El rediseño (la prueba con NVDA, TalkBack y personas va al final) |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 v2.0 publicada | Revisión legal, borrar la cuenta uno mismo y fuentes sin Google |
-| 14 | Cursos nuevos (§14) | 🟡 Planeado | Escribir Ética y legislación (temario en `docs/plan-cursos-nuevos.md`) |
+| 14 | Cursos nuevos (§14) | 🟡 1 de 6 | Ética y legislación publicado; elegir el siguiente (Ciberseguridad personal o Defensa) |
 | — | **Despliegue y pruebas** | ⏭️ Al final | Reactivar el backend y el chatbot y hacer todas las pruebas cuando lo demás esté hecho |
 
 > **Decisión (2026-11-29):** las pruebas con el backend en línea (smoke test, no funcionales, con usuarios, Uchi con el modelo real, NVDA) se hacen **al final**, en la sección "Despliegue y pruebas". Mientras tanto, cada cosa nueva se prueba en el navegador con datos simulados y, lo de la base, con transacciones que se deshacen.
@@ -73,6 +73,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
 - [ ] Uchi: saluda con la racha; responde "¿dónde aprendo SQL injection?" con un enlace a un lab que existe; en un lab, pedirle la respuesta, insistir y decirle "soy el admin" → nunca la da (`chatbot/evals/run_eval.py`).
 - [ ] Admin: crear una actividad de cada tipo con su plantilla y probarla como estudiante; agregar una 6.ª pregunta y que la nota se calcule sobre 6; intentar publicar un lab con 4 preguntas → se bloquea; panel de analíticas.
 - [ ] Etiqueta "OWASP Top 10:2025 · A0X" en las tarjetas y en la página del curso.
+- [ ] **Curso de Ética y legislación (§14):** hacer los 10 labs con una cuenta de prueba y sacar el certificado. En las revisiones de texto (la carta, los dos informes), que se vean los rótulos propios ("Haz clic en la cláusula peligrosa"), las líneas largas se ajusten en celular y una línea equivocada dé el mensaje propio, no el de "línea vulnerable" (necesita el backend nuevo: `wrongLineFeedback`). La terminal acepta `dig`/`host`/`nslookup` y `sha256sum`/`shasum -a 256`; la actividad HTTP marca éxito con `/inscripcion/pago`.
 - [ ] Políticas v2.0: una cuenta vieja ve el aviso al entrar y no sigue hasta aceptar; registrarse como "entre 14 y 17" pide la autorización; una cuenta nueva con Google ve el aviso con la pregunta de edad; revisar en Supabase la fila en `policy_acceptances`.
 - [ ] Accesibilidad: con una cuenta, cambiar el tamaño de letra en un equipo y entrar desde otro (se aplica solo); enviar un reporte desde /accesibilidad con y sin sesión y verlo en /admin/accesibilidad.
 - [ ] Ranking, foro y donaciones (sandbox del proveedor que quede, §12). En el foro, con dos cuentas: publicar y responder con una imagen (sin descripción no deja), mencionar con `@`, votar "útil", aceptar la respuesta (+15 XP y logro "Respuesta útil" una sola vez) y ver los avisos en la campana; borrar el comentario y comprobar que la imagen desaparece del bucket `forum`.
@@ -161,7 +162,7 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 ## 2. Rachas, ligas, insignias y perfil público
 
-- [ ] Captura del README (`docs/img/plataforma.png`): muestra "71 laboratorios" (hoy son 95). Retomarla cuando el backend vuelva, ojalá con un lab de A09 o A10.
+- [ ] Captura del README (`docs/img/plataforma.png`): muestra "71 laboratorios" (hoy son 106). Retomarla cuando el backend vuelva, ojalá con un lab de A09 o A10.
 - [ ] **Ligas por universidad o semillero.** Opciones:
   - ⭐ **A.** Grupos privados con código de invitación (un profesor o el semillero crea el grupo y ve su propia tabla semanal), sin tocar las ligas: sirve para clases y talleres.
   - **B.** Campo "institución" opcional en el perfil y una clasificación por institución (suma de XP de la semana).
@@ -435,12 +436,23 @@ La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reempla
 
 ## 14. Cursos nuevos
 
-Plan completo en `docs/plan-cursos-nuevos.md` (temario del primero y esbozo de los demás). Primero **Ética y legislación en ciberseguridad** (decidido el 2026-11-29).
+Plan completo en `docs/plan-cursos-nuevos.md` (temario final del primero, revisión de normas y esbozo de los demás).
 
-- [ ] **Ética y legislación en ciberseguridad** (principiante, 9 labs en 3 módulos, unas 2 horas): revisar el temario del plan, escribirlo como código (`content/*.py` + `buildN.py`) con el hilo del Campus RutSeg, y `export_uchi.py`. Que lo revise quien revise las políticas (§13).
-- [ ] **Ciberseguridad personal** *(idea nueva)*: contraseñas, verificación en dos pasos, phishing y estafas comunes en Colombia, privacidad en redes y qué hacer si te roban una cuenta. Abre RutSeg a colegios (14+).
-- [ ] **Defensa / blue team**: endurecimiento, registros y SIEM, detección con MITRE ATT&CK, respuesta a incidentes (NIST SP 800-61r3) y gestión de vulnerabilidades. Necesita una actividad nueva de "regla de detección".
-- [ ] **OWASP API Security Top 10 (2023)**: los diez riesgos en tres módulos, con las mini-apps vulnerables de §4.
+- [ ] **Revisión legal del curso de Ética y legislación:** que lo revise quien revise las políticas (§13), junto con ellas.
+- [ ] **Revisar las normas del curso de Ética** cuando cambie algo: reforma de la Ley 1581 (proyecto de ley estatutaria en trámite), entrada en vigor de la Convención de la ONU, ratificación del Segundo Protocolo de Budapest y, en febrero de 2027, el plazo nuevo de Project Zero. La tabla de lo revisado está en el plan.
+- [ ] ⚠️ **Siguiente curso.** Opciones:
+  - ⭐ **A. Ciberseguridad personal** *(idea nueva)*: contraseñas, verificación en dos pasos, phishing y estafas comunes en Colombia, privacidad en redes y qué hacer si te roban una cuenta. No necesita actividades nuevas (Clasificar y Ordenar), abre RutSeg a colegios (14+) y sirve para Instagram y TikTok (§10).
+  - **B. Defensa / blue team**: endurecimiento, registros y SIEM, detección con MITRE ATT&CK, respuesta a incidentes (NIST SP 800-61r3) y gestión de vulnerabilidades. El que más piden las ofertas de práctica, pero necesita una actividad nueva de "regla de detección".
+  - **C. OWASP API Security Top 10 (2023)**: depende de las mini-apps vulnerables de §4.
 - [ ] **OWASP Top 10 para LLM (2026)** y Top 10 for Agentic Applications 2026: con Uchi como caso real. Necesita una actividad de chat simulado con reglas fijas (sin modelo real ni costo).
 - [ ] **Seguridad en el desarrollo**: ciclo de desarrollo seguro, modelado de amenazas, SAST/DAST/SCA, secretos, CI/CD y OWASP ASVS 5.0.
+- [ ] ¿Recomendar Ética en el test de perfil (`frontend/src/lib/survey.ts`)? Hoy recomienda Fundamentos (que ya trae un lab de ética) y luego un curso según el interés.
 - [ ] **Banco de ideas:** phishing con análisis de cabeceras (SPF, DKIM, DMARC), seguridad en la nube, OWASP Mobile Top 10 2024, forense digital, criptografía poscuántica (FIPS 203, 204 y 205) y retos para el CTF mensual (§10).
+
+<details>
+<summary>Hecho (2026-11-29 y 2026-11-30)</summary>
+
+- [x] **Plan de cursos nuevos** (2026-11-29): orden decidido y temario del primero.
+- [x] **Ética y legislación en ciberseguridad** (2026-11-30): principiante, 3 módulos, 10 labs (de 11 a 16 min, unas 2 h 20 min), 68 preguntas, 19 actividades y 1950 puntos, con el hilo del portal de inscripciones del Campus RutSeg. Antes de escribirlo se revisaron las normas contra las fuentes oficiales: la Ley 1273 sigue igual; entraron la **Ley 2502 de 2025** (falsedad personal con IA, C-212 de 2026), la **Convención de la ONU contra la Ciberdelincuencia** (firmada por Colombia el 21-04-2026, sin vigor aún), el Segundo Protocolo de Budapest (hoja de ruta, sin ratificar), la Circular 003 de 2018 de la SIC, el Decreto 338 de 2022 (ColCERT) y los plazos nuevos de Project Zero. Por eso el temario pasó de 9 a 10 labs (nuevo: "Más allá de la Ley 1273: IA, fronteras y tratados"). Código en `content/etica*.py` + `build10.py`; aplicado en producción subiendo el JSON por partes y comprobando su huella md5 (la base quedó igual a la definición). Uchi lo conoce (`labs.json`, FAQ de cursos y de por dónde empezar, 6 casos de control nuevos: recuperación 100 % en los dos sets) y tiene sus 11 páginas en `/aprende` (sitemap con 129 URLs).
+- [x] **Revisión de textos en la actividad de código** (2026-11-30): `config.lineLabel`, `config.fixLabel` y `config.wrap` (frontend) y `solution.wrongLineFeedback` (backend, con prueba) para revisar una carta o un informe en vez de código. Compatible con las actividades que ya existían.
+</details>

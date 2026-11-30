@@ -17,8 +17,8 @@
 
 <p align="center">
   <img alt="OWASP Top 10:2025" src="https://img.shields.io/badge/OWASP_Top_10-2025-1A3F96">
-  <img alt="13 cursos" src="https://img.shields.io/badge/cursos-13-1A3F96">
-  <img alt="95 laboratorios" src="https://img.shields.io/badge/laboratorios-95-1A3F96">
+  <img alt="14 cursos" src="https://img.shields.io/badge/cursos-14-1A3F96">
+  <img alt="106 laboratorios" src="https://img.shields.io/badge/laboratorios-106-1A3F96">
   <img alt="181 actividades" src="https://img.shields.io/badge/actividades-181-1A3F96">
   <img alt="En español" src="https://img.shields.io/badge/idioma-espa%C3%B1ol-1A3F96">
   <img alt="Gratis" src="https://img.shields.io/badge/precio-gratis-2E7D46">

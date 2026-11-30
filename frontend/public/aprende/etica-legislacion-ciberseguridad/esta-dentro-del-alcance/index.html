@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Está dentro del alcance? | Ética y legislación en ciberseguridad · RutSeg</title>
+<meta name="description" content="Aprende comprobar a quién pertenece cada activo antes de probarlo y qué hacer con lo que es de terceros: la nube, el software como servicio, las CDN y los…">
+<link rel="canonical" href="https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/esta-dentro-del-alcance">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="RutSeg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Está dentro del alcance? | Ética y legislación en ciberseguridad · RutSeg">
+<meta property="og:description" content="Aprende comprobar a quién pertenece cada activo antes de probarlo y qué hacer con lo que es de terceros: la nube, el software como servicio, las CDN y los…">
+<meta property="og:url" content="https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/esta-dentro-del-alcance">
+<meta property="og:image" content="https://rutseg.vercel.app/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="/aprende/aprende.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"¿Está dentro del alcance?","description":"Al terminar sabrás comprobar a quién pertenece cada activo antes de probarlo y qué hacer con lo que es de terceros: la nube, el software como servicio, las CDN y los subdominios.","url":"https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/esta-dentro-del-alcance","inLanguage":"es","isAccessibleForFree":true,"learningResourceType":"Laboratorio práctico","educationalLevel":"Principiante","timeRequired":"PT16M","teaches":["Un activo \"del cliente\" no siempre es del cliente","Cómo comprobarlo","Las reglas de la nube","Si algo queda fuera"],"provider":{"@type":"Organization","name":"RutSeg","url":"https://rutseg.vercel.app"},"isPartOf":{"@type":"Course","name":"Ética y legislación en ciberseguridad","url":"https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cursos","item":"https://rutseg.vercel.app/aprende"},{"@type":"ListItem","position":2,"name":"Ética y legislación en ciberseguridad","item":"https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad"},{"@type":"ListItem","position":3,"name":"¿Está dentro del alcance?","item":"https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/esta-dentro-del-alcance"}]}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <a class="marca" href="/" aria-label="RutSeg, inicio"><img src="/logo/rutseg-blanco.svg" alt="RutSeg" width="112" height="40"></a>
+  <nav aria-label="Principal">
+    <a href="/aprende">Cursos</a>
+    <a class="opcional" href="/demo">Prueba un lab</a>
+    <a href="/login">Entrar</a>
+    <a class="boton" href="/register">Crear cuenta</a>
+  </nav>
+</header>
+<main id="contenido">
+<nav class="migas" aria-label="Ruta"><a href="/aprende">Cursos</a> › <a href="/aprende/etica-legislacion-ciberseguridad">Ética y legislación en ciberseguridad</a> › <span aria-current="page">¿Está dentro del alcance?</span></nav>
+<article class="lab">
+  <p class="ceja">Punto de partida · Autorización y alcance</p>
+  <h1>¿Está dentro del alcance?</h1>
+  <ul class="datos" aria-label="Datos del laboratorio">
+    <li>Principiante</li>
+    <li>≈ 16 min</li>
+    <li>7 preguntas</li>
+    <li>Terminal</li><li>Editor de peticiones</li><li>Clasificar</li>
+  </ul>
+  <p class="objetivo">Al terminar sabrás comprobar a quién pertenece cada activo antes de probarlo y qué hacer con lo que es de terceros: la nube, el software como servicio, las CDN y los subdominios.</p>
+  
+  <section aria-labelledby="temario"><h2 id="temario">Lo que vas a ver</h2>
+    <ol class="temas"><li>Un activo &quot;del cliente&quot; no siempre es del cliente</li><li>Cómo comprobarlo</li><li>Las reglas de la nube</li><li>Si algo queda fuera</li></ol>
+  </section>
+  <section class="teoria" aria-labelledby="primera">
+    <h2 id="primera">Un activo &quot;del cliente&quot; no siempre es del cliente</h2>
+    <ul>
+<li><strong>Subdominios que apuntan a un tercero:</strong> un registro <code>CNAME</code> puede llevar a una pasarela de pagos o a un servicio de correo de otra empresa. El nombre es del Campus; el servidor, no.</li>
+<li><strong>CDN y cortafuegos web:</strong> la IP que ves es del proveedor y la comparten miles de clientes.</li>
+<li><strong>Alojamiento compartido:</strong> la misma IP puede servir sitios de otras organizaciones.</li>
+<li><strong>Nube:</strong> el cliente es dueño de lo que configura en su cuenta; el proveedor, de la plataforma.</li>
+</ul>
+  </section>
+  <aside class="idea"><p class="ceja">Idea clave</p><p>Antes de probar, pregúntate &quot;¿de quién es esto?&quot;. Un CNAME o un whois te lo dice en segundos.</p></aside>
+</article>
+<section class="cta" aria-labelledby="cta-titulo">
+  <h2 id="cta-titulo">Sigue con el lab completo</h2>
+  <p>En el lab completo sigues con <em>Cómo comprobarlo</em>, <em>Las reglas de la nube</em>, <em>Si algo queda fuera</em>, practicas con terminal, editor de peticiones, clasificar y respondes un quiz de 7 preguntas que suma XP a tu racha.</p>
+  <div class="botones">
+    <a class="boton" href="/register">Crear cuenta gratis</a>
+    <a class="boton secundario" href="/courses/etica-legislacion-ciberseguridad/autorizacion-y-alcance/esta-dentro-del-alcance">Ya tengo cuenta</a>
+  </div>
+  <p class="nota">¿Primero quieres ver cómo es? <a href="/demo">Haz el lab de prueba</a>, sin registrarte.</p>
+</section>
+<nav class="vecinos" aria-label="Otros labs del curso"><a rel="prev" href="/aprende/etica-legislacion-ciberseguridad/carta-de-autorizacion"><span>← Anterior</span>La carta de autorización y las reglas de enfrentamiento</a><a rel="next" class="sig" href="/aprende/etica-legislacion-ciberseguridad/evidencias-y-bitacora"><span>Siguiente →</span>Evidencias y bitácora</a></nav>
+</main>
+<footer class="pie">
+  <p><a href="/">RutSeg</a> · laboratorios prácticos de ciberseguridad, gratis y en español.</p>
+  <p><a href="/aprende">Cursos</a> · <a href="/demo">Lab de prueba</a> · <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a> · <a href="/terms-of-use">Términos</a></p>
+</footer>
+</body>
+</html>

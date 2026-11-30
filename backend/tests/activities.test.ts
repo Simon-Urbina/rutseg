@@ -30,6 +30,14 @@ test('code_review', () => {
   assert.equal(checkInteractive('code_review', sol, { line: 3, fix: 'a' }).details?.lineOk, true)
 })
 
+test('code_review con mensajes propios para revisar un texto', () => {
+  const sol = { line: 2, fix: 'b', lineFeedback: 'Línea bien, arreglo no.', wrongLineFeedback: 'Esa línea está bien.' }
+  assert.equal(checkInteractive('code_review', sol, { line: 1, fix: 'b' }).feedback, 'Esa línea está bien.')
+  assert.equal(checkInteractive('code_review', sol, { line: 2, fix: 'a' }).feedback, 'Línea bien, arreglo no.')
+  // Sin mensaje propio, se mantiene el de siempre
+  assert.match(checkInteractive('code_review', { line: 2, fix: 'b' }, { line: 1, fix: 'b' }).feedback, /no es la vulnerable/)
+})
+
 test('classify y order cuentan aciertos', () => {
   const c = checkInteractive('classify', { answers: { a: 'x', b: 'y', c: 'x' } }, { answers: { a: 'x', b: 'x', c: 'x' } })
   assert.equal(c.isCorrect, false); assert.equal(c.details?.right, 2)

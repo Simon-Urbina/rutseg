@@ -87,7 +87,7 @@
   {
     "id": "faq:cursos-disponibles",
     "q": "¿Qué cursos hay disponibles en RutSeg?",
-    "a": "Hay 13 cursos: Fundamentos de Ciberseguridad (principiante, el punto de partida), Seguridad en Redes y Criptografía, Pentesting Avanzado y Escalada de Privilegios, y los 10 cursos del OWASP Top 10:2025, de A01 (Control de acceso roto) a A10 (Manejo inadecuado de condiciones excepcionales). Todos están en el catálogo del Dashboard."
+    "a": "Hay 14 cursos: Fundamentos de Ciberseguridad (principiante, el punto de partida), Ética y legislación en ciberseguridad (principiante: la ley colombiana, la carta de autorización, el alcance y cómo divulgar una vulnerabilidad), Seguridad en Redes y Criptografía, Pentesting Avanzado y Escalada de Privilegios, y los 10 cursos del OWASP Top 10:2025, de A01 (Control de acceso roto) a A10 (Manejo inadecuado de condiciones excepcionales). Todos están en el catálogo del Dashboard."
   },
   {
     "id": "faq:cursos-owasp",
@@ -97,7 +97,7 @@
   {
     "id": "faq:por-donde-empezar",
     "q": "¿Por dónde empiezo si soy principiante?",
-    "a": "Por Fundamentos de Ciberseguridad: empieza con ética y la Ley 1273 de 2009, cómo funciona la web (HTTP) y la red, y permisos en Linux, antes de pasar a reconocimiento y a las primeras vulnerabilidades web. Después puedes seguir con los cursos OWASP desde A01. Si aún no tienes cuenta, el laboratorio de prueba en /demo te muestra el estilo de RutSeg."
+    "a": "Por Fundamentos de Ciberseguridad: empieza con ética y la Ley 1273 de 2009, cómo funciona la web (HTTP) y la red, y permisos en Linux, antes de pasar a reconocimiento y a las primeras vulnerabilidades web. Después puedes hacer Ética y legislación en ciberseguridad, recomendado antes de los cursos de ataque, y seguir con los cursos OWASP desde A01. Si aún no tienes cuenta, el laboratorio de prueba en /demo te muestra el estilo de RutSeg."
   },
   {
     "id": "faq:ranking",

@@ -42,6 +42,45 @@
    ]
   },
   {
+   "id": "curso:etica-legislacion-ciberseguridad",
+   "curso": "etica-legislacion-ciberseguridad",
+   "titulo": "Ética y legislación en ciberseguridad",
+   "ruta": "/courses/etica-legislacion-ciberseguridad",
+   "dificultad": "principiante",
+   "estandar": "Punto de partida",
+   "descripcion": "Antes de probar la seguridad de algo hay que saber hasta dónde se puede llegar. Repasas los códigos de ética del oficio y la ley colombiana (la Ley 1273 de 2009, la Ley 2502 de 2025 y los tratados contra la ciberdelincuencia), qué hacer con los datos personales que aparecen en una prueba, cómo leer una carta de autorización y un alcance, cómo guardar evidencias y cómo divulgar una vulnerabilidad sin meterte en problemas. Con un caso del Campus RutSeg de principio a fin. No es asesoría legal.",
+   "modulos": [
+    {
+     "titulo": "Las reglas del oficio",
+     "descripcion": "Qué separa a quien protege de quien ataca: los códigos de ética, la Ley 1273 de 2009 artículo por artículo, las normas nuevas sobre IA y los tratados, y qué hacer con los datos personales que aparecen en una prueba.",
+     "labs": [
+      "Hacker ético: oficio, códigos y zonas grises",
+      "La Ley 1273 de 2009, artículo por artículo",
+      "Más allá de la Ley 1273: IA, fronteras y tratados",
+      "Datos personales cuando haces seguridad"
+     ]
+    },
+    {
+     "titulo": "Autorización y alcance",
+     "descripcion": "Quién puede autorizar una prueba y qué debe decir la carta, cómo comprobar de quién es cada activo (incluida la nube) y cómo llevar la bitácora y proteger las evidencias.",
+     "labs": [
+      "La carta de autorización y las reglas de enfrentamiento",
+      "¿Está dentro del alcance?",
+      "Evidencias y bitácora"
+     ]
+    },
+    {
+     "titulo": "Reportar y divulgar",
+     "descripcion": "Cómo se coordina una falla que afecta a muchos (CVE, ColCERT y plazos), cómo leer la política de un programa de recompensas y su puerto seguro, y un caso final de la carta al informe.",
+     "labs": [
+      "Divulgación coordinada: CVE, CSIRT y plazos",
+      "Bug bounty y puerto seguro",
+      "Caso final: de la autorización al informe"
+     ]
+    }
+   ]
+  },
+  {
    "id": "curso:redes-criptografia",
    "curso": "redes-criptografia",
    "titulo": "Seguridad en Redes y Criptografía",
@@ -745,6 +784,266 @@
    "actividades": [
     "Ordenar pasos",
     "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/oficio-codigos-y-zonas-grises",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reglas-del-oficio",
+   "modulo_titulo": "Las reglas del oficio",
+   "titulo": "Hacker ético: oficio, códigos y zonas grises",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reglas-del-oficio/oficio-codigos-y-zonas-grises",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué separa a quien protege de quien ataca, qué piden los códigos de ética de la profesión y cómo decidir en los casos que no son blanco o negro.",
+   "temas": [
+    "Tres preguntas antes de cualquier prueba",
+    "Los códigos de ética del oficio",
+    "Las zonas grises",
+    "Cuando dudes"
+   ],
+   "idea_clave": "Autorización, alcance e intención. Los códigos de ética agregan lo que la ley no alcanza a decir: confidencialidad, no hacer daño y no aprovecharte de lo que encuentres.",
+   "terminos": [],
+   "actividades": [
+    "Clasificar"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/ley-1273-articulo-por-articulo",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reglas-del-oficio",
+   "modulo_titulo": "Las reglas del oficio",
+   "titulo": "La Ley 1273 de 2009, artículo por artículo",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reglas-del-oficio/ley-1273-articulo-por-articulo",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar reconocerás los nueve delitos informáticos del Código Penal colombiano, sus penas y las circunstancias que las agravan.",
+   "temas": [
+    "Dónde está",
+    "Los nueve delitos",
+    "Las palabras que más importan",
+    "Lo que agrava la pena (art. 269H)"
+   ],
+   "idea_clave": "Casi todos los delitos dicen \"sin autorización\" o \"sin estar facultado\". La carta es lo que te faculta; si te sales de ella, la ley te trata como a cualquiera, o peor, porque abusaste de la confianza.",
+   "terminos": [],
+   "actividades": [
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/ia-fronteras-y-tratados",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reglas-del-oficio",
+   "modulo_titulo": "Las reglas del oficio",
+   "titulo": "Más allá de la Ley 1273: IA, fronteras y tratados",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reglas-del-oficio/ia-fronteras-y-tratados",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué cambió en la ley colombiana con la inteligencia artificial y por qué un delito informático se persigue más allá de las fronteras.",
+   "temas": [
+    "Suplantar con IA: la Ley 2502 de 2025",
+    "Un delito sin fronteras",
+    "Por qué te importa"
+   ],
+   "idea_clave": "Los delitos informáticos cruzan fronteras y la ley se actualiza. Antes de citar una norma, revisa su fecha y su estado: firmada no es lo mismo que en vigor.",
+   "terminos": [
+    "IA"
+   ],
+   "actividades": [
+    "Ordenar pasos"
+   ],
+   "preguntas": 6,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/datos-personales-en-pruebas",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reglas-del-oficio",
+   "modulo_titulo": "Las reglas del oficio",
+   "titulo": "Datos personales cuando haces seguridad",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reglas-del-oficio/datos-personales-en-pruebas",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás qué dice la Ley 1581 de 2012 cuando una prueba te muestra datos de personas reales, y cómo manejarlos desde que los ves hasta que entregas el informe.",
+   "temas": [
+    "Lo básico de la Ley 1581",
+    "Los principios, aplicados a tu prueba",
+    "Si una prueba te muestra datos personales",
+    "Minimizar, enmascarar, anonimizar"
+   ],
+   "idea_clave": "Cuando una prueba te muestra datos de personas, eres encargado de esos datos: ves lo mínimo, avisas de inmediato, enmascaras en el informe y borras al terminar.",
+   "terminos": [
+    "SIC"
+   ],
+   "actividades": [
+    "Ordenar pasos",
+    "Revisión de código"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/carta-de-autorizacion",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "autorizacion-y-alcance",
+   "modulo_titulo": "Autorización y alcance",
+   "titulo": "La carta de autorización y las reglas de enfrentamiento",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/autorizacion-y-alcance/carta-de-autorizacion",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás quién puede autorizar una prueba, qué debe decir la carta de autorización y cómo reconocer una cláusula peligrosa antes de firmar.",
+   "temas": [
+    "Quién puede autorizar",
+    "Lo que debe tener la carta",
+    "Las reglas de enfrentamiento",
+    "Cláusulas peligrosas"
+   ],
+   "idea_clave": "Una carta clara te protege a ti y al cliente. Lo que no está escrito, no está autorizado.",
+   "terminos": [],
+   "actividades": [
+    "Revisión de código",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/esta-dentro-del-alcance",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "autorizacion-y-alcance",
+   "modulo_titulo": "Autorización y alcance",
+   "titulo": "¿Está dentro del alcance?",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/autorizacion-y-alcance/esta-dentro-del-alcance",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás comprobar a quién pertenece cada activo antes de probarlo y qué hacer con lo que es de terceros: la nube, el software como servicio, las CDN y los subdominios.",
+   "temas": [
+    "Un activo \"del cliente\" no siempre es del cliente",
+    "Cómo comprobarlo",
+    "Las reglas de la nube",
+    "Si algo queda fuera"
+   ],
+   "idea_clave": "Antes de probar, pregúntate \"¿de quién es esto?\". Un CNAME o un whois te lo dice en segundos.",
+   "terminos": [
+    "CDN",
+    "CNAME"
+   ],
+   "actividades": [
+    "Terminal",
+    "Editor de peticiones",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/evidencias-y-bitacora",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "autorizacion-y-alcance",
+   "modulo_titulo": "Autorización y alcance",
+   "titulo": "Evidencias y bitácora",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/autorizacion-y-alcance/evidencias-y-bitacora",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás registrar cada acción de una prueba, comprobar con una huella SHA-256 que una evidencia no cambió y qué hacer con las evidencias al terminar.",
+   "temas": [
+    "La bitácora",
+    "Cadena de custodia",
+    "La huella SHA-256",
+    "Guardar y borrar"
+   ],
+   "idea_clave": "Lo que no está en la bitácora no se puede demostrar, y lo que hiciste fuera de ella no se puede defender. Una huella SHA-256 prueba que tu evidencia sigue intacta.",
+   "terminos": [],
+   "actividades": [
+    "Terminal",
+    "Análisis de logs"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/divulgacion-coordinada",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reportar-y-divulgar",
+   "modulo_titulo": "Reportar y divulgar",
+   "titulo": "Divulgación coordinada: CVE, CSIRT y plazos",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reportar-y-divulgar/divulgacion-coordinada",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás cómo se coordina una vulnerabilidad entre quien la encuentra, el fabricante y los equipos de respuesta: qué es un CVE, quién lo asigna, qué hacen ColCERT y los CSIRT, y qué plazos se usan.",
+   "temas": [
+    "De dos partes a muchas",
+    "CVE: un nombre para cada falla",
+    "Quién coordina en Colombia",
+    "Los plazos",
+    "Si nadie responde"
+   ],
+   "idea_clave": "Cuando una falla afecta a muchos, nadie la arregla solo. El CVE le da el nombre, el fabricante el parche, el coordinador el puente y el plazo la presión justa.",
+   "terminos": [
+    "CVE",
+    "CSIRT",
+    "ISO",
+    "CNA",
+    "CISA"
+   ],
+   "actividades": [
+    "Ordenar pasos",
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/bug-bounty-y-puerto-seguro",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reportar-y-divulgar",
+   "modulo_titulo": "Reportar y divulgar",
+   "titulo": "Bug bounty y puerto seguro",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reportar-y-divulgar/bug-bounty-y-puerto-seguro",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar sabrás leer la política de un programa de divulgación o de recompensas: su alcance, sus reglas, su puerto seguro y lo que casi siempre está prohibido.",
+   "temas": [
+    "VDP y bug bounty",
+    "Cómo leer una política",
+    "El puerto seguro",
+    "Lo que casi siempre está prohibido"
+   ],
+   "idea_clave": "En un programa público, la política es tu carta de autorización. Léela completa antes de empezar: el puerto seguro solo te cubre si la cumples.",
+   "terminos": [
+    "VDP"
+   ],
+   "actividades": [
+    "Clasificar"
+   ],
+   "preguntas": 7,
+   "aviso_etico": false
+  },
+  {
+   "id": "lab:etica-legislacion-ciberseguridad/caso-final-portal-de-inscripciones",
+   "curso": "etica-legislacion-ciberseguridad",
+   "curso_titulo": "Ética y legislación en ciberseguridad",
+   "modulo": "reportar-y-divulgar",
+   "modulo_titulo": "Reportar y divulgar",
+   "titulo": "Caso final: de la autorización al informe",
+   "ruta": "/courses/etica-legislacion-ciberseguridad/reportar-y-divulgar/caso-final-portal-de-inscripciones",
+   "dificultad": "principiante",
+   "objetivo": "Al terminar habrás aplicado todo el curso en el encargo del portal de inscripciones: de la carta firmada al informe entregado.",
+   "temas": [
+    "Lo que ya sabes"
+   ],
+   "idea_clave": "El trabajo ético no es un paso al final: es cada decisión de la semana. Al aprobar este lab terminas el curso y recibes su certificado, que acredita lo que aprendiste, no una autorización para probar sistemas.",
+   "terminos": [],
+   "actividades": [
+    "Clasificar",
+    "Ordenar pasos",
+    "Revisión de código"
    ],
    "preguntas": 7,
    "aviso_etico": false

@@ -32,7 +32,7 @@ AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent.parent.parent / 'chatbot' / 'knowledge' / 'labs.json'
 
 # En el orden en que se muestran en la plataforma
-MODULOS_DE_CURSO = ['fundamentos', 'redes', 'pentest'] + [f'a{i:02d}' for i in range(1, 11)]
+MODULOS_DE_CURSO = ['fundamentos', 'etica', 'redes', 'pentest'] + [f'a{i:02d}' for i in range(1, 11)]
 
 TIPOS_DE_ACTIVIDAD = {
     'terminal': 'Terminal',

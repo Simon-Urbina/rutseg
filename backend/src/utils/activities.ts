@@ -9,8 +9,9 @@
  *
  *   terminal     config   { output? }   salida simulada que se muestra al acertar
  *                (se valida con expected_action_key y accepted_action_keys)
- *   code_review  config   { language, code, fixes: [{ id, text }] }
- *                solution { line, fix, lineFeedback? }
+ *   code_review  config   { language, code, fixes: [{ id, text }], lineLabel?, fixLabel?, wrap? }
+ *                solution { line, fix, lineFeedback?, wrongLineFeedback? }
+ *                (lineLabel, fixLabel y wrap sirven para revisar un texto, como una carta o un informe)
  *   classify     config   { buckets: [{ id, label }], items: [{ id, text }] }
  *                solution { answers: { [itemId]: bucketId } }
  *   order        config   { steps: [{ id, text }] }            (se barajan al enviarse)
@@ -165,7 +166,7 @@ function checkCodeReview(solution: Json, payload: Json): CheckResult {
   const lineOk = line === Number(solution.line)
   const fixOk = fix === solution.fix
   if (lineOk && fixOk) return { isCorrect: true, feedback: '' }
-  if (!lineOk) return { isCorrect: false, feedback: 'Esa línea no es la vulnerable. Busca dónde entra un dato del usuario sin control.', details: { lineOk: false } }
+  if (!lineOk) return { isCorrect: false, feedback: str(solution.wrongLineFeedback) || 'Esa línea no es la vulnerable. Busca dónde entra un dato del usuario sin control.', details: { lineOk: false } }
   return {
     isCorrect: false,
     feedback: str(solution.lineFeedback) || 'Encontraste la línea vulnerable, pero ese arreglo no la corrige del todo. Prueba con otro.',

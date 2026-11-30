@@ -8,7 +8,6 @@
   <url><loc>https://rutseg.vercel.app/donar</loc></url>
   <url><loc>https://rutseg.vercel.app/privacy-policy</loc></url>
   <url><loc>https://rutseg.vercel.app/terms-of-use</loc></url>
-  <url><loc>https://rutseg.vercel.app/accesibilidad</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/etica-y-ley</loc></url>
@@ -22,6 +21,17 @@
   <url><loc>https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/sql-injection-basico</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/xss-basico</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/fundamentos-ciberseguridad/reportar-hallazgos</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/oficio-codigos-y-zonas-grises</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/ley-1273-articulo-por-articulo</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/ia-fronteras-y-tratados</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/datos-personales-en-pruebas</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/carta-de-autorizacion</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/esta-dentro-del-alcance</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/evidencias-y-bitacora</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/divulgacion-coordinada</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/bug-bounty-y-puerto-seguro</loc></url>
+  <url><loc>https://rutseg.vercel.app/aprende/etica-legislacion-ciberseguridad/caso-final-portal-de-inscripciones</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/redes-criptografia</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/redes-criptografia/tcp-saludo-y-escaneo</loc></url>
   <url><loc>https://rutseg.vercel.app/aprende/redes-criptografia/dns-por-dentro</loc></url>
