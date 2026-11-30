@@ -17,6 +17,7 @@ import { Sparkles } from '../components/Sparkles'
 import { SimpleMarkdown, mdToTerminalLines, extractCommand } from '../components/Markdown'
 import InteractiveActivityPanel, { ACTIVITY_LABELS } from '../components/activities/InteractiveActivityPanel'
 import type { ActivityType } from '../components/activities/types'
+import { trackEvent, useLabTimer } from '../lib/events'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -823,6 +824,7 @@ export default function LabPage() {
       .then(d => {
         setData(d)
         setLabChatContext({
+          laboratoryId: d.lab.id,
           courseSlug: slug,
           moduleSlug,
           labSlug,
@@ -864,6 +866,8 @@ export default function LabPage() {
 
   // Al salir del lab, Uchi deja de tener su contexto
   useEffect(() => () => setLabChatContext(null), [])
+  // §6: tiempo con la pestaña visible dentro de este lab
+  useLabTimer(data?.lab.id)
 
   // Fetch course navigation for next-lab computation
   useEffect(() => {
@@ -1214,7 +1218,10 @@ export default function LabPage() {
                 return next
               })}
               onSelectOption={handleSelectOption}
-              onOpenTerminal={activity => setTerminalActivity({ ...activity, questionId: q.id })}
+              onOpenTerminal={activity => {
+                setTerminalActivity({ ...activity, questionId: q.id })
+                if ((activity.activityType ?? 'terminal') === 'terminal') trackEvent({ type: 'terminal_opened', activityId: activity.id })
+              }}
             />
           ))}
         </section>

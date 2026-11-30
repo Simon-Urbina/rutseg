@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { getLabChatContext } from '../lib/labChatContext'
+import { trackEvent } from '../lib/events'
 import { api } from '../lib/api'
 import { toChatProgress, streakGreeting, type ChatProgress } from '../lib/streakTalk'
 
@@ -175,13 +176,19 @@ export default function ChatWidget() {
 
     abortRef.current = new AbortController()
 
+    // §6: se cuenta que hubo una pregunta y dónde, nunca su texto
+    const ctx = buildContext(pathname, user?.username, progress)
+    const parts = pathname.split('/').map(p => decodeURIComponent(p))
+    const labId = ctx.page === 'lab' ? getLabChatContext(parts[2], parts[3], parts[4])?.laboratoryId : undefined
+    trackEvent(labId ? { type: 'uchi_question', page: ctx.page, laboratoryId: labId } : { type: 'uchi_question', page: ctx.page })
+
     try {
       const res = await fetch(`${CHATBOT_URL}/chat/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: history,
-          context: buildContext(pathname, user?.username, progress),
+          context: ctx,
         }),
         signal: abortRef.current.signal,
       })

@@ -3,6 +3,8 @@
 // Nunca incluye respuestas correctas ni explicaciones (el frontend no las tiene antes de responder).
 
 export interface LabChatContext {
+  /** Para el evento de analíticas uchi_question (§6); no se manda a Uchi. */
+  laboratoryId?: string
   courseSlug?: string
   moduleSlug?: string
   labSlug?: string
