@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§14: curso Ética y legislación en ciberseguridad publicado, con las normas revisadas)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§14: curso Ética y legislación en ciberseguridad publicado, con las normas revisadas; §6: plan de analíticas que se explican y del panel de admin)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -23,7 +23,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Ampliar la evaluación (la prueba con el modelo real va al final) |
-| 6 | Analíticas (§6) | 🟡 Base y retención | Eventos que faltan |
+| 6 | Analíticas y panel de admin (§6) | 🟡 En curso | 1) Analíticas que se explican (opción C) → 2) inicio del panel → 3) resto del panel |
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
@@ -259,7 +259,22 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 ---
 
-## 6. Analíticas: dónde abandonan los estudiantes
+## 6. Analíticas y panel de admin
+
+**Problema (2026-11-30):** las páginas de analíticas muestran gráficas sin decir qué significan ni qué hacer; con 23 usuarios casi todas se ven vacías, y varias responden preguntas que no sirven para decidir (cursos por dificultad, método de registro). El panel de admin en general se ve plano.
+
+**Meta:** abrir el panel y saber en un minuto qué está pasando, si es bueno o malo y qué hacer, sin tener que interpretar gráficas. Y un panel de admin con más personalidad.
+
+**Decisiones (2026-11-30):**
+- Quién explica las métricas: **opción C**, las dos cosas. (A) Lecturas automáticas por reglas en cada métrica: qué pasó, si es bueno o malo y qué hacer, comparando con el periodo anterior y diciendo cuándo hay muy pocos datos para concluir. Funcionan siempre y no inventan. (B) Uchi como analista para preguntas de seguimiento: recibe solo cifras agregadas (sin datos personales) y las mismas lecturas de A como base, para que no invente. Se hace A primero; Uchi queda listo y se prueba cuando vuelva el chatbot (§ Despliegue y pruebas).
+- Desde ahora, el frontend se trabaja con **Modern Web Guidance** de Google (`npx modern-web-guidance@latest install` en el repo).
+
+**Orden:**
+1. [ ] **Analíticas que se explican** (`/admin/analytics` y `/admin/analytics/abandono`): rediseño, lecturas automáticas, Uchi analista, y lo que faltaba de esta sección (los eventos, intentos y tiempo por pregunta, mapa de calor del abandono). Aquí nace el estilo nuevo del panel.
+2. [ ] **Inicio del panel** (`/admin`): resumen de lo urgente (reportes del foro, reportes de accesibilidad, alertas de las analíticas) con el estilo nuevo.
+3. [ ] **El resto del panel** con el mismo estilo: cursos, módulos y editor de labs, usuarios, foro y accesibilidad.
+
+**Lo que ya estaba pendiente de esta sección** (entra en el paso 1):
 
 - [ ] **Eventos que faltan:** tiempo dentro del lab, terminal abierta, pistas usadas y preguntas a Uchi. Opciones:
   - ⭐ **A.** En la base propia: eventos nuevos en `learning_events` desde el frontend, en lote. Sin terceros y sin cambiar el aviso de cookies.
