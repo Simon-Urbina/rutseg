@@ -28,7 +28,7 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
       <>
         <p>
           <strong>RutSeg</strong> es una plataforma gratuita para aprender ciberseguridad con laboratorios simulados, creada y
-          administrada por <strong>Simón Jacobo Urbina Martínez</strong>, persona natural en Colombia. Se sostiene con donaciones voluntarias.
+          administrada por <strong>Simón Jacobo Urbina Martínez</strong>, persona natural en Colombia. Se sostiene con donaciones voluntarias y con anuncios de Google, que solo aparecen si aceptas todas las cookies.
         </p>
         <p className="mt-3">
           Al crear tu cuenta (con el formulario o con "Continuar con Google") aceptas estos términos y la{' '}

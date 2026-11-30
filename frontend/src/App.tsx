@@ -27,6 +27,7 @@ import TrialLabPage from './pages/TrialLabPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ChatWidget from './components/ChatWidget'
 import CookieBanner from './components/CookieBanner'
+import AdsLoader from './components/AdsLoader'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
 import AdminCoursesPage from './pages/admin/AdminCoursesPage'
 import AdminCourseDetailPage from './pages/admin/AdminCourseDetailPage'
@@ -215,6 +216,7 @@ function AppShell() {
       <A11yProfileSync />
       <ConsentGate />
       <CookieBanner />
+      <AdsLoader />
     </div>
   )
 }

@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
-
-const STORAGE_KEY = 'cookie_consent'
+import { CONSENT_EVENT, CONSENT_KEY as STORAGE_KEY } from '../lib/adsDecision'
 
 export default function CookieBanner() {
   const { theme } = useTheme()
@@ -17,6 +16,7 @@ export default function CookieBanner() {
 
   const accept = (level: 'all' | 'essential') => {
     localStorage.setItem(STORAGE_KEY, level)
+    window.dispatchEvent(new Event(CONSENT_EVENT))
     setVisible(false)
   }
 
@@ -53,7 +53,8 @@ export default function CookieBanner() {
             </p>
             <p className="text-[0.8125rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#0A1545' }}>
               Usamos <strong>localStorage</strong> para mantener tu sesión y tus preferencias, y contamos las visitas de
-              forma anónima, sin cookies. No hay publicidad. Consulta nuestra{' '}
+              forma anónima, sin cookies. Con <strong>Aceptar todo</strong> también verás anuncios de Google, que pueden usar
+              cookies de publicidad; con <strong>Solo esenciales</strong> no hay anuncios. Consulta nuestra{' '}
               <Link
                 to="/privacy-policy"
                 className="font-semibold hover:underline"

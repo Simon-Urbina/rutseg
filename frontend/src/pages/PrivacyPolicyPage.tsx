@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { POLICY_DATE, POLICY_UPDATED, POLICY_VERSION } from '../lib/policies'
+import { POLICY_DATE, POLICY_VERSION } from '../lib/policies'
+import ChangeCookieChoice from '../components/ChangeCookieChoice'
 
 const CONTACT = 'jacobitourbinalol@gmail.com'
 
@@ -75,6 +76,7 @@ const DATA: { grupo: string; filas: [string, string, string, string][] }[] = [
     filas: [
       ['Registro de correos de recordatorio enviados', 'No mandarte dos veces el mismo recordatorio', 'Solo el administrador', 'Mientras tengas cuenta'],
       ['Mensajes a Uchi', 'Responderte. Se envían a Groq y no se guardan en RutSeg (solo queda anotado que hiciste una pregunta y desde qué página, sin el texto); el chat se borra al recargar la página', 'Nadie en RutSeg', 'No se guardan'],
+      ['Cookies e identificadores de publicidad de Google (solo si eliges "Aceptar todo")', 'Mostrar anuncios de Google AdSense, que ayudan a sostener RutSeg. A quien tiene entre 14 y 17 años, solo anuncios no personalizados. En el panel de administración no hay anuncios', 'Google; RutSeg no los ve ni le da tus datos', 'Lo que defina Google; puedes borrarlas o cambiar tu elección en cualquier momento'],
       ['Dirección IP', 'Limitar abusos (cuántas peticiones por minuto) y mantener el servicio. No se guarda en la base de datos', 'Nuestros proveedores, en sus registros técnicos', 'Lo que duren esos registros (días)'],
     ],
   },
@@ -167,7 +169,7 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
           <><strong>Mejorar RutSeg:</strong> analizar el uso en conjunto (por ejemplo, en qué lab se detiene más gente o qué pregunta falla más). Lo hace solo el administrador, dentro de RutSeg.</>,
           <><strong>Accesibilidad:</strong> guardar tus ajustes y atender los reportes de barreras.</>,
         ]} />
-        <p className="mt-3">No vendemos, alquilamos ni cedemos tus datos, y no los usamos para publicidad ni para entrenar modelos de inteligencia artificial.</p>
+        <p className="mt-3">No vendemos, alquilamos ni cedemos tus datos, no se los damos a anunciantes y no los usamos para entrenar modelos de inteligencia artificial. Los anuncios de Google, si los aceptas, funcionan con sus propias cookies, no con tus datos de RutSeg.</p>
       </>
     ),
   },
@@ -231,6 +233,7 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
             { name: 'Vercel', role: 'Página web y visitas', desc: 'Sirve la página y cuenta las visitas de forma anónima, sin cookies (Web Analytics y Speed Insights). Estados Unidos y red mundial.', url: 'https://vercel.com/legal/privacy-policy' },
             { name: 'Groq', role: 'Modelo de lenguaje de Uchi', desc: 'Recibe lo que le escribes a Uchi, con la parte de la lección que sirve para responderte. Estados Unidos. No escribas datos personales en el chat.', url: 'https://groq.com/privacy-policy' },
             { name: 'Google', role: 'Inicio de sesión, correos y fuentes', desc: 'Google Identity Services verifica tu inicio de sesión con Google; la API de Gmail envía los correos de RutSeg; Google Fonts entrega los tipos de letra de la página, por lo que tu navegador le pide las fuentes a Google y este ve tu dirección IP.', url: 'https://policies.google.com/privacy' },
+            { name: 'Google AdSense', role: 'Anuncios (solo si eliges "Aceptar todo")', desc: 'Muestra los anuncios que ayudan a sostener RutSeg y puede usar cookies e identificadores de publicidad en tu navegador. RutSeg no le entrega tus datos de cuenta ni de aprendizaje. A quien tiene entre 14 y 17 años se le piden anuncios no personalizados. Estados Unidos. Puedes ajustar la personalización en adssettings.google.com.', url: 'https://policies.google.com/technologies/ads' },
             { name: 'Wompi', role: 'Donaciones con tarjeta, PSE o Nequi', desc: 'Si donas con Wompi, pagas en su página: RutSeg no recibe ni guarda los datos de tu tarjeta o cuenta. Colombia. Las donaciones con la llave Bre-B se hacen desde tu banco.', url: 'https://wompi.co/politica-de-privacidad/' },
             { name: 'GitHub', role: 'Copias de seguridad y tareas programadas', desc: 'Guarda una copia semanal de la base de datos, cifrada con AES-256, que se borra sola a los 30 días; y ejecuta los recordatorios por correo. Estados Unidos.', url: 'https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement' },
           ].map(({ name, role, desc, url }) => (
@@ -336,7 +339,7 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
     content: (
       <>
         <p>
-          RutSeg <strong>no usa cookies de seguimiento ni de publicidad</strong>. Guarda en tu navegador (localStorage) solo lo necesario:
+          RutSeg <strong>no pone cookies de seguimiento propias</strong>. Guarda en tu navegador (localStorage) solo lo necesario:
         </p>
         <Bullets items={[
           'Tu sesión (el token y tu usuario), para no pedirte la contraseña en cada página.',
@@ -347,6 +350,13 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
           Las visitas se cuentan con Vercel Web Analytics, que no usa cookies ni identifica a las personas. Puedes borrar todo esto
           desde la configuración de tu navegador; cerrar sesión borra la sesión.
         </p>
+        <p className="mt-3">
+          <strong>Anuncios.</strong> Solo si eliges <strong>"Aceptar todo"</strong> en el aviso de cookies, la página carga los anuncios
+          de Google AdSense, que pueden usar cookies e identificadores de publicidad de Google. Con <strong>"Solo esenciales"</strong> no se
+          cargan anuncios ni cookies de publicidad. A quien tiene entre 14 y 17 años se le muestran solo anuncios no personalizados, y en
+          el panel de administración no hay anuncios. Puedes cambiar tu elección cuando quieras:
+        </p>
+        <ChangeCookieChoice />
       </>
     ),
   },
@@ -361,14 +371,15 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
           pediremos aceptarla de nuevo; el aviso resume lo que cambió.
         </p>
         <p className="mt-3">
-          <strong>Versión {POLICY_VERSION} ({POLICY_DATE}):</strong> edad mínima de 14 años con autorización para menores de 18, tabla de datos
-          con plazos, encargados y país de cada uno, procedimiento y plazos para ejercer tus derechos, y aceptación explícita de cada versión.
+          <strong>Versión {POLICY_VERSION} ({POLICY_DATE}):</strong> anuncios de Google AdSense solo si eliges "Aceptar todo" en el aviso de
+          cookies (no personalizados de 14 a 17 años, y nunca en el panel de administración), un botón para cambiar esa elección, Google
+          AdSense entre los encargados, y en la tabla de datos lo que anotamos de tu aprendizaje para mejorar los cursos: cuánto tiempo
+          pasas en cada lab con la pestaña a la vista, si abres la terminal o ves una pista, y si le preguntas algo a Uchi, sin guardar lo
+          que le escribes.
         </p>
         <p className="mt-3">
-          <strong>Último cambio ({POLICY_UPDATED}), dentro de la versión {POLICY_VERSION}:</strong> en la tabla de datos se detalla lo que
-          anotamos de tu aprendizaje para mejorar los cursos: cuánto tiempo pasas en cada lab con la pestaña a la vista, si abres la
-          terminal o ves una pista, y si le preguntas algo a Uchi, sin guardar lo que le escribes. Lo ve solo el administrador y no cambia
-          tus derechos, por eso no tienes que aceptar la política de nuevo.
+          <strong>Versión 2.0 (29 de noviembre de 2026):</strong> edad mínima de 14 años con autorización para menores de 18, tabla de datos
+          con plazos, encargados y país de cada uno, procedimiento y plazos para ejercer tus derechos, y aceptación explícita de cada versión.
         </p>
       </>
     ),
@@ -442,7 +453,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="flex flex-wrap gap-6 animate-fade-up-4">
               {[
-                { label: 'Última actualización', value: POLICY_UPDATED },
+                { label: 'Última actualización', value: POLICY_DATE },
                 { label: 'Versión', value: POLICY_VERSION },
                 { label: 'Jurisdicción', value: 'Colombia — Ley 1581 de 2012' },
               ].map(({ label, value }) => (
@@ -470,7 +481,7 @@ export default function PrivacyPolicyPage() {
             <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// resumen ejecutivo</p>
             <p className="text-[0.875rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
               Guardamos solo lo necesario para que aprendas en RutSeg: tu cuenta, tu progreso y lo que publicas en el foro.
-              No pedimos datos sensibles, no vendemos tus datos ni los usamos para publicidad. RutSeg es para personas de
+              No pedimos datos sensibles, no vendemos tus datos ni se los damos a anunciantes; los anuncios de Google solo aparecen si aceptas todas las cookies. RutSeg es para personas de
               14 años o más (de 14 a 17, con autorización de su papá, mamá o tutor). Puedes consultar, corregir o borrar
               tus datos escribiéndonos; respondemos en máximo 10 días hábiles.
             </p>

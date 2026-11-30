@@ -3,21 +3,15 @@
  * tiene cuenta ve el aviso de cambios al entrar (components/ConsentGate.tsx). Debe coincidir con
  * CURRENT_POLICY_VERSION de backend/src/utils/policy.ts.
  */
-export const POLICY_VERSION = '2.0'
-export const POLICY_DATE = '29 de noviembre de 2026'
-/**
- * Último ajuste dentro de la misma versión: aclaraciones que no piden aceptar de nuevo. Si un cambio
- * sí debe avisarse, se sube POLICY_VERSION (y CURRENT_POLICY_VERSION del backend) en vez de esto.
- */
-export const POLICY_UPDATED = '30 de noviembre de 2026'
+export const POLICY_VERSION = '2.1'
+export const POLICY_DATE = '30 de noviembre de 2026'
 
 /** Lo principal que cambió en esta versión, para el aviso. */
 export const POLICY_CHANGES: string[] = [
-  'RutSeg es para personas de 14 años o más; de 14 a 17, con autorización de su papá, mamá o tutor.',
-  'Cada dato que guardamos, para qué, dónde, por cuánto tiempo y quién lo ve, en una tabla.',
-  'Quiénes nos ayudan a operar RutSeg (Supabase, Vercel, Railway, Groq, Google y Wompi) y en qué país están tus datos.',
-  'Cómo consultar, corregir o borrar tus datos, y en cuántos días respondemos.',
-  'Reglas del foro, qué acredita un certificado y qué pasa si se incumplen los términos.',
+  'Si eliges "Aceptar todo" en el aviso de cookies, verás anuncios de Google AdSense, que ayudan a sostener RutSeg y pueden usar cookies de publicidad. Con "Solo esenciales" no hay anuncios.',
+  'A quienes tienen entre 14 y 17 años se les muestran solo anuncios no personalizados, y en el panel de administración no hay anuncios.',
+  'Puedes cambiar tu elección de cookies cuando quieras desde la política de privacidad.',
+  'Para mejorar los cursos anotamos cuánto tiempo pasas en cada lab, si abres la terminal o ves una pista y si le preguntas algo a Uchi, sin guardar lo que le escribes.',
 ]
 
 export type AgeGroup = 'adulto' | 'adolescente'

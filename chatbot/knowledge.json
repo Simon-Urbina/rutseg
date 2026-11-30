@@ -177,7 +177,7 @@
   {
     "id": "faq:gratis",
     "q": "¿La plataforma es gratuita?",
-    "a": "Sí, RutSeg es completamente gratuita y sin publicidad. Solo necesitas una cuenta para inscribirte en los cursos. Si quieres apoyar el proyecto, puedes hacer una donación voluntaria en /donar."
+    "a": "Sí, RutSeg es completamente gratuita. Solo necesitas una cuenta para inscribirte en los cursos. Si quieres apoyar el proyecto, puedes hacer una donación voluntaria en /donar. Si en el aviso de cookies eliges \"Aceptar todo\", verás anuncios de Google que también ayudan a sostenerla; con \"Solo esenciales\" no hay anuncios."
   },
   {
     "id": "faq:enfoque",
@@ -242,7 +242,7 @@
   {
     "id": "faq:datos-que-recopila",
     "q": "¿Qué datos recopila RutSeg sobre mí?",
-    "a": "Los de tu cuenta (usuario, correo, contraseña cifrada con Argon2id —nunca en texto plano—, tu rango de edad y qué versión de la política aceptaste), tu perfil (foto, bio, si es público y tus ajustes de accesibilidad), tu progreso (inscripciones, respuestas de quizzes, actividades, puntos, XP, racha, liga, insignias y certificados), lo que publicas en el foro y, para mejorar los cursos, qué labs abres, cuánto tiempo pasas en ellos con la pestaña a la vista, si abres la terminal o ves una pista y si me haces una pregunta (sin guardar lo que escribes). Si entras con Google, recibimos tu nombre y tu correo verificado. No pedimos datos sensibles, documentos ni datos de pago, y no vendemos tus datos. Lo que me escribes a mí (Uchi) se envía a Groq para responderte y no se guarda en RutSeg; solo queda anotado que hiciste una pregunta y desde qué página. La política de privacidad (/privacy-policy) tiene una tabla con cada dato, para qué es, quién lo ve y cuánto tiempo se guarda."
+    "a": "Los de tu cuenta (usuario, correo, contraseña cifrada con Argon2id —nunca en texto plano—, tu rango de edad y qué versión de la política aceptaste), tu perfil (foto, bio, si es público y tus ajustes de accesibilidad), tu progreso (inscripciones, respuestas de quizzes, actividades, puntos, XP, racha, liga, insignias y certificados), lo que publicas en el foro y, para mejorar los cursos, qué labs abres, cuánto tiempo pasas en ellos con la pestaña a la vista, si abres la terminal o ves una pista y si me haces una pregunta (sin guardar lo que escribes). Si entras con Google, recibimos tu nombre y tu correo verificado. No pedimos datos sensibles, documentos ni datos de pago, y no vendemos tus datos ni se los damos a anunciantes. Los anuncios de Google solo aparecen si eliges \"Aceptar todo\" en el aviso de cookies (a quien tiene entre 14 y 17 años, solo no personalizados) y puedes cambiar esa elección en la política de privacidad. Lo que me escribes a mí (Uchi) se envía a Groq para responderte y no se guarda en RutSeg; solo queda anotado que hiciste una pregunta y desde qué página. La política de privacidad (/privacy-policy) tiene una tabla con cada dato, para qué es, quién lo ve y cuánto tiempo se guarda."
   },
   {
     "id": "faq:tecnologias",
