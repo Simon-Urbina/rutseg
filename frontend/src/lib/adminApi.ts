@@ -204,10 +204,6 @@ export interface AdminAnalytics {
     pointsAwarded: AnalyticsPointsBucket[]
     forumComments: AnalyticsTimeBucket[]
   }
-  pointsDistribution: AnalyticsCategoryCount[]
-  coursesByDifficulty: AnalyticsDifficultyCount[]
-  enrollmentsByDifficulty: AnalyticsDifficultyCount[]
-  usersByAuthMethod: AnalyticsAuthMethodCount[]
   enrollmentsByCourse: AnalyticsCourseEnrollment[]
   quizScoreDistribution: AnalyticsQuizScore[]
   completionRateByCourse: AnalyticsCourseCompletion[]
@@ -287,6 +283,99 @@ export const adminApi = {
   getAnalytics: (range: AnalyticsRange) => api.get<AdminAnalytics>(`/api/admin/analytics?range=${range}`),
   getFunnelSummary: () => api.get<FunnelSummary>('/api/admin/analytics/funnel'),
   getFunnelCourse: (courseId: string) => api.get<FunnelCourseDetail>(`/api/admin/analytics/funnel/${courseId}`),
+  getAnalyticsOverview: (period: OverviewPeriod) => api.get<AnalyticsOverview>(`/api/admin/analytics/overview?period=${period}`),
+}
+
+// ── Analíticas que se explican (§6) ─────────────────────────────────────────
+export type OverviewPeriod = 'semana' | 'mes' | 'todo'
+export type Severity = 'mal' | 'ojo' | 'bien' | 'info'
+export interface Reading {
+  id: string
+  severity: Severity
+  title: string
+  what: string
+  action?: string
+  lowData?: string
+  area: 'llegan' | 'vuelven' | 'terminan' | 'cuesta' | 'curso' | 'otro'
+  courseId?: string
+  facts: Record<string, number | string>
+}
+export interface OverviewTile {
+  area: 'llegan' | 'vuelven' | 'terminan' | 'cuesta'
+  value: string
+  comparison: string | null
+  sentence: string
+  series: number[]
+}
+export interface RouteCourse {
+  courseId: string
+  slug: string
+  title: string
+  enrolled: number
+  certified: number
+  worstSeverity: Severity | null
+  labs: { step: number; title: string; reached: number; stuck: number; avgMinutes: number | null }[]
+}
+export interface AnalyticsOverview {
+  period: OverviewPeriod
+  from: string
+  to: string
+  previousFrom: string | null
+  headline: string
+  readings: Reading[]
+  tiles: OverviewTile[]
+  courses: RouteCourse[]
+}
+export interface StalledLearner { userId: string; username: string; step: number; lastSeenAt: string | null }
+
+export const ANALYST_UNAVAILABLE = 'Uchi no está disponible ahora. Las lecturas de esta página sí están al día.'
+
+/** Pregunta a Uchi analista (§6). Llama a onChunk con cada trozo de la respuesta; lanza Error con el mensaje para mostrar. */
+export async function askAnalyst(
+  question: string,
+  history: { role: 'user' | 'assistant'; content: string }[],
+  period: OverviewPeriod,
+  onChunk: (text: string) => void,
+  signal?: AbortSignal,
+): Promise<void> {
+  const base = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+  let token: string | null = null
+  try { token = localStorage.getItem('token') } catch { /* sin almacenamiento */ }
+  let res: Response
+  try {
+    res = await fetch(`${base}/api/admin/analytics/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ question, history, period }),
+      signal,
+    })
+  } catch (err) {
+    if ((err as Error).name === 'AbortError') throw err
+    throw new Error(ANALYST_UNAVAILABLE)
+  }
+  if (!res.ok || !res.body) {
+    const data = await res.json().catch(() => null) as { error?: string } | null
+    throw new Error(data?.error || ANALYST_UNAVAILABLE)
+  }
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\n')
+    buffer = lines.pop() ?? ''
+    for (const line of lines) {
+      if (!line.startsWith('data: ')) continue
+      const payload = line.slice(6).trim()
+      if (payload === '[DONE]') continue
+      try {
+        const { chunk } = JSON.parse(payload) as { chunk?: string }
+        if (chunk) onChunk(chunk)
+      } catch { /* trozo mal formado: se ignora */ }
+    }
+  }
 }
 
 // ── Analíticas de abandono (embudo) ─────────────────────────────────────────
@@ -323,6 +412,8 @@ export interface FunnelLabRow {
   stuckActive: number
   stuckInactive: number
   stuckAbandoned: number
+  /** §6: minutos promedio con la pestaña visible (null si aún no hay eventos) */
+  avgMinutes?: number | null
 }
 
 export interface FunnelQuestionRow {
@@ -353,4 +444,6 @@ export interface FunnelCourseDetail {
   labs: FunnelLabRow[]
   questions: FunnelQuestionRow[]
   activities: FunnelActivityRow[]
+  /** §6: quienes se quedaron y no han vuelto (solo para el admin) */
+  stalled?: StalledLearner[]
 }

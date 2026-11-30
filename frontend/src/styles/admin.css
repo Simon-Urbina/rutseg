@@ -71,3 +71,31 @@ html:not(.dark) {
 }
 .adm-button:disabled { opacity: 0.5; cursor: not-allowed; }
 .adm-link { color: var(--adm-cyan); text-decoration: underline; text-underline-offset: 3px; }
+.adm-chip:disabled { opacity: 0.55; cursor: not-allowed; }
+.adm-scroll:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: -3px; border-radius: 16px; }
+
+/* Acordeones nativos (<details>): el marcador toma el color del texto y gira al abrir */
+.adm-details > summary { list-style: none; display: flex; align-items: center; gap: 10px; }
+.adm-details > summary::-webkit-details-marker { display: none; }
+.adm-details > summary::before {
+  content: '';
+  width: 0.55em; height: 0.55em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  rotate: -45deg;
+  flex: none;
+}
+.adm-details[open] > summary::before { rotate: 45deg; }
+.adm-details > summary:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: 4px; border-radius: 6px; }
+
+/* La Ruta: el grupo de cada estación sube a su sitio, una tras otra. Solo si la persona no pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) .adm-climb {
+    animation: adm-climb 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+  html:not(.reduce-motion) .adm-details > summary::before { transition: rotate 160ms ease-out; }
+}
+@keyframes adm-climb {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}

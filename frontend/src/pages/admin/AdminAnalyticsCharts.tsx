@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
 } from 'recharts'
@@ -62,28 +62,24 @@ export function tooltipStyle(isDark: boolean) {
   }
 }
 
-export function ChartCard({ isDark, title, children }: { isDark: boolean; title: string; children: ReactNode }) {
+export function ChartCard({ title, reading, children }: { isDark?: boolean; title: string; reading?: string; children: ReactNode }) {
   return (
-    <div
-      className="hud-panel p-6"
-      style={{
-        background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-        '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-      } as CSSProperties}
-    >
-      <h3 className="font-mono text-[0.6875rem] tracking-[0.16em] uppercase mb-4" style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}>
-        {title}
-      </h3>
+    <figure className="adm-card p-5 sm:p-6 m-0">
+      <figcaption className="mb-4">
+        <span className="adm-display block text-[1.05rem] font-semibold" style={{ color: 'var(--adm-text)' }}>{title}</span>
+        {reading && <span className="block text-[0.875rem] mt-1" style={{ color: 'var(--adm-muted)' }}>{reading}</span>}
+      </figcaption>
       {children}
-    </div>
+    </figure>
   )
 }
 
 export function TimeSeriesAreaChart({
-  isDark, title, data, dataKey, color, bucketUnit,
+  isDark, title, reading, data, dataKey, color, bucketUnit,
 }: {
   isDark: boolean
   title: string
+  reading?: string
   data: { bucket: string; [key: string]: number | string }[]
   dataKey: string
   color: string
@@ -98,7 +94,7 @@ export function TimeSeriesAreaChart({
   }))
   const gradientId = `gradient-${dataKey}-${color.replace('#', '')}`
   return (
-    <ChartCard isDark={isDark} title={title}>
+    <ChartCard isDark={isDark} title={title} reading={reading}>
       <ResponsiveContainer width="100%" height={220}>
         <AreaChart data={formatted} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
           <defs>
@@ -127,10 +123,11 @@ export function TimeSeriesAreaChart({
 }
 
 export function CategoryBarChart({
-  isDark, title, data, xKey, yKey, colorMap, defaultColor,
+  isDark, title, reading, data, xKey, yKey, colorMap, defaultColor,
 }: {
   isDark: boolean
   title: string
+  reading?: string
   data: Record<string, string | number>[]
   xKey: string
   yKey: string
@@ -138,7 +135,7 @@ export function CategoryBarChart({
   defaultColor: string
 }) {
   return (
-    <ChartCard isDark={isDark} title={title}>
+    <ChartCard isDark={isDark} title={title} reading={reading}>
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 18, right: 8, left: -16, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={isDark ? GRID_COLOR_DARK : GRID_COLOR_LIGHT} vertical={false} />
@@ -158,10 +155,11 @@ export function CategoryBarChart({
 }
 
 export function RankedHorizontalBarChart({
-  isDark, title, data, xKey, yKey, color, valueFormatter,
+  isDark, title, reading, data, xKey, yKey, color, valueFormatter,
 }: {
   isDark: boolean
   title: string
+  reading?: string
   data: Record<string, string | number>[]
   xKey: string
   yKey: string
@@ -170,7 +168,7 @@ export function RankedHorizontalBarChart({
 }) {
   const height = Math.max(120, data.length * 36)
   return (
-    <ChartCard isDark={isDark} title={title}>
+    <ChartCard isDark={isDark} title={title} reading={reading}>
       <ResponsiveContainer width="100%" height={height}>
         <BarChart data={data} layout="vertical" margin={{ top: 4, right: 40, left: 8, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke={isDark ? GRID_COLOR_DARK : GRID_COLOR_LIGHT} horizontal={false} />

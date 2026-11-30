@@ -65,9 +65,9 @@ const CARDS = [
     icon: <IconUsers />,
   },
   {
-    to: '/admin/analytics/abandono',
-    title: 'Abandono',
-    description: 'En qué laboratorio se quedan los estudiantes y qué preguntas les cuestan más.',
+    to: '/admin/analytics#ruta',
+    title: 'La Ruta de cada curso',
+    description: 'En qué laboratorio se quedan los estudiantes, quiénes no han vuelto y qué preguntas les cuestan más.',
     icon: <IconChart />,
   },
 ]
