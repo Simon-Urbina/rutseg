@@ -92,3 +92,12 @@ export const eventsLimiter = rateLimiter({
   keyGenerator: (c) => ((c.var as Record<string, unknown>).user as { id?: string } | undefined)?.id ?? getClientIp(c),
   message: { error: 'Demasiados eventos en la última hora.' },
 })
+
+// §6: preguntas a Uchi analista desde el panel (cada una gasta tokens del modelo).
+export const analystLimiter = rateLimiter({
+  windowMs: 60 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-7',
+  keyGenerator: (c) => ((c.var as Record<string, unknown>).user as { id?: string } | undefined)?.id ?? getClientIp(c),
+  message: { error: 'Llegaste al límite de 30 preguntas a Uchi por hora. Intenta más tarde.' },
+})

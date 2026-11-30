@@ -8,6 +8,9 @@ import { LaboratoryQuestionOptionDAO } from '../daos/LaboratoryQuestionOptionDAO
 import { QuestionActivityDAO } from '../daos/QuestionActivityDAO.js'
 import { UserDAO } from '../daos/UserDAO.js'
 import { AdminAnalyticsController } from '../controllers/AdminAnalyticsController.js'
+import { AdminOverviewService } from '../services/AdminOverviewService.js'
+import { ANALYST_UNAVAILABLE, analystConfig, buildAnalystContext, validateQuestion } from '../services/analytics/analystContext.js'
+import { analystLimiter } from '../middleware/rateLimit.js'
 import { ForumController } from '../controllers/ForumController.js'
 import { AccessibilityController } from '../controllers/AccessibilityController.js'
 import {
@@ -422,6 +425,37 @@ router.delete('/users/:id', async (c) => {
 
 router.get('/analytics', AdminAnalyticsController.get)
 router.get('/analytics/overview', AdminAnalyticsController.getOverview)
+
+/**
+ * §6: preguntarle a Uchi analista. El backend arma el contexto (solo cifras agregadas y
+ * lecturas, nunca datos de personas) y reenvía la respuesta del chatbot en streaming.
+ */
+router.post('/analytics/ask', analystLimiter, async (c) => {
+  let body: Record<string, unknown> = {}
+  try { body = await c.req.json() } catch { /* cuerpo vacío o no JSON */ }
+  const question = validateQuestion(body.question)
+  if (!question) throw new BadRequestError('Escribe una pregunta de hasta 500 caracteres.')
+  const config = analystConfig(process.env)
+  if (!config) return c.json({ error: ANALYST_UNAVAILABLE }, 503)
+  const overview = await AdminOverviewService.getOverview(typeof body.period === 'string' ? body.period : 'semana')
+  const history = Array.isArray(body.history)
+    ? body.history.filter((m): m is { role: string; content: string } =>
+        !!m && typeof m === 'object' && ['user', 'assistant'].includes((m as { role?: unknown }).role as string)
+        && typeof (m as { content?: unknown }).content === 'string').slice(-6)
+    : []
+  try {
+    const res = await fetch(config.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Analyst-Secret': config.secret },
+      body: JSON.stringify({ question, history, context: buildAnalystContext(overview) }),
+      signal: AbortSignal.timeout(60_000),
+    })
+    if (!res.ok || !res.body) return c.json({ error: ANALYST_UNAVAILABLE }, 503)
+    return new Response(res.body, { headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no' } })
+  } catch {
+    return c.json({ error: ANALYST_UNAVAILABLE }, 503)
+  }
+})
 router.get('/analytics/funnel', AdminAnalyticsController.getFunnelSummary)
 router.get('/analytics/funnel/:courseId', AdminAnalyticsController.getFunnelCourse)
 
