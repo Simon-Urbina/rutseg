@@ -1,128 +1,116 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useTheme } from '../../context/ThemeContext'
-import { adminApi, type AdminUser } from '../../lib/adminApi'
-import { ErrorBanner } from './AdminFormControls'
-import { IconChevronRight } from './AdminIcons'
-import { PageShell, Breadcrumb } from './AdminCourseDetailPage'
-import { ContinuousPagination } from '../../components/ContinuousPagination'
+import { useEffect, useId, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { adminApi, type AdminUserListResponse, type UserFilter } from '../../lib/adminApi'
+import AdminShell from './AdminShell'
+import { StateTag } from './moderation/ui'
+import { isStale, lastSeen, usersTitle } from './users/text'
 
 const PAGE_SIZE = 20
+const FILTERS: { value: UserFilter; label: string }[] = [
+  { value: 'todas', label: 'Todas' },
+  { value: 'inactivas', label: 'Sin practicar hace 7 días o más' },
+  { value: 'admins', label: 'Administradores' },
+]
+const date = (iso: string) => new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Bogota' })
+const pts = (n: number) => n.toLocaleString('es-CO')
 
+/** Usuarios (§6, paso 3): quién está en RutSeg, quién sigue practicando y acceso a la ficha de cada persona. */
 export default function AdminUsersPage() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
-  const navigate = useNavigate()
-
-  const [users, setUsers] = useState<AdminUser[]>([])
-  const [total, setTotal] = useState(0)
-  const [totalPages, setTotalPages] = useState(1)
   const [page, setPage] = useState(1)
-  const [searchInput, setSearchInput] = useState('')
+  const [draft, setDraft] = useState('')
   const [search, setSearch] = useState('')
-  const [loading, setLoading] = useState(true)
+  const [filter, setFilter] = useState<UserFilter>('todas')
+  const [result, setResult] = useState<{ key: string; data: AdminUserListResponse } | null>(null)
   const [error, setError] = useState('')
+  const [now] = useState(() => new Date())
+  const searchId = useId()
+  const key = `${page}|${search}|${filter}`
 
   useEffect(() => {
-    setLoading(true)
-    setError('')
-    adminApi.listUsers({ page, limit: PAGE_SIZE, search: search || undefined })
-      .then(res => { setUsers(res.data); setTotal(res.total); setTotalPages(res.totalPages) })
-      .catch(err => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [page, search])
+    let alive = true
+    adminApi.listUsers({ page, limit: PAGE_SIZE, search: search || undefined, filter })
+      .then(data => { if (alive) { setResult({ key, data }); setError('') } })
+      .catch(e => { if (alive) setError((e as Error).message) })
+    return () => { alive = false }
+  }, [key, page, search, filter])
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setPage(1)
-    setSearch(searchInput.trim())
-  }
+  const data = result?.data ?? null
+  const loading = result?.key !== key && !error
+  const summary = data?.summary
 
   return (
-    <PageShell isDark={isDark}>
-      <Breadcrumb isDark={isDark} items={[{ label: 'Panel', to: '/admin' }, { label: 'Usuarios' }]} />
-
-      <div className="flex items-center justify-between mb-8 mt-6 flex-wrap gap-4">
-        <h1 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-          Usuarios
-        </h1>
-        <form onSubmit={handleSearchSubmit} className="flex gap-2">
-          <input
-            type="text"
-            value={searchInput}
-            onChange={e => setSearchInput(e.target.value)}
-            placeholder="Buscar por username o email…"
-            className="tech-input px-4 py-2.5 text-[0.875rem] w-64"
-            style={{
-              background: isDark ? 'rgba(6,13,31,0.5)' : '#ffffff',
-              color: isDark ? '#C8D5EE' : '#0A1545',
-            }}
-          />
-          <button type="submit" className="btn-neon px-5 py-2.5 rounded-xl text-[0.875rem]">Buscar</button>
-        </form>
-      </div>
-
-      {error && <div className="mb-6"><ErrorBanner message={error} isDark={isDark} /></div>}
-
-      {!loading && !error && users.length === 0 && (
-        <p className="text-[0.875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
-          No se encontraron usuarios{search ? ` para "${search}"` : ''}.
+    <AdminShell crumbs={[{ label: 'Panel', to: '/admin' }, { label: 'Usuarios' }]}>
+      <h1 className="adm-display text-[clamp(2rem,4vw,2.8rem)] font-extrabold leading-[1.08] mt-4 mb-2" style={{ color: 'var(--adm-text)' }}>
+        {summary ? usersTitle(summary.total) : 'Usuarios'}
+      </h1>
+      {summary && (
+        <p className="m-0" style={{ color: 'var(--adm-muted)' }}>
+          {summary.admins === 1 ? '1 administrador' : `${summary.admins} administradores`} · {summary.activeThisWeek === 1 ? '1 practicó esta semana' : `${summary.activeThisWeek} practicaron esta semana`}
         </p>
       )}
 
-      <div className="flex flex-col gap-3">
-        {users.map(u => (
-          <button
-            key={u.id}
-            onClick={() => navigate(`/admin/users/${u.id}`)}
-            className="hud-panel flex items-center justify-between gap-4 px-6 py-5 text-left w-full"
-            style={{
-              background: isDark ? 'rgba(13,27,70,0.85)' : '#f8faff',
-              '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-              '--hud-border-hover': '#1A3F96',
-              '--hud-focus': '#2596be',
-            } as React.CSSProperties}
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-1">
-                <h3 className="font-display" style={{ fontSize: '1.1rem', color: isDark ? '#C8D5EE' : '#0A1545' }}>
-                  {u.username}
-                </h3>
-                <RoleBadge role={u.role} />
-              </div>
-              <p className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
-                {u.email} · {u.points} pts · desde {new Date(u.createdAt).toLocaleDateString('es-CO')}
-              </p>
-            </div>
-            <IconChevronRight />
-          </button>
+      <form role="search" className="flex flex-wrap gap-2.5 mt-6" onSubmit={e => { e.preventDefault(); setPage(1); setSearch(draft.trim()) }}>
+        <label htmlFor={searchId} className="sr-only">Buscar por usuario o correo</label>
+        <input id={searchId} type="search" value={draft} onChange={e => setDraft(e.target.value)} placeholder="Buscar por usuario o correo…"
+          className="adm-input flex-1 min-w-[14rem] !mt-0" />
+        <button type="submit" className="adm-button">Buscar</button>
+      </form>
+      <div role="group" aria-label="Filtrar" className="flex flex-wrap gap-2 mt-3">
+        {FILTERS.map(f => (
+          <button key={f.value} type="button" className="adm-chip" aria-pressed={filter === f.value} onClick={() => { setPage(1); setFilter(f.value) }}>{f.label}</button>
         ))}
       </div>
 
-      {totalPages > 1 && (
-        <div className="flex flex-col items-center gap-3 mt-8">
-          <span className="font-mono text-[0.75rem]" style={{ color: '#4A70CC' }}>
-            Página {page} de {totalPages} · {total} usuarios
-          </span>
-          <ContinuousPagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+      {error && <p role="alert" className="mt-6" style={{ color: 'var(--adm-bad)' }}>{error}</p>}
+      {!data && !error && <p className="mt-6" style={{ color: 'var(--adm-muted)' }}>Cargando…</p>}
+
+      {data && data.data.length === 0 && (
+        <p className="mt-6" style={{ color: 'var(--adm-muted)' }}>
+          {search ? `Nadie coincide con "${search}"` : filter === 'inactivas' ? 'Todas las personas practicaron en los últimos 7 días' : 'No hay personas en este filtro'}.
+        </p>
+      )}
+
+      {data && data.data.length > 0 && (
+        <div className="adm-card relative overflow-x-auto adm-scroll mt-6" tabIndex={0} role="region" aria-label="Lista de personas" aria-busy={loading}
+          style={{ opacity: loading ? 0.6 : 1 }}>
+          <table className="adm-users w-full border-collapse text-[0.95rem]" style={{ color: 'var(--adm-text)' }}>
+            <thead>
+              <tr style={{ color: 'var(--adm-muted)' }}>
+                <th scope="col">Persona</th>
+                <th scope="col">Rol</th>
+                <th scope="col" className="text-right">Puntos</th>
+                <th scope="col">Última vez</th>
+                <th scope="col">Se registró</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.data.map(u => (
+                <tr key={u.id}>
+                  <td className="[overflow-wrap:anywhere]">
+                    <Link to={`/admin/users/${u.id}`} className="adm-nav-link font-semibold"><span className="adm-nav-title">{u.username}</span></Link>
+                    <span className="block text-[0.88rem] break-all" style={{ color: 'var(--adm-muted)' }}>{u.email}</span>
+                  </td>
+                  <td data-label="Rol">{u.role === 'admin' ? <StateTag tone="info">Administrador</StateTag> : 'Estudiante'}</td>
+                  <td data-label="Puntos" className="text-right tabular-nums">{pts(u.points)}</td>
+                  <td data-label="Última vez">
+                    <span className="whitespace-nowrap">{lastSeen(u.lastActiveAt, now)}</span>
+                    {isStale(u.lastActiveAt, now) && <> <StateTag tone="watch">Sin volver</StateTag></>}
+                  </td>
+                  <td data-label="Se registró" className="whitespace-nowrap">{date(u.createdAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
-    </PageShell>
-  )
-}
 
-export function RoleBadge({ role }: { role: 'user' | 'admin' }) {
-  const isAdmin = role === 'admin'
-  return (
-    <span
-      className="font-mono text-[0.625rem] tracking-[0.14em] uppercase px-2 py-1 rounded"
-      style={{
-        color: isAdmin ? '#8a5cf6' : '#4A70CC',
-        background: isAdmin ? 'rgba(138,92,246,0.10)' : 'rgba(74,112,204,0.10)',
-        border: `1px solid ${isAdmin ? 'rgba(138,92,246,0.30)' : 'rgba(74,112,204,0.30)'}`,
-      }}
-    >
-      {isAdmin ? 'Admin' : 'Usuario'}
-    </span>
+      {data && data.totalPages > 1 && (
+        <nav aria-label="Páginas" className="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <button type="button" className="adm-btn-line" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>Anterior</button>
+          <span style={{ color: 'var(--adm-muted)' }}>Página {page} de {data.totalPages} · {data.total} personas</span>
+          <button type="button" className="adm-btn-line" disabled={page >= data.totalPages} onClick={() => setPage(p => p + 1)}>Siguiente</button>
+        </nav>
+      )}
+    </AdminShell>
   )
 }

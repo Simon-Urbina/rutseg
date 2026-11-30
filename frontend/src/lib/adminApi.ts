@@ -110,12 +110,36 @@ export interface AdminUser {
   updatedAt: string
 }
 
+export type UserFilter = 'todas' | 'inactivas' | 'admins'
 export interface AdminUserListResponse {
-  data: AdminUser[]
+  data: (AdminUser & { lastActiveAt: string | null })[]
   total: number
   page: number
   limit: number
   totalPages: number
+  filter?: UserFilter
+  summary?: { total: number; admins: number; activeThisWeek: number }
+}
+
+/** §6: "Cómo va" en la ficha de una persona. */
+export interface UserLearning {
+  points: number
+  completedLabs: number
+  streak: { current: number; longest: number }
+  lastActiveAt: string | null
+  ageGroup: 'adulto' | 'adolescente' | null
+  policyVersion: string | null
+  profilePublic: boolean
+  forumBan: { endsAt: string | null; reason: string } | null
+  courses: {
+    courseId: string
+    slug: string
+    title: string
+    totalLabs: number
+    completedLabs: number
+    stuckAt: { step: number; title: string } | null
+    certifiedAt: string | null
+  }[]
 }
 
 export function slugify(text: string): string {
@@ -264,15 +288,17 @@ export const adminApi = {
     api.put<AdminActivity>(`/api/admin/activities/${id}`, data),
 
   // Usuario
-  listUsers: (params: { page?: number; limit?: number; search?: string } = {}) => {
+  listUsers: (params: { page?: number; limit?: number; search?: string; filter?: UserFilter } = {}) => {
     const query = new URLSearchParams()
     if (params.page) query.set('page', String(params.page))
     if (params.limit) query.set('limit', String(params.limit))
     if (params.search) query.set('search', params.search)
+    if (params.filter && params.filter !== 'todas') query.set('filtro', params.filter)
     const qs = query.toString()
     return api.get<AdminUserListResponse>(`/api/admin/users${qs ? `?${qs}` : ''}`)
   },
   getUser: (id: string) => api.get<AdminUser>(`/api/admin/users/${id}`),
+  getUserLearning: (id: string) => api.get<UserLearning>(`/api/admin/users/${id}/learning`),
   updateUser: (id: string, data: Partial<{ username: string; email: string; bio: string | null; role: AdminUser['role'] }>) =>
     api.put<AdminUser>(`/api/admin/users/${id}`, data),
   setUserPassword: (id: string, newPassword: string) =>

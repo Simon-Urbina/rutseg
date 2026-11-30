@@ -172,3 +172,19 @@ html:not(.dark) {
   z-index: 60;
 }
 .adm-toast[data-visible='false'] { visibility: hidden; }
+
+/* Usuarios: tabla que en celular pasa a filas apiladas */
+.adm-users th { text-align: left; font-weight: 600; padding: 12px 18px; border-bottom: 1px solid var(--adm-line); white-space: nowrap; }
+.adm-users td { padding: 14px 18px; border-bottom: 1px solid var(--adm-line); vertical-align: middle; }
+.adm-users tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) {
+  .adm-users thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .adm-users, .adm-users tbody, .adm-users tr, .adm-users td { display: block; }
+  .adm-users tr { padding: 12px 16px; border-bottom: 1px solid var(--adm-line); }
+  .adm-users tbody tr:last-child { border-bottom: 0; }
+  .adm-users td { border: 0; padding: 2px 0; text-align: left !important; }
+  .adm-users td[data-label]::before { content: attr(data-label) ": "; color: var(--adm-muted); }
+}
+.adm-bar { height: 8px; border-radius: 999px; background: var(--adm-line); overflow: hidden; }
+.adm-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--adm-cyan); }
+.adm-bar[data-done='true'] > span { background: var(--adm-good); }
