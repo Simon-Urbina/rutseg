@@ -101,27 +101,6 @@ export class UserDAO {
     return Number(count)
   }
 
-  static async findAllAdmin({ limit = 20, offset = 0, search }: { limit?: number; offset?: number; search?: string } = {}): Promise<User[]> {
-    const pattern = search ? `%${search}%` : null
-    return sql<User[]>`
-      SELECT * FROM users
-      WHERE deleted_at IS NULL
-      ${pattern ? sql`AND (username ILIKE ${pattern} OR email ILIKE ${pattern})` : sql``}
-      ORDER BY created_at DESC
-      LIMIT ${limit} OFFSET ${offset}
-    `
-  }
-
-  static async countAllAdmin({ search }: { search?: string } = {}): Promise<number> {
-    const pattern = search ? `%${search}%` : null
-    const [{ count }] = await sql<[{ count: string }]>`
-      SELECT COUNT(*) AS count FROM users
-      WHERE deleted_at IS NULL
-      ${pattern ? sql`AND (username ILIKE ${pattern} OR email ILIKE ${pattern})` : sql``}
-    `
-    return Number(count)
-  }
-
   static async getRank(userId: string): Promise<number | null> {
     const [row] = await sql<[{ rank: string }]>`
       SELECT rank FROM (

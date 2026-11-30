@@ -7,6 +7,7 @@ import { LaboratoryQuestionDAO } from '../daos/LaboratoryQuestionDAO.js'
 import { LaboratoryQuestionOptionDAO } from '../daos/LaboratoryQuestionOptionDAO.js'
 import { QuestionActivityDAO } from '../daos/QuestionActivityDAO.js'
 import { UserDAO } from '../daos/UserDAO.js'
+import { AdminUserService, toAdminUser } from '../services/AdminUserService.js'
 import { AdminAnalyticsController } from '../controllers/AdminAnalyticsController.js'
 import { AdminOverviewService } from '../services/AdminOverviewService.js'
 import { ANALYST_UNAVAILABLE, analystConfig, buildAnalystContext, validateQuestion } from '../services/analytics/analystContext.js'
@@ -22,7 +23,7 @@ import {
   QuestionActivity,
 } from '../models/index.js'
 import { NotFoundError, BadRequestError, ValidationError, ConflictError } from '../utils/errors.js'
-import type { TokenPayload, User as DbUser } from '../types.js'
+import type { TokenPayload } from '../types.js'
 
 const router = new Hono<{ Variables: { user: TokenPayload } }>()
 router.use('*', requireAdmin)
@@ -310,38 +311,14 @@ router.put('/activities/:id', async (c) => {
 // ── Usuarios ──────────────────────────────────────────────────────────────────
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function toAdminUser(u: DbUser) {
-  return {
-    id: u.id,
-    username: u.username,
-    email: u.email,
-    bio: u.bio,
-    role: u.role,
-    points: u.points,
-    createdAt: u.createdAt,
-    updatedAt: u.updatedAt,
-  }
-}
-
 router.get('/users', async (c) => {
-  const page = Math.max(1, Number(c.req.query('page') ?? 1))
-  const limit = Math.min(100, Math.max(1, Number(c.req.query('limit') ?? 20)))
+  const page = Math.max(1, Number(c.req.query('page') ?? 1) || 1)
+  const limit = Math.min(100, Math.max(1, Number(c.req.query('limit') ?? 20) || 20))
   const search = c.req.query('search')?.trim() || undefined
-  const offset = (page - 1) * limit
-
-  const [users, total] = await Promise.all([
-    UserDAO.findAllAdmin({ limit, offset, search }),
-    UserDAO.countAllAdmin({ search }),
-  ])
-
-  return c.json({
-    data: users.map(toAdminUser),
-    total,
-    page,
-    limit,
-    totalPages: Math.ceil(total / limit),
-  })
+  return c.json(await AdminUserService.list({ page, limit, search, filter: c.req.query('filtro') }))
 })
+
+router.get('/users/:id/learning', async (c) => c.json(await AdminUserService.learning(c.req.param('id'))))
 
 router.get('/users/:id', async (c) => {
   const user = await UserDAO.findById(c.req.param('id'))
