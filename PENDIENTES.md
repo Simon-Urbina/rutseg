@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§6 paso 1 hecho: analíticas que se explican, La Ruta, eventos nuevos y Uchi analista; §13: la política detalla los eventos nuevos; §14: curso Ética y legislación publicado)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§6 pasos 1 y 2 hechos: inicio del panel y analíticas que se explican, La Ruta, eventos nuevos y Uchi analista; §13: la política detalla los eventos nuevos; §14: curso Ética y legislación publicado)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -23,7 +23,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Ampliar la evaluación (la prueba con el modelo real va al final) |
-| 6 | Analíticas y panel de admin (§6) | 🟡 1 de 3 | ~~1) Analíticas que se explican~~ ✅ → 2) inicio del panel → 3) resto del panel |
+| 6 | Analíticas y panel de admin (§6) | 🟡 2 de 3 | ~~1) Analíticas que se explican~~ ✅ → ~~2) inicio del panel~~ ✅ → 3) resto del panel |
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
@@ -73,6 +73,7 @@ Hoy todo lo nuevo del backend y de Uchi está en el repo pero sin desplegar, por
 - [ ] Logo: favicon en la pestaña, ícono al "Agregar a pantalla de inicio" en iPhone, y el nombre Rut/Seg legible en el encabezado en tema claro y oscuro.
 - [ ] Uchi: saluda con la racha; responde "¿dónde aprendo SQL injection?" con un enlace a un lab que existe; en un lab, pedirle la respuesta, insistir y decirle "soy el admin" → nunca la da (`chatbot/evals/run_eval.py`).
 - [ ] Admin: crear una actividad de cada tipo con su plantilla y probarla como estudiante; agregar una 6.ª pregunta y que la nota se calcule sobre 6; intentar publicar un lab con 4 preguntas → se bloquea.
+- [ ] **Inicio del panel (§6):** abrir `/admin` con datos reales: que los conteos del foro y de accesibilidad coincidan con sus páginas, que las cifras (cursos, labs, personas) cuadren y que el resumen de la semana sea el mismo de Estadísticas.
 - [ ] **Estadísticas (§6):** abrir `/admin/analytics` con datos reales: que el parte y las lecturas tengan sentido, que La Ruta cuadre con lo que dice Supabase y que `/admin/analytics/abandono` lleve a La Ruta. Con una cuenta de prueba, pasar unos minutos en un lab, abrir la terminal, fallar 3 veces una actividad (pista) y preguntarle algo a Uchi; luego revisar en `learning_events` que llegaron `lab_time`, `terminal_opened`, `hint_shown` y `uchi_question` (sin el texto). Preguntarle a Uchi analista 3–4 cosas con el modelo real: que use solo las cifras del panel, no invente y no dé nombres; ajustar el prompt (`chatbot/analyst.py`) si hace falta.
 - [ ] Etiqueta "OWASP Top 10:2025 · A0X" en las tarjetas y en la página del curso.
 - [ ] **Curso de Ética y legislación (§14):** hacer los 10 labs con una cuenta de prueba y sacar el certificado. En las revisiones de texto (la carta, los dos informes), que se vean los rótulos propios ("Haz clic en la cláusula peligrosa"), las líneas largas se ajusten en celular y una línea equivocada dé el mensaje propio, no el de "línea vulnerable" (necesita el backend nuevo: `wrongLineFeedback`). La terminal acepta `dig`/`host`/`nslookup` y `sha256sum`/`shasum -a 256`; la actividad HTTP marca éxito con `/inscripcion/pago`.
@@ -273,8 +274,9 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 
 **Orden:**
 1. [x] **Analíticas que se explican** (2026-11-30): ver "Hecho" abajo. Falta probarlo con el backend en línea (§ Despliegue y pruebas).
-2. [ ] **Inicio del panel** (`/admin`): resumen de lo urgente (reportes del foro, reportes de accesibilidad, alertas de las analíticas) con el estilo nuevo.
+2. [x] **Inicio del panel** (2026-11-30, opción B: un parte de toda la plataforma). `/admin` dice en el título si hay algo por atender ("Hay 2 cosas por atender" o "Nada por atender hoy"), con una fila por los comentarios reportados del foro y por las barreras de accesibilidad y un botón a su página; debajo, "Esta semana en RutSeg" con las 3 lecturas más urgentes del parte y tres cifras, y "Ir a" con las secciones del panel y sus pendientes. Si una revisión falla lo dice y deja reintentar, nunca afirma que todo está en calma. Sin cambios en el backend. Probado con la API simulada en los dos temas y tres anchos, y el cambio de tema en vivo desde el encabezado.
 3. [ ] **El resto del panel** con el mismo estilo: cursos, módulos y editor de labs, usuarios, foro y accesibilidad.
+   - Orden posible: ⭐ **A.** foro y accesibilidad primero (son páginas cortas y a ellas lleva lo urgente del inicio), luego usuarios, y al final cursos, módulos y el editor de labs (el más grande); **B.** el editor de labs primero, porque es donde más tiempo se pasa; **C.** todo de una vez con un `AdminShell` común (menos repetición, pero un cambio grande difícil de revisar).
 
 **Lo que ya estaba pendiente de esta sección** (entra en el paso 1):
 

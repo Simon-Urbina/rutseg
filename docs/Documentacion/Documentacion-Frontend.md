@@ -173,7 +173,7 @@ Solo accesibles si el usuario está autenticado **y** su `role` es `'admin'`. Si
 
 | Ruta | Componente | Descripción |
 |---|---|---|
-| `/admin` | `AdminDashboardPage` | Entrada del panel: dos cartas, Cursos y Usuarios |
+| `/admin` | `AdminDashboardPage` | Inicio del panel: lo que hay por atender (foro y accesibilidad), lo más importante de la semana y el menú |
 | `/admin/courses` | `AdminCoursesPage` | Lista de cursos, crear curso |
 | `/admin/courses/:courseSlug` | `AdminCourseDetailPage` | Editar curso, lista de módulos, crear módulo |
 | `/admin/courses/:courseSlug/:moduleSlug` | `AdminModuleDetailPage` | Editar módulo, lista de labs |
@@ -388,7 +388,7 @@ Ocho páginas + componentes compartidos, accesibles solo a usuarios con `role: '
 
 | Página | Responsabilidad |
 |---|---|
-| `AdminDashboardPage` | Punto de entrada (`/admin`): dos cartas de navegación, Cursos y Usuarios |
+| `AdminDashboardPage` + `home/` | Inicio (`/admin`). Pide en paralelo `/api/admin/forum/reports`, `/api/admin/accessibility/reports`, el parte de la semana y `/api/stats`; cada parte carga y se reintenta por su cuenta. `home/summary.ts` (puro, con pruebas en `frontend/tests/homeSummary.test.ts`) arma el título y las filas por atender y nunca dice "Nada por atender hoy" si una revisión falló o no terminó. `UrgentList`, `WeekSummary` (3 lecturas del parte y 3 cifras) y `AdminNav` ("Ir a", con los pendientes del foro y accesibilidad) |
 | `AdminCoursesPage` → `AdminCourseDetailPage` → `AdminModuleDetailPage` → `AdminLabEditorPage` | Jerarquía de gestión de contenido: curso → módulo → laboratorio → sus preguntas (mín. 5) (`QuestionEditor`) |
 | `AdminUsersPage` → `AdminUserDetailPage` | Gestión de usuarios: lista con búsqueda/paginación → editar username/email/bio/rol, restablecer contraseña sin la actual, y borrar (soft-delete) |
 
