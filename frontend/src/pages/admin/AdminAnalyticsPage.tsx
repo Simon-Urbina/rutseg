@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import '@fontsource/bricolage-grotesque/600.css'
-import '@fontsource/bricolage-grotesque/800.css'
-import '../../styles/admin.css'
-import Header from '../../components/Header'
+import AdminShell from './AdminShell'
 import { useTheme } from '../../context/ThemeContext'
 import { adminApi, type AnalyticsOverview, type OverviewPeriod } from '../../lib/adminApi'
-import { Breadcrumb } from './AdminCourseDetailPage'
 import Briefing from './analytics/Briefing'
 import QuestionTiles from './analytics/QuestionTiles'
 import RouteProfile from './analytics/RouteProfile'
@@ -66,10 +62,7 @@ export default function AdminAnalyticsPage() {
   const course = data?.courses.find(c => c.courseId === courseId) ?? null
 
   return (
-    <div className="adm-page">
-      <Header />
-      <main id="contenido" tabIndex={-1} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
-        <Breadcrumb isDark={isDark} items={[{ label: 'Panel', to: '/admin' }, { label: 'Estadísticas' }]} />
+    <AdminShell crumbs={[{ label: 'Panel', to: '/admin' }, { label: 'Estadísticas' }]}>
 
         <div className="flex items-end justify-between flex-wrap gap-4 mt-6 mb-8">
           <h1 className="adm-display text-[clamp(1.9rem,3.5vw,2.6rem)] font-extrabold m-0" style={{ color: 'var(--adm-text)' }}>Estadísticas</h1>
@@ -131,7 +124,6 @@ export default function AdminAnalyticsPage() {
             <AllFigures ref={figuresRef} isDark={isDark} period={period} readings={data.readings} />
           </div>
         )}
-      </main>
-    </div>
+    </AdminShell>
   )
 }

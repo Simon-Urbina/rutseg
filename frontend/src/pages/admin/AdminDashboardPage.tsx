@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import '@fontsource/bricolage-grotesque/600.css'
-import '@fontsource/bricolage-grotesque/800.css'
-import '../../styles/admin.css'
-import Header from '../../components/Header'
+import AdminShell from './AdminShell'
 import { api } from '../../lib/api'
 import { adminApi, type AnalyticsOverview } from '../../lib/adminApi'
 import UrgentList, { type UrgentSource } from './home/UrgentList'
@@ -64,9 +61,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="adm-page">
-      <Header />
-      <main id="contenido" tabIndex={-1} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+    <AdminShell>
         <p className="m-0" style={{ color: 'var(--adm-muted)' }}>{today()} · Panel de RutSeg</p>
         <UrgentList forum={forum} a11y={a11y} now={now} onRetry={retry} />
         <WeekSummary overview={overview} onRetry={() => retry('parte')} />
@@ -75,7 +70,6 @@ export default function AdminDashboardPage() {
           forumCount={forum.status === 'ok' ? forum.data.length : null}
           a11yCount={a11y.status === 'ok' ? a11y.data.length : null}
         />
-      </main>
-    </div>
+    </AdminShell>
   )
 }

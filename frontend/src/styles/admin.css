@@ -117,3 +117,58 @@ html:not(.dark) {
   text-align: center;
 }
 .adm-button { display: inline-block; }
+
+/* Moderación (foro y accesibilidad) */
+.adm-btn-line, .adm-btn-bad, .adm-btn-bad-solid {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--adm-line);
+  color: var(--adm-text);
+}
+.adm-btn-bad { border-color: var(--adm-bad); color: var(--adm-bad); }
+.adm-btn-bad-solid { background: var(--adm-bad); border-color: var(--adm-bad); color: var(--adm-bg); font-weight: 700; }
+.adm-btn-line:disabled, .adm-btn-bad:disabled, .adm-btn-bad-solid:disabled { opacity: 0.5; cursor: not-allowed; }
+.adm-btn-line:focus-visible, .adm-btn-bad:focus-visible, .adm-btn-bad-solid:focus-visible, .adm-input:focus-visible,
+.adm-text-btn:focus-visible { outline: 2px solid var(--adm-cyan); outline-offset: 2px; }
+.adm-text-btn { background: none; border: 0; padding: 0; color: var(--adm-cyan); text-decoration: underline; text-underline-offset: 3px; }
+.adm-input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--adm-line);
+  background: transparent;
+  color: var(--adm-text);
+  font-weight: 400;
+}
+.adm-input::placeholder { color: var(--adm-muted); opacity: 1; }
+.adm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--adm-line);
+  border-radius: 999px;
+  padding: 1px 10px 1px 4px;
+  font-size: 0.8rem;
+  color: var(--adm-text);
+  white-space: nowrap;
+}
+.adm-tag-icon { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+.adm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--adm-text);
+  color: var(--adm-bg);
+  font-weight: 600;
+  z-index: 60;
+}
+.adm-toast[data-visible='false'] { visibility: hidden; }
