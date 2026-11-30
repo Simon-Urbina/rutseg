@@ -394,6 +394,10 @@ Ocho páginas + componentes compartidos, accesibles solo a usuarios con `role: '
 
 `AdminCourseDetailPage.tsx` exporta dos componentes compartidos por las demás páginas del panel: `PageShell` (fondo + `Header` + contenedor centrado) y `Breadcrumb` (navegación "Panel / Cursos / ..." con links). `AdminCoursesPage.tsx` exporta `StatusBadge` (borrador/publicado) y `AdminUsersPage.tsx` exporta `RoleBadge` (usuario/admin) — ambas páginas de detalle los reutilizan.
 
+**`AdminShell`** (`pages/admin/AdminShell.tsx`): base de las páginas del panel con el estilo nuevo — fondo `.adm-page`, `Header`, `main#contenido` y migas (`crumbs`). La usan el inicio, Estadísticas, Foro y Accesibilidad; las demás páginas siguen con `PageShell` hasta pasarlas al estilo nuevo (§6, paso 3).
+
+**Foro y Accesibilidad (`AdminForumPage`, `AdminAccessibilityPage` + `moderation/`):** el título dice cuántos comentarios esperan revisión o cuántas barreras quedan por resolver (`moderation/text.ts`, con pruebas en `frontend/tests/moderationText.test.ts`). En el foro, "Borrar comentario" pide confirmación en el sitio y "Banear a…" abre el formulario debajo del comentario; el foco entra al panel y vuelve al botón al cancelar. Cada acción deja un mensaje corto en `role="status"` (`StatusMessage` + `useStatusMessage`) y los estados llevan ícono y texto (`StateTag`).
+
 **Estadísticas (`AdminAnalyticsPage` + `pages/admin/analytics/`):** página libre (sin envolver en tarjetas); solo gráficas, cifras y el chat van en `.adm-card`. Estilos y colores en `src/styles/admin.css` (variables `--adm-*` para los dos temas, contraste AA ≥ 4.5 revisado) y títulos en Bricolage Grotesque (`@fontsource/bricolage-grotesque`). Pide `GET /api/admin/analytics/overview?period=` y se arma con:
 
 | Componente | Qué muestra |

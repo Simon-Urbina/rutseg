@@ -2,7 +2,7 @@
 
 Lo que falta por hacer en RutSeg y lo que ya se hizo. Se marca `[x]` cuando algo queda hecho, con la fecha al lado.
 
-**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§6 pasos 1 y 2 hechos: inicio del panel y analíticas que se explican, La Ruta, eventos nuevos y Uchi analista; §13: la política detalla los eventos nuevos; §14: curso Ética y legislación publicado)
+**Creado:** 2026-11-26 · **Revisado completo:** 2026-11-28 · **Última actualización:** 2026-11-30 (§13: script de AdSense agregado, falta ajustar la política; §6 paso 3: foro y accesibilidad con el estilo nuevo; §6 pasos 1 y 2 hechos: inicio del panel y analíticas que se explican, La Ruta, eventos nuevos y Uchi analista; §13: la política detalla los eventos nuevos; §14: curso Ética y legislación publicado)
 **Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · ⭐ opción recomendada · ⚠️ decisión abierta
 
 > **Cómo se usa:** cada pendiente trae las mejores opciones para resolverlo, con una recomendada (⭐). **Antes de empezar uno, Claude pregunta cuál usar** según cómo quieras seguir con el proyecto, y anota aquí la que se eligió. Lo ya hecho de cada sección está plegado en "Hecho".
@@ -23,7 +23,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 3 | Lecciones cortas (§3) | 🟡 Casi | ⚠️ Decidir si los labs bajan de 10–14 min |
 | 4 | Labs más reales (§4) | 🟡 Avanzado | Terminal con estado y mini-apps vulnerables |
 | 5 | Uchi (§5) | 🟡 Casi | Ampliar la evaluación (la prueba con el modelo real va al final) |
-| 6 | Analíticas y panel de admin (§6) | 🟡 2 de 3 | ~~1) Analíticas que se explican~~ ✅ → ~~2) inicio del panel~~ ✅ → 3) resto del panel |
+| 6 | Analíticas y panel de admin (§6) | 🟡 2 de 3 | ~~1) Analíticas~~ ✅ → ~~2) inicio~~ ✅ → 3) resto del panel (foro y accesibilidad ✅; faltan usuarios y cursos) |
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
@@ -276,7 +276,9 @@ En cada tanda: preguntas de opción múltiple revisadas una por una, actividades
 1. [x] **Analíticas que se explican** (2026-11-30): ver "Hecho" abajo. Falta probarlo con el backend en línea (§ Despliegue y pruebas).
 2. [x] **Inicio del panel** (2026-11-30, opción B: un parte de toda la plataforma). `/admin` dice en el título si hay algo por atender ("Hay 2 cosas por atender" o "Nada por atender hoy"), con una fila por los comentarios reportados del foro y por las barreras de accesibilidad y un botón a su página; debajo, "Esta semana en RutSeg" con las 3 lecturas más urgentes del parte y tres cifras, y "Ir a" con las secciones del panel y sus pendientes. Si una revisión falla lo dice y deja reintentar, nunca afirma que todo está en calma. Sin cambios en el backend. Probado con la API simulada en los dos temas y tres anchos, y el cambio de tema en vivo desde el encabezado.
 3. [ ] **El resto del panel** con el mismo estilo: cursos, módulos y editor de labs, usuarios, foro y accesibilidad.
-   - Orden posible: ⭐ **A.** foro y accesibilidad primero (son páginas cortas y a ellas lleva lo urgente del inicio), luego usuarios, y al final cursos, módulos y el editor de labs (el más grande); **B.** el editor de labs primero, porque es donde más tiempo se pasa; **C.** todo de una vez con un `AdminShell` común (menos repetición, pero un cambio grande difícil de revisar).
+   - [x] **Foro y accesibilidad** (2026-11-30, opción A): estilo nuevo con `AdminShell`; el título dice cuántos comentarios esperan revisión o cuántas barreras quedan; borrar un comentario ahora pide confirmación y el baneo se abre debajo del comentario; mensaje corto después de cada acción. Probado con la API simulada en los dos temas y tres anchos.
+   - [ ] **Usuarios** (`/admin/users` y su ficha) y luego **cursos, módulos y el editor de labs**.
+   - Orden elegido: **A.** foro y accesibilidad primero (son páginas cortas y a ellas lleva lo urgente del inicio), luego usuarios, y al final cursos, módulos y el editor de labs (el más grande); **B.** el editor de labs primero, porque es donde más tiempo se pasa; **C.** todo de una vez con un `AdminShell` común (menos repetición, pero un cambio grande difícil de revisar).
 
 **Lo que ya estaba pendiente de esta sección** (entra en el paso 1):
 
@@ -433,6 +435,10 @@ La llave Bre-B se queda como opción recomendada (sin comisión); PayPal reempla
 
 ## 13. Políticas de privacidad y de uso
 
+- [ ] ⚠️ **AdSense ya está en la página** (2026-11-30: script `adsbygoogle.js` con `ca-pub-2711938359379025` en el `<head>` de `index.html`, en todas las páginas). La política v2.0 y el aviso de cookies dicen que RutSeg **no usa cookies de publicidad**, y eso deja de ser cierto cuando Google muestre anuncios. Opciones:
+  - ⭐ **A.** Verificar el sitio con la etiqueta `<meta name="google-adsense-account">` (o `ads.txt`) y cargar `adsbygoogle.js` solo si la persona elige "Aceptar todo" en el aviso de cookies; actualizar la política (Google como encargado, cookies de publicidad, cómo quitarlas) y el aviso, y subir a v2.1 con aviso al entrar. Cumple la Ley 1581 y las reglas de consentimiento de Google.
+  - **B.** Dejar el script para todos y actualizar la política y el aviso de cookies (v2.1 con aviso). Más simple, pero se cargan cookies de anuncios antes de que la persona elija.
+  - **C.** Dejarlo así hasta que AdSense apruebe el sitio y decidir entonces. Mientras tanto la política dice algo que no es cierto.
 - [ ] **Revisión legal** (opción elegida: publicar ya y revisar luego): que alguien con conocimiento legal (por ejemplo, el consultorio jurídico de la USTA) revise la política y los términos v2.0 y el aviso de aceptación.
 - [ ] **Datos del responsable:** el Decreto 1074 de 2015 pide dirección y teléfono del responsable; hoy la política dice "Boyacá, Colombia" y el correo. ⚠️ Decidir si se publica una dirección y un teléfono, o se crea un correo y un número solo para RutSeg.
 - [ ] **Borrar la cuenta uno mismo** en "Editar perfil" (hoy se pide por correo y el borrado es a mano, en máximo 15 días hábiles como dice la política). Opciones: ⭐ **A.** botón con confirmación que borra al instante (la base borra en cascada; los comentarios del foro quedan sin nombre) y un correo de constancia; **B.** que marque la cuenta y el admin la borre desde el panel.
