@@ -49,9 +49,12 @@ export default function AdminAnalyticsPage() {
   // El curso elegido, si sigue en la lista; si no, el primero (el backend los ordena de peor a mejor)
   const courseId = data?.courses.some(c => c.courseId === chosenCourse) ? chosenCourse : data?.courses[0]?.courseId ?? null
 
-  // #ruta (de la página de abandono vieja) baja a La Ruta cuando ya cargó
+  // #ruta (de la página de abandono vieja) baja a La Ruta la primera vez que carga; no al cambiar de periodo
+  const jumpedToRoute = useRef(false)
   useEffect(() => {
-    if (data && window.location.hash === '#ruta') document.getElementById('ruta')?.scrollIntoView()
+    if (!data || jumpedToRoute.current) return
+    jumpedToRoute.current = true
+    if (window.location.hash === '#ruta') document.getElementById('ruta')?.scrollIntoView()
   }, [data])
 
   const openFigures = () => {
