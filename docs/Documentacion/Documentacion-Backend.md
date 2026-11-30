@@ -945,7 +945,8 @@ Todos estos endpoints requieren token de administrador.
 | DELETE | `/questions/:questionId/options/:id` | Borrar opción |
 | POST | `/questions/:questionId/activity` | Crear actividad práctica |
 | PUT | `/activities/:id` | Editar actividad |
-| GET | `/users?page=&limit=&search=` | Listado paginado de usuarios (búsqueda por username/email) |
+| GET | `/users?page=&limit=&search=&filtro=` | Listado paginado (búsqueda por usuario o correo; `filtro` = `inactivas` sin practicar hace 7 días o más, `admins`, o todas). Cada persona trae `lastActiveAt` (lo más reciente entre su último día con práctica y la última vez que abrió un lab) y la respuesta trae `summary` (total, administradores, practicaron esta semana) |
+| GET | `/users/:id/learning` | "Cómo va" en la ficha: puntos, labs aprobados, racha, última vez, rango de edad, versión de la política aceptada, baneo del foro vigente y, por curso inscrito, labs aprobados de los publicados, en cuál se quedó y certificado (`AdminUserService`, `AdminUserDAO`) |
 | GET | `/users/:id` | Detalle de un usuario |
 | PUT | `/users/:id` | Editar username/email/bio/rol (bloquea que un admin se quite el rol a sí mismo) |
 | POST | `/users/:id/password` | Establece una nueva contraseña sin pedir la actual |
