@@ -180,6 +180,8 @@ Solo accesibles si el usuario está autenticado **y** su `role` es `'admin'`. Si
 | `/admin/courses/:courseSlug/:moduleSlug/:labSlug` | `AdminLabEditorPage` | Crear (`labSlug = 'new'`) o editar un laboratorio y sus preguntas (mín. 5) |
 | `/admin/users` | `AdminUsersPage` | Lista de usuarios, búsqueda por username/email, paginación |
 | `/admin/users/:id` | `AdminUserDetailPage` | Editar datos del usuario, cambiar contraseña, borrar |
+| `/admin/analytics` | `AdminAnalyticsPage` | Estadísticas que se explican: el parte del periodo, las cuatro preguntas, La Ruta de cada curso, todas las cifras y Pregúntale a Uchi |
+| `/admin/analytics/abandono` | `AdminFunnelPage` | Redirige a `/admin/analytics#ruta` (la página vieja de abandono ahora es La Ruta) |
 
 ```tsx
 function AdminRoute({ children }: { children: React.ReactNode }) {
@@ -391,6 +393,19 @@ Ocho páginas + componentes compartidos, accesibles solo a usuarios con `role: '
 | `AdminUsersPage` → `AdminUserDetailPage` | Gestión de usuarios: lista con búsqueda/paginación → editar username/email/bio/rol, restablecer contraseña sin la actual, y borrar (soft-delete) |
 
 `AdminCourseDetailPage.tsx` exporta dos componentes compartidos por las demás páginas del panel: `PageShell` (fondo + `Header` + contenedor centrado) y `Breadcrumb` (navegación "Panel / Cursos / ..." con links). `AdminCoursesPage.tsx` exporta `StatusBadge` (borrador/publicado) y `AdminUsersPage.tsx` exporta `RoleBadge` (usuario/admin) — ambas páginas de detalle los reutilizan.
+
+**Estadísticas (`AdminAnalyticsPage` + `pages/admin/analytics/`):** página libre (sin envolver en tarjetas); solo gráficas, cifras y el chat van en `.adm-card`. Estilos y colores en `src/styles/admin.css` (variables `--adm-*` para los dos temas, contraste AA ≥ 4.5 revisado) y títulos en Bricolage Grotesque (`@fontsource/bricolage-grotesque`). Pide `GET /api/admin/analytics/overview?period=` y se arma con:
+
+| Componente | Qué muestra |
+|---|---|
+| `Briefing` | El parte: titular, periodo y lecturas (estado con ícono y nombre, qué pasó y "Qué hacer"); 3 a la vista y el resto en un `<details>` |
+| `UchiAnalyst` | Chat con Uchi analista (`askAnalyst`, SSE). Sugerencias a partir de las lecturas, máximo 6 turnos en memoria, respuesta en `aria-live`; si el backend responde 503 muestra el mensaje y "Intentar de nuevo" |
+| `QuestionTiles` | ¿Llega gente nueva?, ¿Vuelven?, ¿Terminan lo que empiezan?, ¿Qué les cuesta? — cifra, comparación, mini gráfica y frase |
+| `RouteProfile` | La Ruta: SVG de la subida lab por lab hasta el certificado; un punto por persona en el lab más alto al que llegó, en amarillo quienes no lo han aprobado. Tabla equivalente para lector de pantalla; ancho mínimo de 880 px (en celular se desliza dentro de la tarjeta); la subida se anima solo sin "Animaciones reducidas" |
+| `CourseDetail` | Notas del curso, quiénes se quedaron y no han vuelto (enlace a su ficha) y el detalle por lab, preguntas y actividades |
+| `AllFigures` | "Ver todas las cifras": las gráficas de `AdminAnalyticsCharts`, cada una con una frase que dice qué muestra; carga al abrirse |
+
+**Eventos de aprendizaje (`src/lib/events.ts`):** `trackEvent` encola eventos (`lab_time`, `terminal_opened`, `uchi_question`) y los manda en lote a `POST /api/events` con `fetchLater` (`activateAfter` de 30 s, se entregan aunque se cierre la pestaña); donde no existe, con `fetch` + `keepalive` al ocultar la página. `useLabTimer(labId)` mide solo el tiempo con la pestaña a la vista (entradas `visibility-state` de Performance). De las preguntas a Uchi nunca se manda el texto.
 
 **Salvaguardas de auto-gestión:** un admin no puede borrar su propia cuenta ni quitarse el rol de administrador desde `AdminUserDetailPage` — el botón de borrar no se renderiza y el backend rechaza el cambio de rol con `BadRequestError` si el `id` de la ruta coincide con el del token.
 

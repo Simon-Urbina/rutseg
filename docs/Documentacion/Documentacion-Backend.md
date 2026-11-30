@@ -950,6 +950,23 @@ Todos estos endpoints requieren token de administrador.
 | PUT | `/users/:id` | Editar username/email/bio/rol (bloquea que un admin se quite el rol a sí mismo) |
 | POST | `/users/:id/password` | Establece una nueva contraseña sin pedir la actual |
 | DELETE | `/users/:id` | Borra un usuario (soft-delete; bloquea el auto-borrado) |
+| GET | `/analytics?range=7d\|1m\|1y\|5y` | Todas las cifras: series de tiempo, retención, test de perfil, inscritos, terminación y notas de quiz |
+| GET | `/analytics/overview?period=semana\|mes\|todo` | El parte del periodo: titular, lecturas ordenadas por urgencia (`services/analytics/readings.ts`), las cuatro preguntas y La Ruta de cada curso. Límite de 20 s |
+| POST | `/analytics/ask` | Pregúntale a Uchi: `{ question, history, period }` → SSE. Arma un contexto con cifras agregadas y lecturas (sin nombres) y lo pasa a `CHATBOT_URL/admin/analyst/stream` con `X-Analyst-Secret`. 30 por hora. Si Uchi no responde devuelve 503 con un mensaje para mostrar |
+| GET | `/analytics/funnel` | Resumen de abandono por curso |
+| GET | `/analytics/funnel/:courseId` | Detalle por lab (incluye minutos promedio con la pestaña visible), preguntas que más se fallan, actividades y quiénes se quedaron y no han vuelto (`stalled`) |
+
+### 8.9.1 Eventos de aprendizaje (`/api/events`)
+
+`POST /api/events` (usuario con sesión, cuerpo de máximo 8 KB, 60 lotes por hora) recibe `{ events: [...] }` con hasta 20 eventos que manda el navegador agrupados (`frontend/src/lib/events.ts`, con `fetchLater`):
+
+| Tipo | Campos | Qué anota |
+|---|---|---|
+| `lab_time` | `laboratoryId`, `seconds` (1–3600) | Tiempo en el lab con la pestaña a la vista |
+| `terminal_opened` | `activityId` | Abrió la terminal de una actividad |
+| `uchi_question` | `page`, `laboratoryId?` | Le hizo una pregunta a Uchi (nunca el texto) |
+
+`parseEventBatch` (`utils/learningEvents.ts`) descarta lo que no esté en esa lista; `LearningEventDAO.recordMany` resuelve el curso desde el lab o la actividad y descarta los que no existen. Responde 204. Además, el servidor anota `hint_shown` cuando una actividad devuelve la pista (al tercer fallo). Todo va a `learning_events` y lo ve solo el administrador.
 
 ### 8.10 Certificados (`/api/certificates`)
 
@@ -1219,6 +1236,8 @@ El backend necesita las siguientes variables en el archivo `.env` (o en Railway)
 | `GMAIL_SENDER_EMAIL` | ✅ | Dirección de Gmail desde la que se envían los correos (`From` y cuenta autorizada por OAuth2). |
 | `GMAIL_CLIENT_ID` | ✅ | Client ID del OAuth Client creado en Google Cloud Console (tipo "Web application"). |
 | `GMAIL_CLIENT_SECRET` | ✅ | Client Secret del mismo OAuth Client. |
+| `CHATBOT_URL` | ❌ | URL base del microservicio de Uchi, para "Pregúntale a Uchi" en Estadísticas. Sin ella (o sin `ANALYST_SECRET`) esa parte responde 503 y el resto de la página funciona. |
+| `ANALYST_SECRET` | ❌ | Secreto compartido con el chatbot (misma variable allá); viaja en `X-Analyst-Secret`. Largo y aleatorio. |
 | `GMAIL_REFRESH_TOKEN` | ✅ | Token de larga duración obtenido una sola vez autorizando el scope `gmail.send` para `GMAIL_SENDER_EMAIL`. Se intercambia por un `access_token` en cada envío. |
 
 > **Por qué Gmail API y no SMTP:** Railway bloquea los puertos SMTP salientes (25, 465, 587), así que el envío debe hablar HTTPS — la API de Gmail lo hace. Es la segunda vez que el proyecto usa este enfoque: se abandonó en mayo de 2026 a favor de Brevo porque el `refresh_token` expiraba cada 7 días con el proyecto de Google Cloud en modo "Testing" (no verificado). **Si el proyecto no completa la verificación del scope `gmail.send`, ese mismo problema se repite.** Se volvió a Gmail porque Brevo empezó a marcar el remitente `@gmail.com` como no alineado con los requisitos DKIM/DMARC de Google/Yahoo/Microsoft — un problema sin solución mientras el remitente sea un dominio que no controlas.
@@ -1262,7 +1281,7 @@ La configuración de despliegue está en `backend/railway.json`:
 
 **Pasos:**
 1. Crear un nuevo servicio en Railway conectado al repositorio de GitHub.
-2. Configurar las variables de entorno: `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_URL`.
+2. Configurar las variables de entorno: `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_URL` (y `CHATBOT_URL` + `ANALYST_SECRET` para Uchi analista).
 3. Railway detecta automáticamente el `railway.json` y hace el deploy.
 
 > **RAILPACK** es el builder de Railway que detecta el runtime (Bun en este caso) y construye una imagen optimizada. Es más rápido y liviano que Nixpacks.
