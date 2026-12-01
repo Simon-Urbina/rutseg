@@ -1,0 +1,68 @@
+/* Ligas y perfil público: los ecosistemas de La Ruta y las insignias */
+@layer components {
+/* El ecosistema de tu liga (texto blanco sobre el degradado, como en la portada) */
+.lg-hero { display: grid; gap: 1.25rem; align-items: center; color: #fff; border-radius: 24px; padding: 1.75rem 1.5rem; }
+@media (min-width: 760px) { .lg-hero { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2rem; padding: 2.25rem 2.5rem; } }
+.lg-hero-emblem { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .35)); }
+@media (min-width: 760px) { .lg-hero-emblem { width: 140px; height: 140px; } }
+.lg-hero-kicker { margin: 0 0 .3rem; font-weight: 600; opacity: .92; }
+.lg-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+.lg-hero-text > p:last-child { margin: 0; line-height: 1.55; max-width: 38rem; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.lg-hero-clock { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.lg-hero-clock p { margin: 0; font-size: .9rem; }
+.lg-hero-count { font-family: var(--font-display); font-weight: 800; font-size: 2rem !important; line-height: 1.15; font-variant-numeric: tabular-nums; }
+@media (min-width: 760px) { .lg-hero-clock { text-align: right; } }
+
+/* Las 9 ligas en fila (se desliza de lado si no caben) */
+.lg-route { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(104px, 1fr); gap: .4rem; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 .4rem; scroll-snap-type: x mandatory; }
+.lg-route:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: 3px; border-radius: 16px; }
+.lg-route li { scroll-snap-align: start; border-radius: 14px; padding: .9rem .4rem; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 160px; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.lg-route li.is-current { outline: 3px solid var(--ex-gold); outline-offset: 2px; }
+.lg-route img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
+.lg-route li.is-locked img { filter: grayscale(1); opacity: .55; }
+.lg-route b { font-size: .88rem; line-height: 1.2; margin-top: .5rem; }
+.lg-route span { font-size: .78rem; }
+.lg-route .lg-here { margin-top: .3rem; font-weight: 700; font-size: .75rem; background: rgba(0, 0, 0, .35); border-radius: 999px; padding: .1rem .55rem; }
+
+/* Tu grupo */
+.lg-table-wrap { overflow-x: auto; border-top: 1px solid var(--ex-line); }
+.lg-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.lg-table th { text-align: left; font-weight: 600; font-size: .88rem; color: var(--ex-muted); padding: .7rem .75rem; border-bottom: 1px solid var(--ex-line); }
+.lg-table td { padding: .65rem .75rem; border-bottom: 1px solid var(--ex-line); overflow-wrap: anywhere; }
+.lg-table tr.is-up { background: color-mix(in srgb, var(--ex-good) 9%, transparent); }
+.lg-table tr.is-down { background: color-mix(in srgb, var(--ex-bad) 8%, transparent); }
+.lg-table tr.is-me td { font-weight: 700; }
+.lg-pos { display: inline-block; min-width: 1.6rem; font-variant-numeric: tabular-nums; }
+.lg-zone { font-size: .8rem; font-weight: 600; margin-left: .35rem; white-space: nowrap; }
+.lg-zone.is-up { color: color-mix(in srgb, var(--ex-good) 75%, var(--ex-text)); }
+.lg-zone.is-down { color: color-mix(in srgb, var(--ex-bad) 80%, var(--ex-text)); }
+.lg-me { color: var(--ex-muted); font-weight: 400; }
+
+/* Insignias */
+.lg-h3 { font-size: 1rem; font-weight: 700; margin: 1.5rem 0 .75rem; }
+.lg-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.lg-badges li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--ex-line); }
+.lg-badges img { width: 72px; height: 72px; object-fit: contain; }
+.lg-badges li.is-locked img { filter: grayscale(1); opacity: .45; }
+.lg-badges b { display: block; font-size: .95rem; }
+.lg-badges span { display: block; font-size: .85rem; line-height: 1.4; color: var(--ex-muted); }
+.lg-badges small { display: block; font-size: .8rem; margin-top: .2rem; color: var(--ex-gold); font-weight: 600; }
+.lg-badges li.is-locked small { color: var(--ex-muted); font-weight: 400; }
+.lg-week { display: flex; flex-wrap: wrap; gap: .2rem 1rem; padding: .75rem .25rem; }
+}
+
+/* Perfil público */
+@layer components {
+.pf-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem 1.5rem; align-items: center; }
+@media (max-width: 480px) { .pf-head { grid-template-columns: 1fr; } }
+.pf-avatar { width: 104px; height: 104px; border-radius: 999px; object-fit: cover; border: 3px solid var(--ex-line); }
+.pf-initials { display: grid; place-items: center; background: linear-gradient(135deg, var(--ex-blue), var(--ex-cyan)); color: #fff; font: 800 2.2rem var(--font-display); }
+.pf-medal { color: var(--ex-gold); font-weight: 700; }
+.pf-bio { margin: .9rem 0 0; line-height: 1.6; max-width: 44rem; }
+.pf-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--ex-line); }
+@media (min-width: 640px) { .pf-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pf-stats dt { color: var(--ex-muted); font-size: .9rem; }
+.pf-stats dd { margin: .15rem 0 0; font: 800 1.9rem var(--font-display); font-variant-numeric: tabular-nums; }
+.pf-cert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: .9rem .25rem; }
+.pf-courses { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+}

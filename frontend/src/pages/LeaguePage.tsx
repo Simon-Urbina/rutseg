@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
-import { leagueAccent, OUTCOME_LABELS, LEAGUE_EMBLEMS, badgeImage, LOCKED_EMBLEM_STYLE } from '../lib/leagues'
-import Footer from '../components/Footer'
+import { OUTCOME_LABELS, LEAGUE_EMBLEMS } from '../lib/leagues'
+import { LEAGUES as ECOSYSTEMS, miniBadge } from './landing/content'
+import { StudentShell } from './student/ui'
+import { plural } from './student/labels'
+import './student/leagues.css'
 
 interface League { tier: number; slug: string; name: string; habitat: string; description: string }
 interface Standing { position: number; username: string; weeklyXp: number; isMe: boolean; zone: 'up' | 'down' | null }
@@ -22,7 +24,7 @@ interface MyLeague {
 }
 
 function useCountdown(target?: string) {
-  const [now, setNow] = useState(Date.now())
+  const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 60_000)
     return () => clearInterval(id)
@@ -35,224 +37,185 @@ function useCountdown(target?: string) {
   return d > 0 ? `${d} d ${h} h` : `${h} h ${m} min`
 }
 
-function formatWeek(day: string) {
-  return new Date(`${day}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })
+const formatWeek = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })
+/** Degradado del ecosistema de una liga (el mismo de la portada). */
+const sky = (tier: number) => {
+  const e = ECOSYSTEMS[tier - 1]
+  return e ? `linear-gradient(160deg, ${e.sky[0]}, ${e.sky[1]})` : undefined
 }
 
+/** Ligas: en qué ecosistema estás, tu grupo de la semana, tus insignias y las semanas anteriores. */
 export default function LeaguePage() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
   const [data, setData] = useState<MyLeague | null>(null)
   const [error, setError] = useState('')
   const countdown = useCountdown(data?.week.closesAt)
+  const routeRef = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
-    api.get<MyLeague>('/api/leagues/me').then(setData).catch(err => setError(err.message))
+    api.get<MyLeague>('/api/leagues/me').then(setData).catch(err => setError((err as Error).message))
   }, [])
 
-  const text = isDark ? '#EEF3FC' : '#0A1545'
-  const muted = isDark ? '#8AA6EA' : '#2451C8'
-  const kicker = isDark ? '#7290DC' : '#1A3F96'
-  const rowBorder = isDark ? 'rgba(26,63,150,0.25)' : 'rgba(26,63,150,0.14)'
-  const upBg = isDark ? 'rgba(74,222,128,0.08)' : 'rgba(46,125,70,0.07)'
-  const downBg = isDark ? 'rgba(248,113,113,0.08)' : 'rgba(178,59,59,0.06)'
-  const upText = isDark ? '#4ade80' : '#2E7D46'
-  const downText = isDark ? '#f87171' : '#B23B3B'
+  // En pantallas angostas la fila de ligas se desliza: se abre mostrando tu liga
+  useEffect(() => {
+    const strip = routeRef.current
+    const here = strip?.querySelector<HTMLElement>('[aria-current="step"]')
+    if (!strip || !here || strip.scrollWidth <= strip.clientWidth) return
+    strip.scrollLeft = here.offsetLeft - strip.offsetLeft - (strip.clientWidth - here.clientWidth) / 2
+  }, [data])
 
-  const current = data?.league
-  const accent = leagueAccent(current?.tier)
-  const earned = new Set(data?.badges.filter(b => b.earnedAt).map(b => b.leagueTier))
+  if (!data) {
+    return (
+      <StudentShell>
+        <h1 className="st-h1">Ligas</h1>
+        {error
+          ? <p className="st-note" data-tone="warn" role="alert">No se pudo cargar tu liga. {error}</p>
+          : <p className="st-empty" role="status">Cargando tu liga…</p>}
+      </StudentShell>
+    )
+  }
+
+  const current = data.league
+  const top = data.leagues.length
+  const earnedTiers = new Set(data.badges.filter(b => b.earnedAt && b.leagueTier).map(b => b.leagueTier))
+  const routeBadges = data.badges.filter(b => b.category !== 'logro')
+  const logros = data.badges.filter(b => b.category === 'logro')
+  const earnedCount = data.badges.filter(b => b.earnedAt).length
 
   return (
-    <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', minHeight: '100vh' }}>
-      <main id="contenido" tabIndex={-1} className="max-w-5xl mx-auto px-6 lg:px-10 py-14 space-y-12">
-        <header>
-          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase mb-3" style={{ color: kicker }}>// ligas semanales</p>
-          <h1 className="font-display mb-3" style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: text }}>La Ruta</h1>
-          <p className="text-[0.9375rem] max-w-2xl" style={{ color: muted, lineHeight: 1.6 }}>
-            Cada semana compites con hasta {data?.rules.groupSize ?? 20} personas de tu liga usando el XP diario.
-            Los mejores suben al siguiente tramo de la Ruta: del Mar, pasando por ríos, desierto, llanos y selva, hasta la cima del Nevado.
-          </p>
-        </header>
+    <StudentShell>
+      {/* Dónde estás: el ecosistema de tu liga */}
+      <section className="lg-hero" style={{ background: sky(current.tier) }} aria-labelledby="liga-h">
+        <img src={miniBadge(LEAGUE_EMBLEMS[current.tier])} alt="" width={140} height={140} className="lg-hero-emblem" />
+        <div className="lg-hero-text">
+          <p className="lg-hero-kicker">Liga {current.tier} de {top} · {current.habitat}</p>
+          <h1 id="liga-h">Liga {current.name}</h1>
+          <p>{current.description}</p>
+        </div>
+        <div className="lg-hero-clock">
+          <p>La semana cierra en</p>
+          <p className="lg-hero-count">{countdown}</p>
+          <p>el domingo a medianoche, hora de Colombia</p>
+        </div>
+      </section>
 
-        {error && <p className="text-[0.875rem]" style={{ color: downText }}>No se pudo cargar tu liga: {error}</p>}
-        {!data && !error && <p className="text-[0.875rem]" style={{ color: muted }}>Cargando…</p>}
+      {!data.joined && (
+        <p className="st-note mt-6">
+          Todavía no entras a la liga de esta semana. Gana tu primer XP (envía un quiz, resuelve una actividad o aprueba un lab) y te
+          sumamos a un grupo. <Link to="/dashboard" className="st-link">Ir a mi panel</Link>
+        </p>
+      )}
 
-        {data && current && (
-          <>
-            {/* La Ruta: las ligas, del mar a la cima */}
-            <section aria-label={`Las ${data.leagues.length} ligas de La Ruta`}>
-              <ol className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-9 gap-3">
-                {data.leagues.map(l => {
-                  const isCurrent = l.tier === current.tier
-                  const passed = l.tier < current.tier || earned.has(l.tier)
-                  const color = leagueAccent(l.tier)
-                  return (
-                    <li
-                      key={l.tier}
-                      className="hud-panel hud-static p-3 text-center flex sm:flex-col items-center gap-3 sm:gap-2"
-                      style={{ outline: isCurrent ? `2px solid ${color}` : undefined, outlineOffset: 2 }}
-                      aria-current={isCurrent ? 'step' : undefined}
-                      title={l.description}
-                    >
-                      <img
-                        src={badgeImage(LEAGUE_EMBLEMS[l.tier])}
-                        alt=""
-                        className="w-14 h-auto shrink-0"
-                        style={passed || isCurrent ? undefined : LOCKED_EMBLEM_STYLE}
-                      />
-                      <span className="text-left sm:text-center">
-                        <span className="block font-mono text-[0.5625rem] tracking-[0.14em] uppercase" style={{ color: kicker }}>{l.habitat}</span>
-                        <span className="block text-[0.8125rem] font-semibold" style={{ color: text }}>{l.name}</span>
-                        {isCurrent && <span className="block text-[0.6875rem] mt-0.5" style={{ color: isDark ? '#C8D5EE' : color }}>Estás aquí</span>}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ol>
-            </section>
+      {/* La Ruta: las 9 ligas */}
+      <section className="st-section" aria-labelledby="ruta-h">
+        <div className="st-section-head">
+          <h2 id="ruta-h" className="st-h2">Del mar al nevado</h2>
+          <span className="st-muted">Cada semana, los mejores de cada grupo suben de ecosistema.</span>
+        </div>
+        <ol ref={routeRef} className="lg-route" tabIndex={0} aria-label={`Las ${top} ligas, de la más baja a la más alta`}>
+          {data.leagues.map(l => {
+            const isCurrent = l.tier === current.tier
+            const reached = l.tier <= current.tier || earnedTiers.has(l.tier)
+            return (
+              <li key={l.tier} className={`${isCurrent ? 'is-current' : ''}${reached ? '' : ' is-locked'}`} style={{ background: sky(l.tier) }} aria-current={isCurrent ? 'step' : undefined}>
+                <img src={miniBadge(LEAGUE_EMBLEMS[l.tier])} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                <b>{l.name}</b>
+                <span>{l.habitat}</span>
+                {isCurrent && <span className="lg-here">Estás aquí</span>}
+              </li>
+            )
+          })}
+        </ol>
+      </section>
 
-            {/* Esta semana */}
-            <section className="hud-panel p-7" style={{ borderTop: `3px solid ${accent}` }}>
-              <div className="flex flex-wrap items-start justify-between gap-6">
-                <div className="max-w-xl">
-                  <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: kicker }}>
-                    {current.habitat} · Liga {current.tier} de {data.leagues.length}
-                  </p>
-                  <h2 className="font-display text-3xl mb-2" style={{ color: text }}>Liga {current.name}</h2>
-                  <p className="text-[0.875rem]" style={{ color: muted, lineHeight: 1.6 }}>{current.description}</p>
-                </div>
-                <div className="text-right">
-                  <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase" style={{ color: kicker }}>La semana cierra en</p>
-                  <p className="num-display text-3xl font-bold" style={{ color: text }}>{countdown}</p>
-                  <p className="text-[0.75rem]" style={{ color: muted }}>domingo a medianoche (hora de Colombia)</p>
-                </div>
-              </div>
-              {!data.joined && (
-                <p className="mt-6 text-[0.875rem]" style={{ color: text }}>
-                  Todavía no entras a la liga de esta semana. Gana tu primer XP (envía un quiz, resuelve una actividad o aprueba un lab)
-                  y te sumamos a un grupo. <Link to="/dashboard" className="underline" style={{ color: accent }}>Ir a mis cursos →</Link>
-                </p>
-              )}
-              {data.joined && data.myPosition && (
-                <p className="mt-6 text-[0.875rem]" style={{ color: text }}>
-                  Vas en el puesto <strong>#{data.myPosition}</strong> de {data.standings.length}.
-                </p>
-              )}
-            </section>
-
-            {/* Tabla del grupo */}
-            {data.joined && (
-              <section>
-                <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// tu grupo esta semana</h2>
-                <div className="hud-panel hud-static overflow-x-auto">
-                  <table className="w-full text-[0.875rem]" style={{ color: text }}>
-                    <thead>
-                      <tr style={{ borderBottom: `1px solid ${rowBorder}` }}>
-                        <th className="text-left font-mono text-[0.625rem] tracking-[0.12em] uppercase px-5 py-3" style={{ color: kicker }}>Puesto</th>
-                        <th className="text-left font-mono text-[0.625rem] tracking-[0.12em] uppercase px-5 py-3" style={{ color: kicker }}>Usuario</th>
-                        <th className="text-right font-mono text-[0.625rem] tracking-[0.12em] uppercase px-5 py-3" style={{ color: kicker }}>XP de la semana</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.standings.map(s => (
-                        <tr
-                          key={s.username}
-                          style={{
-                            borderBottom: `1px solid ${rowBorder}`,
-                            background: s.zone === 'up' ? upBg : s.zone === 'down' ? downBg : undefined,
-                            fontWeight: s.isMe ? 700 : 400,
-                          }}
-                        >
-                          <td className="px-5 py-2.5 font-mono">
-                            #{s.position}
-                            {s.zone === 'up' && <span className="ml-2 text-[0.6875rem]" style={{ color: upText }}>▲ sube</span>}
-                            {s.zone === 'down' && <span className="ml-2 text-[0.6875rem]" style={{ color: downText }}>▼ baja</span>}
-                          </td>
-                          <td className="px-5 py-2.5">
-                            <Link to={`/u/${s.username}`} className="hover:underline">{s.username}</Link>
-                            {s.isMe && <span className="ml-2 text-[0.6875rem]" style={{ color: isDark ? '#C8D5EE' : accent }}>(tú)</span>}
-                          </td>
-                          <td className="px-5 py-2.5 text-right num-display">{s.weeklyXp}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="text-[0.75rem] mt-2" style={{ color: muted }}>
-                  ▲ Zona de subida: el {data.rules.promotePercent} % de arriba con al menos {data.rules.minXpToPromote} XP.
-                  {current.tier > 1 && ` ▼ Zona de bajada: el ${data.rules.demotePercent} % de abajo.`}
-                  {current.tier === data.leagues.length && ' En el Nevado, la zona de subida gana la insignia Cima del Nevado.'}
-                </p>
-              </section>
-            )}
-
-            {/* Insignias */}
-            <section>
-              <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// insignias de La Ruta</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {data.badges.filter(b => b.category !== 'logro').map(b => {
-                  const color = leagueAccent(b.leagueTier)
-                  return (
-                    <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start">
-                      <img src={badgeImage(b.slug)} alt="" className="w-16 h-auto shrink-0" style={b.earnedAt ? undefined : LOCKED_EMBLEM_STYLE} />
-                      <div>
-                        <p className="text-[0.875rem] font-semibold" style={{ color: text }}>{b.name}</p>
-                        <p className="text-[0.75rem]" style={{ color: muted }}>{b.description}</p>
-                        <p className="text-[0.6875rem] mt-1 font-mono" style={{ color: b.earnedAt ? color : kicker }}>
-                          {b.earnedAt ? `Ganada el ${new Date(b.earnedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Bloqueada'}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-
-            {/* Logros */}
-            <section>
-              <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// logros</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {data.badges.filter(b => b.category === 'logro').map(b => (
-                  <div key={b.slug} className="hud-panel hud-static p-5 flex gap-4 items-start">
-                    <img src={badgeImage(b.slug)} alt="" className="w-16 h-auto shrink-0" style={b.earnedAt ? undefined : LOCKED_EMBLEM_STYLE} />
-                    <div>
-                      <p className="text-[0.875rem] font-semibold" style={{ color: text }}>{b.name}</p>
-                      <p className="text-[0.75rem]" style={{ color: muted }}>{b.description}</p>
-                      <p className="text-[0.6875rem] mt-1 font-mono" style={{ color: kicker }}>
-                        {b.earnedAt ? `Ganada el ${new Date(b.earnedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Bloqueada'}
-                      </p>
-                    </div>
-                  </div>
+      {/* Tu grupo */}
+      {data.joined && (
+        <section className="st-section" aria-labelledby="grupo-h">
+          <div className="st-section-head">
+            <h2 id="grupo-h" className="st-h2">Tu grupo esta semana</h2>
+            {data.myPosition && <span className="st-muted">Vas de <b className="text-[color:var(--ex-text)]">{data.myPosition}</b> entre {data.standings.length}</span>}
+          </div>
+          <div className="lg-table-wrap">
+            <table className="lg-table">
+              <caption className="sr-only">Tu grupo de la Liga {current.name}: puesto, persona y XP de la semana</caption>
+              <thead>
+                <tr><th scope="col">Puesto</th><th scope="col">Persona</th><th scope="col" className="text-right">XP de la semana</th></tr>
+              </thead>
+              <tbody>
+                {data.standings.map(s => (
+                  <tr key={s.username} className={`${s.zone ? `is-${s.zone}` : ''}${s.isMe ? ' is-me' : ''}`}>
+                    <td>
+                      <span className="lg-pos">{s.position}</span>
+                      {s.zone === 'up' && <span className="lg-zone is-up">▲ sube</span>}
+                      {s.zone === 'down' && <span className="lg-zone is-down">▼ baja</span>}
+                    </td>
+                    <td>
+                      <Link to={`/u/${s.username}`} className="st-link">{s.username}</Link>
+                      {s.isMe && <span className="lg-me"> (tú)</span>}
+                    </td>
+                    <td className="text-right tabular-nums">{s.weeklyXp.toLocaleString('es-CO')}</td>
+                  </tr>
                 ))}
-              </div>
-            </section>
+              </tbody>
+            </table>
+          </div>
+          <p className="st-muted text-[0.9rem] mt-3 mb-0">
+            Suben el {data.rules.promotePercent} % de arriba que tenga al menos {data.rules.minXpToPromote} XP.
+            {current.tier > 1 && ` Bajan el ${data.rules.demotePercent} % de abajo.`}
+            {current.tier === top && ' En el Nevado, quienes quedan en la zona de subida ganan la insignia Cima del Nevado.'}
+          </p>
+        </section>
+      )}
 
-            {/* Historial */}
-            {data.history.length > 0 && (
-              <section>
-                <h2 className="font-mono text-[0.6875rem] tracking-[0.18em] uppercase mb-4" style={{ color: kicker }}>// semanas anteriores</h2>
-                <ul className="space-y-2">
-                  {data.history.map(h => {
-                    const l = data.leagues.find(x => x.tier === h.tier)
-                    return (
-                      <li key={h.weekStart} className="text-[0.875rem] flex flex-wrap gap-x-3" style={{ color: text }}>
-                        <span className="font-mono" style={{ color: muted }}>Semana del {formatWeek(h.weekStart)}</span>
-                        <span>Liga {l?.name}</span>
-                        <span style={{ color: muted }}>puesto #{h.finalPosition} · {h.weeklyXp} XP</span>
-                        <span style={{ color: h.outcome === 'demoted' ? downText : h.outcome === 'stayed' ? muted : upText }}>
-                          {OUTCOME_LABELS[h.outcome ?? ''] ?? ''}
-                        </span>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </section>
-            )}
-          </>
-        )}
-      </main>
-      <Footer />
-    </div>
+      {/* Insignias */}
+      <section className="st-section" aria-labelledby="insignias-h">
+        <div className="st-section-head">
+          <h2 id="insignias-h" className="st-h2">Tus insignias</h2>
+          <span className="st-muted">{earnedCount} de {data.badges.length}</span>
+        </div>
+        <h3 className="lg-h3">Las de La Ruta</h3>
+        <BadgeGrid badges={routeBadges} />
+        <h3 className="lg-h3">Logros</h3>
+        <BadgeGrid badges={logros} />
+      </section>
+
+      {/* Semanas anteriores */}
+      {data.history.length > 0 && (
+        <section className="st-section" aria-labelledby="historial-h">
+          <div className="st-section-head"><h2 id="historial-h" className="st-h2">Semanas anteriores</h2></div>
+          <ul className="st-rows">
+            {data.history.map(h => {
+              const l = data.leagues.find(x => x.tier === h.tier)
+              const outcome = OUTCOME_LABELS[h.outcome ?? ''] ?? ''
+              return (
+                <li key={h.weekStart} className="lg-week">
+                  <span className="st-muted">Semana del {formatWeek(h.weekStart)}</span>
+                  <span>Liga {l?.name}</span>
+                  <span className="st-muted">{h.finalPosition ? `puesto ${h.finalPosition}` : 'sin puesto'}, {plural(h.weeklyXp ?? 0, 'XP', 'XP')}</span>
+                  {outcome && <span className={h.outcome === 'demoted' ? 'st-bad' : h.outcome === 'stayed' ? 'st-muted' : 'st-good'}>{outcome}</span>}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+    </StudentShell>
+  )
+}
+
+function BadgeGrid({ badges }: { badges: Badge[] }) {
+  return (
+    <ul className="lg-badges">
+      {badges.map(b => (
+        <li key={b.slug} className={b.earnedAt ? '' : 'is-locked'}>
+          <img src={miniBadge(b.slug)} alt="" width={72} height={72} loading="lazy" decoding="async" />
+          <div className="min-w-0">
+            <b>{b.name}</b>
+            <span>{b.description}</span>
+            <small>{b.earnedAt ? `Ganada el ${formatDate(b.earnedAt)}` : 'Todavía no'}</small>
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }

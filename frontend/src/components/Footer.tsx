@@ -1,29 +1,34 @@
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { LogoWordmark } from './Logo'
+import '../styles/expedition.css'
 
-const FOOTER_COLUMNS = [
+const FOOTER_COLUMNS: { label: string; links: { label: string; to: string; page?: boolean }[] }[] = [
   {
-    label: 'Plataforma',
+    label: 'Aprende',
     links: [
+      // Páginas estáticas (/aprende): fuera de la SPA, carga completa
       { label: 'Cursos', to: '/aprende', page: true },
-      { label: 'Dashboard', to: '/dashboard' },
+      { label: 'Laboratorio de prueba', to: '/demo' },
       { label: 'Foro', to: '/forum' },
     ],
   },
   {
-    label: 'Comunidad',
+    label: 'Tu cuenta',
     links: [
-      { label: 'Política de privacidad', to: '/privacy-policy' },
-      { label: 'Términos de uso', to: '/terms-of-use' },
-      { label: 'Accesibilidad', to: '/accesibilidad' },
-      { label: 'Acerca de', to: '/about' },
+      { label: 'Panel', to: '/dashboard' },
+      { label: 'Tus cursos', to: '/cursos' },
+      { label: 'Ligas', to: '/ligas' },
     ],
   },
   {
-    label: 'Apoya',
+    label: 'RutSeg',
     links: [
-      { label: 'Donar ♥', to: '/donar' },
+      { label: 'Acerca de', to: '/about' },
+      { label: 'Accesibilidad', to: '/accesibilidad' },
+      { label: 'Política de privacidad', to: '/privacy-policy' },
+      { label: 'Términos de uso', to: '/terms-of-use' },
+      { label: 'Donar', to: '/donar' },
     ],
   },
 ]
@@ -58,131 +63,46 @@ const SOCIAL = [
   },
 ]
 
+/** Pie de página de todo el sitio (menos el panel de admin), con la paleta "Expedición". */
 export default function Footer() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
 
   return (
-    <footer
-      className="relative border-t"
-      style={{
-        background: isDark ? '#060D1F' : '#E8EEFA',
-        borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)',
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
-
-          {/* Brand block */}
-          <div className="md:col-span-5">
-            <Link to="/" className="flex items-center gap-3 mb-4 w-fit">
-              <LogoWordmark isDark={isDark} size="lg" />
-            </Link>
-
-            <p
-              className="text-[0.875rem] font-light max-w-sm leading-relaxed mb-6"
-              style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
-            >
-              La plataforma independiente de laboratorios prácticos en ciberseguridad.
-            </p>
-
-            {/* Social */}
-            <div className="flex items-center gap-2.5">
-              {SOCIAL.map(({ label, href, svg }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200"
-                  style={{
-                    color: isDark ? '#7B9FE8' : '#1A3F96',
-                    border: `1px solid ${isDark ? 'rgba(26,63,150,0.20)' : 'rgba(26,63,150,0.22)'}`,
-                  }}
-                  onMouseEnter={e => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.background = 'rgba(26,63,150,0.10)'
-                    el.style.color = '#2596be'
-                  }}
-                  onMouseLeave={e => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.background = 'transparent'
-                    el.style.color = isDark ? '#7B9FE8' : '#1A3F96'
-                  }}
-                >
-                  {svg}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Link columns */}
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
-            {FOOTER_COLUMNS.map(({ label, links }) => (
-              <div key={label}>
-                <p
-                  className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4 font-semibold"
-                  style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
-                >
-                  // {label.toLowerCase()}
-                </p>
-                <ul className="space-y-2.5">
-                  {links.map(link => (
-                    <li key={link.label}>
-                      {'page' in link && link.page ? (
-                        // Páginas estáticas (/aprende): fuera de la SPA, carga completa
-                        <a
-                          href={link.to}
-                          className="nav-link text-[0.875rem] inline-block transition-colors"
-                          style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
-                        >
-                          {link.label}
-                        </a>
-                      ) : 'external' in link && link.external ? (
-                        <a
-                          href={link.to}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="nav-link text-[0.875rem] inline-block transition-colors"
-                          style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link
-                          to={link.to}
-                          className="nav-link text-[0.875rem] inline-block transition-colors"
-                          style={{ color: isDark ? '#7B9FE8' : '#2451C8' }}
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <footer className="ex ex-foot">
+      <div className="ex-foot-in">
+        <div className="ex-foot-brand">
+          <Link to="/" className="inline-flex w-fit" aria-label="RutSeg, inicio">
+            <LogoWordmark isDark={isDark} size="lg" />
+          </Link>
+          <p>Laboratorios de ciberseguridad en el navegador, en español y gratis.</p>
+          <ul className="ex-foot-social" aria-label="RutSeg en redes">
+            {SOCIAL.map(({ label, href, svg }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (se abre en otra pestaña)`}>{svg}</a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        {/* Bottom row */}
-        <div
-          className="pt-6 border-t flex flex-wrap items-center justify-between gap-4 font-mono text-[0.625rem] tracking-[0.2em] uppercase"
-          style={{ borderColor: isDark ? 'rgba(26,63,150,0.15)' : 'rgba(26,63,150,0.12)', color: isDark ? '#7290DC' : '#1A3F96' }}
-        >
-          <p>RutSeg © 2026 — Simón Jacobo Urbina Martínez</p>
-          <span
-            className="px-2.5 py-1 rounded"
-            style={{
-              color: '#2596be',
-              background: 'rgba(37,150,190,0.08)',
-              border: '1px solid rgba(37,150,190,0.20)',
-            }}
-          >
-            V.UCHIE-1.1
-          </span>
-        </div>
+        <nav className="ex-foot-cols" aria-label="Pie de página">
+          {FOOTER_COLUMNS.map(({ label, links }) => (
+            <div key={label}>
+              <h2>{label}</h2>
+              <ul>
+                {links.map(link => (
+                  <li key={link.label}>
+                    {link.page ? <a href={link.to}>{link.label}</a> : <Link to={link.to}>{link.label}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div className="ex-foot-bottom">
+        <p>© 2026 RutSeg · Simón Jacobo Urbina Martínez</p>
+        <p>V.UCHIE-1.1</p>
       </div>
     </footer>
   )

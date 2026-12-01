@@ -55,4 +55,20 @@
 .lab-pager a:hover { border-color: var(--ex-cyan); }
 .lab-pager a small { display: block; color: var(--ex-muted); font-size: .85rem; }
 .lab-pager .is-next { text-align: right; }
+
+/* Resultado del envío */
+.lab-result-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in srgb, var(--ex-bg) 70%, transparent); backdrop-filter: blur(6px); }
+.lab-result { width: 100%; max-width: 26rem; background: var(--ex-surface); border: 1px solid var(--ex-line); border-top: 6px solid var(--ex-good); border-radius: 20px; padding: 2rem 1.75rem 1.75rem; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); animation: lab-result-in .35s ease-out both; }
+.lab-result.is-fail { border-top-color: var(--ex-bad); }
+.lab-result-score { font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; line-height: 1; margin: 0; color: var(--ex-good); font-variant-numeric: tabular-nums; }
+.lab-result.is-fail .lab-result-score { color: var(--ex-bad); }
+.lab-result-score span { font-size: .5em; margin-left: .05em; }
+.lab-result-title { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin: .9rem 0 .4rem; }
+.lab-result-text { color: var(--ex-muted); line-height: 1.55; margin: 0; }
+.lab-result-points { color: var(--ex-gold); }
+.lab-result-actions { display: grid; gap: .7rem; margin-top: 1.5rem; }
+.lab-result-actions > * { width: 100%; justify-content: center; }
+.lab-result-next { margin: .9rem 0 0; font-size: .88rem; color: var(--ex-muted); overflow-wrap: anywhere; }
+@keyframes lab-result-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lab-result { animation: none; } }
 }

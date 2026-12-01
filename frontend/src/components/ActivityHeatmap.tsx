@@ -77,7 +77,7 @@ export default function ActivityHeatmap({ today, days, isDark }: Props) {
   return (
     <div className="space-y-3">
       {/* En pantallas angostas se desplaza de lado; rtl solo para que arranque en la semana actual */}
-      <div className="overflow-x-auto pb-1" style={{ direction: 'rtl' }}>
+      <div className="overflow-x-auto pb-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2" style={{ direction: 'rtl' }} tabIndex={0} role="region" aria-label="Actividad del último año (se desplaza de lado)">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           width="100%"

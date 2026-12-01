@@ -7,7 +7,7 @@ export default function LeaguesSection() {
       <div className="lp-wrap">
         <h2 id="ligas-h">Del mar al nevado, una liga por semana</h2>
         <p className="lp-intro">
-          Cada semana compites con hasta 30 personas de tu liga. Los que más practican suben de ecosistema: del mar
+          Cada semana compites con hasta 20 personas de tu liga. Los que más practican suben de ecosistema: del mar
           Caribe hasta el nevado del cóndor, pasando por el manglar, el río, el desierto, la llanura y la selva.
         </p>
 

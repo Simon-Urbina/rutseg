@@ -1,12 +1,12 @@
 /* Paleta "Expedición" (portada y páginas de estudiante) y la montaña de la ruta de los cursos.
    Las páginas la usan con .lp (portada) o .st (panel, cursos, curso y lab). */
-html.dark :is(.lp, .st) {
+html.dark :is(.lp, .st, .ex) {
   --ex-bg: #060D1F; --ex-bg2: #0A1634; --ex-surface: #0F1F4A; --ex-line: #1E3370;
   --ex-text: #EAF0FC; --ex-muted: #9FB2E2; --ex-blue: #2451C8; --ex-cyan: #2BB3DD;
   --ex-gold: #F5C500; --ex-snow: #F4F7FD; --ex-hill: #16306F; --ex-hill2: #0F2559;
   --ex-sky: #0A1A45; --ex-good: #5FC48D; --ex-code: rgba(0, 0, 0, .3); --ex-bad: #F08A8A;
 }
-html:not(.dark) :is(.lp, .st) {
+html:not(.dark) :is(.lp, .st, .ex) {
   --ex-bg: #EEF3FC; --ex-bg2: #E2EAF9; --ex-surface: #FFFFFF; --ex-line: #C9D6F2;
   --ex-text: #0A1545; --ex-muted: #3A4F86; --ex-blue: #1A3F96; --ex-cyan: #0A6E8A;
   --ex-gold: #8A6400; --ex-snow: #FFFFFF; --ex-hill: #B9CBF2; --ex-hill2: #CCD9F5;
@@ -45,3 +45,23 @@ html:not(.dark) :is(.lp, .st) {
 .ex-mtn .ex-st a.is-done text, .ex-mtn .ex-st a.is-doing text { fill: var(--ex-text); }
 /* En celular la montaña no se lee: cada página muestra una lista en su lugar */
 @media (max-width: 760px) { .ex-mtn { display: none; } }
+
+/* Pie de página (todo el sitio): .ex trae la paleta aunque la página todavía no la use */
+.ex-foot { background: var(--ex-bg2); color: var(--ex-text); border-top: 1px solid var(--ex-line); }
+.ex-foot-in { max-width: 72rem; margin: 0 auto; padding: 3.5rem 1rem 2.5rem; display: grid; gap: 2.5rem; }
+@media (min-width: 640px) { .ex-foot-in { padding: 3.5rem 2rem 2.5rem; } }
+@media (min-width: 900px) { .ex-foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
+.ex-foot-brand p { color: var(--ex-muted); margin: 1rem 0 1.25rem; max-width: 22rem; line-height: 1.55; }
+.ex-foot-social { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.ex-foot-social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ex-line); color: var(--ex-muted); }
+.ex-foot-social a:hover { color: var(--ex-text); border-color: var(--ex-cyan); }
+.ex-foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+@media (min-width: 560px) { .ex-foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ex-foot-cols h2 { font-size: .95rem; font-weight: 700; margin: 0 0 .8rem; color: var(--ex-text); }
+.ex-foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.ex-foot-cols a { display: inline-block; padding: .3rem 0; color: var(--ex-muted); text-decoration: none; font-size: .95rem; }
+.ex-foot-cols a:hover { color: var(--ex-text); text-decoration: underline; text-underline-offset: 3px; }
+.ex-foot a:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: 2px; border-radius: 6px; }
+.ex-foot-bottom { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; border-top: 1px solid var(--ex-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; color: var(--ex-muted); font-size: .85rem; }
+@media (min-width: 640px) { .ex-foot-bottom { padding: 1.25rem 2rem 2rem; } }
+.ex-foot-bottom p { margin: 0; }

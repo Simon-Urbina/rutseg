@@ -5,7 +5,6 @@ import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import A11yProfileSync from './components/A11yProfileSync'
 import ConsentGate from './components/ConsentGate'
-import Header from './components/Header'
 import LandingPage from './pages/LandingPage'
 import CatalogPage from './pages/CatalogPage'
 import LoginPage from './pages/LoginPage'
@@ -138,14 +137,7 @@ function AppShell() {
         <Route path="/cursos" element={<PrivateRoute><CatalogPage /></PrivateRoute>} />
 
         {/* Ligas semanales (La Ruta) */}
-        <Route path="/ligas" element={
-          <PrivateRoute>
-            <>
-              <Header />
-              <LeaguePage />
-            </>
-          </PrivateRoute>
-        } />
+        <Route path="/ligas" element={<PrivateRoute><LeaguePage /></PrivateRoute>} />
 
         {/* Course navigation */}
         <Route path="/courses/:slug" element={

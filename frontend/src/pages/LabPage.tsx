@@ -411,37 +411,34 @@ function TerminalPanel({
 
 // ─── Result modal ─────────────────────────────────────────────────────────────
 
+/** Resultado del envío: nota (cuenta hacia arriba), si aprobó, puntos y qué hacer ahora. */
 function ResultModal({
-  result, isDark, onRetry, onDashboard, nextLab, onNext,
+  result, onRetry, onDashboard, nextLab, onNext, onCourse,
 }: {
-  result: SubmissionResult; isDark: boolean
+  result: SubmissionResult
   onRetry: () => void; onDashboard: () => void
   nextLab?: { title: string } | null
   onNext?: () => void
+  /** Último lab del curso: ir al curso (donde sale el certificado si ya está todo). */
+  onCourse?: () => void
 }) {
   const passed = result.scorePercent >= 60
-  // Light mode: neon green/red read at ~1.7:1 and ~2.7:1 on a white card —
-  // too faint. Darker shades of the same hues keep the signal legible there.
-  const accent = passed
-    ? (isDark ? '#4ade80' : '#2E7D46')
-    : (isDark ? '#f87171' : '#B23B3B')
-
+  const score = Math.round(result.scorePercent)
   const [displayScore, setDisplayScore] = useState(0)
   const [showSparkles, setShowSparkles] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
   useDialog(dialogRef, true)
 
   useEffect(() => {
-    const target = Math.round(result.scorePercent)
     const duration = 1500
     const steps = 60
     let step = 0
     const timer = setInterval(() => {
       step++
-      setDisplayScore(Math.round((target * step) / steps))
+      setDisplayScore(Math.round((score * step) / steps))
       if (step >= steps) {
         clearInterval(timer)
-        setDisplayScore(target)
+        setDisplayScore(score)
         if (passed) setShowSparkles(true)
       }
     }, duration / steps)
@@ -449,111 +446,38 @@ function ResultModal({
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-6"
-      style={{ background: 'rgba(4,8,16,0.75)', backdropFilter: 'blur(8px)' }}
-    >
+    <div className="lab-result-backdrop">
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={`Resultado del quiz: ${Math.round(result.scorePercent)} %, ${result.correctAnswersCount} de ${result.totalQuestions} correctas. ${passed ? 'Aprobado' : 'No aprobado'}`}
-        className="hud-panel hud-static w-full max-w-sm p-10 text-center space-y-7 animate-fade-up-1"
-        style={{
-          background: isDark ? 'rgba(13,22,50,0.97)' : '#ffffff',
-          boxShadow: `0 0 60px ${passed ? 'rgba(74,222,128,0.08)' : 'rgba(248,113,113,0.08)'}, 0 24px 60px rgba(0,0,0,0.4)`,
-          '--hud-border': passed ? 'rgba(74,222,128,0.40)' : 'rgba(248,113,113,0.40)',
-          '--hud-border-hover': passed ? 'rgba(74,222,128,0.40)' : 'rgba(248,113,113,0.40)',
-        } as React.CSSProperties}
+        aria-labelledby="resultado-h"
+        aria-describedby="resultado-d"
+        className={`lab-result ${passed ? 'is-pass' : 'is-fail'}`}
       >
-        {/* Score */}
-        <div>
-          <p className="num-display" style={{ fontSize: '4.5rem', lineHeight: 1, color: accent }}>
-            {displayScore}%
-          </p>
-          <p className="font-mono text-[0.6875rem] tracking-[0.2em] uppercase mt-2" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
-            {result.correctAnswersCount}/{result.totalQuestions} respuestas correctas
-          </p>
-        </div>
+        <p className="lab-result-score" aria-hidden="true">{displayScore}<span>%</span></p>
+        <h2 id="resultado-h" className="lab-result-title">
+          {passed
+            ? <Sparkles active={showSparkles}>{result.pointsEarned > 0 ? '¡Lab aprobado!' : '¡Bien hecho!'}</Sparkles>
+            : 'Todavía no'}
+        </h2>
+        <p id="resultado-d" className="lab-result-text">
+          <span className="sr-only">Sacaste {score} %. </span>
+          {result.correctAnswersCount} de {result.totalQuestions} correctas, intento {result.attemptNumber}.{' '}
+          {passed
+            ? result.pointsEarned > 0
+              ? <>Sumaste <Sparkles active={showSparkles}><b className="lab-result-points">{result.pointsEarned} puntos</b></Sparkles> a tu perfil.</>
+              : 'Ya lo habías aprobado, así que no suma puntos otra vez.'
+            : 'Necesitas al menos el 60 %. Las actividades que hiciste siguen hechas.'}
+        </p>
 
-        {/* Status + points */}
-        <div className="space-y-2">
-          <p className="font-display text-xl" style={{ color: isDark ? '#C8D5EE' : '#0A1545' }}>
-            {passed
-              ? <Sparkles active={showSparkles}>{result.pointsEarned > 0 ? '¡Lab completado!' : '¡Bien hecho!'}</Sparkles>
-              : 'Inténtalo de nuevo'
-            }
-          </p>
-          {result.pointsEarned > 0 && (
-            <div className="flex items-center justify-center gap-2">
-              <Sparkles active={showSparkles}>
-                <span className="font-mono text-[0.8125rem] font-semibold" style={{ color: isDark ? '#F5C500' : '#7A6500' }}>
-                  +{result.pointsEarned} pts
-                </span>
-              </Sparkles>
-              <span className="font-mono text-[0.6875rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
-                añadidos a tu perfil
-              </span>
-            </div>
-          )}
-          {!passed && (
-            <p className="text-[0.8125rem]" style={{ color: isDark ? '#8AA6EA' : '#2451C8' }}>
-              Necesitas al menos el 60% para completar el lab.
-            </p>
-          )}
-          <p className="font-mono text-[0.625rem]" style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}>
-            Intento #{result.attemptNumber}
-          </p>
+        <div className="lab-result-actions">
+          {passed && nextLab && onNext && <button type="button" onClick={onNext} className="btn-neon">Siguiente lab</button>}
+          {passed && !nextLab && onCourse && <button type="button" onClick={onCourse} className="btn-neon">Ver el curso</button>}
+          {!passed && <button type="button" onClick={onRetry} className="btn-neon">Intentar de nuevo</button>}
+          <button type="button" onClick={onDashboard} className="btn-ghost-light">Volver al panel</button>
         </div>
-
-        {/* Buttons */}
-        <div className="flex flex-col gap-3">
-          {passed && nextLab && onNext ? (
-            <button
-              onClick={onNext}
-              className="btn-neon w-full py-3.5 rounded-xl text-[0.875rem] font-semibold"
-            >
-              Siguiente lab →
-            </button>
-          ) : (
-            <button
-              onClick={onDashboard}
-              className="btn-neon w-full py-3.5 rounded-xl text-[0.875rem] font-semibold"
-            >
-              Volver al panel
-            </button>
-          )}
-          {passed && nextLab && (
-            <button
-              onClick={onDashboard}
-              className="w-full py-3.5 rounded-xl text-[0.875rem] font-mono transition-all"
-              style={{
-                color: isDark ? '#7B9FE8' : '#1A3F96',
-                border: '1px solid rgba(26,63,150,0.22)',
-                background: 'rgba(26,63,150,0.05)',
-              }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(26,63,150,0.12)'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(26,63,150,0.05)'}
-            >
-              Ir al panel
-            </button>
-          )}
-          {!passed && (
-            <button
-              onClick={onRetry}
-              className="w-full py-3.5 rounded-xl text-[0.875rem] font-mono transition-all"
-              style={{
-                color: isDark ? '#7B9FE8' : '#1A3F96',
-                border: '1px solid rgba(26,63,150,0.22)',
-                background: 'rgba(26,63,150,0.05)',
-              }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'rgba(26,63,150,0.12)'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'rgba(26,63,150,0.05)'}
-            >
-              Intentar de nuevo
-            </button>
-          )}
-        </div>
+        {passed && nextLab && <p className="lab-result-next">Sigue: {nextLab.title}</p>}
       </div>
     </div>
   )
@@ -902,8 +826,8 @@ export default function LabPage() {
       {result && (
         <ResultModal
           result={result}
-          isDark={isDark}
           onRetry={handleRetry}
+          onCourse={() => { setResult(null); navigate(`/courses/${slug}`) }}
           onDashboard={() => navigate('/dashboard')}
           nextLab={next}
           onNext={() => { if (!next) return; setResult(null); navigate(`/courses/${slug}/${next.moduleSlug}/${next.slug}`) }}
