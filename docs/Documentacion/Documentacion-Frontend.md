@@ -95,7 +95,7 @@ frontend/
 │   │   ├── CookieBanner.tsx       ← Banner de consentimiento de cookies (GDPR)
 │   │   └── ChatWidget.tsx         ← Asistente IA "Uchi" (chat flotante, esquina inferior izquierda)
 │   └── pages/
-│       ├── LandingPage.tsx      ← Página de inicio pública con hero, features y ranking
+│       ├── LandingPage.tsx      ← Portada: hero, la ruta de los cursos, ligas y logros, Uchi y top 5 (secciones en pages/landing/)
 │       ├── LoginPage.tsx        ← Formulario de inicio de sesión
 │       ├── RegisterPage.tsx     ← Registro en 2 pasos: formulario + verificación de código por email
 │       ├── ForgotPasswordPage.tsx ← Solicitar restablecimiento de contraseña
@@ -138,7 +138,7 @@ Las rutas se definen en `src/App.tsx` usando React Router DOM. Hay tres tipos:
 
 | Ruta | Componente | Descripción |
 |---|---|---|
-| `/` | `LandingPage` | Página de inicio: hero, features, stats, ranking |
+| `/` | `LandingPage` | Portada: hero con cifras, la ruta de los 14 cursos, ligas y logros, Uchi, top 5 y cierre |
 | `/about` | `AboutPage` | Sobre el proyecto, autor y la iniciativa académica |
 | `/forum` | `ForumPage` | Foro comunitario — lectura libre, escritura requiere sesión |
 | `/privacy-policy` | `PrivacyPolicyPage` | Política de privacidad de la plataforma |
@@ -255,7 +255,7 @@ Tarjeta que muestra el resumen de un curso: título, dificultad, número de mód
 
 ### `Ranking`
 
-Tabla de clasificación paginada. Muestra posición, avatar, username, puntos y bio. Se usa tanto en `LandingPage` (previsualización) como en páginas dedicadas.
+Tabla de clasificación paginada. Muestra posición, avatar, username, puntos y bio. Se usa en el Dashboard y en las páginas de ranking; la portada tiene su propio top 5 (`pages/landing/TopFiveSection.tsx`).
 
 ### `RegisterPage` — Flujo de 2 pasos
 
@@ -381,6 +381,24 @@ El widget detecta en qué página está el usuario (`pathname`) y construye un o
 { page: 'dashboard', username: 'simon' }
 { page: 'other',     username: 'simon' }
 ```
+
+### Portada (`pages/landing/`)
+
+La portada (`/`, `LandingPage.tsx`) cuenta RutSeg como una expedición, de la base a la cima. Rediseñada el 2026-11-30 para que no se viera genérica; se conserva la cuadrícula del hero (`HeroSpotlight`).
+
+| Sección | Archivo | Qué hace |
+|---|---|---|
+| Hero | `LandingPage.tsx` | Título, botones (sin sesión: "Empezar gratis" y "Probar un lab sin registrarte"; con sesión: "Seguir aprendiendo" y "Ver todos los cursos") y 4 cifras. Las cifras salen de `heroStats()`: cursos y labs de `/api/stats` y, si el servidor no responde, de la ruta; nunca se ve un guion. |
+| La ruta | `RouteSection.tsx` | Los 14 cursos como estaciones sobre una montaña SVG (campamento base → Top 10 de OWASP → la cima → certificado). Cada estación enlaza a `/aprende/<slug>` (página estática, carga completa). Por debajo de 760 px la montaña se vuelve una lista vertical y los 10 de OWASP van en pastillas. El sendero se dibuja al hacer scroll con `animation-timeline: view()`, solo si el navegador lo soporta y no se pidió reducir animaciones. |
+| Ligas y logros | `LeaguesSection.tsx` | Las 9 ligas como franjas de su ecosistema, del mar al nevado, con su emblema; debajo los 12 logros. En PC los logros van en cuadrícula; en celular, en una sola fila que se desliza de lado para no alargar la página. |
+| Uchi | `UchiSection.tsx` | Qué hace el asistente y un ejemplo de conversación donde da una pista y no la respuesta. |
+| Top 5 | `TopFiveSection.tsx` | Los 5 primeros de `/api/ranking`. Si el servidor falla o no hay nadie, la sección no aparece. |
+| Cierre | `LandingPage.tsx` | Invitación a crear la cuenta; solo sin sesión. |
+
+- **Datos:** `content.ts` tiene la ruta (slug, nombre corto, nivel y labs de cada curso), las ligas y los logros. **Si se publica un curso nuevo, hay que agregarlo ahí** (y su estación en `STATIONS` de `RouteSection.tsx`); `tests/landingContent.test.ts` revisa que cada curso tenga su página en `/aprende` y que cada insignia tenga miniatura.
+- **Imágenes:** la portada usa miniaturas de 192 px (`public/insignias/mini/`, unos 13 KB cada una) en vez de las de 512 px; se regeneran desde `public/insignias/webp/` con Pillow (192 × 192, WEBP calidad 82). Las insignias sin ilustración usan `pendiente.svg`.
+- **Estilos:** `landing.css`, con variables `--lp-*` para cada tema (`html.dark .lp` y `html:not(.dark) .lp`), así el cambio de tema se aplica en vivo.
+- **SEO:** después de cambiar la portada hay que regenerar la captura con `scripts/prerender_landing.py`.
 
 ### Panel de administración (`pages/admin/`)
 
@@ -580,7 +598,7 @@ const isDark = theme === 'dark'
 
 ### Gradiente de texto
 
-Para texto con gradiente (como "rompiendo cosas" en LandingPage), se usan tres propiedades en combinación y se agrega un `key` que fuerza el re-montaje del `<span>` cuando cambia el tema, evitando que el gradiente quede en blanco:
+Para texto con gradiente (la portada ya no lo usa; queda el patrón por si se necesita), se usan tres propiedades en combinación y se agrega un `key` que fuerza el re-montaje del `<span>` cuando cambia el tema, evitando que el gradiente quede en blanco:
 
 ```tsx
 <span
