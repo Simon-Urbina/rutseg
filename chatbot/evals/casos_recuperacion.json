@@ -444,5 +444,29 @@
     "esperados": [
       "faq:foro-avisos"
     ]
+  },
+  {
+    "pregunta": "¿dónde veo todos los cursos para inscribirme?",
+    "esperados": [
+      "nav:cursos",
+      "faq:inscribirse",
+      "nav:inscribirse",
+      "faq:cursos-disponibles"
+    ]
+  },
+  {
+    "pregunta": "no encuentro las actividades del lab, ¿dónde están?",
+    "esperados": [
+      "faq:como-es-un-lab",
+      "nav:lab",
+      "nav:actividades"
+    ]
+  },
+  {
+    "pregunta": "¿cómo dejo un curso?",
+    "esperados": [
+      "faq:abandonar-curso",
+      "nav:inscribirse"
+    ]
   }
 ]

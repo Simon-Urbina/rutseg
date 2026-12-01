@@ -32,12 +32,12 @@
   {
     "id": "faq:inscribirse",
     "q": "¿Cómo me inscribo en un curso?",
-    "a": "En el Dashboard, baja hasta el catálogo de cursos, busca el que te interesa y pulsa Inscribirme; confirma en la ventana que aparece. La inscripción es gratis e inmediata, y el curso pasa a la sección Mis cursos del Dashboard con su botón Continuar curso."
+    "a": "Abre Cursos (/cursos, en el menú de arriba), busca el curso que te interesa y pulsa Inscribirme; confirma en la ventana que aparece. También puedes hacerlo en la página del curso, con Inscribirme en el curso. La inscripción es gratis e inmediata, y el curso aparece en Tus cursos, en tu panel (Dashboard)."
   },
   {
     "id": "faq:abandonar-curso",
     "q": "¿Cómo abandono un curso? ¿Pierdo mi progreso?",
-    "a": "En el Dashboard, en Mis cursos, cada curso tiene el botón Abandonar. Al confirmar pierdes el acceso a sus laboratorios, pero tu progreso y los puntos que ya ganaste se conservan y los recuperas apenas te vuelvas a inscribir."
+    "a": "Abre la página del curso y, al final, pulsa Dejar este curso. Al confirmar pierdes el acceso a sus laboratorios, pero tu progreso y los puntos que ya ganaste se conservan y los recuperas apenas te vuelvas a inscribir."
   },
   {
     "id": "faq:puntos",
@@ -47,12 +47,12 @@
   {
     "id": "faq:preguntas-del-quiz",
     "q": "¿Cuántas preguntas tiene el quiz de cada laboratorio?",
-    "a": "Depende del lab: entre 5 y 20, normalmente 6 o 7. Algunas son de opción múltiple y otras son actividades interactivas. Para enviar el quiz con Enviar respuestas tienes que responder todas; la barra Progreso del quiz te muestra cuántas llevas."
+    "a": "Depende del lab: entre 5 y 20, normalmente 6 o 7. Algunas son de opción múltiple y otras son actividades interactivas. Para enviar el quiz con Enviar respuestas tienes que responder todas; junto al botón ves cuántas llevas y, si te falta alguna actividad, cuál."
   },
   {
     "id": "faq:intentos-del-quiz",
     "q": "¿Cuántas veces puedo intentar el quiz de un lab?",
-    "a": "Todas las que quieras. Después de enviar, Intentar de nuevo lo reinicia. Los puntos solo se suman la primera vez que lo apruebas, y tu mejor porcentaje queda guardado; en el lab ves la lista de Intentos anteriores con la nota de cada uno."
+    "a": "Todas las que quieras. Después de enviar, Intentar de nuevo lo reinicia. Los puntos solo se suman la primera vez que lo apruebas, y tu mejor porcentaje queda guardado; en el lab, en la sección Preguntas, puedes desplegar tus intentos anteriores con la nota de cada uno."
   },
   {
     "id": "faq:tipos-de-preguntas",
@@ -67,27 +67,27 @@
   {
     "id": "faq:como-es-un-lab",
     "q": "¿Cómo navego por un laboratorio?",
-    "a": "Arriba está Volver al curso. Luego viene la lección (objetivo, escenario, concepto, práctica e idea clave) y, en algunos labs, un aviso de uso ético. Debajo están las preguntas: en las de opción múltiple, al elegir una opción ves al instante si es correcta y su explicación; en las actividades pulsas Abrir terminal o Abrir actividad y, al resolverla, tu respuesta queda registrada sola. Cuando respondas todas, pulsa Enviar respuestas."
+    "a": "En el computador, a la izquierda tienes el índice del curso con todos sus labs y en cuál vas. Arriba están las migas para volver al curso, el título, los minutos y los puntos; en algunos labs, un aviso de uso ético. Luego viene la lección (objetivo, escenario, concepto, práctica e idea clave). Las actividades están dentro de ella, en la sección Pruébalo tú: pulsas Abrir la terminal o Abrir la actividad y, al resolverla, tu respuesta queda registrada sola. Al final, en Preguntas, están las de opción múltiple: al elegir una opción ves al instante si es correcta y su explicación. Cuando respondas todo, pulsa Enviar respuestas. Abajo están Lab anterior y Lab siguiente."
   },
   {
     "id": "faq:labs-sin-inscripcion",
     "q": "¿Puedo acceder a los labs sin inscribirme en el curso?",
-    "a": "No. Sin inscripción, los labs aparecen como Bloqueado en la página del curso. Inscríbete desde el catálogo del Dashboard (botón Inscribirme): es gratis e inmediato. Si solo quieres probar RutSeg sin cuenta, está el laboratorio de prueba en /demo."
+    "a": "No. Sin inscripción, los labs aparecen bloqueados en la página del curso. Inscríbete con Inscribirme en el curso, en esa misma página, o desde /cursos: es gratis e inmediato. Si solo quieres probar RutSeg sin cuenta, está el laboratorio de prueba en /demo."
   },
   {
     "id": "faq:progreso-guardado",
     "q": "¿El progreso en los labs se guarda automáticamente?",
-    "a": "Las actividades interactivas que resuelves quedan guardadas al instante: si sales y vuelves, siguen resueltas. Las respuestas de opción múltiple se guardan cuando envías el quiz con Enviar respuestas, así que si sales antes de enviar tendrás que volver a marcarlas. Cada envío queda en Intentos anteriores."
+    "a": "Las actividades interactivas que resuelves quedan guardadas al instante: si sales y vuelves, siguen resueltas. Las respuestas de opción múltiple que ya marcaste se guardan en ese navegador hasta que envíes (duran 14 días). Cada envío queda en tus intentos anteriores, en la sección Preguntas del lab."
   },
   {
     "id": "faq:dificultades",
     "q": "¿Cuáles son los niveles de dificultad?",
-    "a": "Cada curso tiene uno de tres niveles: principiante (conceptos básicos y primeros pasos), intermedio (técnicas con más complejidad) y avanzado (escenarios que combinan varias habilidades). Puedes filtrar el catálogo del Dashboard por dificultad."
+    "a": "Cada curso tiene uno de tres niveles: principiante (conceptos básicos y primeros pasos), intermedio (técnicas con más complejidad) y avanzado (escenarios que combinan varias habilidades). En /cursos puedes filtrar los cursos por nivel."
   },
   {
     "id": "faq:cursos-disponibles",
     "q": "¿Qué cursos hay disponibles en RutSeg?",
-    "a": "Hay 14 cursos: Fundamentos de Ciberseguridad (principiante, el punto de partida), Ética y legislación en ciberseguridad (principiante: la ley colombiana, la carta de autorización, el alcance y cómo divulgar una vulnerabilidad), Seguridad en Redes y Criptografía, Pentesting Avanzado y Escalada de Privilegios, y los 10 cursos del OWASP Top 10:2025, de A01 (Control de acceso roto) a A10 (Manejo inadecuado de condiciones excepcionales). Todos están en el catálogo del Dashboard."
+    "a": "Hay 14 cursos: Fundamentos de Ciberseguridad (principiante, el punto de partida), Ética y legislación en ciberseguridad (principiante: la ley colombiana, la carta de autorización, el alcance y cómo divulgar una vulnerabilidad), Seguridad en Redes y Criptografía, Pentesting Avanzado y Escalada de Privilegios, y los 10 cursos del OWASP Top 10:2025, de A01 (Control de acceso roto) a A10 (Manejo inadecuado de condiciones excepcionales). Todos están en /cursos, ordenados como una ruta de la base a la cima, y el temario de cada uno se puede ver sin cuenta en /aprende."
   },
   {
     "id": "faq:cursos-owasp",
@@ -102,7 +102,7 @@
   {
     "id": "faq:ranking",
     "q": "¿Qué es el ranking?",
-    "a": "Es la clasificación de todos los usuarios por puntos totales, que se actualiza cuando alguien aprueba un lab. En la página principal y en el Dashboard ves el top 5; en el Dashboard, si estás fuera del top 5, también aparece tu posición. Pulsa cualquier nombre para ver su perfil público."
+    "a": "Es la clasificación de todos los usuarios por puntos totales, que se actualiza cuando alguien aprueba un lab. En la página principal ves el top 5 (pulsa un nombre para ver su perfil público) y en tu panel (Dashboard) ves tu puesto. Aparte, cada semana compites por XP en tu liga, en /ligas."
   },
   {
     "id": "faq:subir-en-el-ranking",
@@ -111,8 +111,8 @@
   },
   {
     "id": "faq:dashboard",
-    "q": "¿Qué es el Dashboard?",
-    "a": "Es tu página principal después de iniciar sesión (también llegas tocando tu nombre arriba a la derecha). Tiene el botón Editar perfil; tus cifras (labs completados, puntos totales y posición en el ranking); la tarjeta de racha y meta diaria con tu calendario de las últimas 4 semanas; el buscador y los filtros de cursos; Mis cursos con su progreso; el catálogo para inscribirte, y el top 5 del ranking."
+    "q": "¿Qué es el Dashboard o panel?",
+    "a": "Es tu página principal después de iniciar sesión (/dashboard; también llegas tocando tu nombre arriba a la derecha). Arriba ves tu saludo, el botón Editar perfil y tus cifras (labs aprobados, puntos y puesto en el ranking). Luego, Sigue donde ibas: el lab con el que continúas en el curso que tocaste por última vez, con su botón y cuánto llevas del curso. Debajo están tu racha y meta diaria con el calendario de las últimas 4 semanas, el reto del día y Tus cursos con su avance. Todos los cursos, para inscribirte, están en /cursos."
   },
   {
     "id": "faq:editar-perfil",
@@ -252,12 +252,12 @@
   {
     "id": "faq:cursos-sin-sesion",
     "q": "¿Puedo ver los cursos sin iniciar sesión?",
-    "a": "Sin cuenta puedes ver la página principal, el foro, el laboratorio de prueba en /demo y los perfiles públicos. Para ver el catálogo en el Dashboard, abrir la página de un curso, inscribirte y hacer los laboratorios necesitas iniciar sesión; crear la cuenta es gratis."
+    "a": "Sin cuenta puedes ver la página principal, el foro, el laboratorio de prueba en /demo, los perfiles públicos y la lista pública de cursos en /aprende, con el temario de cada uno. Para inscribirte, ver tu avance en /cursos y hacer los laboratorios necesitas iniciar sesión; crear la cuenta es gratis."
   },
   {
     "id": "faq:puntos-de-un-lab",
     "q": "¿Cómo sé cuántos puntos vale un laboratorio?",
-    "a": "En la página del curso, cada lab muestra sus puntos y sus minutos estimados. Dentro del lab, encima de las preguntas, aparece \"Aprueba con el 60 % o más para ganar N puntos\". El total del curso aparece arriba, en su página, y en la tarjeta del catálogo."
+    "a": "En la página del curso, cada lab muestra sus minutos y sus puntos. Dentro del lab salen debajo del título y en la sección Preguntas: con el 60 % o más apruebas y ganas esos puntos. El total del curso aparece en su página y en /cursos."
   },
   {
     "id": "faq:perfil-publico",
@@ -297,7 +297,7 @@
   {
     "id": "faq:certificado",
     "q": "¿Cómo obtengo o descargo el certificado de un curso?",
-    "a": "Cuando completas todos los laboratorios publicados de un curso, en la página de ese curso, debajo de tu barra de progreso, aparece el botón Descargar certificado. Descargas un PDF con tu username, el curso, la fecha y un código de verificación. Antes de descargarlo, conviene poner tu nombre real en el username (Dashboard, Editar perfil)."
+    "a": "Cuando completas todos los laboratorios publicados de un curso, en la página de ese curso, arriba, aparece el recuadro Curso terminado con el botón Descargar certificado. Descargas un PDF con tu username, el curso, la fecha y un código de verificación. Antes de descargarlo, conviene poner tu nombre real en el username (Dashboard, Editar perfil)."
   },
   {
     "id": "faq:que-acredita-el-certificado",
@@ -326,8 +326,8 @@
   },
   {
     "id": "faq:buscar-cursos",
-    "q": "¿Cómo busco o filtro cursos en el Dashboard?",
-    "a": "En el Dashboard, encima de los cursos, hay un buscador por nombre o temática y, junto a él, el botón de filtros con tres grupos: dificultad (principiante, intermedio, avanzado), cantidad de laboratorios (1–3, 4–6, 7 o más) y puntos totales del curso (hasta 300, 300–700, más de 700)."
+    "q": "¿Cómo busco o filtro cursos?",
+    "a": "En /cursos (Cursos, en el menú de arriba), debajo de la montaña de la ruta, hay un buscador por tema o nombre (no importan las tildes ni las mayúsculas) y botones para filtrar por nivel: Todos, Principiante, Intermedio y Avanzado."
   },
   {
     "id": "faq:demo",
@@ -337,7 +337,7 @@
   {
     "id": "faq:racha-y-meta",
     "q": "¿Cómo funciona la racha y la meta diaria?",
-    "a": "La racha cuenta los días seguidos en que practicaste. Cada día ganas XP: +10 por el primer envío del quiz de cada lab en el día, +10 por cada actividad interactiva que resuelvas (de cualquier tipo) y +30 por aprobar un lab (60 % o más). Con sumar algo de XP en el día mantienes la racha. La meta diaria la eliges tú: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP). Los días se cuentan en hora de Colombia, y el XP es aparte de los puntos del ranking. Todo esto está en la tarjeta de racha del Dashboard."
+    "a": "La racha cuenta los días seguidos en que practicaste. Cada día ganas XP: +10 por el primer envío del quiz de cada lab en el día, +10 por cada actividad interactiva que resuelvas (de cualquier tipo) y +30 por aprobar un lab (60 % o más). Con sumar algo de XP en el día mantienes la racha. La meta diaria la eliges tú: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP). Los días se cuentan en hora de Colombia, y el XP es aparte de los puntos del ranking. Todo esto está en tu panel (Dashboard), debajo de Sigue donde ibas."
   },
   {
     "id": "faq:respuestas-de-uchi",

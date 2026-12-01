@@ -4,7 +4,7 @@
     "titulo": "El menú de arriba",
     "ruta": "/",
     "pide_sesion": false,
-    "texto": "Arriba de cada página está el menú. A la izquierda, el logo de RutSeg lleva a la página principal. Luego vienen Ligas (solo con sesión iniciada), Foro, Donar y el botón de tema claro u oscuro. Con sesión, a la derecha está tu foto y tu nombre, que llevan al Dashboard, y el botón Salir; sin sesión, Iniciar sesión y Registrarse. En el celular, todo eso está en el botón de las tres líneas (Menú). El pie de página tiene Cursos, Dashboard, Foro, Política de privacidad, Términos de uso, Acerca de y Donar.",
+    "texto": "Arriba de cada página está el menú. A la izquierda, el logo de RutSeg lleva a la página principal. Luego vienen Cursos y Ligas (solo con sesión iniciada), Foro, Donar y el botón de tema claro u oscuro. Con sesión, a la derecha está tu foto y tu nombre, que llevan a tu panel (Dashboard), y el botón Salir; sin sesión, Iniciar sesión y Registrarse. En el celular, todo eso está en el botón de las tres líneas (Menú). El pie de página tiene Cursos (la lista pública de /aprende), Dashboard, Foro, Política de privacidad, Términos de uso, Acerca de y Donar.",
     "preguntas": ["¿dónde está el menú?", "no encuentro las opciones", "¿cómo vuelvo al inicio?", "menú en el celular", "¿qué hay en el pie de página?"]
   },
   {
@@ -12,7 +12,7 @@
     "titulo": "Página principal",
     "ruta": "/",
     "pide_sesion": false,
-    "texto": "La página principal presenta RutSeg, explica los cuatro pasos (crear la cuenta, elegir un curso, trabajar los labs y subir en el ranking) y muestra los 5 mejores del ranking. Tiene los botones Empezar gratis y Ya tengo cuenta (o Ir al dashboard si ya iniciaste sesión) y el enlace Probar un laboratorio gratis, sin registro, que lleva a /demo.",
+    "texto": "La página principal presenta RutSeg como una ruta de la base a la cima. Arriba están los botones Empezar gratis y Probar un lab sin registrarte (que lleva a /demo), o Seguir aprendiendo y Ver todos los cursos si ya iniciaste sesión, y las cifras: cursos, laboratorios, ligas e insignias. Luego vienen la ruta de los 14 cursos sobre una montaña (cada curso lleva a su página pública en /aprende), las 9 ligas del mar al nevado con los logros, cómo te ayuda Uchi, los 5 mejores del ranking y, sin sesión, la invitación a crear la cuenta.",
     "preguntas": ["página de inicio", "home", "landing"]
   },
   {
@@ -20,8 +20,16 @@
     "titulo": "Dashboard",
     "ruta": "/dashboard",
     "pide_sesion": true,
-    "texto": "El Dashboard es tu página principal con sesión iniciada; llegas tocando tu foto o tu nombre en el menú de arriba, o con Cursos y Dashboard en el pie de página. De arriba abajo: tu saludo con el botón Editar perfil; tus cifras (labs completados, puntos totales y posición en el ranking); la tarjeta de racha y meta diaria; el buscador y los filtros de cursos; Mis cursos, con el progreso de cada uno y los botones Continuar curso y Abandonar; el catálogo con el botón Inscribirme, y el top 5 del ranking con tu posición.",
+    "texto": "El panel (Dashboard, /dashboard) es tu página principal con sesión iniciada; llegas tocando tu foto o tu nombre en el menú de arriba. De arriba abajo: tu saludo con el botón Editar perfil y tus cifras (labs aprobados, puntos y puesto en el ranking); Sigue donde ibas, con el lab con el que continúas en el curso que tocaste por última vez, su botón Seguir con el lab (o Empezar el lab) y cuánto llevas del curso; tu racha y meta diaria con el calendario de las últimas 4 semanas; el reto del día, y Tus cursos, con el avance de cada uno y su botón Seguir o Empezar. Todos los cursos, para inscribirte, están en Cursos (/cursos), con el enlace Ver todos los cursos.",
     "preguntas": ["¿dónde están mis cursos?", "¿dónde veo mis puntos?", "¿dónde está el catálogo?", "panel principal", "¿dónde veo mi posición en el ranking?"]
+  },
+  {
+    "id": "nav:cursos",
+    "titulo": "Cursos (todos los cursos)",
+    "ruta": "/cursos",
+    "pide_sesion": true,
+    "texto": "La página Cursos (/cursos) se abre con Cursos en el menú de arriba o con Ver todos los cursos en tu panel. Arriba muestra los 14 cursos sobre una montaña, como una ruta: el campamento base (Fundamentos, Ética y legislación, Redes y criptografía), el Top 10 de OWASP y la cima (Pentesting avanzado). Cada estación se pinta según tu avance (verde si lo terminaste, dorada si vas avanzando, con borde dorado si estás inscrito) y lleva a la página del curso; en el celular la montaña no aparece y queda la lista. Debajo hay un buscador por tema y botones para filtrar por nivel (Todos, Principiante, Intermedio, Avanzado), y los cursos por tramo, con su nivel, labs, puntos, tu avance y el botón Inscribirme, Seguir o Empezar.",
+    "preguntas": ["¿dónde están todos los cursos?", "catálogo de cursos", "¿qué cursos hay?", "¿dónde busco un curso?", "filtrar cursos por nivel"]
   },
   {
     "id": "nav:editar-perfil",
@@ -36,7 +44,7 @@
     "titulo": "Dónde ver la racha y la meta diaria",
     "ruta": "/dashboard",
     "pide_sesion": true,
-    "texto": "La racha y la meta diaria están en el Dashboard, en la tarjeta Racha y meta diaria, debajo de tus cifras. Ahí ves tu racha, el XP de hoy frente a tu meta, los protectores guardados, un calendario de las últimas 4 semanas (días practicados, meta cumplida y días protegidos) y los botones para elegir la meta: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP).",
+    "texto": "La racha y la meta diaria están en tu panel (Dashboard), debajo de Sigue donde ibas. Ahí ves tu racha, el XP de hoy frente a tu meta, los protectores guardados, un calendario de las últimas 4 semanas (días practicados, meta cumplida y días protegidos) y los botones para elegir la meta: Relajada (20 XP), Normal (50 XP) o Intensa (100 XP).",
     "preguntas": ["¿dónde veo mi racha?", "¿cómo cambio mi meta diaria?", "¿dónde está el calendario?", "¿cuánto XP llevo hoy?", "¿cuántos protectores tengo?"]
   },
   {
@@ -44,7 +52,7 @@
     "titulo": "Inscribirse o abandonar un curso",
     "ruta": "/dashboard",
     "pide_sesion": true,
-    "texto": "Para inscribirte: en el Dashboard, baja al catálogo, busca el curso (puedes usar el buscador y los filtros) y pulsa Inscribirme; confirma en la ventana. El curso pasa a Mis cursos. Para entrar a él, pulsa Continuar curso. Para abandonarlo, pulsa Abandonar en su tarjeta de Mis cursos: pierdes el acceso a sus labs, pero tu progreso y tus puntos se conservan y vuelven al reinscribirte. La página de un curso no tiene botón de inscripción: si no estás inscrito, sus labs salen como Bloqueado.",
+    "texto": "Para inscribirte: abre Cursos (/cursos) en el menú de arriba, busca el curso (con el buscador o el filtro de nivel) y pulsa Inscribirme; confirma en la ventana. También puedes inscribirte en la página del curso, con Inscribirme en el curso. Es gratis e inmediato, y el curso aparece en Tus cursos, en tu panel. Para dejarlo, abre la página del curso y, al final, pulsa Dejar este curso: pierdes el acceso a sus labs, pero tu progreso y tus puntos se conservan y vuelven al reinscribirte.",
     "preguntas": ["¿cómo me inscribo?", "¿cómo empiezo un curso?", "¿cómo salgo de un curso?", "los labs dicen bloqueado", "no puedo entrar a un lab"]
   },
   {
@@ -52,7 +60,7 @@
     "titulo": "Página de un curso",
     "ruta": "/courses/:curso",
     "pide_sesion": true,
-    "texto": "Llegas desde el Dashboard con Continuar curso (o desde un enlace). Arriba están el botón Dashboard (con una flecha, para volver), el título, la dificultad, la versión del estándar en que se basa (en los cursos OWASP) y las cifras: módulos, laboratorios y puntos. Si estás inscrito, ves tu barra de progreso y, cuando completas todos los labs, el botón Descargar certificado. Debajo está el camino de módulos, cada uno con sus labs en orden: cada lab muestra sus puntos, sus minutos estimados y su estado (completado, en progreso, disponible o bloqueado). Haz clic en un lab para abrirlo.",
+    "texto": "Llegas desde Cursos, desde tu panel o desde un enlace. Arriba están las migas (Cursos y el nombre del curso), el título, el nivel, los módulos, los labs, los puntos y, en los cursos OWASP, la versión del Top 10 en que se basa, y la descripción. Si no estás inscrito, está el botón Inscribirme en el curso y los labs salen bloqueados. Si estás inscrito, ves tu barra de avance y el botón Seguir (o Empezar) con el siguiente lab; cuando terminas todos, aparece el recuadro Curso terminado con Descargar certificado. Debajo van los módulos, cada uno con sus labs en filas: estado (aprobado, empezado, sin empezar o bloqueado), minutos, puntos y tu mejor nota; el siguiente lab dice Sigue aquí o Empieza aquí. Al final está Dejar este curso.",
     "preguntas": ["¿cómo veo los módulos de un curso?", "¿dónde están los labs del curso?", "¿cuánto me falta para terminar el curso?", "¿cuánto dura un lab?"]
   },
   {
@@ -60,7 +68,7 @@
     "titulo": "Página de un laboratorio",
     "ruta": "/courses/:curso/:modulo/:lab",
     "pide_sesion": true,
-    "texto": "Arriba está Volver al curso. Luego la lección (objetivo, escenario, concepto, práctica e idea clave) y, en algunos labs, un aviso de uso ético. Encima de las preguntas dice cuántos puntos da aprobar (60 % o más) y, si ya lo intentaste, la lista Intentos anteriores. Cada pregunta se abre al hacer clic: en las de opción múltiple, al elegir una opción ves al instante si es correcta y su explicación; en las actividades pulsas Abrir terminal o Abrir actividad. Al final están la barra Progreso del quiz y el botón Enviar respuestas, que se activa cuando respondiste todas. El resultado muestra tu nota y los botones Siguiente lab, Volver al dashboard e Intentar de nuevo.",
+    "texto": "En el computador, a la izquierda está el índice del curso con todos sus labs y en cuál vas. Arriba están las migas (Cursos, el curso, el módulo y el lab), el título, los minutos, los puntos, cuántas preguntas hay, tu mejor nota si ya lo intentaste y el enlace para preguntar en el foro; en algunos labs, un aviso de uso ético. Luego viene la lección (objetivo, escenario, concepto, práctica e idea clave): las actividades aparecen dentro de ella, en la sección Pruébalo tú, cada una con lo que hay que hacer y su botón Abrir la actividad o Abrir la terminal. Al final está Preguntas: dice cuántos puntos da aprobar (60 % o más), deja desplegar tus intentos anteriores y trae todas las de opción múltiple abiertas; al elegir una opción ves al instante si es correcta y su explicación. Enviar respuestas se activa cuando respondes todo y haces las actividades (al lado dice cuántas llevas y qué actividad falta). Abajo están Lab anterior y Lab siguiente.",
     "preguntas": ["¿cómo hago un lab?", "¿dónde envío el quiz?", "no se activa el botón de enviar", "¿cómo paso al siguiente lab?", "¿cómo vuelvo al curso?", "¿dónde están mis intentos?"]
   },
   {
@@ -68,7 +76,7 @@
     "titulo": "Cómo resolver una actividad",
     "ruta": "/courses/:curso/:modulo/:lab",
     "pide_sesion": true,
-    "texto": "Las actividades son preguntas del quiz que se resuelven haciendo algo. Pulsa Abrir terminal (o Abrir actividad) y se abre un panel a la derecha. En la terminal escribes el comando y pulsas Enter; el botón de autocompletar pone el comando de ejemplo de las instrucciones para que lo adaptes. En las demás (editor de peticiones, logs, revisión de código, clasificar, ordenar, paquetes, memoria) sigues las instrucciones del panel. Si aciertas, la actividad queda registrada sola y se cierra; si fallas, te dice qué revisar, y después de dos intentos fallidos aparece una pista. Para cerrar el panel sin terminar, usa la X o haz clic fuera de él.",
+    "texto": "Las actividades son preguntas del lab que se resuelven haciendo algo; están dentro de la lección, en la sección Pruébalo tú. Pulsa Abrir la terminal (o Abrir la actividad) y se abre un panel a la derecha. En la terminal escribes el comando y pulsas Enter; el botón de autocompletar pone el comando de ejemplo de las instrucciones para que lo adaptes. En las demás (editor de peticiones, logs, revisión de código, clasificar, ordenar, paquetes, memoria) sigues las instrucciones del panel. Si aciertas, la actividad queda registrada sola y se cierra; si fallas, te dice qué revisar, y después de dos intentos fallidos aparece una pista. Para cerrar el panel sin terminar, usa la X o haz clic fuera de él.",
     "preguntas": ["¿cómo abro la terminal?", "¿cómo uso la terminal?", "¿cómo copio la respuesta de la terminal?", "¿dónde pego la respuesta?", "no sé cómo resolver la actividad", "¿cómo cierro la terminal?"]
   },
   {
@@ -84,7 +92,7 @@
     "titulo": "Perfil público",
     "ruta": "/u/:usuario",
     "pide_sesion": false,
-    "texto": "Cada usuario tiene su perfil público en /u/su-usuario; llegas pulsando su nombre en el ranking, y al tuyo, cambiando su nombre en esa dirección. Muestra la foto, la bio, los puntos, la posición, los labs completados, la racha, la liga, las insignias, los cursos completados (con Verificar, Añadir a LinkedIn y Publicar) y los cursos inscritos, más el botón Compartir en LinkedIn. Si el perfil está en privado, los demás solo ven un aviso; tú lo sigues viendo completo.",
+    "texto": "Cada usuario tiene su perfil público en /u/su-usuario; llegas pulsando su nombre en el top 5 de la página principal, y al tuyo, cambiando su nombre en esa dirección. Muestra la foto, la bio, los puntos, la posición, los labs completados, la racha, la liga, las insignias, los cursos completados (con Verificar, Añadir a LinkedIn y Publicar) y los cursos inscritos, más el botón Compartir en LinkedIn. Si el perfil está en privado, los demás solo ven un aviso; tú lo sigues viendo completo.",
     "preguntas": ["¿cómo veo mi perfil público?", "¿cómo ven los demás mi perfil?", "¿cómo comparto mi perfil?", "ver el perfil de otro estudiante"]
   },
   {
@@ -92,7 +100,7 @@
     "titulo": "Descargar, verificar y compartir un certificado",
     "ruta": "/courses/:curso",
     "pide_sesion": true,
-    "texto": "Cuando completas todos los labs de un curso, en la página del curso, debajo de la barra de progreso, aparece Descargar certificado (antes, cambia tu username por tu nombre real en el Dashboard, Editar perfil). El PDF trae un enlace de verificación (/verify/usuario/curso/código) que cualquiera puede abrir sin cuenta. Para LinkedIn, en tu perfil público cada curso completado tiene Añadir a LinkedIn y Publicar.",
+    "texto": "Cuando completas todos los labs de un curso, en la página del curso, arriba, aparece el recuadro Curso terminado con Descargar certificado (antes, cambia tu username por tu nombre real en el Dashboard, Editar perfil). El PDF trae un enlace de verificación (/verify/usuario/curso/código) que cualquiera puede abrir sin cuenta. Para LinkedIn, en tu perfil público cada curso completado tiene Añadir a LinkedIn y Publicar.",
     "preguntas": ["¿dónde descargo mi certificado?", "no me aparece el certificado", "¿cómo pongo el certificado en LinkedIn?", "¿cómo compruebo que un certificado es real?"]
   },
   {

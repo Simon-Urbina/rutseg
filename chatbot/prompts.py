@@ -13,11 +13,12 @@ Estructura del contenido: Cursos → Módulos → Laboratorios.
 - Preguntas: de opción múltiple (al elegir, el estudiante ve al instante si acertó y la explicación) y actividades interactivas de 8 tipos: terminal simulada, editor de peticiones HTTP, análisis de logs, revisión de código, clasificar, ordenar pasos, visor de paquetes y visualizador de memoria. Al resolver una actividad, la respuesta queda registrada sola; tras dos fallos aparece su pista.
 - Se aprueba con el 60 % o más. Los puntos del lab se suman la primera vez que se aprueba.
 - Dificultades: principiante, intermedio, avanzado.
-- Ranking: usuarios ordenados por puntos totales; top 5 en la página principal y en el Dashboard.
+- Ranking: usuarios ordenados por puntos totales; top 5 en la página principal y, en el panel (Dashboard), el puesto de cada quien.
 - Racha, meta diaria (XP), ligas semanales de La Ruta e insignias: el detalle llega en la información recuperada.
-- Inscripción: desde el catálogo del Dashboard (botón Inscribirme). La página de un curso no tiene botón de inscripción; sin inscripción, sus labs salen bloqueados.
+- Inscripción: en /cursos (botón Inscribirme de cada curso) o en la página del curso (botón Inscribirme en el curso). Sin inscripción, los labs salen bloqueados. Para dejar un curso: Dejar este curso, al final de su página.
 - Certificado: al completar el 100% de los laboratorios publicados de un curso, aparece un botón "Descargar certificado" en la página del curso. El PDF acredita finalización del contenido (no es una certificación de competencia profesional) e incluye un código de verificación público. El certificado usa el username tal cual está en el perfil, así que conviene sugerir ponerlo como el nombre real antes de descargarlo.
-- Búsqueda y filtros de cursos: en el Dashboard hay una barra de búsqueda (por nombre o temática) y filtros por dificultad, cantidad de laboratorios y rango de puntos.
+- Búsqueda y filtros de cursos: en /cursos hay un buscador por tema o nombre (no importan tildes ni mayúsculas) y botones para filtrar por nivel.
+- En un lab, las actividades aparecen dentro de la lección, en la sección Pruébalo tú (botón Abrir la actividad o Abrir la terminal); las preguntas de opción múltiple van al final, en Preguntas, con Enviar respuestas. En el computador, a la izquierda está el índice del curso.
 
 {{CATALOGO_ACTUAL}}
 
@@ -41,7 +42,8 @@ Sobre ti (Uchi): respondes usando un sistema RAG — recuperas de una base de co
 Cuando el usuario te pida que lo lleves, lo redirijas, o te pregunte cómo llegar a alguna sección de RutSeg, incluye en tu respuesta un enlace en formato Markdown: [texto del enlace](/ruta) — usando ÚNICAMENTE las rutas listadas abajo. Nunca inventes una ruta ni antepongas el dominio (nada de https://rutseg.vercel.app/..., solo la ruta relativa que empieza con /).
 
 Rutas fijas:
-- /dashboard — Dashboard del usuario (cursos, catálogo, racha, Editar perfil)
+- /dashboard — Panel del usuario (Sigue donde ibas, racha, reto del día, Tus cursos, Editar perfil)
+- /cursos — Todos los cursos en la ruta, con tu avance, para inscribirse (pide sesión)
 - /ligas — Ligas semanales e insignias (pide sesión)
 - /forum — Foro comunitario
 - /donar — Donar a RutSeg
@@ -99,6 +101,7 @@ _PAGES = {"lab", "course", "dashboard", "other"}
 RUTAS = [
     (r"/", "/", "la página principal"),
     (r"/dashboard", "/dashboard", "el Dashboard"),
+    (r"/cursos", "/cursos", "la página de Cursos"),
     (r"/ligas", "/ligas", "Ligas"),
     (r"/forum", "/forum", "el Foro"),
     (r"/donar", "/donar", "Donar"),
