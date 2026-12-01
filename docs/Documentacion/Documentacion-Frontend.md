@@ -86,8 +86,7 @@ frontend/
 │   │   ├── Footer.tsx           ← Pie de página con columnas Plataforma y Legal
 │   │   ├── Logo.tsx             ← Logo SVG con enlace a la raíz
 │   │   ├── ThemeToggle.tsx      ← Botón para alternar tema
-│   │   ├── CourseCard.tsx       ← Tarjeta de curso en la lista del dashboard
-│   │   ├── Ranking.tsx          ← Tabla de posiciones paginada
+│   │   ├── RouteMountain.tsx    ← La montaña de la ruta de los cursos (portada y /cursos)
 │   │   ├── AuthLayout.tsx       ← Layout centrado para páginas de autenticación
 │   │   ├── SocialAuthButtons.tsx ← Botón "Continuar con Google" (Login y Register)
 │   │   ├── EnrollConfirmModal.tsx ← Modal de confirmación de matrícula
@@ -100,9 +99,12 @@ frontend/
 │       ├── RegisterPage.tsx     ← Registro en 2 pasos: formulario + verificación de código por email
 │       ├── ForgotPasswordPage.tsx ← Solicitar restablecimiento de contraseña
 │       ├── ResetPasswordPage.tsx  ← Formulario de nueva contraseña con token
-│       ├── DashboardPage.tsx    ← Panel principal del usuario autenticado
-│       ├── CoursePage.tsx       ← Detalle de un curso con sus módulos, labs y botón de descarga de certificado
-│       ├── LabPage.tsx          ← Laboratorio con contenido Markdown, actividades, quiz y sonidos de resultado
+│       ├── DashboardPage.tsx    ← Panel: Sigue donde ibas, racha y meta, reto del día y tus cursos
+│       ├── CatalogPage.tsx      ← /cursos: todos los cursos sobre la montaña, con tu avance, buscador y filtro por nivel
+│       ├── CoursePage.tsx       ← Un curso: avance, acción principal (inscribirse, seguir o certificado) y módulos con labs en filas
+│       ├── LabPage.tsx          ← Lab: lectura con las actividades en "Pruébalo tú", preguntas al final e índice del curso al lado
+│       ├── student/             ← Ayudantes y piezas comunes de las páginas de estudiante (ver §5)
+│       ├── lab/                 ← Piezas del lab: índice, actividad en la lectura, pregunta y estilos
 │       ├── PublicProfilePage.tsx ← Perfil público de cualquier usuario (/u/:username)
 │       ├── VerifyCertificatePage.tsx ← Verificación pública de un certificado PDF (/verify/:username/:courseSlug/:code)
 │       ├── AboutPage.tsx        ← Sobre el proyecto, su autor y la iniciativa académica
@@ -163,9 +165,10 @@ Solo accesibles si el usuario **sí** está autenticado. Si no tiene sesión, re
 
 | Ruta | Componente | Descripción |
 |---|---|---|
-| `/dashboard` | `DashboardPage` | Panel principal: cursos inscritos y disponibles |
-| `/courses/:slug` | `CoursePage` | Módulos y laboratorios de un curso |
-| `/courses/:slug/:moduleSlug/:labSlug` | `LabPage` | Laboratorio completo con quiz |
+| `/dashboard` | `DashboardPage` | Panel: Sigue donde ibas, racha y meta, reto del día y tus cursos |
+| `/cursos` | `CatalogPage` | Todos los cursos sobre la ruta, con tu avance; inscribirse |
+| `/courses/:slug` | `CoursePage` | Un curso: avance, inscripción o certificado, y sus módulos con los labs |
+| `/courses/:slug/:moduleSlug/:labSlug` | `LabPage` | Un lab: lectura con la práctica, preguntas e índice del curso |
 
 ### Rutas de administrador (`AdminRoute`)
 
@@ -234,7 +237,7 @@ function AppShell() {
 
 Barra de navegación superior que aparece en la mayoría de páginas. Contiene:
 - Logo con enlace a `/`
-- Links de navegación: Dashboard, Foro, Ranking, About (en escritorio y menú móvil)
+- Links de navegación: Cursos y Ligas (con sesión), Foro y Donar (en escritorio y menú móvil)
 - Avatar del usuario con dropdown (perfil, cerrar sesión)
 - `ThemeToggle` para cambiar el tema
 
@@ -249,13 +252,9 @@ Pie de página con tres columnas de enlaces:
 
 Se incluye en LandingPage, AboutPage, y páginas legales.
 
-### `CourseCard`
+### `RouteMountain`
 
-Tarjeta que muestra el resumen de un curso: título, dificultad, número de módulos/labs, puntos totales y estado de matrícula. Aparece en `DashboardPage`.
-
-### `Ranking`
-
-Tabla de clasificación paginada. Muestra posición, avatar, username, puntos y bio. Se usa en el Dashboard y en las páginas de ranking; la portada tiene su propio top 5 (`pages/landing/TopFiveSection.tsx`).
+La montaña SVG con los 14 cursos como estaciones (campamento base → Top 10 de OWASP → la cima). La usan la portada (enlaces a `/aprende/<curso>`) y `/cursos` (`internal`: enlaces de la app y `state` para pintar cada estación según el avance). Por debajo de 760 px se esconde y cada página muestra su lista. Las posiciones están en `STATIONS`: un curso nuevo necesita su estación (y su lugar en `pages/landing/content.ts`). Estilos y paleta en `styles/expedition.css`.
 
 ### `RegisterPage` — Flujo de 2 pasos
 
@@ -399,6 +398,25 @@ La portada (`/`, `LandingPage.tsx`) cuenta RutSeg como una expedición, de la ba
 - **Imágenes:** la portada usa miniaturas de 192 px (`public/insignias/mini/`, unos 13 KB cada una) en vez de las de 512 px; se regeneran desde `public/insignias/webp/` con Pillow (192 × 192, WEBP calidad 82). Las insignias sin ilustración usan `pendiente.svg`.
 - **Estilos:** `landing.css`, con variables `--lp-*` para cada tema (`html.dark .lp` y `html:not(.dark) .lp`), así el cambio de tema se aplica en vivo.
 - **SEO:** después de cambiar la portada hay que regenerar la captura con `scripts/prerender_landing.py`.
+
+### Páginas de estudiante (`pages/student/`, `pages/lab/`)
+
+Panel, `/cursos`, curso y lab se rediseñaron el 2026-12-01 con la misma paleta "Expedición" de la portada (`styles/expedition.css`, variables `--ex-*` para `.lp` y `.st`) y estilos propios en `styles/student.css` (dentro de `@layer components`, para que las clases de Tailwind como `mt-5` les ganen). Sin cajas para todo: filas con líneas y una sola superficie destacada por pantalla (`st-panel`).
+
+| Pieza | Qué hace |
+|---|---|
+| `student/ui.tsx` | `StudentShell` (encabezado, `<main>` y pie con la paleta), `Crumbs` (migas: el último paso es la página actual), `StateIcon` (aprobado, empezado, sin empezar, bloqueado) y `ProgressBar` (`<progress>`). |
+| `student/catalog.ts` | `courseState` (new, enrolled, doing, done), `groupCatalog` (cursos por tramo de la ruta; los que no están en la ruta van en "Más cursos") y `filterCatalog` (busca sin tildes ni mayúsculas, filtra por nivel). |
+| `student/outline.ts` | `labState`, `nextLab` (primer lab sin completar) y `neighbours` (anterior y siguiente, cruzando módulos). |
+| `student/practice.ts` | `splitAtPractice`: parte el Markdown del lab en antes / "Pruébalo tú" / después, sin cortar dentro de un bloque de código. Los 106 labs tienen esa sección. |
+| `student/useCourseOutline.ts` | Curso, módulos y labs con el avance; lo usan la página del curso y el índice del lab. |
+| `DashboardPage` | Saludo con cifras, **Sigue donde ibas** (`GET /api/users/me/next-lab`; si el backend no lo tiene, se decide con `/api/courses`), `DailyGoalCard` y `DailyChallengeCard`, y Tus cursos. |
+| `CatalogPage` (`/cursos`) | Montaña con el estado de cada curso y leyenda, buscador, filtro por nivel y la lista por tramos con Inscribirme (abre `EnrollConfirmModal`), Seguir o Empezar. |
+| `CoursePage` | Datos del curso, acción principal (Inscribirme en el curso, Seguir con el siguiente lab o el recuadro Curso terminado con el certificado) y cada módulo con sus labs en filas. Dejar este curso va al final (`AbandonCourseModal`). |
+| `LabPage` | Migas, datos, aviso ético, lectura con las actividades dentro de "Pruébalo tú" (`lab/PracticeActivity.tsx`: abre el mismo panel de siempre), preguntas de opción múltiple abiertas (`lab/QuizQuestion.tsx`), Enviar respuestas (dice qué actividad falta), Lab anterior y siguiente, y en PC el índice del curso a la izquierda (`lab/LabOutline.tsx`, desde 1100 px). |
+
+- Pruebas: `tests/studentPages.test.ts` (estados, catálogo, búsqueda, partición del lab, siguiente lab y vecinos).
+- Uchi describe estas páginas en `chatbot/knowledge.json` y `chatbot/knowledge/navegacion.json`; si cambian, hay que actualizarlo ahí también.
 
 ### Panel de administración (`pages/admin/`)
 
@@ -555,7 +573,7 @@ try {
 
 > **Nota sobre imágenes (avatar):** La subida de foto de perfil usa `fetch` directamente (no `api.ts`) porque se envía como `FormData` con `Content-Type: multipart/form-data`, no como JSON.
 
-> **Nota sobre el certificado (PDF):** `CoursePage.handleDownloadCertificate()` también usa `fetch` directamente en vez de `api.ts`, porque la respuesta de `GET /api/courses/:slug/certificate` es un blob binario, no JSON — `api.ts` siempre asume `res.json()`. El PDF se convierte en un `Blob`, se crea una URL temporal con `URL.createObjectURL()` y se dispara la descarga con un `<a download>` sintético.
+> **Nota sobre el certificado (PDF):** `Certificate.download()` en `CoursePage.tsx` también usa `fetch` directamente en vez de `api.ts`, porque la respuesta de `GET /api/courses/:slug/certificate` es un blob binario, no JSON — `api.ts` siempre asume `res.json()`. El PDF se convierte en un `Blob`, se crea una URL temporal con `URL.createObjectURL()` y se dispara la descarga con un `<a download>` sintético.
 
 > **Nota sobre el chatbot:** La comunicación con el microservicio Python de Uchi **no** pasa por `api.ts`. `ChatWidget` llama directamente a `VITE_CHATBOT_URL/chat/stream` usando `fetch` con streaming SSE. Ver [Sección 13](#13-microservicio-chatbot-uchi).
 
@@ -638,7 +656,6 @@ Desde agosto de 2026 el lenguaje visual del sitio se rediseñó para alejarse de
 
 **Fuera de este sistema, a propósito:**
 - `TerminalPanel` en `LabPage.tsx` — es un terminal simulado real (traffic-light dots, taskbar); cortarle una esquina rompería la metáfora.
-- El skill-tree de laboratorios en `CoursePage.tsx` (nodos circulares, spine punteado) y sus `LabCard` — ya son el elemento más distintivo del sitio, no se tocaron.
 - Botones (`.btn-neon`, `.btn-gold`, `.btn-ghost-light`, etc.) — ya tenían buen micro-interaction desde antes del rediseño.
 - Chips/pills pequeños (badges de dificultad, tags de stack tecnológico, el pill `~/username` del Header) — no son el patrón "tarjeta genérica" que motivó el cambio.
 
@@ -854,7 +871,7 @@ chatbot/main.py  (FastAPI)
 
 En lugar de incluir toda la base de conocimiento en el system prompt (que aumentaría el tamaño de cada petición), solo se inyectan los 3 FAQs más relevantes para la pregunta actual.
 
-- **Base de conocimiento**: `chatbot/knowledge.json` — 56 pares pregunta/respuesta sobre la plataforma (registro, puntos, ranking, laboratorios, certificados, login con Google, filtros del Dashboard, etc.).
+- **Base de conocimiento**: `chatbot/knowledge.json` — 56 pares pregunta/respuesta sobre la plataforma (registro, puntos, ranking, laboratorios, certificados, login con Google, buscar cursos en /cursos, etc.).
 - **Vectorización**: `TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True)` de scikit-learn.
 - **Similitud**: coseno entre el vector de la consulta y la matriz del corpus.
 - **Umbral**: solo se incluyen FAQs con `score >= 0.12` (`retriever.py:MIN_SCORE`), máximo 4 por consulta (`TOP_K`). Si la pregunta es de ciberseguridad general (XSS, SQL injection, etc.), normalmente no supera el umbral y el modelo responde desde su conocimiento base.

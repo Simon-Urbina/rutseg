@@ -753,6 +753,7 @@ Términos de Uso se cubre con el texto que se muestra junto al botón "Continuar
 | PUT | `/me` | ✅ | Actualizar username, email o bio |
 | POST | `/me/password` | ✅ | Cambiar contraseña |
 | POST | `/me/avatar` | ✅ | Subir foto de perfil (JPG, máx 5 MB) |
+| GET | `/me/next-lab` | ✅ | El lab con el que sigue (panel, "Sigue donde ibas"): del curso inscrito tocado más recientemente (lab enviado o actividad intentada; si no, el último inscrito), el primer lab publicado sin completar, con `done`/`total` del curso. `{ nextLab: null }` si no tiene nada pendiente. `NextLabDAO` |
 | GET | `/:username` | ❌ | Ver perfil público de cualquier usuario |
 
 ### 8.3 Cursos (`/api/courses`)

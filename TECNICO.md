@@ -385,6 +385,7 @@ Base URL: `http://localhost:3000`
 | POST | `/api/users/me/link-google` | Bearer | Vincular una cuenta de Google a la cuenta actual |
 | GET | `/api/users/me/daily` | Bearer | XP de hoy, meta diaria, racha, protectores, liga actual y días recientes |
 | PUT | `/api/users/me/daily-goal` | Bearer | Cambiar la meta diaria (20, 50 o 100 XP) |
+| GET | `/api/users/me/next-lab` | Bearer | El lab con el que sigue ("Sigue donde ibas" en el panel): curso tocado más recientemente y su primer lab sin completar, con el avance del curso; `null` si no hay nada pendiente |
 | GET | `/api/users/me/challenge` | Bearer | Reto del día: una pregunta de opción múltiple de un curso inscrito (o de Fundamentos), la misma todo el día; si ya respondió, trae el resultado |
 | POST | `/api/users/me/challenge` | Bearer | Responder el reto (`questionId`, `optionId`): un intento por día, 20 XP si acierta y 5 si no |
 | GET | `/api/users/me/survey` | Bearer | Test de perfil: si ya lo respondió o lo saltó |
