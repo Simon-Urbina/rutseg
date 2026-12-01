@@ -332,7 +332,7 @@
   {
     "id": "faq:demo",
     "q": "¿Hay algún laboratorio de prueba sin necesidad de registrarme?",
-    "a": "Sí. En /demo hay un laboratorio de prueba público con 5 preguntas cortas sobre lo básico (phishing, contraseñas seguras, HTTPS y verificación en dos pasos). No necesita cuenta; también se llega desde la página principal con Probar un laboratorio gratis, sin registro."
+    "a": "Sí. En /demo hay un laboratorio de prueba público con 5 preguntas cortas sobre lo básico (phishing, contraseñas seguras, HTTPS y verificación en dos pasos). No necesita cuenta; también se llega desde la página principal con Probar un lab sin registrarte, y desde el pie de página con Laboratorio de prueba."
   },
   {
     "id": "faq:racha-y-meta",
@@ -347,7 +347,7 @@
   {
     "id": "faq:nota-para-aprobar",
     "q": "¿Con qué nota o con cuánto se aprueba (se pasa, paso) un laboratorio o su quiz?",
-    "a": "Con al menos el 60 % de las preguntas correctas. Si sacas menos, el lab queda en progreso y puedes intentarlo de nuevo cuantas veces quieras; los puntos del lab se suman la primera vez que lo apruebas. Al aprobar, el botón Siguiente lab te lleva al que sigue."
+    "a": "Con al menos el 60 % de las preguntas correctas. Si sacas menos, el lab queda en progreso y puedes intentarlo de nuevo cuantas veces quieras; los puntos del lab se suman la primera vez que lo apruebas. Al aprobar, el botón Siguiente lab te lleva al que sigue (en el último lab del curso, Ver el curso); si no apruebas, Intentar de nuevo borra tus respuestas de opción múltiple pero deja hechas las actividades."
   },
   {
     "id": "faq:ligas",

@@ -4,7 +4,7 @@
     "titulo": "El menú de arriba",
     "ruta": "/",
     "pide_sesion": false,
-    "texto": "Arriba de cada página está el menú. A la izquierda, el logo de RutSeg lleva a la página principal. Luego vienen Cursos y Ligas (solo con sesión iniciada), Foro, Donar y el botón de tema claro u oscuro. Con sesión, a la derecha está tu foto y tu nombre, que llevan a tu panel (Dashboard), y el botón Salir; sin sesión, Iniciar sesión y Registrarse. En el celular, todo eso está en el botón de las tres líneas (Menú). El pie de página tiene Cursos (la lista pública de /aprende), Dashboard, Foro, Política de privacidad, Términos de uso, Acerca de y Donar.",
+    "texto": "Arriba de cada página está el menú. A la izquierda, el logo de RutSeg lleva a la página principal. Luego vienen Cursos y Ligas (solo con sesión iniciada), Foro, Donar y el botón de tema claro u oscuro. Con sesión, a la derecha está tu foto y tu nombre, que llevan a tu panel (Dashboard), y el botón Salir; sin sesión, Iniciar sesión y Registrarse. En el celular, todo eso está en el botón de las tres líneas (Menú). El pie de página tiene tres grupos: Aprende (Cursos, que es la lista pública de /aprende, Laboratorio de prueba y Foro), Tu cuenta (Panel, Tus cursos y Ligas) y RutSeg (Acerca de, Accesibilidad, Política de privacidad, Términos de uso y Donar).",
     "preguntas": ["¿dónde está el menú?", "no encuentro las opciones", "¿cómo vuelvo al inicio?", "menú en el celular", "¿qué hay en el pie de página?"]
   },
   {
@@ -84,7 +84,7 @@
     "titulo": "Ligas",
     "ruta": "/ligas",
     "pide_sesion": true,
-    "texto": "La página Ligas se abre con Ligas en el menú de arriba (solo aparece con sesión iniciada). Muestra las 9 ligas de La Ruta, en cuál estás, tu grupo de esta semana con el XP de cada persona y las zonas de subida y bajada, y tus insignias (las de La Ruta y los logros), con la fecha en que ganaste cada una. Si todavía no apareces en un grupo, gana tu primer XP de la semana: envía un quiz, resuelve una actividad o aprueba un lab.",
+    "texto": "La página Ligas se abre con Ligas en el menú de arriba (solo aparece con sesión iniciada). Arriba está tu liga con el color de su ecosistema, su emblema y cuánto falta para que cierre la semana (el domingo a medianoche, hora de Colombia). Debajo, Del mar al nevado: las 9 ligas en fila, con la tuya marcada como Estás aquí (en el celular la fila se desliza de lado y abre mostrando la tuya). Luego Tu grupo esta semana, con el puesto, la persona y el XP de cada quien, las zonas que suben y bajan, y tu puesto; después Tus insignias (las de La Ruta y los logros, con la fecha en que ganaste cada una) y Semanas anteriores. Si todavía no apareces en un grupo, gana tu primer XP de la semana: envía un quiz, resuelve una actividad o aprueba un lab.",
     "preguntas": ["¿dónde veo mi liga?", "¿dónde están mis insignias?", "¿en qué grupo estoy?", "¿quién va primero en mi liga?", "no aparezco en la liga"]
   },
   {
@@ -92,7 +92,7 @@
     "titulo": "Perfil público",
     "ruta": "/u/:usuario",
     "pide_sesion": false,
-    "texto": "Cada usuario tiene su perfil público en /u/su-usuario; llegas pulsando su nombre en el top 5 de la página principal, y al tuyo, cambiando su nombre en esa dirección. Muestra la foto, la bio, los puntos, la posición, los labs completados, la racha, la liga, las insignias, los cursos completados (con Verificar, Añadir a LinkedIn y Publicar) y los cursos inscritos, más el botón Compartir en LinkedIn. Si el perfil está en privado, los demás solo ven un aviso; tú lo sigues viendo completo.",
+    "texto": "Cada usuario tiene su perfil público en /u/su-usuario; llegas pulsando su nombre en el top 5 de la página principal, y al tuyo, cambiando su nombre en esa dirección. Muestra la foto, el puesto en el ranking, la liga, desde cuándo está en RutSeg y la bio; los puntos, los labs aprobados, la racha y la mejor racha; la actividad del último año; las insignias ganadas; los cursos completados (con Verificar y, en tu propio perfil, Añadir a LinkedIn y Publicar) y los cursos en los que está. En tu perfil, arriba, está Compartir en LinkedIn. Si el perfil está en privado, los demás solo ven un aviso; tú lo sigues viendo completo.",
     "preguntas": ["¿cómo veo mi perfil público?", "¿cómo ven los demás mi perfil?", "¿cómo comparto mi perfil?", "ver el perfil de otro estudiante"]
   },
   {
@@ -140,7 +140,7 @@
     "titulo": "Laboratorio de prueba",
     "ruta": "/demo",
     "pide_sesion": false,
-    "texto": "En /demo hay un laboratorio de prueba sin registro: 5 preguntas cortas sobre lo básico, cada una con Verificar y su explicación, y al final Crear cuenta gratis o Repetir la prueba. Se llega desde la página principal con Probar un laboratorio gratis, sin registro.",
+    "texto": "En /demo hay un laboratorio de prueba sin registro: 5 preguntas cortas sobre lo básico, cada una con Verificar y su explicación, y al final Crear cuenta gratis o Repetir la prueba. Se llega desde la página principal con Probar un lab sin registrarte o desde el pie de página con Laboratorio de prueba.",
     "preguntas": ["probar sin cuenta", "lab gratis sin registro", "quiero ver cómo es antes de registrarme"]
   },
   {

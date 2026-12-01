@@ -245,12 +245,11 @@ El menú móvil se despliega con un ícono de hamburguesa. En ambos modos (deskt
 
 ### `Footer`
 
-Pie de página con tres columnas de enlaces:
-- **Plataforma**: Dashboard, Foro, Ranking, About
-- **Legal**: Política de Privacidad, Términos de Uso
-- Créditos y links al repositorio y redes del autor
-
-Se incluye en LandingPage, AboutPage, y páginas legales.
+Pie de página de todo el sitio (menos el panel de admin), con la paleta "Expedición" (clase `ex`, para que tenga sus colores aunque la página no la use):
+- **Aprende**: Cursos (la lista pública de `/aprende`, carga completa), Laboratorio de prueba y Foro
+- **Tu cuenta**: Panel, Tus cursos (`/cursos`) y Ligas
+- **RutSeg**: Acerca de, Accesibilidad, Política de privacidad, Términos de uso y Donar
+- Logo, una línea de qué es RutSeg, redes del autor y el pie con el nombre y la versión
 
 ### `RouteMountain`
 
@@ -413,7 +412,9 @@ Panel, `/cursos`, curso y lab se rediseñaron el 2026-12-01 con la misma paleta 
 | `DashboardPage` | Saludo con cifras, **Sigue donde ibas** (`GET /api/users/me/next-lab`; si el backend no lo tiene, se decide con `/api/courses`), `DailyGoalCard` y `DailyChallengeCard`, y Tus cursos. |
 | `CatalogPage` (`/cursos`) | Montaña con el estado de cada curso y leyenda, buscador, filtro por nivel y la lista por tramos con Inscribirme (abre `EnrollConfirmModal`), Seguir o Empezar. |
 | `CoursePage` | Datos del curso, acción principal (Inscribirme en el curso, Seguir con el siguiente lab o el recuadro Curso terminado con el certificado) y cada módulo con sus labs en filas. Dejar este curso va al final (`AbandonCourseModal`). |
-| `LabPage` | Migas, datos, aviso ético, lectura con las actividades dentro de "Pruébalo tú" (`lab/PracticeActivity.tsx`: abre el mismo panel de siempre), preguntas de opción múltiple abiertas (`lab/QuizQuestion.tsx`), Enviar respuestas (dice qué actividad falta), Lab anterior y siguiente, y en PC el índice del curso a la izquierda (`lab/LabOutline.tsx`, desde 1100 px). |
+| `LeaguePage` (`/ligas`) | Tu liga con el degradado de su ecosistema (los de `landing/content.ts`), su emblema y la cuenta regresiva; las 9 ligas en fila (en celular abre deslizada hasta la tuya); tu grupo en una tabla con las zonas de subida y bajada; tus insignias y logros (`lg-badges`) y las semanas anteriores. Estilos en `student/leagues.css`. |
+| `PublicProfilePage` (`/u/:usuario`) | Foto, puesto, liga, bio y cifras; la actividad del año (`ActivityHeatmap`, que se desplaza de lado en celular y se puede enfocar con el teclado); insignias ganadas; cursos completados con Verificar y, en el perfil propio, Añadir a LinkedIn y Publicar; y los cursos en los que está. Distingue "no existe" (404 del backend), "privado" y error. |
+| `LabPage` | Migas, datos, aviso ético, lectura con las actividades dentro de "Pruébalo tú" (`lab/PracticeActivity.tsx`: abre el mismo panel de siempre), preguntas de opción múltiple abiertas (`lab/QuizQuestion.tsx`), Enviar respuestas (dice qué actividad falta), Lab anterior y siguiente, y en PC el índice del curso a la izquierda (`lab/LabOutline.tsx`, desde 1100 px). El resultado (`ResultModal`) cuenta la nota hacia arriba y ofrece Siguiente lab, Ver el curso (en el último lab) o Intentar de nuevo (si no aprobó, como botón principal), y Volver al panel. |
 
 - Pruebas: `tests/studentPages.test.ts` (estados, catálogo, búsqueda, partición del lab, siguiente lab y vecinos).
 - Uchi describe estas páginas en `chatbot/knowledge.json` y `chatbot/knowledge/navegacion.json`; si cambian, hay que actualizarlo ahí también.
