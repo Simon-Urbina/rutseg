@@ -13,6 +13,7 @@ router.post('/me/password', requireAuth, UserController.changePassword)
 router.post('/me/link-google', requireAuth, UserController.linkGoogle)
 router.post('/me/avatar', requireAuth, UserController.updateAvatar)
 router.get('/me/daily', requireAuth, UserController.getDailyProgress)
+router.get('/me/next-lab', requireAuth, UserController.getNextLab)
 router.put('/me/daily-goal', requireAuth, UserController.setDailyGoal)
 // §10 Crecimiento: reto del día, test de perfil y recordatorios por correo
 router.get('/me/challenge', requireAuth, GrowthController.getChallenge)

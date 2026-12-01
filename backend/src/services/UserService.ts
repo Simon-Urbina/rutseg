@@ -4,6 +4,7 @@ import { UserOAuthDAO } from '../daos/UserOAuthDAO.js'
 import { DailyActivityDAO, DAILY_GOALS, DAILY_XP, type DailyGoal } from '../daos/DailyActivityDAO.js'
 import { LeagueDAO } from '../daos/LeagueDAO.js'
 import { CertificateDAO } from '../daos/CertificateDAO.js'
+import { NextLabDAO, type NextLab } from '../daos/NextLabDAO.js'
 import { generateCertificateCode } from '../utils/certificate.js'
 import { verifyGoogleIdToken } from '../utils/oauthProviders.js'
 import { NotFoundError, ConflictError, UnauthorizedError, BadRequestError, ValidationError } from '../utils/errors.js'
@@ -66,6 +67,11 @@ export class UserService {
   }
 
   /** Racha, meta de hoy y los últimos 28 días (todo en hora de Colombia). */
+  /** El lab con el que sigue (panel: "Sigue donde ibas"); null si no tiene nada pendiente. */
+  static async getNextLab(userId: string): Promise<{ nextLab: NextLab | null }> {
+    return { nextLab: await NextLabDAO.forUser(userId) }
+  }
+
   static async getDailyProgress(userId: string) {
     const [goal, streak, days, tier, leagues] = await Promise.all([
       DailyActivityDAO.getGoal(userId),

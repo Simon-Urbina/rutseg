@@ -43,6 +43,11 @@ export class UserController {
     return c.json({ message: 'Foto de perfil actualizada.' })
   }
 
+  static async getNextLab(c: Context) {
+    const user = c.get('user') as TokenPayload
+    return c.json(await UserService.getNextLab(user.id))
+  }
+
   static async getDailyProgress(c: Context) {
     const user = c.get('user') as TokenPayload
     return c.json(await UserService.getDailyProgress(user.id))
