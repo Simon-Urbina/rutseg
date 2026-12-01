@@ -23,7 +23,8 @@ interface Challenge {
   }
 }
 
-export default function DailyChallengeCard({ isDark }: { isDark: boolean }) {
+/** Reto del día en el panel. Usa la paleta de las páginas de estudiante. */
+export default function DailyChallengeCard() {
   const [data, setData] = useState<Challenge | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
@@ -33,16 +34,8 @@ export default function DailyChallengeCard({ isDark }: { isDark: boolean }) {
     api.get<Challenge>('/api/users/me/challenge').then(setData).catch(err => setError(err.message))
   }, [])
 
-  const text = isDark ? '#EEF3FC' : '#0A1545'
-  const muted = isDark ? '#7B9FE8' : '#2451C8'
-  const kicker = isDark ? '#F5C500' : '#8A7000'
-  const good = isDark ? '#52ad70' : '#2E7D46'
-  const bad = isDark ? '#E07A7A' : '#B42318'
-  const border = isDark ? 'rgba(123,159,232,0.25)' : 'rgba(26,63,150,0.18)'
-
-  if (error && !data) return <p className="text-[0.8125rem]" style={{ color: muted }}>No se pudo cargar el reto del día: {error}</p>
-  if (!data) return null
-  if (!data.available || !data.question) return null
+  if (error && !data) return <p className="st-note" data-tone="warn">No se pudo cargar el reto del día: {error}</p>
+  if (!data || !data.available || !data.question) return null
 
   const q = data.question
   const r = data.result
@@ -54,24 +47,20 @@ export default function DailyChallengeCard({ isDark }: { isDark: boolean }) {
     try {
       setData(await api.post<Challenge>('/api/users/me/challenge', { questionId: q.id, optionId: selected }))
       notifyProgress()
-    } catch (err: any) {
-      setError(err.message)
+    } catch (err) {
+      setError((err as Error).message)
     } finally {
       setSending(false)
     }
   }
 
   return (
-    <section className="hud-panel p-7 animate-fade-up-2" aria-labelledby="reto-del-dia">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 id="reto-del-dia" className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold" style={{ color: kicker }}>
-          Reto del día · {data.xp.correct} XP
-        </h2>
-        <span className="text-[0.75rem]" style={{ color: muted }}>
-          De <Link to={q.lab.path} className="underline">{q.lab.title}</Link> · {q.lab.courseTitle}
-        </span>
-      </div>
-      <p className="text-[1rem] font-medium mb-4" style={{ color: text }}>{q.text}</p>
+    <section aria-labelledby="reto-del-dia">
+      <h2 id="reto-del-dia" className="st-h2">Reto del día</h2>
+      <p className="st-muted text-[0.9rem] mt-1 mb-4">
+        Una pregunta de <Link to={q.lab.path} className="st-link">{q.lab.title}</Link> ({q.lab.courseTitle}).
+      </p>
+      <p className="text-[1.05rem] font-semibold mb-3">{q.text}</p>
 
       <fieldset disabled={!!r || sending} className="space-y-2">
         <legend className="sr-only">Opciones</legend>
@@ -80,25 +69,11 @@ export default function DailyChallengeCard({ isDark }: { isDark: boolean }) {
           const isWrongPick = r && !r.isCorrect && o.id === r.selectedOptionId
           const chosen = r ? o.id === r.selectedOptionId : o.id === selected
           return (
-            <label
-              key={o.id}
-              className="flex items-start gap-3 rounded-lg border px-4 py-3 cursor-pointer text-[0.875rem]"
-              style={{
-                color: text,
-                borderColor: isCorrect ? good : isWrongPick ? bad : chosen ? '#2596be' : border,
-                background: isCorrect ? (isDark ? 'rgba(82,173,112,0.10)' : 'rgba(46,125,70,0.06)') : 'transparent',
-              }}
-            >
-              <input
-                type="radio"
-                name="reto"
-                className="mt-1"
-                checked={chosen}
-                onChange={() => setSelected(o.id)}
-              />
+            <label key={o.id} className={`st-option${isCorrect ? ' is-right' : isWrongPick ? ' is-wrong' : ''}`}>
+              <input type="radio" name="reto" checked={chosen} onChange={() => setSelected(o.id)} />
               <span className="flex-1">{o.text}</span>
-              {isCorrect && <span className="font-mono text-[0.75rem]" style={{ color: good }}>✓ correcta</span>}
-              {isWrongPick && <span className="font-mono text-[0.75rem]" style={{ color: bad }}>✗ tu respuesta</span>}
+              {isCorrect && <span className="st-good text-[0.85rem] font-semibold">Correcta</span>}
+              {isWrongPick && <span className="st-bad text-[0.85rem] font-semibold">Tu respuesta</span>}
             </label>
           )
         })}
@@ -106,23 +81,21 @@ export default function DailyChallengeCard({ isDark }: { isDark: boolean }) {
 
       {!r ? (
         <div className="flex flex-wrap items-center gap-4 mt-4">
-          <button type="button" onClick={answer} disabled={!selected || sending} className="btn-neon px-5 py-2.5 rounded-lg text-[0.875rem] disabled:opacity-40">
+          <button type="button" onClick={answer} disabled={!selected || sending} className="btn-neon st-btn-sm disabled:opacity-50">
             {sending ? 'Revisando…' : 'Responder'}
           </button>
-          <span className="text-[0.75rem]" style={{ color: muted }}>
-            Un intento por día: {data.xp.correct} XP si aciertas, {data.xp.wrong} XP si no.
-          </span>
+          <span className="text-[0.88rem] st-muted">Un intento por día: {data.xp.correct} XP si aciertas, {data.xp.wrong} si no.</span>
         </div>
       ) : (
         <div className="mt-4 space-y-2" role="status" aria-live="polite">
-          <p className="font-semibold text-[0.875rem]" style={{ color: r.isCorrect ? good : bad }}>
+          <p className={`font-semibold m-0 ${r.isCorrect ? 'st-good' : 'st-bad'}`}>
             {r.isCorrect ? `¡Correcto! +${r.xpEarned} XP` : `No era esa. +${r.xpEarned} XP por intentarlo`}
           </p>
-          <p className="text-[0.8125rem]" style={{ color: muted }}>{r.explanation}</p>
-          <p className="text-[0.75rem]" style={{ color: muted }}>Mañana hay otro reto.</p>
+          <p className="st-muted text-[0.95rem] m-0">{r.explanation}</p>
+          <p className="st-muted text-[0.88rem] m-0">Mañana hay otro reto.</p>
         </div>
       )}
-      {error && data && <p className="text-[0.8125rem] mt-3" style={{ color: bad }}>{error}</p>}
+      {error && data && <p className="st-bad text-[0.9rem] mt-3" role="alert">{error}</p>}
     </section>
   )
 }

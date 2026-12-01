@@ -344,7 +344,7 @@ html:not(.dark) .tech-terminal {
 .lab-prose[data-dark="false"] strong { color: #0A1545; font-weight: 700; }
 
 .lab-prose[data-dark="true"]  em { color: #3DAED0; font-style: italic; }
-.lab-prose[data-dark="false"] em { color: #1E7DA0; font-style: italic; }
+.lab-prose[data-dark="false"] em { color: #17698A; font-style: italic; }
 
 .md-inline {
   overflow-wrap: anywhere; /* §11 reflow: un comando largo no empuja la página hacia la derecha */

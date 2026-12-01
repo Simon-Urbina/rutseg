@@ -72,6 +72,16 @@ export default function Header() {
         <nav aria-label="Principal" className="hidden lg:flex items-center gap-7">
           {user && (
             <Link
+              to="/cursos"
+              className={`nav-link text-[0.875rem] tracking-wide font-medium transition-colors ${
+                isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
+              }`}
+            >
+              Cursos
+            </Link>
+          )}
+          {user && (
+            <Link
               to="/ligas"
               className={`nav-link text-[0.875rem] tracking-wide font-medium transition-colors ${
                 isDark ? 'text-violet-300 hover:text-rosewood-400' : 'text-rosewood-700 hover:text-rosewood-500'
@@ -230,6 +240,15 @@ export default function Header() {
               >
                 <AvatarCircle avatarImage={avatarImage} isDark={isDark} />
                 {user.username}
+              </Link>
+              <Link
+                to="/cursos"
+                onClick={() => setMenuOpen(false)}
+                className={`block w-full text-center px-4 py-2.5 rounded-full text-[0.875rem] font-medium transition-all ${
+                  isDark ? 'text-violet-300 hover:bg-white/5' : 'text-rosewood-700 hover:bg-black/5'
+                }`}
+              >
+                Cursos
               </Link>
               <Link
                 to="/ligas"

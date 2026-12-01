@@ -1,0 +1,104 @@
+/* Páginas de estudiante (panel, /cursos, curso y lab) con la paleta "Expedición" (expedition.css).
+   Sin cajas para todo: filas con líneas, y una sola superficie destacada por pantalla. */
+/* En la capa "components" de Tailwind: así las clases utilitarias (mt-5, mb-0…) ganan sobre estas. */
+@layer components {
+.st { background: var(--ex-bg); color: var(--ex-text); min-height: 100vh; }
+.st-main { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+@media (min-width: 640px) { .st-main { padding: 2.5rem 2rem 6rem; } }
+.st-muted { color: var(--ex-muted); }
+.st a.st-link, .st .st-link { color: var(--ex-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ex-text) 40%, transparent); }
+.st .st-link:hover { text-decoration-color: currentColor; }
+
+/* Migas: dónde estás (Cursos › Curso › Módulo) */
+.st-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .4rem; list-style: none; margin: 0 0 1.4rem; padding: 0; font-size: .9rem; color: var(--ex-muted); }
+.st-crumbs li { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; }
+.st-crumbs li + li::before { content: '›'; color: var(--ex-muted); }
+.st-crumbs a { color: var(--ex-muted); text-decoration: none; display: inline-block; padding: .2rem 0; overflow-wrap: anywhere; }
+.st-crumbs a:hover { color: var(--ex-text); text-decoration: underline; }
+.st-crumbs [aria-current] { color: var(--ex-text); overflow-wrap: anywhere; }
+
+/* Títulos */
+.st-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; letter-spacing: -.01em; margin: 0 0 .7rem; max-width: 26ch; overflow-wrap: anywhere; }
+.st-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 1.75rem); line-height: 1.15; margin: 0; }
+.st-lead { font-size: 1.05rem; line-height: 1.6; color: var(--ex-muted); max-width: 46rem; margin: 0; }
+.st-facts { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--ex-muted); font-size: .95rem; }
+.st-facts b { color: var(--ex-text); font-weight: 700; }
+.st-section { margin-top: 3.5rem; }
+.st-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
+
+/* Barra de avance (elemento <progress>) */
+.st-bar { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ex-line) 70%, transparent); overflow: hidden; }
+.st-bar::-webkit-progress-bar { background: color-mix(in srgb, var(--ex-line) 70%, transparent); border-radius: 999px; }
+.st-bar::-webkit-progress-value { background: var(--ex-cyan); border-radius: 999px; }
+.st-bar::-moz-progress-bar { background: var(--ex-cyan); border-radius: 999px; }
+.st-bar.is-done::-webkit-progress-value { background: var(--ex-good); }
+.st-bar.is-done::-moz-progress-bar { background: var(--ex-good); }
+
+/* La superficie destacada (una por pantalla: "Sigue donde ibas", la práctica del lab) */
+.st-panel { background: var(--ex-surface); border: 1px solid var(--ex-line); border-radius: 20px; padding: 1.4rem; }
+@media (min-width: 640px) { .st-panel { padding: 1.75rem; } }
+.st-kicker { margin: 0 0 .35rem; font-size: .9rem; font-weight: 600; color: var(--ex-cyan); }
+
+/* Listas en filas, separadas por líneas */
+.st-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ex-line); }
+.st-rows > li { border-bottom: 1px solid var(--ex-line); }
+.st-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .4rem 1rem; padding: .9rem .25rem; color: inherit; text-decoration: none; }
+a.st-row:hover, .st-row-link:hover { background: color-mix(in srgb, var(--ex-line) 30%, transparent); }
+a.st-row:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: -3px; border-radius: 6px; }
+.st-row-title { font-weight: 600; overflow-wrap: anywhere; }
+.st-row-meta { display: block; font-size: .88rem; color: var(--ex-muted); margin-top: .1rem; }
+.st-row-side { display: flex; align-items: center; gap: .8rem; justify-content: flex-end; flex-wrap: wrap; font-size: .9rem; color: var(--ex-muted); text-align: right; }
+@media (max-width: 560px) {
+  .st-row { grid-template-columns: auto minmax(0, 1fr); }
+  .st-row-side { grid-column: 2; justify-content: flex-start; text-align: left; }
+}
+
+/* Estado de un lab o curso */
+.st-state { width: 24px; height: 24px; flex: none; display: block; }
+
+/* Botones (los de marca: btn-neon y btn-ghost-light) en tamaño compacto */
+.st-btn-sm { padding: .5rem .95rem !important; font-size: .9rem; border-radius: 10px !important; white-space: nowrap; }
+.st-text-btn { background: none; border: 0; padding: .3rem 0; color: var(--ex-muted); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.st-text-btn:hover { color: var(--ex-text); }
+
+/* Filtros y buscador de /cursos */
+.st-tools { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; margin: 2rem 0 0; }
+.st-search { flex: 1 1 16rem; min-width: 0; max-width: 26rem; padding: .7rem 1rem; border-radius: 12px; border: 1px solid var(--ex-line); background: var(--ex-surface); color: var(--ex-text); font: inherit; }
+.st-search::placeholder { color: var(--ex-muted); opacity: 1; }
+.st-search:focus { outline: 3px solid var(--ex-cyan); outline-offset: 1px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.st-chip { border: 1px solid var(--ex-line); background: transparent; color: var(--ex-text); border-radius: 999px; padding: .45rem .9rem; font: inherit; font-size: .9rem; cursor: pointer; }
+.st-chip[aria-pressed='true'] { background: var(--ex-text); color: var(--ex-bg); border-color: var(--ex-text); }
+.st-chip:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: 2px; }
+
+/* Leyenda de la montaña */
+.st-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .8rem 0 0; padding: 0; list-style: none; font-size: .88rem; color: var(--ex-muted); }
+@media (max-width: 760px) { .st-legend.is-map { display: none; } }
+.st-legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.st-legend i { width: 14px; height: 14px; border-radius: 999px; border: 3px solid var(--ex-cyan); background: var(--ex-sky); display: inline-block; }
+.st-legend i.is-done { background: var(--ex-good); border-color: var(--ex-good); }
+.st-legend i.is-doing { background: var(--ex-gold); border-color: var(--ex-gold); }
+.st-legend i.is-enrolled { border-color: var(--ex-gold); }
+
+/* Avisos */
+.st-note { border-left: 4px solid var(--ex-cyan); padding: .7rem 1rem; background: color-mix(in srgb, var(--ex-cyan) 8%, transparent); border-radius: 0 10px 10px 0; }
+.st-note[data-tone='warn'] { border-color: var(--ex-gold); background: color-mix(in srgb, var(--ex-gold) 9%, transparent); }
+.st-empty { color: var(--ex-muted); padding: 1.2rem 0; }
+
+/* Racha, meta y reto del día (panel) */
+.st-daily-h3 { font-size: 1rem; font-weight: 700; margin: 1.8rem 0 .5rem; }
+.st-day { display: inline-block; width: 100%; aspect-ratio: 1; border-radius: 4px; background: color-mix(in srgb, var(--ex-line) 75%, transparent); }
+.st-legend .st-day { width: 12px; height: 12px; border-radius: 3px; }
+.st-day.is-practiced { background: color-mix(in srgb, var(--ex-cyan) 45%, transparent); }
+.st-day.is-goal { background: var(--ex-cyan); }
+.st-day.is-protected { background: color-mix(in srgb, var(--ex-blue) 45%, transparent); }
+.st-day.is-today { outline: 2px solid var(--ex-gold); outline-offset: 1px; }
+.st-option { display: flex; align-items: flex-start; gap: .75rem; border: 1px solid var(--ex-line); border-radius: 12px; padding: .75rem 1rem; cursor: pointer; }
+.st-option:has(input:checked) { border-color: var(--ex-cyan); }
+.st-option:has(input:focus-visible) { outline: 3px solid var(--ex-cyan); outline-offset: 2px; }
+.st-option.is-right { border-color: var(--ex-good); background: color-mix(in srgb, var(--ex-good) 10%, transparent); }
+.st-option.is-wrong { border-color: var(--ex-bad); background: color-mix(in srgb, var(--ex-bad) 8%, transparent); }
+.st-option input { margin-top: .25rem; accent-color: var(--ex-cyan); }
+.st-good { color: var(--ex-good); }
+.st-bad { color: var(--ex-bad); }
+}

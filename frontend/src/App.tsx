@@ -7,6 +7,7 @@ import A11yProfileSync from './components/A11yProfileSync'
 import ConsentGate from './components/ConsentGate'
 import Header from './components/Header'
 import LandingPage from './pages/LandingPage'
+import CatalogPage from './pages/CatalogPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
@@ -131,14 +132,10 @@ function AppShell() {
         <Route path="/bienvenida" element={<PrivateRoute><WelcomeSurveyPage /></PrivateRoute>} />
         <Route path="/baja" element={<UnsubscribePage />} />
 
-        <Route path="/dashboard" element={
-          <PrivateRoute>
-            <>
-              <Header />
-              <DashboardPage />
-            </>
-          </PrivateRoute>
-        } />
+        <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
+
+        {/* Catálogo: los cursos sobre la ruta, con tu avance */}
+        <Route path="/cursos" element={<PrivateRoute><CatalogPage /></PrivateRoute>} />
 
         {/* Ligas semanales (La Ruta) */}
         <Route path="/ligas" element={

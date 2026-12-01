@@ -1,0 +1,47 @@
+/* Paleta "Expedición" (portada y páginas de estudiante) y la montaña de la ruta de los cursos.
+   Las páginas la usan con .lp (portada) o .st (panel, cursos, curso y lab). */
+html.dark :is(.lp, .st) {
+  --ex-bg: #060D1F; --ex-bg2: #0A1634; --ex-surface: #0F1F4A; --ex-line: #1E3370;
+  --ex-text: #EAF0FC; --ex-muted: #9FB2E2; --ex-blue: #2451C8; --ex-cyan: #2BB3DD;
+  --ex-gold: #F5C500; --ex-snow: #F4F7FD; --ex-hill: #16306F; --ex-hill2: #0F2559;
+  --ex-sky: #0A1A45; --ex-good: #5FC48D; --ex-code: rgba(0, 0, 0, .3); --ex-bad: #F08A8A;
+}
+html:not(.dark) :is(.lp, .st) {
+  --ex-bg: #EEF3FC; --ex-bg2: #E2EAF9; --ex-surface: #FFFFFF; --ex-line: #C9D6F2;
+  --ex-text: #0A1545; --ex-muted: #3A4F86; --ex-blue: #1A3F96; --ex-cyan: #0A6E8A;
+  --ex-gold: #8A6400; --ex-snow: #FFFFFF; --ex-hill: #B9CBF2; --ex-hill2: #CCD9F5;
+  --ex-sky: #DCE6FA; --ex-good: #1F7A4D; --ex-code: rgba(26, 63, 150, .1); --ex-bad: #B42318;
+}
+.ex-mtn { border-radius: 24px; overflow: hidden; border: 1px solid var(--ex-line); background: var(--ex-sky); }
+.ex-mtn svg { display: block; width: 100%; height: auto; }
+.ex-mtn .ex-st a { cursor: pointer; }
+.ex-mtn .ex-st circle { fill: var(--ex-sky); stroke: var(--ex-cyan); stroke-width: 3; transition: r .2s, stroke .2s; }
+.ex-mtn .ex-st a:hover circle, .ex-mtn .ex-st a:focus-visible circle { stroke: var(--ex-gold); r: 12; }
+.ex-mtn .ex-st a:focus { outline: none; }
+.ex-mtn .ex-st a:focus-visible circle { stroke-width: 5; }
+.ex-mtn .ex-st text { fill: var(--ex-text); font: 600 15px var(--font-sans); }
+.ex-mtn .ex-st a:hover text, .ex-mtn .ex-st a:focus-visible text { text-decoration: underline; }
+.ex-mtn .ex-sm text { font: 600 12px var(--font-mono); fill: var(--ex-muted); }
+.ex-mtn .ex-sm circle { stroke-width: 2.5; }
+.ex-mtn .ex-sm a:hover circle, .ex-mtn .ex-sm a:focus-visible circle { r: 10; }
+.ex-trail { fill: none; stroke: var(--ex-gold); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.ex-leg { font: 700 13px var(--font-sans); fill: var(--ex-muted); letter-spacing: .02em; }
+.ex-flag-text { font: 800 17px var(--font-display); fill: var(--ex-text); }
+/* El sendero se dibuja mientras la montaña entra en pantalla (solo si el navegador lo soporta) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not(.reduce-motion) .ex-trail-draw { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: ex-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+    html:not(.reduce-motion) .ex-st > a, html:not(.reduce-motion) .ex-st > g { animation: ex-pop linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+  }
+}
+@keyframes ex-draw { to { stroke-dashoffset: 0; } }
+@keyframes ex-pop { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+
+/* Estado de cada curso en /cursos: terminado, con avance, inscrito y sin empezar */
+.ex-mtn .ex-st a.is-done circle { fill: var(--ex-good); stroke: var(--ex-good); }
+.ex-mtn .ex-st a.is-doing circle { fill: var(--ex-gold); stroke: var(--ex-gold); }
+.ex-mtn .ex-st a.is-enrolled circle { stroke: var(--ex-gold); }
+.ex-mtn .ex-st a.is-done text, .ex-mtn .ex-st a.is-doing text { fill: var(--ex-text); }
+/* En celular la montaña no se lee: cada página muestra una lista en su lugar */
+@media (max-width: 760px) { .ex-mtn { display: none; } }

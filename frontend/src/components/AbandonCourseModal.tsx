@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useDialog } from '../lib/useDialog'
 import { useTheme } from '../context/ThemeContext'
 import { useToast } from '../context/ToastContext'
 import { api } from '../lib/api'
-import type { Course } from './CourseCard'
+import type { CatalogCourse as Course } from '../pages/student/catalog'
 
 interface Props {
   course: Course | null
@@ -19,15 +19,11 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    if (course) {
-      setLoading(false)
-      setError('')
-    }
-  }, [course])
+  // Al cerrar se limpia: la próxima vez abre sin el error ni la carga anteriores
+  const close = () => { setLoading(false); setError(''); onClose() }
 
   const panelRef = useRef<HTMLDivElement>(null)
-  useDialog(panelRef, !!course, () => { if (!loading) onClose() })
+  useDialog(panelRef, !!course, () => { if (!loading) close() })
 
   if (!course) return null
 
@@ -37,9 +33,10 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
     try {
       await api.delete(`/api/courses/${course.slug}/enroll`)
       addToast(`Abandonaste ${course.title}.`)
+      setLoading(false)
       onAbandoned(course)
-    } catch (err: any) {
-      setError(err.message)
+    } catch (err) {
+      setError((err as Error).message)
       setLoading(false)
     }
   }
@@ -52,7 +49,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
       }}
-      onClick={() => { if (!loading) onClose() }}
+      onClick={() => { if (!loading) close() }}
     >
       <div
         ref={panelRef}
@@ -137,7 +134,7 @@ export default function AbandonCourseModal({ course, onClose, onAbandoned }: Pro
 
           <div className="flex items-center gap-3">
             <button
-              onClick={onClose}
+              onClick={close}
               disabled={loading}
               className="flex-1 py-3 rounded-xl text-[0.875rem] font-medium transition-all disabled:opacity-50"
               style={{

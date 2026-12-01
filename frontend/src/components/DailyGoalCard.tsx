@@ -39,7 +39,8 @@ function formatDay(day: string) {
   return new Date(`${day}T12:00:00`).toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' })
 }
 
-function ShieldIcon({ color, filled }: { color: string; filled: boolean }) {
+function ShieldIcon({ filled }: { filled: boolean }) {
+  const color = 'var(--ex-cyan)'
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill={filled ? color : 'none'} stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
@@ -47,7 +48,8 @@ function ShieldIcon({ color, filled }: { color: string; filled: boolean }) {
   )
 }
 
-function FlameIcon({ color }: { color: string }) {
+function FlameIcon() {
+  const color = 'var(--ex-gold)'
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-1-.5-2-1-2.5 2.5 1 4.5 3.8 4.5 7A7 7 0 0 1 5 14.5C5 9.5 9.5 7 12 2z" />
@@ -55,7 +57,8 @@ function FlameIcon({ color }: { color: string }) {
   )
 }
 
-export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
+/** Racha, meta de hoy y las últimas 4 semanas (panel). Usa la paleta de las páginas de estudiante. */
+export default function DailyGoalCard() {
   const [data, setData] = useState<DailyProgress | null>(null)
   const [error, setError] = useState('')
   const [savingGoal, setSavingGoal] = useState<number | null>(null)
@@ -73,30 +76,19 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
     setSavingGoal(goal)
     try {
       setData(await api.put<DailyProgress>('/api/users/me/daily-goal', { dailyGoalXp: goal }))
-    } catch (err: any) {
-      setError(err.message)
+    } catch (err) {
+      setError((err as Error).message)
     } finally {
       setSavingGoal(null)
     }
   }
 
-  const text = isDark ? '#EEF3FC' : '#0A1545'
-  const muted = isDark ? '#8AA6EA' : '#2451C8'
-  const kicker = isDark ? '#7290DC' : '#1A3F96'
-  const flame = isDark ? '#F5C500' : '#7A6500'
-  const cian = isDark ? '#2596be' : '#17698A'
-  const emptyCell = isDark ? 'rgba(26,63,150,0.18)' : 'rgba(26,63,150,0.08)'
-  const practicedCell = isDark ? 'rgba(37,150,190,0.45)' : 'rgba(37,150,190,0.35)'
-  const shield = isDark ? '#8FB3FF' : '#1A3F96'
-  const protectedCell = isDark ? 'rgba(143,179,255,0.28)' : 'rgba(26,63,150,0.22)'
-
   if (error && !data) {
-    return <p className="text-[0.8125rem]" style={{ color: muted }}>No se pudo cargar tu racha: {error}</p>
+    return <p className="st-note" data-tone="warn">No se pudo cargar tu racha: {error}</p>
   }
 
   const today = data?.today
   const goal = data?.goal ?? 50
-  const pct = today ? Math.min(100, Math.round((today.xp / goal) * 100)) : 0
   const streak = data?.streak
 
   const streakHint = !streak
@@ -110,139 +102,68 @@ export default function DailyGoalCard({ isDark }: { isDark: boolean }) {
           : 'Empieza hoy tu racha.'
 
   return (
-    <section className="hud-panel p-7 animate-fade-up-2" aria-label="Racha y meta diaria">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 [&>*]:min-w-0">
-        {/* Racha */}
-        <div>
-          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: flame }}>
-            Racha
-          </p>
-          <div className="flex items-center gap-3">
-            <FlameIcon color={flame} />
-            <p className="num-display text-5xl font-bold leading-none" style={{ color: text }}>
-              {streak ? streak.current : '—'}
-            </p>
-            <span className="font-mono text-sm" style={{ color: muted }}>
-              {streak?.current === 1 ? 'día' : 'días'}
-            </span>
-          </div>
-          <p className="text-[0.8125rem] mt-3" style={{ color: muted }}>{streakHint}</p>
-          {streak && (
-            <p className="font-mono text-[0.6875rem] mt-1" style={{ color: kicker }}>
-              Récord: {streak.longest} {streak.longest === 1 ? 'día' : 'días'}
-            </p>
-          )}
-          {streak && (
-            <div
-              className="flex items-center gap-1.5 mt-3"
-              title={`Cada ${streak.freezeEvery} días de racha ganas un protector (máximo ${streak.maxFreezes}). Si un día no practicas, cubre ese día y la racha sigue.`}
-            >
-              {Array.from({ length: streak.maxFreezes }, (_, i) => (
-                <ShieldIcon key={i} color={shield} filled={i < streak.freezes} />
-              ))}
-              <span className="text-[0.75rem] ml-1" style={{ color: muted }}>
-                {streak.freezes === 0
-                  ? `Protector de racha: gana uno cada ${streak.freezeEvery} días seguidos`
-                  : `${streak.freezes} ${streak.freezes === 1 ? 'protector guardado' : 'protectores guardados'}`}
-              </span>
-            </div>
-          )}
-          {data?.league && (
-            <Link
-              to="/ligas"
-              className="inline-flex items-center gap-2 mt-4 text-[0.8125rem] font-medium hover:underline"
-              style={{ color: text }}
-            >
-              <span className="w-2.5 h-2.5 rounded-full" style={{ background: leagueAccent(data.league.tier) }} aria-hidden="true" />
-              Liga {data.league.name} · {data.league.habitat} →
-            </Link>
-          )}
-        </div>
+    <section aria-labelledby="racha-h" className="st-daily">
+      <h2 id="racha-h" className="st-h2 flex items-center gap-2">
+        <FlameIcon />
+        {streak ? (streak.current === 0 ? 'Sin racha todavía' : `Racha de ${streak.current} ${streak.current === 1 ? 'día' : 'días'}`) : 'Tu racha'}
+      </h2>
+      <p className="st-muted mt-2 mb-0">
+        {streakHint}{streak && streak.longest > 0 ? ` Récord: ${streak.longest} ${streak.longest === 1 ? 'día' : 'días'}.` : ''}
+      </p>
+      {streak && (
+        <p
+          className="flex items-center gap-1.5 mt-2 mb-0 text-[0.9rem] st-muted"
+          title={`Cada ${streak.freezeEvery} días de racha ganas un protector (máximo ${streak.maxFreezes}). Si un día no practicas, cubre ese día y la racha sigue.`}
+        >
+          {Array.from({ length: streak.maxFreezes }, (_, i) => <ShieldIcon key={i} filled={i < streak.freezes} />)}
+          <span className="ml-1">
+            {streak.freezes === 0
+              ? `Ganas un protector de racha cada ${streak.freezeEvery} días seguidos`
+              : `${streak.freezes} ${streak.freezes === 1 ? 'protector de racha guardado' : 'protectores de racha guardados'}`}
+          </span>
+        </p>
+      )}
+      {data?.league && (
+        <p className="mt-2 mb-0">
+          <Link to="/ligas" className="st-link inline-flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full" style={{ background: leagueAccent(data.league.tier) }} aria-hidden="true" />
+            Liga {data.league.name}, {data.league.habitat}
+          </Link>
+        </p>
+      )}
 
-        {/* Meta de hoy */}
-        <div>
-          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: cian }}>
-            Meta de hoy
-          </p>
-          <p className="num-display text-3xl font-bold leading-none" style={{ color: text }}>
-            {today ? today.xp : '—'}
-            <span className="font-mono text-sm ml-2" style={{ color: muted }}>/ {goal} XP</span>
-          </p>
-          <div
-            className="h-2 rounded-full mt-3 overflow-hidden"
-            style={{ background: emptyCell }}
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={goal}
-            aria-valuenow={today?.xp ?? 0}
-            aria-label="Progreso de la meta diaria"
-          >
-            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: cian }} />
-          </div>
-          <p className="text-[0.8125rem] mt-2" style={{ color: muted }}>
-            {!today ? '' : today.goalMet ? '¡Meta cumplida! 🎯' : `Te faltan ${goal - today.xp} XP.`}
-          </p>
-          {data && (
-            <p className="text-[0.6875rem] mt-1" style={{ color: kicker }}>
-              +{data.xpRules.quiz} quiz · +{data.xpRules.activity} actividad de terminal · +{data.xpRules.labCompleted} lab aprobado
-            </p>
-          )}
-          <div className="flex flex-wrap gap-2 mt-4" role="group" aria-label="Elegir meta diaria">
-            {(data?.goalOptions ?? [20, 50, 100]).map(option => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => changeGoal(option)}
-                disabled={!data || savingGoal !== null}
-                aria-pressed={option === goal}
-                className={`${option === goal ? 'btn-neon' : 'btn-ghost-light'} px-3 py-1.5 rounded-lg text-[0.75rem] disabled:opacity-60`}
-                title={`${option} XP por día`}
-              >
-                {savingGoal === option ? '…' : (
-                  <>
-                    {GOAL_LABELS[option] ?? ''}
-                    <span className="block font-mono text-[0.6875rem] opacity-80">{option} XP</span>
-                  </>
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Últimas 4 semanas */}
-        <div>
-          <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase font-semibold mb-3" style={{ color: kicker }}>
-            Últimas 4 semanas
-          </p>
-          <div className="grid grid-cols-7 gap-1.5 max-w-[240px]">
-            {(data?.days ?? Array.from({ length: 28 }, () => null)).map((d, i) => {
-              const bg = !d ? emptyCell : d.goalMet ? cian : d.xp > 0 ? practicedCell : d.protected ? protectedCell : emptyCell
-              const label = !d ? '' : d.protected && d.xp === 0
-                ? `${formatDay(d.day)}: cubierto por un protector de racha`
-                : `${formatDay(d.day)}: ${d.xp} XP${d.goalMet ? ' (meta cumplida)' : ''}`
-              const isToday = d && today && d.day === today.day
-              return (
-                <div
-                  key={d?.day ?? i}
-                  className="aspect-square rounded-[4px]"
-                  style={{ background: bg, outline: isToday ? `2px solid ${flame}` : undefined, outlineOffset: 1 }}
-                  title={label}
-                  aria-label={label}
-                  role="img"
-                />
-              )
-            })}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[0.6875rem]" style={{ color: muted }}>
-            <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: emptyCell }} />Sin actividad</span>
-            <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: practicedCell }} />Practicaste</span>
-            <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: cian }} />Meta</span>
-            {data?.days.some(d => d.protected && d.xp === 0) && (
-              <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-[3px]" style={{ background: protectedCell }} />Protegido</span>
-            )}
-          </div>
-        </div>
+      <h3 className="st-daily-h3">Meta de hoy</h3>
+      <p className="m-0"><b className="text-[1.5rem]">{today ? today.xp : 0}</b> <span className="st-muted">de {goal} XP</span></p>
+      <progress className={`st-bar mt-2${today?.goalMet ? ' is-done' : ''}`} value={Math.min(today?.xp ?? 0, goal)} max={goal} aria-label="Meta de hoy" />
+      <p className="st-muted text-[0.9rem] mt-2 mb-0">
+        {!today ? '' : today.goalMet ? 'Meta cumplida.' : `Te faltan ${goal - today.xp} XP.`}
+        {data ? ` Ganas ${data.xpRules.quiz} por pregunta, ${data.xpRules.activity} por actividad y ${data.xpRules.labCompleted} por lab aprobado.` : ''}
+      </p>
+      <div className="st-chips mt-3" role="group" aria-label="Elegir meta diaria">
+        {(data?.goalOptions ?? [20, 50, 100]).map(option => (
+          <button key={option} type="button" className="st-chip" onClick={() => changeGoal(option)} disabled={!data || savingGoal !== null} aria-pressed={option === goal}>
+            {savingGoal === option ? 'Guardando…' : `${GOAL_LABELS[option] ?? 'Meta'}: ${option} XP`}
+          </button>
+        ))}
       </div>
+
+      <h3 className="st-daily-h3">Últimas 4 semanas</h3>
+      <div className="grid grid-cols-7 gap-1.5 max-w-[240px]">
+        {(data?.days ?? Array.from({ length: 28 }, () => null)).map((d, i) => {
+          const kind = !d ? 'empty' : d.goalMet ? 'goal' : d.xp > 0 ? 'practiced' : d.protected ? 'protected' : 'empty'
+          const label = !d ? '' : d.protected && d.xp === 0
+            ? `${formatDay(d.day)}: cubierto por un protector de racha`
+            : `${formatDay(d.day)}: ${d.xp} XP${d.goalMet ? ' (meta cumplida)' : ''}`
+          const isToday = d && today && d.day === today.day
+          return <div key={d?.day ?? i} className={`st-day is-${kind}${isToday ? ' is-today' : ''}`} title={label} aria-label={label} role="img" />
+        })}
+      </div>
+      <ul className="st-legend" aria-hidden="true">
+        <li><span className="st-day is-empty" />Sin actividad</li>
+        <li><span className="st-day is-practiced" />Practicaste</li>
+        <li><span className="st-day is-goal" />Meta</li>
+        {data?.days.some(d => d.protected && d.xp === 0) && <li><span className="st-day is-protected" />Protegido</li>}
+      </ul>
     </section>
   )
 }

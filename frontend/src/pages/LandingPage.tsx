@@ -11,6 +11,7 @@ import LeaguesSection from './landing/LeaguesSection'
 import UchiSection from './landing/UchiSection'
 import TopFiveSection from './landing/TopFiveSection'
 import { heroStats, type ServerStats } from './landing/heroStats'
+import '../styles/expedition.css'
 import './landing/landing.css'
 
 /**
