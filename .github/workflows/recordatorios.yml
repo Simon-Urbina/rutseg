@@ -3,7 +3,8 @@
 # escribir, envía con la Gmail API y registra cada envío para no repetirlo.
 # Requiere los secrets API_URL (p. ej. https://<tu-backend>.up.railway.app) y CRON_SECRET
 # (el mismo valor de la variable CRON_SECRET del backend, mínimo 16 caracteres).
-# Si faltan, el workflow termina sin hacer nada (el backend puede estar apagado).
+# Si faltan, el workflow falla en rojo para que se note (antes salía en verde sin enviar nada;
+# ver docs/notas/instructivo-variables.md).
 name: Recordatorios por correo
 
 on:
@@ -29,8 +30,8 @@ jobs:
           KIND: ${{ github.event.inputs.kind || (github.event.schedule == '13 23 * * 0' && 'semanal' || 'racha') }}
         run: |
           if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
-            echo "Faltan los secrets API_URL o CRON_SECRET: no se envía nada."
-            exit 0
+            echo "::error::Faltan los secrets API_URL o CRON_SECRET en GitHub: no se envió ningún recordatorio."
+            exit 1
           fi
           curl -fsS --max-time 300 -X POST \
             -H "x-cron-secret: $CRON_SECRET" \
