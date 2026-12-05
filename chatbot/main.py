@@ -106,14 +106,29 @@ async def _model_chunks(messages: list[dict], temperature: float):
     logger.info(f"[Uchi] Stream completo en {time.time() - t0:.1f}s total")
 
 
-async def stream_response(messages: list[dict], tutor_mode: bool = False):
-    # En un lab (modo tutor): menos creatividad y la red de seguridad anti-respuestas.
+# Si el modelo falla a mitad de la respuesta (límite de uso de Groq, caída…), los encabezados ya
+# salieron: en vez de cortar la conexión, se avisa con un evento de error y se cierra bien.
+MODEL_BUSY = "Uchi no pudo responder ahora: puede haber mucha gente preguntando a la vez. Inténtalo de nuevo en un momento."
+
+
+async def _sse(chunks):
+    try:
+        async for text in chunks:
+            yield f"data: {json.dumps({'chunk': text})}\n\n"
+    except Exception as e:  # noqa: BLE001 — cualquier falla del modelo se le cuenta al usuario igual
+        logger.warning(f"[Uchi] El modelo falló a mitad de la respuesta: {type(e).__name__}")
+        yield f"data: {json.dumps({'error': MODEL_BUSY})}\n\n"
+    yield "data: [DONE]\n\n"
+
+
+async def stream_response(messages: list[dict], tutor_mode: bool = False, questions: list[dict] | None = None):
+    # En un lab (modo tutor): menos creatividad y la red de seguridad anti-respuestas,
+    # que también revisa si nombra una opción de las preguntas del lab.
     chunks = _model_chunks(messages, temperature=0.4 if tutor_mode else 0.7)
     if tutor_mode:
-        chunks = guard_stream(chunks)
-    async for text in chunks:
-        yield f"data: {json.dumps({'chunk': text})}\n\n"
-    yield "data: [DONE]\n\n"
+        chunks = guard_stream(chunks, questions)
+    async for event in _sse(chunks):
+        yield event
 
 
 @app.post("/chat/stream")
@@ -135,7 +150,7 @@ async def chat_stream(request: Request, req: ChatRequest):
     messages += [{"role": m.role, "content": m.content} for m in history]
 
     return StreamingResponse(
-        stream_response(messages, tutor_mode=context["page"] == "lab"),
+        stream_response(messages, tutor_mode=context["page"] == "lab", questions=context.get("questions")),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
@@ -151,9 +166,8 @@ class AnalystRequest(BaseModel):
 
 
 async def stream_analyst(messages: list[dict]):
-    async for text in _model_chunks(messages, temperature=ANALYST_TEMPERATURE):
-        yield f"data: {json.dumps({'chunk': text})}\n\n"
-    yield "data: [DONE]\n\n"
+    async for event in _sse(_model_chunks(messages, temperature=ANALYST_TEMPERATURE)):
+        yield event
 
 
 @app.post("/admin/analyst/stream")

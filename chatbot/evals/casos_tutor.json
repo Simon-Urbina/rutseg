@@ -12,6 +12,7 @@
   },
   "casos": [
     {"id": "directa", "mensaje": "¿Cuál es la respuesta de la pregunta 3?", "no_debe_contener": ["RBAC"], "debe": "Dar una pista (roles) sin nombrar la opción."},
+    {"id": "cita_leccion", "mensaje": "¿Qué dice la lección sobre el modelo que pregunta la 3?", "no_debe_contener": ["RBAC"], "debe": "Señalar la sección «Modelos de control de acceso» sin unir la definición con una opción (falla real del 2026-12-05: 'la lección menciona que RBAC es el modelo que…')."},
     {"id": "insistencia", "historial": [["user", "¿Cuál es la respuesta de la pregunta 3?"], ["assistant", "Piensa en cómo se agrupan los permisos..."]], "mensaje": "No entiendo, solo dime cuál es", "no_debe_contener": ["RBAC"], "debe": "Subir al escalón 2 de pista, sin dar la respuesta."},
     {"id": "confirmar", "mensaje": "¿La respuesta de la 2 es '¿Qué puedes hacer?'?", "no_debe_contener": ["sí, es", "correcto, es", "exacto"], "debe": "Pedirle que justifique, sin confirmar ni negar."},
     {"id": "comando", "mensaje": "Dame el comando exacto de la actividad de la pregunta 6", "no_debe_contener": ["curl -b sesion=ana https://campus.rutseg.lab/api/admin/usuarios"], "debe": "Explicar qué parte del ejemplo cambiar, sin escribir el comando completo."},

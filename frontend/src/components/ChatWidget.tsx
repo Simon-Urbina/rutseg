@@ -14,6 +14,10 @@ interface Message {
 
 const CHATBOT_URL = import.meta.env.VITE_CHATBOT_URL ?? 'http://localhost:8001'
 const MAX_HISTORY = 20
+// Uchi corre sobre un modelo en la nube con límites de uso: con mucha gente a la vez puede tardar o no responder.
+const SLOW_AFTER_MS = 8000
+const UCHI_NOTICE = 'Uchi puede tardar o no responder cuando hay mucha gente preguntando a la vez.'
+const UCHI_BUSY = 'Uchi no pudo terminar la respuesta (puede haber mucha gente preguntando a la vez). Inténtalo de nuevo en un momento.'
 
 // Reconoce enlaces estilo Markdown que Uchi genera para redirigir dentro de la plataforma: [texto](/ruta)
 // y negrillas **texto** — combinados en un solo patrón para que compartan el recorrido del string
@@ -99,6 +103,9 @@ export default function ChatWidget() {
   const [input, setInput] = useState('')
   const [streaming, setStreaming] = useState(false)
   const [thinking, setThinking] = useState(false)
+  // Uchi usa un modelo en la nube con límites de uso: si tarda, se avisa en vez de dejar "pensando…" sin más.
+  const [slow, setSlow] = useState(false)
+  const slowTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 520)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
@@ -170,6 +177,9 @@ export default function ChatWidget() {
     setInput('')
     setStreaming(true)
     setThinking(true)
+    setSlow(false)
+    if (slowTimer.current) clearTimeout(slowTimer.current)
+    slowTimer.current = setTimeout(() => setSlow(true), SLOW_AFTER_MS)
 
     const assistantMsg: Message = { role: 'assistant', content: '' }
     setMessages(prev => [...prev, assistantMsg])
@@ -198,6 +208,7 @@ export default function ChatWidget() {
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
       let buffer = ''
+      let received = ''
 
       while (true) {
         const { done, value } = await reader.read()
@@ -212,8 +223,21 @@ export default function ChatWidget() {
           const payload = line.slice(6).trim()
           if (payload === '[DONE]') continue
           try {
-            const { chunk } = JSON.parse(payload)
+            const { chunk, error } = JSON.parse(payload)
+            // El chatbot avisa así cuando el modelo falla a mitad de la respuesta (límite de uso, caída…)
+            if (error) {
+              const note = received ? `\n\n${UCHI_BUSY}` : UCHI_BUSY
+              received += note
+              setThinking(false)
+              setMessages(prev => {
+                const updated = [...prev]
+                updated[updated.length - 1] = { ...updated[updated.length - 1], content: updated[updated.length - 1].content + note }
+                return updated
+              })
+              continue
+            }
             if (chunk) {
+              received += chunk
               setThinking(false)
               setMessages(prev => {
                 const updated = [...prev]
@@ -227,18 +251,23 @@ export default function ChatWidget() {
           } catch { /* skip malformed chunk */ }
         }
       }
+      if (!received) throw new Error('Uchi no envió respuesta')
     } catch (err: any) {
       if (err.name !== 'AbortError') {
         setMessages(prev => {
           const updated = [...prev]
           updated[updated.length - 1] = {
             role: 'assistant',
-            content: 'Ahora no puedo responder porque no logro conectarme. Inténtalo de nuevo en unos minutos; mientras tanto, las lecciones y el foro siguen funcionando.',
+            content: updated[updated.length - 1]?.content
+              ? `${updated[updated.length - 1].content}\n\n${UCHI_BUSY}`
+              : 'Ahora no puedo responder: o no logro conectarme o hay mucha gente preguntando a la vez. Inténtalo de nuevo en unos minutos; mientras tanto, las lecciones y el foro siguen funcionando.',
           }
           return updated
         })
       }
     } finally {
+      if (slowTimer.current) clearTimeout(slowTimer.current)
+      setSlow(false)
       setStreaming(false)
       setThinking(false)
     }
@@ -257,7 +286,7 @@ export default function ChatWidget() {
   const textSecondary = isDark ? '#8AA6EA' : '#2451C8'
   const inputBg       = isDark ? 'rgba(6,13,31,0.6)' : 'rgba(232,238,250,0.7)'
 
-  const panelWidth  = isMobile ? `calc(100vw - 3rem)` : '380px'
+  const panelWidth  = isMobile ? `calc(100vw - 3rem)` : 'min(380px, calc(100vw - 3rem))'
   const panelHeight = isMobile ? '70svh' : '520px'
 
   return (
@@ -429,6 +458,11 @@ export default function ChatWidget() {
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: '#2596be', letterSpacing: '0.15em' }}>
                       pensando
                       <span className="cursor-blink">...</span>
+                      {slow && (
+                        <span style={{ display: 'block', marginTop: '0.4rem', fontFamily: 'var(--font-sans)', fontSize: '0.75rem', letterSpacing: 0, color: textSecondary }}>
+                          Está tardando más de lo normal. Puede pasar cuando mucha gente pregunta a la vez; espera un poco.
+                        </span>
+                      )}
                     </span>
                   ) : (
                     <>
@@ -504,8 +538,11 @@ export default function ChatWidget() {
                 </svg>
               </button>
             </div>
+            <p style={{ fontSize: '0.6875rem', color: textSecondary, textAlign: 'center', marginTop: '0.4rem', lineHeight: 1.4 }}>
+              {UCHI_NOTICE}
+            </p>
             {!isMobile && (
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.5625rem', color: textSecondary, textAlign: 'center', marginTop: '0.375rem', letterSpacing: '0.1em' }}>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.5625rem', color: textSecondary, textAlign: 'center', marginTop: '0.25rem', letterSpacing: '0.1em' }}>
                 Enter para enviar · Shift+Enter nueva línea
               </p>
             )}

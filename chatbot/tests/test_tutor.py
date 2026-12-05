@@ -55,7 +55,8 @@ def test_corta_antes_de_revelar_aunque_venga_partido():
     chunks = ["Buena pregunta. Te cuento: la res", "puesta cor", "recta es RB", "AC porque asigna roles."]
     salida = asyncio.run(_correr(chunks))
     assert "RBAC" not in salida
-    assert salida.startswith("Buena pregunta. Te cuento: ")
+    # Corta desde el inicio de la oración: no deja "Te cuento:" colgando.
+    assert salida.startswith("Buena pregunta.") and "Te cuento" not in salida
     assert salida.endswith(REPLACEMENT)
 
 
@@ -93,6 +94,58 @@ def test_prompt_de_lab_incluye_leccion_y_reglas():
     assert "LECCIÓN ACTUAL" in prompt and "Texto de la lección." in prompt
     assert "P2: ¿Qué pregunta responde la AUTORIZACIÓN?" in prompt
     assert "NUNCA digas cuál opción del quiz es la correcta" in prompt
+
+
+# Preguntas del lab de ejemplo (las mismas de evals/casos_tutor.json).
+PREGUNTAS = [
+    {"order": 2, "text": "¿Qué pregunta responde la AUTORIZACIÓN en un sistema de seguridad?",
+     "options": ["¿Quién eres?", "¿Qué puedes hacer?", "¿Dónde estás?", "¿Cuándo entraste?"]},
+    {"order": 3, "text": "¿Qué modelo de control de acceso basa los permisos en roles asignados al usuario?",
+     "options": ["RBAC", "MAC", "DAC", "ABAC"]},
+]
+
+
+def test_detecta_opcion_unida_a_la_definicion():
+    # Caso real de la prueba del 2026-12-05: citó la lección y nombró la opción como la que cumple la definición.
+    fuga = ("En la lección actual, la sección **«Modelos de control de acceso»** menciona que **RBAC** "
+            "es el modelo que asigna permisos según los roles de cada usuario.")
+    assert find_violation(fuga, PREGUNTAS) is not None
+    assert find_violation("Sin duda es RBAC: permisos por roles del usuario.", PREGUNTAS) is not None
+
+
+def test_no_bloquea_comparar_ni_descartar_opciones():
+    for texto in [
+        "En la lección se describen DAC, MAC y RBAC como modelos de control de acceso.",
+        "MAC no puede ser, porque usa etiquetas de sensibilidad y no roles asignados.",
+        "Piensa en qué modelo agrupa los permisos en roles.",
+        "RBAC aparece en la lección.",  # nombra la opción, pero sin unirla a la definición
+    ]:
+        assert find_violation(texto, PREGUNTAS) is None, texto
+
+
+def test_no_envia_la_opcion_hasta_cerrar_la_oracion():
+    texto = ("Pista: la sección «Modelos de control de acceso» explica que RBAC "
+             "es el modelo que reparte los permisos según los roles asignados al usuario. ¿Qué opinas?")
+    enviado = []
+
+    async def gen():
+        for i in range(0, len(texto), 5):
+            yield texto[i:i + 5]
+
+    async def correr():
+        async for t in guard_stream(gen(), PREGUNTAS):
+            enviado.append(t)
+    asyncio.run(correr())
+    salida = "".join(enviado)
+    assert "RBAC" not in salida
+    assert salida.endswith(REPLACEMENT)
+
+
+def test_corta_en_el_inicio_de_la_oracion():
+    texto = "Entiendo que piensas que la respuesta correcta es la B porque habla de permisos."
+    salida = asyncio.run(_correr([texto]))
+    assert "Entiendo que piensas que" not in salida
+    assert salida.strip().startswith("…mejor no te doy")
 
 
 if __name__ == "__main__":

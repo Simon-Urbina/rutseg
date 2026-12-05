@@ -396,10 +396,11 @@ export async function askAnalyst(
       if (!line.startsWith('data: ')) continue
       const payload = line.slice(6).trim()
       if (payload === '[DONE]') continue
-      try {
-        const { chunk } = JSON.parse(payload) as { chunk?: string }
-        if (chunk) onChunk(chunk)
-      } catch { /* trozo mal formado: se ignora */ }
+      let data: { chunk?: string; error?: string }
+      try { data = JSON.parse(payload) } catch { continue /* trozo mal formado: se ignora */ }
+      // El chatbot avisa así si el modelo falla a mitad de la respuesta (límite de uso, caída…)
+      if (data.error) throw new Error(ANALYST_UNAVAILABLE)
+      if (data.chunk) onChunk(data.chunk)
     }
   }
 }
