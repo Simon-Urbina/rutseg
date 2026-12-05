@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
 import { useDialog } from '../lib/useDialog'
 import { POLICY_CHANGES, POLICY_DATE, POLICY_VERSION, type AgeGroup } from '../lib/policies'
+import { setConsentPending } from '../lib/consentSignal'
 
 interface ConsentStatus {
   current: string
@@ -30,6 +31,8 @@ export default function ConsentGate() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [status, setStatus] = useState<ConsentStatus | null>(null)
+  // Si ya se preguntó al backend (aunque haya fallado): hasta entonces las celebraciones esperan.
+  const [checked, setChecked] = useState(false)
   const [ageGroup, setAgeGroup] = useState<AgeGroup | null>(null)
   const [guardian, setGuardian] = useState(false)
   const [read, setRead] = useState(false)
@@ -39,16 +42,21 @@ export default function ConsentGate() {
 
   useEffect(() => {
     setStatus(null)
+    setChecked(false)
     if (!token || !user) return
     let cancelled = false
     api.get<ConsentStatus>('/api/users/me/consent')
       .then(s => { if (!cancelled) { setStatus(s); setAgeGroup(s.ageGroup) } })
       .catch(() => {})
+      .finally(() => { if (!cancelled) setChecked(true) })
     return () => { cancelled = true }
   }, [token, user?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = !!status?.required && !EXEMPT.includes(pathname)
   useDialog(ref, open)
+  const blocking = open || (!!token && !!user && !checked)
+  useEffect(() => { setConsentPending(blocking) }, [blocking])
+  useEffect(() => () => setConsentPending(false), [])
 
   if (!open || !status) return null
 

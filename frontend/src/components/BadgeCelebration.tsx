@@ -7,6 +7,7 @@ import { Sparkles } from './Sparkles'
 import { badgeImage } from '../lib/leagues'
 import { PROGRESS_EVENT } from '../lib/celebrate'
 import { useDialog } from '../lib/useDialog'
+import { useConsentPending } from '../lib/consentSignal'
 
 interface NewBadge {
   slug: string
@@ -59,10 +60,12 @@ export default function BadgeCelebration() {
   }, [check])
 
   const current = queue[index]
+  // No sale encima del aviso de la política: espera a que se acepte.
+  const consentPending = useConsentPending()
 
   useEffect(() => {
-    if (current) closeRef.current?.focus()
-  }, [current])
+    if (current && !consentPending) closeRef.current?.focus()
+  }, [current, consentPending])
 
   const finish = useCallback(async () => {
     const slugs = queue.map(b => b.slug)
@@ -72,9 +75,9 @@ export default function BadgeCelebration() {
   }, [queue])
 
   const dialogRef = useRef<HTMLDivElement>(null)
-  useDialog(dialogRef, !!current, finish)
+  useDialog(dialogRef, !!current && !consentPending, finish)
 
-  if (!current) return null
+  if (!current || consentPending) return null
 
   const isLast = index === queue.length - 1
   const isLeague = current.category === 'liga'
