@@ -1,3 +1,6 @@
+/* Orden de las capas: debe ir primero. Sin esto el build de producción declaraba "components" antes que
+   "base" y el reinicio de Tailwind (padding/margin 0) borraba los estilos de student.css, leagues.css y lab.css. */
+@layer theme, base, components, utilities;
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap');
 @import "tailwindcss";
 
