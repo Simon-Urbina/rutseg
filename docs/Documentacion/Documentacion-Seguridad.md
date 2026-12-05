@@ -33,7 +33,7 @@
 
 | # | Pregunta | Veredicto | Severidad |
 |---|---|---|---|
-| 1 | Rate limiting | Implementado en backend (por cuenta en auth) y chatbot; pendiente límite de tamaño de body | 🟢 OK (menor) |
+| 1 | Rate limiting | Implementado en backend (por cuenta en auth) y chatbot, con IP de `X-Real-IP` y límite de tamaño de body (2026-12-05) | 🟢 OK |
 | 2 | Llaves fuera del código | Correcto, con una excepción | 🟡 MEDIO |
 | 3 | Reglas de acceso por rol | Correcto | 🟢 OK |
 | 4 | Puntos protegidos | Correcto | 🟢 OK |
@@ -57,8 +57,8 @@ existentes.
 
 ## 2. Límite de Peticiones (Rate Limiting)
 
-**Veredicto: implementado en backend y chatbot (2026-08-15) — pendiente solo el límite de tamaño
-de body.**
+**Veredicto: implementado en backend y chatbot (2026-08-15); IP por `X-Real-IP` y límite de tamaño
+de body desde el 2026-12-05.**
 
 ### 2.1 Backend (`backend/src/middleware/rateLimit.ts`, `hono-rate-limiter`)
 
@@ -84,7 +84,10 @@ esa IP. Las rutas sin `email` en el body (`/api/auth/google`, `/api/auth/logout`
 `authAccountLimiter` por completo (`skip`) y solo quedan cubiertas por el techo genérico de
 `authIpLimiter`.
 
-Todos identifican al cliente por IP vía `X-Forwarded-For` (Railway sí lo establece correctamente
+**Actualización 2026-12-05:** ahora identifican al cliente por `X-Real-IP`, que el proxy de Railway
+sobrescribe en cada petición y es el que Railway recomienda para limitar por IP; `X-Forwarded-For`
+queda de respaldo (`clientIpFrom` en `middleware/rateLimit.ts`, `get_client_ip` en el chatbot).
+Antes: todos identificaban al cliente por IP vía `X-Forwarded-For` (Railway sí lo establece correctamente
 como proxy delante del backend — verificado con los headers `x-railway-edge` en producción; cae a
 la IP del socket crudo solo en desarrollo local, donde no hay proxy). Al superar el límite, la API
 responde `429 Too Many Requests` con headers estándar `RateLimit-*`/`Retry-After`, y el header CORS
@@ -120,9 +123,11 @@ peticiones en minutos, protegiendo la cuota de la API key de Groq). Verificado c
 prueba aislado (mismo patrón, límite bajo para probar rápido): las peticiones dentro del límite
 pasan, las que lo exceden reciben `429`, y el header CORS se preserva en esa respuesta.
 
-**Pendiente (no cubierto por este cambio):** no hay límite de tamaño de body configurado en Hono ni
-en FastAPI (ej. 1MB para JSON) — ya existe el límite de 5MB específico para avatares en
-`User.validateProfileImage`, pero no un límite genérico de body a nivel de framework.
+**Resuelto 2026-12-05:** `backend/src/middleware/bodyLimits.ts` limita el cuerpo de toda la API a
+256 KB (6 MB la foto de perfil y 11 MB publicar o responder en el foro), antes de los limitadores de
+`/api/auth` (que leen el JSON). En la prueba en producción el login aceptaba 4 MB; ahora responde 413
+(`tests/security.test.ts`). El chatbot ya limita lo que usa (historial, contexto y pregunta recortados)
+y desde esa fecha no publica `/docs` ni `/openapi.json`.
 
 ---
 

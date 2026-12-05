@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { apiRateLimiter, authIpLimiter, authAccountLimiter } from './middleware/rateLimit.js'
+import { apiBodyLimit } from './middleware/bodyLimits.js'
 import { AppError, NotFoundError, UnauthorizedError, ForbiddenError, ConflictError, ValidationError, TooManyRequestsError } from './utils/errors.js'
 import authRoutes from './routes/auth.js'
 import userRoutes from './routes/users.js'
@@ -38,6 +39,8 @@ app.use(
   }),
 )
 
+// Primero el límite de tamaño: los limitadores de /api/auth leen el JSON para sacar el email.
+app.use('/api/*', apiBodyLimit)
 app.use('/api/*', apiRateLimiter)
 app.use('/api/auth/*', authIpLimiter)
 app.use('/api/auth/*', authAccountLimiter)

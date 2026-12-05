@@ -2,15 +2,22 @@ import { rateLimiter } from 'hono-rate-limiter'
 import { getConnInfo } from 'hono/bun'
 import type { Context } from 'hono'
 
-// Railway pone un edge/proxy delante del backend (confirmado: los headers
-// x-railway-edge/x-railway-request-id llegan en toda respuesta) — la IP de
-// la conexión TCP cruda (getConnInfo) sería siempre la del proxy de Railway,
-// no la del cliente real. x-forwarded-for trae la IP real del cliente en esa
-// topología. En local (sin proxy) no hay ese header, así que cae al socket.
-function getClientIp(c: Context): string {
-  const forwarded = c.req.header('x-forwarded-for')
+// Railway pone un edge/proxy delante del backend — la IP de la conexión TCP
+// cruda (getConnInfo) sería siempre la del proxy de Railway, no la del cliente
+// real. Railway sobrescribe X-Real-IP con la IP del cliente en cada petición (lo
+// que mande el cliente se reemplaza) y lo recomienda para limitar por IP, así que
+// es la fuente principal. X-Forwarded-For queda de respaldo (otro proxy, local).
+// En local (sin proxy) no hay ninguno de los dos y se usa el socket.
+export function clientIpFrom(header: (name: string) => string | undefined, socket: () => string | undefined): string {
+  const real = header('x-real-ip')?.trim()
+  if (real) return real
+  const forwarded = header('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0].trim()
-  return getConnInfo(c).remote.address ?? 'unknown'
+  return socket() ?? 'unknown'
+}
+
+function getClientIp(c: Context): string {
+  return clientIpFrom(name => c.req.header(name), () => getConnInfo(c).remote.address)
 }
 
 // Muchas personas en la misma red (ej. el wifi de un salón/congreso) comparten

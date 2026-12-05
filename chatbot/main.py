@@ -29,6 +29,12 @@ def get_client_ip(request: Request) -> str:
     # Railway proxea este servicio igual que el backend — la IP del socket
     # crudo (request.client.host, lo que usa get_remote_address por defecto)
     # sería siempre la del proxy de Railway, no la del cliente real.
+    # X-Real-IP es el encabezado que Railway recomienda para limitar por IP: su
+    # proxy lo sobrescribe siempre, así que el cliente no puede inventarlo.
+    # X-Forwarded-For queda solo de respaldo (por ejemplo, otro proxy en local).
+    real = (request.headers.get("x-real-ip") or "").strip()
+    if real:
+        return real
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
         return forwarded.split(",")[0].strip()
@@ -54,7 +60,8 @@ async def lifespan(app: FastAPI):
     task.cancel()
 
 
-app = FastAPI(title="Uchi – RutSeg AI Assistant", lifespan=lifespan)
+# Sin /docs, /redoc ni /openapi.json: no hace falta mostrarle a cualquiera los endpoints (incluido el del analista).
+app = FastAPI(title="Uchi – RutSeg AI Assistant", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
