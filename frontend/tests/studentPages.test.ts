@@ -3,7 +3,7 @@
  * Ejecutar desde frontend/:  node --experimental-strip-types tests/studentPages.test.ts
  */
 import assert from 'node:assert/strict'
-import { courseState, groupCatalog, filterCatalog, type CatalogCourse } from '../src/pages/student/catalog.ts'
+import { courseState, groupCatalog, filterCatalog, newLabsSinceCertificate, newLabsText, type CatalogCourse } from '../src/pages/student/catalog.ts'
 import { splitAtPractice } from '../src/pages/student/practice.ts'
 import { labState, nextLab, neighbours, type OutlineModule } from '../src/pages/student/outline.ts'
 
@@ -22,6 +22,14 @@ test('el estado de un curso sale de la inscripción y el avance', () => {
   assert.equal(courseState(course('a', { isEnrolled: true, completedLabsCount: 6 })), 'done')
   assert.equal(courseState(course('a', { isEnrolled: true, completedLabsCount: 1, hasCertificate: true })), 'done')
   assert.equal(courseState(course('a', { isEnrolled: true, labCount: 0, completedLabsCount: 0 })), 'enrolled')
+})
+
+test('con certificado y labs agregados después, se cuentan los labs nuevos en vez de solo "Terminado"', () => {
+  assert.equal(newLabsSinceCertificate(course('a', { isEnrolled: true, completedLabsCount: 1, hasCertificate: true })), 5)
+  assert.equal(newLabsSinceCertificate(course('a', { isEnrolled: true, completedLabsCount: 6, hasCertificate: true })), 0)
+  assert.equal(newLabsSinceCertificate(course('a', { isEnrolled: true, completedLabsCount: 6 })), 0)
+  assert.equal(newLabsText(1), '1 lab nuevo')
+  assert.equal(newLabsText(5), '5 labs nuevos')
 })
 
 test('el catálogo sigue el orden de la ruta y lo que no está en ella va en "Más cursos"', () => {

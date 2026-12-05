@@ -4,7 +4,7 @@ import { api } from '../lib/api'
 import RouteMountain from '../components/RouteMountain'
 import EnrollConfirmModal from '../components/EnrollConfirmModal'
 import { ROUTE_COURSES } from './landing/content'
-import { courseState, filterCatalog, groupCatalog, type CatalogCourse, type CourseState, type Difficulty } from './student/catalog'
+import { courseState, filterCatalog, groupCatalog, newLabsSinceCertificate, newLabsText, type CatalogCourse, type CourseState, type Difficulty } from './student/catalog'
 import { Crumbs, ProgressBar, StateIcon, StudentShell } from './student/ui'
 import { LEVEL, plural } from './student/labels'
 
@@ -129,6 +129,7 @@ export default function CatalogPage() {
 function CourseRow({ course, onEnroll }: { course: CatalogCourse; onEnroll: () => void }) {
   const st = courseState(course)
   const done = course.completedLabsCount ?? 0
+  const newLabs = newLabsSinceCertificate(course)
   return (
     <li>
       <div className="st-row">
@@ -153,7 +154,12 @@ function CourseRow({ course, onEnroll }: { course: CatalogCourse; onEnroll: () =
               {st === 'doing' ? 'Seguir' : 'Empezar'}
             </Link>
           )}
-          {st === 'done' && <span>Terminado</span>}
+          {st === 'done' && newLabs > 0 && (
+            <Link to={`/courses/${course.slug}`} className="btn-ghost-light st-btn-sm" aria-label={`Ver ${newLabsText(newLabs)} en ${course.title}; tu certificado se conserva`}>
+              {newLabsText(newLabs)}
+            </Link>
+          )}
+          {st === 'done' && newLabs === 0 && <span>Terminado</span>}
         </div>
       </div>
     </li>

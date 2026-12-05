@@ -5,7 +5,7 @@ import { api } from '../lib/api'
 import ProfileEditModal from '../components/ProfileEditModal'
 import DailyGoalCard from '../components/DailyGoalCard'
 import DailyChallengeCard from '../components/DailyChallengeCard'
-import { courseState, type CatalogCourse } from './student/catalog'
+import { courseState, newLabsSinceCertificate, newLabsText, type CatalogCourse } from './student/catalog'
 import { ProgressBar, StateIcon, StudentShell } from './student/ui'
 import { plural } from './student/labels'
 
@@ -101,10 +101,11 @@ export default function DashboardPage() {
             {mine.map(c => {
               const st = courseState(c)
               const done = c.completedLabsCount ?? 0
+              const newLabs = newLabsSinceCertificate(c)
               return (
                 <li key={c.id}>
                   <div className="st-row">
-                    <StateIcon state={st === 'done' ? 'completed' : st === 'doing' ? 'in_progress' : 'available'} label={st === 'done' ? 'Terminado' : st === 'doing' ? 'Vas avanzando' : 'Sin empezar'} />
+                    <StateIcon state={st === 'done' ? 'completed' : st === 'doing' ? 'in_progress' : 'available'} label={st === 'done' ? (newLabs ? 'Con certificado; hay labs nuevos' : 'Terminado') : st === 'doing' ? 'Vas avanzando' : 'Sin empezar'} />
                     <div className="min-w-0">
                       <Link to={`/courses/${c.slug}`} className="st-row-title st-link">{c.title}</Link>
                       <div className="flex items-center gap-3 mt-2 max-w-sm">
@@ -113,7 +114,11 @@ export default function DashboardPage() {
                       </div>
                     </div>
                     <div className="st-row-side">
-                      {st === 'done' ? <span>Terminado</span> : (
+                      {st === 'done' && newLabs > 0 ? (
+                        <Link to={`/courses/${c.slug}`} className="btn-ghost-light st-btn-sm" aria-label={`Ver ${newLabsText(newLabs)} en ${c.title}; tu certificado se conserva`}>
+                          {newLabsText(newLabs)}
+                        </Link>
+                      ) : st === 'done' ? <span>Terminado</span> : (
                         <Link to={`/courses/${c.slug}`} className="btn-ghost-light st-btn-sm" aria-label={`${st === 'doing' ? 'Seguir' : 'Empezar'} ${c.title}`}>
                           {st === 'doing' ? 'Seguir' : 'Empezar'}
                         </Link>

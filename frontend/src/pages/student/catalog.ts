@@ -29,6 +29,17 @@ export function courseState(c: CatalogCourse): CourseState {
   return done > 0 ? 'doing' : 'enrolled'
 }
 
+/** Labs que se agregaron al curso después de sacar el certificado (el certificado se conserva). */
+export function newLabsSinceCertificate(c: CatalogCourse): number {
+  if (!c.isEnrolled || !c.hasCertificate) return 0
+  return Math.max(0, c.labCount - (c.completedLabsCount ?? 0))
+}
+
+/** Texto del botón para ir a esos labs nuevos: "1 lab nuevo" / "3 labs nuevos". */
+export function newLabsText(n: number): string {
+  return n === 1 ? '1 lab nuevo' : `${n} labs nuevos`
+}
+
 export interface CatalogGroup {
   id: 'base' | 'owasp' | 'cima' | 'mas'
   title: string
