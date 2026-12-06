@@ -23,6 +23,17 @@ test('terminal: pista de "casi" sin revelar el comando', () => {
   assert.match(checkTerminal('nmap -sV 10.10.10.1', [], 'nmap -sS 10.10.10.1').nearMiss ?? '', /opciones/)
 })
 
+test('terminal: las opciones en otro orden también valen (prueba en producción del 2026-12-05)', () => {
+  assert.equal(checkTerminal('nmap -sV 10.10.10.1', [], 'nmap 10.10.10.1 -sV').isCorrect, true)
+  assert.equal(checkTerminal('curl -b sesion=ana https://campus.rutseg.lab/api/admin/usuarios', [], 'curl https://campus.rutseg.lab/api/admin/usuarios -b sesion=ana').isCorrect, true)
+  assert.equal(checkTerminal('nmap -p 22,80 -sV 10.10.10.1', [], 'nmap -sV -p 22,80 10.10.10.1').isCorrect, true)
+  // El valor de una opción no se puede separar de ella
+  assert.equal(checkTerminal('nmap -p 22 10.10.10.1', [], 'nmap -p 10.10.10.1 22').isCorrect, false)
+  // En tuberías y redirecciones el orden sí importa
+  assert.equal(checkTerminal('grep -c FAIL auth.log | wc -l', [], 'wc -l | grep -c FAIL auth.log').isCorrect, false)
+  assert.equal(checkTerminal('grep LOGIN_FAILED auth.log', [], 'grep auth.log LOGIN_FAILED').isCorrect, false)
+})
+
 test('code_review', () => {
   const sol = { line: 3, fix: 'b' }
   assert.equal(checkInteractive('code_review', sol, { line: 3, fix: 'b' }).isCorrect, true)

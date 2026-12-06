@@ -143,10 +143,42 @@ export function publicActivityConfig(type: string, config: unknown): Json {
 
 const norm = (s: string) => s.trim().replace(/\s+/g, ' ')
 
+/**
+ * Partes de un comando simple: las opciones (con su valor pegado, si lo tiene) y los argumentos sueltos en orden.
+ * `pairLast`: si una opción seguida del último token se queda con él como valor ("-b sesion=ana" al final)
+ * o si ese último token es un argumento suelto ("-sV 10.10.10.1").
+ */
+function commandParts(cmd: string, pairLast: boolean): { tool: string; options: string[]; positional: string[] } {
+  const [tool, ...rest] = cmd.split(' ')
+  const options: string[] = []
+  const positional: string[] = []
+  for (let i = 0; i < rest.length; i++) {
+    const t = rest[i]
+    if (t.startsWith('-')) {
+      const next = rest[i + 1]
+      const isLast = i + 1 === rest.length - 1
+      if (next !== undefined && !next.startsWith('-') && (!isLast || pairLast)) { options.push(`${t} ${next}`); i++ }
+      else options.push(t)
+    } else positional.push(t)
+  }
+  return { tool, options: options.sort(), positional }
+}
+
+/** El mismo comando con las opciones en otro orden ("nmap 10.10.10.1 -sV" = "nmap -sV 10.10.10.1").
+ * Solo para comandos simples: con tuberías, redirecciones o varios comandos el orden sí importa. */
+function sameCommandReordered(a: string, b: string): boolean {
+  if (/[|<>;&`$]/.test(a) || /[|<>;&`$]/.test(b)) return false
+  const key = (p: ReturnType<typeof commandParts>) => JSON.stringify(p)
+  for (const pa of [false, true]) for (const pb of [false, true]) {
+    if (key(commandParts(a, pa)) === key(commandParts(b, pb))) return true
+  }
+  return false
+}
+
 export function checkTerminal(expected: string, accepted: string[], submitted: string): { isCorrect: boolean; nearMiss: string | null } {
   const sub = norm(submitted)
   const valid = [expected, ...accepted].map(norm)
-  if (valid.includes(sub)) return { isCorrect: true, nearMiss: null }
+  if (valid.includes(sub) || valid.some(v => sameCommandReordered(v, sub))) return { isCorrect: true, nearMiss: null }
   const [subCmd, ...subArgs] = sub.split(' ')
   const best = valid.find(v => v.split(' ')[0] === subCmd)
   if (!best) return { isCorrect: false, nearMiss: null }
