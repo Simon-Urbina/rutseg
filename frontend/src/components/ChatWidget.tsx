@@ -136,6 +136,15 @@ export default function ChatWidget() {
       .catch(() => setProgress(null))
   }, [open, user])
 
+  const [otherModal, setOtherModal] = useState(false)
+  useEffect(() => {
+    const check = () => setOtherModal(!!document.querySelector('[aria-modal="true"]'))
+    const obs = new MutationObserver(check)
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-modal'] })
+    check()
+    return () => obs.disconnect()
+  }, [])
+
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 520)
     window.addEventListener('resize', onResize)
@@ -161,6 +170,9 @@ export default function ChatWidget() {
   }, [open])
 
   if (AUTH_PATHS.includes(pathname)) return null
+  // Con otra ventana modal abierta (actividad, terminal, resultado, avisos) el botón de Uchi se esconde:
+  // en celular tapaba el contenido del panel y, además, el foco está atrapado en esa ventana.
+  if (otherModal && !open) return null
 
   const handleLinkNavigate = (path: string) => {
     setOpen(false)
