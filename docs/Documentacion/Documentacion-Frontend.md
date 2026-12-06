@@ -840,6 +840,17 @@ Dado que la app usa React Router con rutas como `/dashboard` o `/courses/:slug`,
 
 ---
 
+### App instalable (PWA, 2026-12-05)
+
+RutSeg se puede instalar (opción elegida: instalable, sin notificaciones push por ahora).
+
+- `public/manifest.webmanifest`: `id` `/`, abre en `/dashboard`, `standalone`, colores `#060D1F`, íconos 192 y 512 (normales y *maskable*, en `public/icons/`) y atajos a Panel, Cursos, Ligas y Foro. Enlazado en `index.html` con `theme-color`.
+- `public/sw.js` (escrito a mano, sin dependencias): navegación con la red primero (4 s) y, sin conexión, la última `index.html`; `/assets/*` con la caché primero; logo, íconos, insignias y media con *stale-while-revalidate*. No toca `/api`, `/aprende`, `/s` ni otros dominios, así que no guarda datos de la cuenta. Al instalarse guarda el JS y CSS de `precache.json`.
+- `vite.config.ts`: el plugin `rutseg-precache-list` escribe `precache.json` (JS y CSS del build, sin `Admin*`) y `define.__BUILD_ID__` cambia en cada build; `lib/installApp.ts` registra `/sw.js?v=<build>` (solo en producción) para que cada despliegue actualice el service worker y borre los archivos viejos.
+- `lib/installApp.ts` + `Footer`: el botón **Instalar la app** solo aparece si el navegador ofrece `navigator.install()` o lanzó `beforeinstallprompt`, y no cuando ya se usa como app. Sin soporte no se muestra nada (en iPhone se instala desde Compartir → Agregar a inicio).
+- `vercel.json`: `sw.js`, `manifest.webmanifest` y `precache.json` con `Cache-Control: no-cache`.
+- Para cambiar la lógica del service worker, sube `VERSION` en `sw.js` (borra las cachés anteriores).
+
 ## 13. Microservicio Chatbot (Uchi)
 
 Uchi es un asistente de IA que vive en un **microservicio Python independiente** (`chatbot/`), separado del backend principal de Hono. El frontend se comunica con él directamente mediante **SSE** (*Server-Sent Events*) para mostrar las respuestas en tiempo real (token a token).

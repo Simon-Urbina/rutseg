@@ -55,6 +55,11 @@ html:not(.dark) :is(.lp, .st, .ex) {
 .ex-foot-social { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
 .ex-foot-social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ex-line); color: var(--ex-muted); }
 .ex-foot-social a:hover { color: var(--ex-text); border-color: var(--ex-cyan); }
+.ex-foot-install { display: inline-flex; align-items: center; gap: .5rem; width: fit-content; min-height: 44px; margin-top: .9rem; padding: .5rem 1rem; border-radius: 12px; border: 1px solid var(--ex-line); background: none; color: var(--ex-text); font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; }
+.ex-foot-install:hover { border-color: var(--ex-cyan); }
+.ex-foot-install[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.ex-foot-install-status { margin: .4rem 0 0; font-size: .85rem; color: var(--ex-muted); }
+.ex-foot-install-status:empty { display: none; }
 .ex-foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
 @media (min-width: 560px) { .ex-foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ex-foot-cols h2 { font-size: .95rem; font-weight: 700; margin: 0 0 .8rem; color: var(--ex-text); }

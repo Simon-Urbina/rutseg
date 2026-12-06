@@ -468,5 +468,13 @@
       "faq:abandonar-curso",
       "nav:inscribirse"
     ]
+  },
+  {
+    "pregunta": "¿RutSeg tiene app para el celular?",
+    "esperados": ["nav:instalar-app"]
+  },
+  {
+    "pregunta": "cómo la instalo en mi computador",
+    "esperados": ["nav:instalar-app"]
   }
 ]

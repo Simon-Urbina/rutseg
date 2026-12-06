@@ -28,7 +28,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
-| 10 | Crecimiento (§10) | 🟡 Avanzado | PWA, CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
+| 10 | Crecimiento (§10) | 🟡 Avanzado | Notificaciones push (la app ya se instala), CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
 | 11 | Frontend claro y accesible (§11) | 🟡 Casi | Todas las páginas tienen el estilo nuevo (las últimas, el 2026-12-05: sueltas, acceso y foro). Queda la prueba con NVDA, TalkBack y personas, que va al final |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 v2.0 publicada | Revisión legal, borrar la cuenta uno mismo y fuentes sin Google |
@@ -360,7 +360,7 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres con Markdown, código y s
 ## 10. Crecimiento y retención
 
 ### Retener
-- [ ] **PWA instalable y notificaciones push.** Opciones: ⭐ **A.** `vite-plugin-pwa` y Web Push estándar desde el backend; **B.** Firebase Cloud Messaging solo para las notificaciones.
+- [ ] **Notificaciones push** (la app ya se instala; el 2026-12-05 se eligió dejar las notificaciones para después). Opciones: ⭐ **A.** Web Push estándar desde el backend (claves VAPID en Railway); **B.** Firebase Cloud Messaging.
 > Los recordatorios por correo ya están hechos (ver "Hecho"); se activan con los secrets de la sección **Despliegue y pruebas**.
 - [ ] **CTF mensual** con ranking e insignia de temporada (depende de las flags de §4).
 
@@ -382,6 +382,7 @@ Ideas de series: "Hackeo en 60 segundos" con la terminal de RutSeg; "¿Encuentra
 - [x] **Reto del día** (2026-11-28, opción elegida: una pregunta de opción múltiple de los cursos inscritos, distinta para cada usuario pero fija todo el día; un intento, 20 XP si acierta y 5 por intentarlo, y suma a la racha). Tarjeta en el dashboard, tabla `daily_challenge_answers` (`2026-11-28_reto_perfil_correos.sql`).
 - [x] **Test de perfil** al terminar el registro (2026-11-28): 3 preguntas (qué estudias, qué te interesa, cuánto sabes) en `/bienvenida`, se puede saltar, recomienda curso; los conteos salen en Analíticas.
 - [x] **SEO** (2026-11-29, ⭐ A, opción elegida: resumen + primera sección de teoría): `build_seo.py` genera 110 páginas estáticas (`/aprende`, 13 cursos y 96 labs) con datos estructurados, `sitemap.xml` (118 URLs) y `robots.txt`; la landing va prerenderizada en `index.html` (captura en el build). El footer enlaza "Cursos" a `/aprende` y Uchi lo conoce.
+- [x] **App instalable (PWA)** (2026-12-05, opción elegida: instalable, sin push por ahora). Manifest con íconos normales y *maskable*, atajos (Panel, Cursos, Ligas, Foro) y `start_url` en el panel; service worker propio (`public/sw.js`, sin dependencias) que guarda el código de todas las páginas al instalarse (≈1,5 MB, sin el panel de admin) y abre sin conexión mostrando el aviso de "sin conexión" donde se necesita la API; nunca guarda datos de la cuenta. Cada despliegue actualiza el service worker (`/sw.js?v=<build>`). Botón **Instalar la app** en el pie, solo donde el navegador realmente puede instalar. Uchi sabe explicarlo (`nav:instalar-app`, 2 casos nuevos; recuperación 71/71 y 47/47). Probado con Chrome: se registra, guarda 48 archivos y Ligas abre sin internet. Detalle en `Documentacion-Frontend.md` (§12).
 - [x] **Correo "te falta 1 lab para el certificado"** (2026-12-05): tipo `casi` en `POST /api/internal/reminders`. Le llega a quien tiene un curso publicado sin certificado con 2 labs o más donde solo queda uno, si el último lo hizo hace más de 20 horas; nombra el lab que falta y el botón lleva directo a él. Una vez por curso, uno por persona y por corrida, y nada si recibió otro correo en las últimas 20 horas. Si además la racha está en peligro, lo dice ahí mismo y ese día no llega el de la racha. El workflow diario ahora corre `casi` y luego `racha` (a mano: `kind` = `diario`). La fila de `email_log` se reserva antes de enviar. Migración `2026-12-05_correo_falta_un_lab.sql` aplicada en producción; consulta probada ahí (12 ms) y 3 pruebas en `backend/tests/almostCertificate.test.ts`.
 - [x] **Correos automáticos** (2026-11-28, ⭐ A): "tu racha está en peligro" y resumen semanal desde `.github/workflows/recordatorios.yml` → `POST /api/internal/reminders`; baja de un clic (`/baja` y `List-Unsubscribe`), interruptor en el perfil, `email_log` para no repetir y tope de 150 por envío. Falta configurar los secrets.
 </details>

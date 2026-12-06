@@ -206,5 +206,13 @@
     "pide_sesion": false,
     "texto": "El menú Accesibilidad está arriba, en el ícono de la persona dentro de un círculo (en el celular, junto al botón del menú). La página Accesibilidad (/accesibilidad, también en el pie de página) explica qué se puede ajustar, lo que todavía falta y tiene un formulario para reportar barreras; desde el menú, el enlace \"¿Algo no te funciona? Cuéntanos\" lleva directo al formulario.",
     "preguntas": ["accesibilidad", "reportar un problema de accesibilidad", "letra más grande", "modo daltónico", "lector de pantalla"]
+  },
+  {
+    "id": "nav:instalar-app",
+    "titulo": "Instalar RutSeg como app",
+    "ruta": "/",
+    "pide_sesion": false,
+    "texto": "RutSeg se puede instalar como app en el celular o el computador, gratis y sin tienda de aplicaciones. Si tu navegador lo permite (Chrome o Edge, en Android, Windows, Mac o Linux), en el pie de página aparece el botón Instalar la app; si no aparece, usa el menú del navegador (Instalar app o Agregar a la pantalla de inicio; en iPhone y iPad, en Safari: Compartir y luego Agregar a inicio). La app abre en tu panel y, sin internet, carga las páginas pero no tu avance ni los labs, que necesitan conexión. Por ahora no envía notificaciones.",
+    "preguntas": ["instalar la app", "hay app para el celular", "descargar RutSeg", "agregar a la pantalla de inicio", "funciona sin internet"]
   }
 ]

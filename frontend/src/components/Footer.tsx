@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { LogoWordmark } from './Logo'
+import { installApp, useCanInstallApp } from '../lib/installApp'
 import '../styles/expedition.css'
 
 const FOOTER_COLUMNS: { label: string; links: { label: string; to: string; page?: boolean }[] }[] = [
@@ -63,6 +65,38 @@ const SOCIAL = [
   },
 ]
 
+/** "Instalar la app": solo aparece si el navegador de verdad puede instalar RutSeg desde un botón. */
+function InstallAppButton() {
+  const canInstall = useCanInstallApp()
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function onClick() {
+    if (busy) return
+    setBusy(true)
+    try {
+      const r = await installApp()
+      setStatus(r === 'accepted' ? 'Listo: RutSeg quedó instalada.' : r === 'dismissed' ? 'Instalación cancelada.' : '')
+    } catch {
+      setStatus('No se pudo instalar desde aquí; prueba con el menú del navegador.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <>
+      {canInstall && (
+        <button type="button" className="ex-foot-install" onClick={onClick} aria-disabled={busy}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />
+          </svg>
+          Instalar la app
+        </button>
+      )}
+      <p className="ex-foot-install-status" role="status">{status}</p>
+    </>
+  )
+}
+
 /** Pie de página de todo el sitio (menos el panel de admin), con la paleta "Expedición". */
 export default function Footer() {
   const { theme } = useTheme()
@@ -83,6 +117,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          <InstallAppButton />
         </div>
 
         <nav className="ex-foot-cols" aria-label="Pie de página">

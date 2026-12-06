@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "RutSeg — ciberseguridad práctica",
+  "short_name": "RutSeg",
+  "description": "Laboratorios de ciberseguridad en el navegador, en español y gratis.",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060D1F",
+  "theme_color": "#060D1F",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/rutseg-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/rutseg-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/rutseg-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/rutseg-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Seguir donde iba", "short_name": "Panel", "url": "/dashboard", "icons": [{ "src": "/icons/rutseg-192.png", "sizes": "192x192" }] },
+    { "name": "Cursos", "url": "/cursos", "icons": [{ "src": "/icons/rutseg-192.png", "sizes": "192x192" }] },
+    { "name": "Ligas", "url": "/ligas", "icons": [{ "src": "/icons/rutseg-192.png", "sizes": "192x192" }] },
+    { "name": "Foro", "url": "/forum", "icons": [{ "src": "/icons/rutseg-192.png", "sizes": "192x192" }] }
+  ]
+}
