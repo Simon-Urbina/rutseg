@@ -28,7 +28,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
-| 10 | Crecimiento (§10) | 🟡 Avanzado | Notificaciones push (la app ya se instala), CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
+| 10 | Crecimiento (§10) | 🟡 Avanzado | Video nuevo con todas las pantallas (guion sin abusar de "sumercé"), notificaciones push (la app ya se instala), CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
 | 11 | Frontend claro y accesible (§11) | 🟡 Casi | Todas las páginas tienen el estilo nuevo (las últimas, el 2026-12-05: sueltas, acceso y foro). Queda la prueba con NVDA, TalkBack y personas, que va al final |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 v2.0 publicada | Revisión legal, borrar la cuenta uno mismo y fuentes sin Google |
@@ -373,6 +373,12 @@ Hoy el foro tiene comentarios de hasta 2000 caracteres con Markdown, código y s
 
 ### Contenido para Instagram y TikTok
 Ideas de series: "Hackeo en 60 segundos" con la terminal de RutSeg; "¿Encuentras el bug?" con código vulnerable; mito vs. realidad de películas de hackers; la noticia de la semana explicada con su categoría OWASP; Uchi como personaje que presenta los retos; detrás de cámaras construyendo RutSeg. Claude puede hacer guiones, ganchos, textos y hashtags, carruseles (Canva está conectado), videos cortos animados, voz con ElevenLabs y subtítulos; publicar y grabar la pantalla lo haces tú.
+
+- [ ] **Video nuevo de RutSeg que muestre todo otra vez** (pedido el 2026-12-05). El primero (`Claude outputs/video-rutseg/RutSeg_video.mp4`, 1:43, Vale y Uchi con voces de ElevenLabs) quedó viejo: desde entonces cambiaron casi todas las pantallas. Pasos:
+  - **Capturas nuevas** de todo, en horizontal (1920×1080) y vertical (1080×1920), en tema claro y oscuro, con datos de demostración (la simulación de `Claude outputs/video-rutseg/simulacion/` sirve de base): portada, cursos, un lab completo (terminal, actividades, quiz y resultado), Uchi dando una pista, racha y reto del día, **Ligas en dos columnas con el deslizable y la lista del grupo con fotos**, insignias, foro nuevo, perfil público, **certificado con la cordillera** y su verificación, login y registro nuevos, el correo "te falta 1 lab", **instalar la app** y el panel de admin.
+  - **Guion nuevo** (escaleta por escenas con su captura, diálogo entre Vale y Uchi y subtítulos). Tono: que se sienta boyacense y colombiano, pero **sin abusar de "sumercé"** (en el primero fue excesivo; máximo una vez, o ninguna). Usar más bien expresiones como "chévere", "bacano", "qué nota", "de una", "listo pues".
+  - Voces con ElevenLabs (Lina para Vale y Alejo para Uchi, como en el primero), montaje con las capturas (zoom en el editor, no animarlas con IA porque deforma el texto) y el aviso de "datos de demostración" al final.
+  - De paso, borrar `Claude outputs/video-rutseg/_temp_rutseg_src.tgz`, que quedó del primero.
 
 <details>
 <summary>Hecho</summary>
