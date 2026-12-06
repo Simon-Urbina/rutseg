@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useTheme } from '../context/ThemeContext'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { LegalPage } from './student/legal'
 import { POLICY_DATE, POLICY_VERSION } from '../lib/policies'
 
 const CONTACT = 'jacobitourbinalol@gmail.com'
@@ -227,106 +225,13 @@ const SECTIONS: { id: string; label: string; title: string; content: React.React
 ]
 
 export default function TermsOfUsePage() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
-
   return (
-    <div style={{ background: isDark ? '#060D1F' : '#EEF3FC' }}>
-      <Header />
-      <main id="contenido" tabIndex={-1}>
-
-        {/* Hero */}
-        <div
-          className="relative border-b overflow-hidden"
-          style={{
-            borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
-            background: isDark
-              ? 'linear-gradient(160deg, #0D1630 0%, #060D1F 100%)'
-              : 'linear-gradient(160deg, #E8EEFA 0%, #EEF3FC 100%)',
-          }}
-        >
-          <div
-            className="absolute pointer-events-none"
-            style={{
-              top: '-40%', right: '-5%',
-              width: '420px', height: '420px',
-              borderRadius: '50%',
-              background: isDark
-                ? 'radial-gradient(circle, rgba(26,63,150,0.18) 0%, transparent 60%)'
-                : 'radial-gradient(circle, rgba(26,63,150,0.07) 0%, transparent 60%)',
-            }}
-          />
-          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-16">
-            <p
-              className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4"
-              style={{ color: isDark ? '#7290DC' : '#1A3F96' }}
-            >
-              // legal
-            </p>
-            <h1
-              className="font-display mb-4"
-              style={{
-                fontSize: 'clamp(2rem, 4vw, 3rem)',
-                lineHeight: 1.1,
-                color: isDark ? '#C8D5EE' : '#0A1545',
-              }}
-            >
-              Términos de <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>Uso</span>
-            </h1>
-            <p style={{ color: isDark ? '#8AA6EA' : '#2451C8', maxWidth: '520px', lineHeight: 1.65 }}>
-              Al usar RutSeg aceptas estos términos. Léelos con atención antes de registrarte.
-            </p>
-            <p
-              className="font-mono text-[0.6875rem] mt-6"
-              style={{ color: isDark ? '#7290DC' : '#3A5FBB' }}
-            >
-              Versión {POLICY_VERSION} · Última actualización: {POLICY_DATE}
-            </p>
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 space-y-10">
-          {SECTIONS.map(({ id, label, title, content }) => (
-            <section
-              key={id}
-              id={id}
-              className="hud-panel hud-static p-8"
-              style={{
-                background: isDark ? 'rgba(13,27,70,0.60)' : '#f8faff',
-                '--hud-border': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-                '--hud-border-hover': isDark ? 'rgba(26,63,150,0.30)' : 'rgba(26,63,150,0.22)',
-              } as React.CSSProperties}
-            >
-              <div className="flex items-start gap-5 mb-5">
-                <span
-                  className="font-mono text-[0.6875rem] tracking-[0.18em] shrink-0 mt-1"
-                  style={{ color: '#2596be' }}
-                >
-                  {label}
-                </span>
-                <h2
-                  className="font-display min-w-0 [overflow-wrap:anywhere]"
-                  style={{
-                    fontSize: '1.25rem',
-                    color: isDark ? '#C8D5EE' : '#0A1545',
-                  }}
-                >
-                  {title}
-                </h2>
-              </div>
-              <div
-                className="text-[0.9375rem] leading-relaxed space-y-3"
-                style={{ color: isDark ? '#8BAAD8' : '#1E2A4A' }}
-              >
-                {content}
-              </div>
-            </section>
-          ))}
-        </div>
-
-      </main>
-      <Footer />
-    </div>
+    <LegalPage
+      kicker="Legal"
+      title="Términos de uso"
+      lead="Al usar RutSeg aceptas estos términos. Léelos con atención antes de registrarte."
+      meta={[{ label: 'Versión', value: POLICY_VERSION }, { label: 'Última actualización', value: POLICY_DATE }]}
+      sections={SECTIONS}
+    />
   )
 }

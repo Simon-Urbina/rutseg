@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { useTheme } from '../context/ThemeContext'
 import { useToast } from '../context/ToastContext'
 import { api } from '../lib/api'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { StudentShell } from './student/ui'
 import PixelHeart from '../components/PixelHeart'
 
 const BREB_KEY = '@3002167247'
@@ -34,19 +32,10 @@ const STEPS = [
 ]
 
 export default function DonatePage() {
-  const { theme } = useTheme()
   const { addToast } = useToast()
-  const isDark = theme === 'dark'
-
   const [selected, setSelected] = useState<number | null>(10_000)
   const [custom, setCustom] = useState('')
   const [loading, setLoading] = useState(false)
-
-  const textPrimary = isDark ? '#C8D5EE' : '#0A1545'
-  const textSecondary = isDark ? '#7B9FE8' : '#2451C8'
-  const muted = isDark ? '#7290DC' : '#3A5FBB'
-  const cardBg = isDark ? 'rgba(13,27,70,0.85)' : '#f8faff'
-  const cardBorder = isDark ? 'rgba(26,63,150,0.16)' : 'rgba(26,63,150,0.12)'
 
   const customAmount = custom ? Number(custom) : null
   const amount = customAmount ?? selected
@@ -74,180 +63,83 @@ export default function DonatePage() {
   }
 
   return (
-    <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: textPrimary }}>
-      <Header />
-      <main id="contenido" tabIndex={-1}>
+    <StudentShell>
+      <header className="dn-hero">
+        <PixelHeart size={96} beat />
+        <div>
+          <p className="st-kicker">Donar</p>
+          <h1 className="st-h1">¡Gracias por <span className="dn-accent">pasar por aquí</span>!</h1>
+          <p className="st-lead">
+            RutSeg es gratis, en español y sin publicidad, y lo sostengo yo solo. Solo entrar a esta página ya significa mucho.
+            Si además quieres aportar, aquí te explico paso a paso qué va a pasar.
+          </p>
+        </div>
+      </header>
 
-        {/* ─── HERO ─── */}
-        <section
-          className="relative overflow-hidden border-b"
-          style={{
-            borderColor: isDark ? 'rgba(26,63,150,0.12)' : 'rgba(26,63,150,0.10)',
-            background: isDark
-              ? 'linear-gradient(180deg, #0D1630 0%, #060D1F 100%)'
-              : 'linear-gradient(180deg, #E8EEFA 0%, #EEF3FC 100%)',
-          }}
-        >
-          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20 flex flex-col items-center text-center">
-            <div className="mb-8 animate-fade-up-1">
-              <PixelHeart size={112} beat />
-            </div>
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-5 animate-fade-up-1" style={{ color: muted }}>
-              // donar.md
-            </p>
-            <h1
-              className="font-display mb-4 animate-fade-up-2"
-              style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
-            >
-              ¡Gracias por <span style={{ color: '#FF3D6E' }}>pasar por aquí</span>!
-            </h1>
-            <p className="text-[1rem] font-light max-w-xl animate-fade-up-3" style={{ color: textSecondary, lineHeight: 1.65 }}>
-              RutSeg es gratis, en español y sin publicidad, y lo sostengo yo solo. Solo entrar a esta
-              página ya significa mucho. Si además quieres aportar, aquí te explico paso a paso qué va a pasar.
-            </p>
+      <section className="st-section" aria-labelledby="pasos-h">
+        <h2 id="pasos-h" className="st-h2 mb-4">Paso a paso</h2>
+        <ol className="dn-steps">
+          {STEPS.map(({ title, body }, i) => (
+            <li key={title}>
+              <span className="dn-step-n" aria-hidden="true">{i + 1}</span>
+              <div>
+                <b>{title}</b>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div className="dn-options">
+        <section className="st-panel dn-breb" aria-labelledby="breb-h">
+          <p className="st-kicker">Opción 1 · <span className="st-good">recomendada, sin comisión</span></p>
+          <h2 id="breb-h" className="st-h2">Llave Bre-B</h2>
+          <p className="st-muted mt-3">
+            Abre la app de tu banco o billetera, busca <b>Enviar con llave Bre-B</b> e ingresa esta llave. Antes de confirmar,
+            verifica que aparezca <b>{BREB_OWNER}</b> como destinatario.
+          </p>
+          <div className="dn-key">
+            <span className="select-all">{BREB_KEY}</span>
+            <button type="button" onClick={copyKey} className="btn-neon st-btn-sm">Copiar llave</button>
           </div>
+          <p className="st-muted text-[0.9rem] m-0">Titular: {BREB_OWNER} · Monto: el que tú quieras</p>
         </section>
 
-        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
-
-          {/* ─── PASO A PASO ─── */}
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-6" style={{ color: muted }}>
-            // paso a paso
+        <section className="dn-wompi" aria-labelledby="wompi-h">
+          <p className="st-kicker">Opción 2</p>
+          <h2 id="wompi-h" className="st-h2">Tarjeta, PSE o Nequi con Wompi</h2>
+          <p className="st-muted mt-3">
+            Elige un monto y te llevamos al checkout de Wompi. Tus datos de pago los maneja Wompi directamente; RutSeg nunca ve ni guarda tu tarjeta.
           </p>
-          <ol className="grid gap-4 sm:grid-cols-2 mb-16">
-            {STEPS.map(({ title, body }, i) => (
-              <li
-                key={title}
-                className="rounded-2xl p-6 border"
-                style={{ background: cardBg, borderColor: cardBorder }}
-              >
-                <p className="font-mono text-[0.75rem] mb-2" style={{ color: isDark ? '#FF3D6E' : '#C41E4F' }}>
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-                <p className="font-semibold text-[1rem] mb-2">{title}</p>
-                <p className="text-[0.875rem] font-light leading-relaxed" style={{ color: textSecondary }}>{body}</p>
-              </li>
+          <div className="st-chips mt-4" role="group" aria-label="Montos sugeridos">
+            {PRESET_AMOUNTS.map(value => (
+              <button key={value} type="button" className="st-chip" aria-pressed={!custom && selected === value}
+                onClick={() => { setSelected(value); setCustom('') }}>
+                {formatCop(value)}
+              </button>
             ))}
-          </ol>
-
-          {/* ─── OPCIÓN 1: BRE-B ─── */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase" style={{ color: muted }}>
-              // opción 1 — llave bre-b
-            </p>
-            <span
-              className="font-mono text-[0.625rem] tracking-[0.12em] uppercase px-2 py-0.5 rounded"
-              style={{ color: isDark ? '#22c55e' : '#1A6B35', background: 'rgba(34,197,94,0.10)', border: '1px solid rgba(34,197,94,0.25)' }}
-            >
-              Recomendada · sin comisión
+          </div>
+          <div className="st-field">
+            <label className="st-label" htmlFor="custom-amount">Otro monto (COP)</label>
+            <input id="custom-amount" type="text" inputMode="numeric" placeholder="Ej: 15000" value={custom}
+              onChange={e => setCustom(e.target.value.replace(/\D/g, '').slice(0, 7))} className="st-input" aria-describedby="monto-hint" />
+            <span id="monto-hint" className={amount !== null && !amountValid ? 'st-error' : 'st-hint'}>
+              Mínimo {formatCop(MIN_AMOUNT)} · máximo {formatCop(MAX_AMOUNT)}
             </span>
           </div>
-          <div
-            className="hud-panel hud-static p-6 sm:p-8 mb-12"
-            style={{
-              background: isDark ? 'rgba(255,61,110,0.06)' : 'rgba(255,61,110,0.04)',
-              '--hud-border': 'rgba(255,61,110,0.35)',
-              '--hud-border-hover': 'rgba(255,61,110,0.35)',
-            } as React.CSSProperties}
-          >
-            <p className="text-[0.875rem] font-light mb-5" style={{ color: textSecondary }}>
-              Abre la app de tu banco o billetera, busca <strong>Enviar con llave Bre-B</strong> e ingresa esta llave.
-              Antes de confirmar, verifica que aparezca <strong>{BREB_OWNER}</strong> como destinatario.
-            </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <div
-                className="flex-1 rounded-xl px-5 py-4 border font-mono text-[1.375rem] font-semibold select-all break-all"
-                style={{ background: cardBg, borderColor: cardBorder, color: textPrimary }}
-              >
-                {BREB_KEY}
-              </div>
-              <button onClick={copyKey} className="btn-neon px-6 py-3.5 text-[0.875rem] font-semibold" style={{ borderRadius: '9999px' }}>
-                Copiar llave
-              </button>
-            </div>
-            <p className="font-mono text-[0.75rem] mt-4" style={{ color: muted }}>
-              Titular: {BREB_OWNER} · Monto: el que tú quieras
-            </p>
-          </div>
-
-          {/* ─── OPCIÓN 2: WOMPI ─── */}
-          <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: muted }}>
-            // opción 2 — tarjeta, pse o nequi con wompi
-          </p>
-          <div className="rounded-2xl p-6 sm:p-8 border mb-12" style={{ background: cardBg, borderColor: cardBorder }}>
-            <p className="text-[0.875rem] font-light mb-5" style={{ color: textSecondary }}>
-              Elige un monto y te llevamos al checkout de Wompi. Tus datos de pago los maneja Wompi
-              directamente; RutSeg nunca ve ni guarda tu tarjeta.
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-              {PRESET_AMOUNTS.map(value => {
-                const active = !custom && selected === value
-                return (
-                  <button
-                    key={value}
-                    onClick={() => { setSelected(value); setCustom('') }}
-                    aria-pressed={active}
-                    className="rounded-xl py-3 font-mono text-[0.9375rem] font-semibold border transition-colors"
-                    style={{
-                      background: active ? 'rgba(255,61,110,0.12)' : 'transparent',
-                      borderColor: active ? '#FF3D6E' : cardBorder,
-                      color: active ? (isDark ? '#FF3D6E' : '#C41E4F') : textPrimary,
-                    }}
-                  >
-                    {formatCop(value)}
-                  </button>
-                )
-              })}
-            </div>
-
-            <label className="block font-mono text-[0.6875rem] tracking-[0.12em] uppercase mb-2" style={{ color: muted }} htmlFor="custom-amount">
-              Otro monto (COP)
-            </label>
-            <input
-              id="custom-amount"
-              type="text"
-              inputMode="numeric"
-              placeholder="Ej: 15000"
-              value={custom}
-              onChange={e => setCustom(e.target.value.replace(/\D/g, '').slice(0, 7))}
-              className="w-full rounded-xl px-4 py-3 border font-mono text-[0.9375rem] mb-2 outline-none"
-              style={{ background: 'transparent', borderColor: cardBorder, color: textPrimary }}
-            />
-            <p className="text-[0.75rem] mb-6" style={{ color: amount !== null && !amountValid ? '#ef4444' : muted }}>
-              Mínimo {formatCop(MIN_AMOUNT)} · máximo {formatCop(MAX_AMOUNT)}
-            </p>
-
-            <button
-              onClick={donateWithWompi}
-              disabled={!amountValid || loading}
-              className="btn-neon w-full sm:w-auto px-8 py-3.5 text-[0.9375rem] font-semibold"
-              style={{ borderRadius: '9999px' }}
-            >
+          <div className="st-actions">
+            <button type="button" onClick={donateWithWompi} disabled={!amountValid || loading} className="btn-neon st-btn-sm disabled:opacity-40">
               {loading ? 'Abriendo Wompi…' : amountValid && amount !== null ? `Donar ${formatCop(amount)} con Wompi` : 'Donar con Wompi'}
             </button>
           </div>
+        </section>
+      </div>
 
-          {/* ─── TRANSPARENCIA ─── */}
-          <div
-            className="hud-panel hud-static px-7 py-6"
-            style={{
-              background: isDark ? 'rgba(37,150,190,0.07)' : 'rgba(37,150,190,0.05)',
-              '--hud-border': 'rgba(37,150,190,0.35)',
-              '--hud-border-hover': 'rgba(37,150,190,0.35)',
-            } as React.CSSProperties}
-          >
-            <p className="font-mono text-[0.625rem] tracking-[0.2em] uppercase mb-2" style={{ color: '#2596be' }}>// transparencia</p>
-            <p className="text-[0.875rem] leading-relaxed" style={{ color: isDark ? '#93B0F0' : '#1A3F96' }}>
-              Las donaciones las recibe {BREB_OWNER} como persona natural para cubrir los costos de RutSeg.
-              Son voluntarias, no dan beneficios dentro de la plataforma (puntos, certificados ni ranking) y no
-              son deducibles de impuestos.
-            </p>
-          </div>
-        </div>
-
-      </main>
-      <Footer />
-    </div>
+      <p className="st-note st-section">
+        <b>Transparencia.</b> Las donaciones las recibe {BREB_OWNER} como persona natural para cubrir los costos de RutSeg.
+        Son voluntarias, no dan beneficios dentro de la plataforma (puntos, certificados ni ranking) y no son deducibles de impuestos.
+      </p>
+    </StudentShell>
   )
 }

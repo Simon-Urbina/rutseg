@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { StudentShell } from './student/ui'
 import PixelHeart from '../components/PixelHeart'
 
 type WompiStatus = 'APPROVED' | 'PENDING' | 'DECLINED' | 'VOIDED' | 'ERROR'
@@ -18,8 +16,6 @@ const MESSAGES: Record<WompiStatus | 'UNKNOWN', { title: string; body: string; o
 }
 
 export default function DonationResultPage() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
   const [params] = useSearchParams()
   const transactionId = params.get('id')
 
@@ -36,52 +32,31 @@ export default function DonationResultPage() {
       .catch(() => setStatus('UNKNOWN'))
   }, [transactionId])
 
-  const textPrimary = isDark ? '#C8D5EE' : '#0A1545'
-  const textSecondary = isDark ? '#7B9FE8' : '#2451C8'
   const msg = status ? MESSAGES[status] : null
 
   return (
-    <div style={{ background: isDark ? '#060D1F' : '#EEF3FC', color: textPrimary }}>
-      <Header />
-      <main id="contenido" tabIndex={-1}>
-        <section className="max-w-2xl mx-auto px-6 py-24 flex flex-col items-center text-center min-h-[70vh]">
-          {!msg ? (
-            <p className="font-mono text-[0.8125rem]" style={{ color: textSecondary }}>Consultando tu donación…</p>
-          ) : (
-            <>
-              <div className="mb-8" style={{ opacity: msg.ok ? 1 : 0.45, filter: msg.ok ? undefined : 'grayscale(0.6)' }}>
-                <PixelHeart size={112} beat={status === 'APPROVED'} />
-              </div>
-              <h1 className="font-display mb-4" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.1 }}>
-                {msg.title}
-              </h1>
-              {status === 'APPROVED' && amountCop !== null && (
-                <p className="font-mono text-[0.9375rem] mb-4" style={{ color: '#FF3D6E' }}>
-                  ${amountCop.toLocaleString('es-CO')} COP
-                </p>
-              )}
-              <p className="text-[1rem] font-light mb-10" style={{ color: textSecondary, lineHeight: 1.65 }}>
-                {msg.body}
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                {!msg.ok && (
-                  <Link to="/donar" className="btn-neon px-6 py-3 text-[0.875rem] font-semibold" style={{ borderRadius: '9999px' }}>
-                    Volver a donaciones
-                  </Link>
-                )}
-                <Link
-                  to="/"
-                  className="px-6 py-3 text-[0.875rem] font-semibold rounded-full border"
-                  style={{ borderColor: isDark ? 'rgba(26,63,150,0.35)' : 'rgba(26,63,150,0.25)', color: textSecondary }}
-                >
-                  Ir al inicio
-                </Link>
-              </div>
-            </>
-          )}
-        </section>
-      </main>
-      <Footer />
-    </div>
+    <StudentShell>
+      <div className="st-narrow mx-auto text-center" role="status" aria-live="polite">
+        {!msg ? (
+          <p className="st-empty">Consultando tu donación…</p>
+        ) : (
+          <>
+            <div className="mb-6 flex justify-center" style={{ opacity: msg.ok ? 1 : 0.45, filter: msg.ok ? undefined : 'grayscale(0.6)' }}>
+              <PixelHeart size={104} beat={status === 'APPROVED'} />
+            </div>
+            <p className="st-kicker">Donaciones</p>
+            <h1 className="st-h1 mx-auto">{msg.title}</h1>
+            {status === 'APPROVED' && amountCop !== null && (
+              <p className="font-mono text-[1rem] mb-3" style={{ color: 'var(--ex-gold)' }}>${amountCop.toLocaleString('es-CO')} COP</p>
+            )}
+            <p className="st-lead mx-auto">{msg.body}</p>
+            <div className="st-actions justify-center">
+              {!msg.ok && <Link to="/donar" className="btn-neon st-btn-sm">Volver a donaciones</Link>}
+              <Link to="/" className="btn-ghost-light st-btn-sm">Ir al inicio</Link>
+            </div>
+          </>
+        )}
+      </div>
+    </StudentShell>
   )
 }
