@@ -130,7 +130,7 @@ RutSeg es gratis, sin publicidad, y lo sostiene una sola persona. Si te sirvió,
 ## Quién lo hace
 
 **Simón Urbina**, estudiante de Ingeniería de Sistemas en Colombia, como proyecto independiente.
-[LinkedIn](https://www.linkedin.com/in/simon-urbina-martinez/) · [Instagram](https://www.instagram.com/simon__urbina/) · [YouTube](https://www.youtube.com/@simon__urbina)
+[LinkedIn](https://www.linkedin.com/in/simon-urbina-martinez/) · [Instagram](https://www.instagram.com/rut__seg/) · [YouTube](https://www.youtube.com/@simon__urbina)
 
 <sub>Gracias a [Josh W. Comeau](https://www.joshwcomeau.com/) por las ideas de las animaciones (*Boop*, *Sparkles*) y los sonidos (*use-sound*).</sub>
 

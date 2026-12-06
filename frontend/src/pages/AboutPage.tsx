@@ -164,8 +164,8 @@ const SOCIAL = [
   },
   {
     label: 'Instagram',
-    handle: '@simon__urbina',
-    href: 'https://www.instagram.com/simon__urbina/',
+    handle: '@rut__seg',
+    href: 'https://www.instagram.com/rut__seg/',
     color: '#c084fc',
     svg: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
