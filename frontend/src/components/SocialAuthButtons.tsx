@@ -39,6 +39,7 @@ export default function SocialAuthButtons() {
     loadGoogleScript()
       .then(() => {
         if (cancelled) return
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- el script de Google no trae tipos
         const google = (window as any).google
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
@@ -50,8 +51,8 @@ export default function SocialAuthButtons() {
                 privacyPolicyVersion: POLICY_VERSION,
               })
               finishAuth(res)
-            } catch (err: any) {
-              setError(err.message ?? 'No se pudo iniciar sesión con Google.')
+            } catch (err) {
+              setError((err as Error).message || 'No se pudo iniciar sesión con Google.')
             }
           },
         })
@@ -77,37 +78,17 @@ export default function SocialAuthButtons() {
 
   if (!GOOGLE_CLIENT_ID) return null
 
-  const lineColor = isDark ? 'rgba(26,63,150,0.3)' : 'rgba(26,63,150,0.2)'
-  const labelColor = isDark ? '#7290DC' : '#3A5FBB'
-
   return (
     <div>
-      <div className="flex items-center gap-3 my-6">
-        <div className="flex-1 h-px" style={{ background: lineColor }} />
-        <span className="font-mono text-[0.625rem] tracking-[0.18em] uppercase" style={{ color: labelColor }}>
-          o continúa con
-        </span>
-        <div className="flex-1 h-px" style={{ background: lineColor }} />
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div ref={googleButtonRef} className="flex justify-center" />
-      </div>
-
-      <p className="text-[0.75rem] mt-3 text-center leading-relaxed" style={{ color: labelColor }}>
-        Al continuar con Google, aceptas nuestra{' '}
-        <Link to="/privacy-policy" target="_blank" className="font-semibold hover:underline" style={{ color: labelColor }}>
-          Política de Privacidad
-        </Link>{' '}
-        y nuestros{' '}
-        <Link to="/terms-of-use" target="_blank" className="font-semibold hover:underline" style={{ color: labelColor }}>
-          Términos de Uso
-        </Link>. Si eres nuevo, te preguntaremos tu edad (RutSeg es para personas de 14 años o más).
+      <p className="au-or"><span>o continúa con</span></p>
+      <div ref={googleButtonRef} className="flex justify-center" />
+      <p className="au-fine">
+        Al continuar con Google, aceptas los{' '}
+        <Link to="/terms-of-use" target="_blank">Términos de uso</Link>{' '}y la{' '}
+        <Link to="/privacy-policy" target="_blank">Política de privacidad</Link>.
+        Si eres nuevo, te preguntaremos tu edad (RutSeg es para personas de 14 años o más).
       </p>
-
-      {error && (
-        <p className="text-[0.8125rem] mt-2 text-center" style={{ color: '#ef4444' }}>{error}</p>
-      )}
+      {error && <p className="st-note mt-3" data-tone="bad" role="alert">{error}</p>}
     </div>
   )
 }
