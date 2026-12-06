@@ -80,16 +80,16 @@ Cada día que practicas ganas XP para tu **racha** y tu **meta diaria**. Cada se
 
 <table>
   <tr>
-    <td align="center"><img src="frontend/public/insignias/webp/liga-ballena-jorobada-superada.webp" width="88" alt=""><br><sub>Ballena jorobada<br>Mar</sub></td>
-    <td align="center"><img src="frontend/public/insignias/webp/liga-cangrejo-azul-superada.webp" width="88" alt=""><br><sub>Cangrejo azul<br>Manglar</sub></td>
-    <td align="center"><img src="frontend/public/insignias/webp/liga-delfin-rosado-superada.webp" width="88" alt=""><br><sub>Delfín rosado<br>Río</sub></td>
-    <td align="center"><img src="frontend/public/insignias/webp/liga-cardenal-guajiro-superada.webp" width="88" alt=""><br><sub>Cardenal guajiro<br>Desierto</sub></td>
-    <td align="center"><img src="frontend/public/insignias/webp/liga-titi-cabeciblanco-superada.webp" width="88" alt=""><br><sub>Tití cabeciblanco<br>Bosque seco</sub></td>
+    <td align="center"><img src="frontend/public/insignias/webp/liga-ballena-jorobada-superada.webp" width="88" alt=""><br><sub>Ballena Jorobada<br>Mar</sub></td>
+    <td align="center"><img src="frontend/public/insignias/webp/liga-cangrejo-azul-superada.webp" width="88" alt=""><br><sub>Cangrejo Azul<br>Manglar</sub></td>
+    <td align="center"><img src="frontend/public/insignias/webp/liga-delfin-rosado-superada.webp" width="88" alt=""><br><sub>Delfín Rosado<br>Río</sub></td>
+    <td align="center"><img src="frontend/public/insignias/webp/liga-cardenal-guajiro-superada.webp" width="88" alt=""><br><sub>Cardenal Guajiro<br>Desierto</sub></td>
+    <td align="center"><img src="frontend/public/insignias/webp/liga-titi-cabeciblanco-superada.webp" width="88" alt=""><br><sub>Tití Cabeciblanco<br>Bosque Seco</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="frontend/public/insignias/webp/liga-chiguiro-superada.webp" width="88" alt=""><br><sub>Chigüiro<br>Llanura</sub></td>
     <td align="center"><img src="frontend/public/insignias/webp/liga-jaguar-superada.webp" width="88" alt=""><br><sub>Jaguar<br>Amazonía</sub></td>
-    <td align="center"><img src="frontend/public/insignias/webp/liga-oso-de-anteojos-superada.webp" width="88" alt=""><br><sub>Oso de anteojos<br>Bosque andino</sub></td>
+    <td align="center"><img src="frontend/public/insignias/webp/liga-oso-de-anteojos-superada.webp" width="88" alt=""><br><sub>Oso de Anteojos<br>Bosque Andino</sub></td>
     <td align="center"><img src="frontend/public/insignias/webp/cima-del-nevado.webp" width="88" alt=""><br><sub>Cóndor<br>Nevado</sub></td>
     <td></td>
   </tr>

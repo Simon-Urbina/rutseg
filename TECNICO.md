@@ -431,12 +431,12 @@ Base URL: `http://localhost:3000`
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| GET | `/api/leagues` | — | Catálogo de las 9 ligas (Ballena jorobada → Cóndor) |
+| GET | `/api/leagues` | — | Catálogo de las 9 ligas (Ballena Jorobada → Cóndor) |
 | GET | `/api/leagues/me` | Bearer | Mi liga, mi grupo de la semana con zonas de ascenso/descenso, historial e insignias |
 | GET | `/api/leagues/me/badges/unseen` | Bearer | Insignias ganadas que todavía no se han celebrado (cierra antes las semanas pendientes) |
 | POST | `/api/leagues/me/badges/seen` | Bearer | Marca insignias como celebradas (`{ "slugs": [...] }`) |
 
-Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas recorren los ambientes naturales de Colombia, del mar a los Andes: Ballena jorobada (Mar), Cangrejo azul (Manglar), Delfín rosado (Río), Cardenal guajiro (Desierto), Tití cabeciblanco (Bosque seco), Chigüiro (Llanura), Jaguar (Amazonía), Oso de anteojos (Bosque andino) y Cóndor (Nevado). Superar cada liga da su insignia; terminar arriba en la Liga Cóndor da *Cima del Nevado*. Página: `/ligas`.
+Cada semana (lunes a domingo, hora de Colombia) los usuarios que ganan XP se agrupan de a 20 por liga. Al cerrar la semana sube el 25 % de arriba (con al menos 50 XP) y baja el 20 % de abajo. El cierre es perezoso: lo hace `close_pending_league_weeks()` la primera vez que alguien entra o gana XP en la semana nueva, así que no necesita un job programado. Las ligas recorren los ambientes naturales de Colombia, del mar a los Andes: Ballena Jorobada (Mar), Cangrejo Azul (Manglar), Delfín Rosado (Río), Cardenal Guajiro (Desierto), Tití Cabeciblanco (Bosque Seco), Chigüiro (Llanura), Jaguar (Amazonía), Oso de Anteojos (Bosque Andino) y Cóndor (Nevado). Superar cada liga da su insignia; terminar arriba en la Liga Cóndor da *Cima del Nevado*. Página: `/ligas`.
 
 **Logros** (11, independientes de las ligas): Primeros pasos (1.ª actividad), Colibrí veloz (5 actividades), Destello dorado (100 % en 5 labs), Constancia (racha de 7 días), Explorador (3 cursos), Resistente (superar una actividad después de varios intentos), Adaptable (5 tipos de actividad), Guardián (10 insignias), Logro especial (un curso al 100 %), Guacharaca madrugadora (aprobar un lab entre las 4:00 y las 7:59) y Mono nocturno (aprobar un lab entre las 22:00 y las 3:59), estos dos en hora de Colombia. Una *actividad* es un lab aprobado o una actividad interactiva lograda.
 

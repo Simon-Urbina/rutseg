@@ -172,8 +172,8 @@ def _sanitize_progress(raw) -> dict | None:
 
 
 _LEAGUES = {
-    "Ballena jorobada", "Cangrejo azul", "Delfín rosado", "Cardenal guajiro", "Tití cabeciblanco",
-    "Chigüiro", "Jaguar", "Oso de anteojos", "Cóndor",
+    "Ballena Jorobada", "Cangrejo Azul", "Delfín Rosado", "Cardenal Guajiro", "Tití Cabeciblanco",
+    "Chigüiro", "Jaguar", "Oso de Anteojos", "Cóndor",
 }
 
 

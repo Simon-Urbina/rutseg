@@ -88,7 +88,7 @@ export class LeagueService {
         category: b.category,
         leagueTier: b.leagueTier,
         earnedAt: b.earnedAt,
-        // Para el mensaje "¡Subiste a la Liga Cangrejo azul!"
+        // Para el mensaje "¡Subiste a la Liga Cangrejo Azul!"
         nextLeague: next ? { tier: next.tier, name: next.name, habitat: next.habitat } : null,
       }
     })

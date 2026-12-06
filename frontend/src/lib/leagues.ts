@@ -5,10 +5,10 @@ export const LEAGUE_ACCENTS: Record<number, string> = {
   2: '#1F9A9A', // Manglar — agua salobre
   3: '#D4608A', // Río — delfín rosado
   4: '#D9822B', // Desierto — arena de La Guajira
-  5: '#A8743A', // Bosque seco — hojarasca
+  5: '#A8743A', // Bosque Seco — hojarasca
   6: '#E0782F', // Llanura — atardecer del llano
   7: '#2E8B57', // Amazonía — verde selva
-  8: '#5B6CC4', // Bosque andino — azul niebla
+  8: '#5B6CC4', // Bosque Andino — azul niebla
   9: '#4F8FD8', // Nevado — azul hielo
 }
 

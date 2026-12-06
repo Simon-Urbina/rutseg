@@ -60,14 +60,14 @@ export interface League {
 }
 
 const LEAGUE_ROWS: Omit<League, 'emblem'>[] = [
-  { animal: 'Ballena jorobada', place: 'Mar', sky: ['#1C78A8', '#0A3B63'] },
-  { animal: 'Cangrejo azul', place: 'Manglar', sky: ['#2E8A6E', '#0F4A3A'] },
-  { animal: 'Delfín rosado', place: 'Río', sky: ['#8A6A45', '#4A3018'] },
-  { animal: 'Cardenal guajiro', place: 'Desierto', sky: ['#B07A30', '#6A3A0C'] },
-  { animal: 'Tití cabeciblanco', place: 'Bosque seco', sky: ['#7A7A32', '#40400E'] },
+  { animal: 'Ballena Jorobada', place: 'Mar', sky: ['#1C78A8', '#0A3B63'] },
+  { animal: 'Cangrejo Azul', place: 'Manglar', sky: ['#2E8A6E', '#0F4A3A'] },
+  { animal: 'Delfín Rosado', place: 'Río', sky: ['#8A6A45', '#4A3018'] },
+  { animal: 'Cardenal Guajiro', place: 'Desierto', sky: ['#B07A30', '#6A3A0C'] },
+  { animal: 'Tití Cabeciblanco', place: 'Bosque Seco', sky: ['#7A7A32', '#40400E'] },
   { animal: 'Chigüiro', place: 'Llanura', sky: ['#9A8426', '#4E4006'] },
   { animal: 'Jaguar', place: 'Amazonía', sky: ['#2E7A3E', '#0E3E18'] },
-  { animal: 'Oso de anteojos', place: 'Bosque andino', sky: ['#4E7A6A', '#1C3A30'] },
+  { animal: 'Oso de Anteojos', place: 'Bosque Andino', sky: ['#4E7A6A', '#1C3A30'] },
   { animal: 'Cóndor', place: 'Nevado', sky: ['#6F88B8', '#2E4470'] },
 ]
 

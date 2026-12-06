@@ -80,7 +80,7 @@ export default function LandingPage() {
             <div className="lp-wrap">
               <h2 id="end-h">Tu ruta empieza en el mar</h2>
               <p className="lp-muted">
-                Crea tu cuenta gratis, haz tu primer lab y entra a la Liga Ballena jorobada esta misma semana.
+                Crea tu cuenta gratis, haz tu primer lab y entra a la Liga Ballena Jorobada esta misma semana.
               </p>
               <div className="lp-cta">
                 <Link to="/register" className="btn-neon">Crear cuenta gratis</Link>

@@ -30,14 +30,14 @@ URL = 'rutseg.vercel.app'
 
 # tier → (nombre, hábitat, insignia, color del hábitat): igual que share.ts y frontend/src/lib/leagues.ts
 LEAGUES = {
-    1: ('Ballena jorobada', 'Mar', 'liga-ballena-jorobada-superada', (77, 163, 232)),
-    2: ('Cangrejo azul', 'Manglar', 'liga-cangrejo-azul-superada', (62, 201, 196)),
-    3: ('Delfín rosado', 'Río', 'liga-delfin-rosado-superada', (240, 136, 176)),
-    4: ('Cardenal guajiro', 'Desierto', 'liga-cardenal-guajiro-superada', (245, 166, 90)),
-    5: ('Tití cabeciblanco', 'Bosque seco', 'liga-titi-cabeciblanco-superada', (214, 164, 104)),
+    1: ('Ballena Jorobada', 'Mar', 'liga-ballena-jorobada-superada', (77, 163, 232)),
+    2: ('Cangrejo Azul', 'Manglar', 'liga-cangrejo-azul-superada', (62, 201, 196)),
+    3: ('Delfín Rosado', 'Río', 'liga-delfin-rosado-superada', (240, 136, 176)),
+    4: ('Cardenal Guajiro', 'Desierto', 'liga-cardenal-guajiro-superada', (245, 166, 90)),
+    5: ('Tití Cabeciblanco', 'Bosque Seco', 'liga-titi-cabeciblanco-superada', (214, 164, 104)),
     6: ('Chigüiro', 'Llanura', 'liga-chiguiro-superada', (247, 158, 92)),
     7: ('Jaguar', 'Amazonía', 'liga-jaguar-superada', (88, 196, 128)),
-    8: ('Oso de anteojos', 'Bosque andino', 'liga-oso-de-anteojos-superada', (150, 164, 240)),
+    8: ('Oso de Anteojos', 'Bosque Andino', 'liga-oso-de-anteojos-superada', (150, 164, 240)),
     9: ('Cóndor', 'Nevado', 'cima-del-nevado', (140, 190, 245)),
 }
 

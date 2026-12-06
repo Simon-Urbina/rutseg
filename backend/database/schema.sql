@@ -864,10 +864,10 @@ CREATE TABLE IF NOT EXISTS leagues (
 
 INSERT INTO leagues (tier, slug, name, habitat, description) VALUES
   (1, 'llanura-chiguiro',               'Chigüiro',        'Llanura',          'El inicio de la Ruta, en la sabana de los Llanos. El chigüiro, el roedor más grande del mundo, avanza tranquilo pero nunca se detiene.'),
-  (2, 'manglar-cangrejo-azul',          'Cangrejo azul',   'Manglar',          'Entre raíces y agua salada. El cangrejo azul se mueve de lado, pero siempre encuentra el camino.'),
+  (2, 'manglar-cangrejo-azul',          'Cangrejo Azul',   'Manglar',          'Entre raíces y agua salada. El cangrejo azul se mueve de lado, pero siempre encuentra el camino.'),
   (3, 'selva-guacamaya',                'Guacamaya',       'Selva',            'La selva húmeda, ruidosa y llena de vida. La guacamaya se hace notar y no le teme a las alturas.'),
   (4, 'cafetal-colibri',                'Colibrí',         'Cafetal',          'Las laderas del Eje Cafetero. El colibrí es pequeño, pero bate las alas hasta 80 veces por segundo.'),
-  (5, 'bosque-de-niebla-oso-de-anteojos','Oso de anteojos','Bosque de niebla', 'Bosques andinos cubiertos de musgo y neblina. El oso de anteojos, el único oso de Suramérica, conoce cada sendero.'),
+  (5, 'bosque-de-niebla-oso-de-anteojos','Oso de Anteojos','Bosque de niebla', 'Bosques andinos cubiertos de musgo y neblina. El oso de anteojos, el único oso de Suramérica, conoce cada sendero.'),
   (6, 'paramo-frailejon',               'Frailejón',       'Páramo',           'Sobre los 3.000 metros. El frailejón crece apenas un centímetro al año y produce el agua de medio país: paciencia pura.'),
   (7, 'nevado-condor',                  'Cóndor',          'Nevado',           'La cima de la Ruta. El cóndor de los Andes vuela más alto que nadie.')
 ON CONFLICT (tier) DO UPDATE SET
@@ -912,10 +912,10 @@ CREATE TABLE IF NOT EXISTS badges (
 
 INSERT INTO badges (slug, name, description, league_tier, sort_order) VALUES
   ('liga-chiguiro-superada',        'Liga Chigüiro superada',        'Dejaste la Llanura y llegaste al Manglar.',                 1, 1),
-  ('liga-cangrejo-azul-superada',   'Liga Cangrejo azul superada',   'Saliste del Manglar y entraste a la Selva.',                 2, 2),
+  ('liga-cangrejo-azul-superada',   'Liga Cangrejo Azul superada',   'Saliste del Manglar y entraste a la Selva.',                 2, 2),
   ('liga-guacamaya-superada',       'Liga Guacamaya superada',       'Cruzaste la Selva y subiste al Cafetal.',                    3, 3),
   ('liga-colibri-superada',         'Liga Colibrí superada',         'Dejaste el Cafetal y entraste al Bosque de niebla.',         4, 4),
-  ('liga-oso-de-anteojos-superada', 'Liga Oso de anteojos superada', 'Atravesaste el Bosque de niebla y llegaste al Páramo.',       5, 5),
+  ('liga-oso-de-anteojos-superada', 'Liga Oso de Anteojos superada', 'Atravesaste el Bosque de niebla y llegaste al Páramo.',       5, 5),
   ('liga-frailejon-superada',       'Liga Frailejón superada',       'Superaste el Páramo y llegaste al Nevado.',                  6, 6),
   ('cima-del-nevado',               'Cima del Nevado',               'Terminaste una semana entre los mejores de la Liga Cóndor.', 7, 7)
 ON CONFLICT (slug) DO UPDATE SET
@@ -1492,28 +1492,28 @@ ALTER TABLE leagues ADD CONSTRAINT leagues_tier_check CHECK (tier BETWEEN 1 AND 
 UPDATE leagues SET slug = 'tmp-' || tier WHERE slug NOT LIKE 'tmp-%';
 
 INSERT INTO leagues (tier, slug, name, habitat, description) VALUES
-  (1, 'mar-ballena-jorobada',          'Ballena jorobada',  'Mar',           'El inicio de la Ruta, en el océano. Cada año la ballena jorobada viaja miles de kilómetros hasta las costas de Colombia: todo gran recorrido empieza con el primer salto.'),
-  (2, 'manglar-cangrejo-azul',         'Cangrejo azul',     'Manglar',       'Donde se encuentran la tierra y el agua. El cangrejo azul se mueve de lado, pero siempre encuentra el camino.'),
-  (3, 'rio-delfin-rosado',             'Delfín rosado',     'Río',           'Los ríos conectan territorios. El delfín rosado navega el Amazonas y el Orinoco guiándose por el eco.'),
-  (4, 'desierto-cardenal-guajiro',     'Cardenal guajiro',  'Desierto',      'Los paisajes áridos de La Guajira. El cardenal guajiro pone el rojo entre cactus, viento y arena.'),
-  (5, 'bosque-seco-titi-cabeciblanco', 'Tití cabeciblanco', 'Bosque seco',   'El bosque seco del Caribe, uno de los ecosistemas más amenazados del país. El tití cabeciblanco solo vive en Colombia.'),
+  (1, 'mar-ballena-jorobada',          'Ballena Jorobada',  'Mar',           'El inicio de la Ruta, en el océano. Cada año la ballena jorobada viaja miles de kilómetros hasta las costas de Colombia: todo gran recorrido empieza con el primer salto.'),
+  (2, 'manglar-cangrejo-azul',         'Cangrejo Azul',     'Manglar',       'Donde se encuentran la tierra y el agua. El cangrejo azul se mueve de lado, pero siempre encuentra el camino.'),
+  (3, 'rio-delfin-rosado',             'Delfín Rosado',     'Río',           'Los ríos conectan territorios. El delfín rosado navega el Amazonas y el Orinoco guiándose por el eco.'),
+  (4, 'desierto-cardenal-guajiro',     'Cardenal Guajiro',  'Desierto',      'Los paisajes áridos de La Guajira. El cardenal guajiro pone el rojo entre cactus, viento y arena.'),
+  (5, 'bosque-seco-titi-cabeciblanco', 'Tití Cabeciblanco', 'Bosque Seco',   'El bosque seco del Caribe, uno de los ecosistemas más amenazados del país. El tití cabeciblanco solo vive en Colombia.'),
   (6, 'llanura-chiguiro',              'Chigüiro',          'Llanura',       'La sabana de los Llanos. El chigüiro, el roedor más grande del mundo, avanza tranquilo pero nunca se detiene.'),
   (7, 'amazonia-jaguar',               'Jaguar',            'Amazonía',      'El corazón salvaje de la selva. El jaguar no se apura: observa, espera y acierta.'),
-  (8, 'bosque-andino-oso-de-anteojos', 'Oso de anteojos',   'Bosque andino', 'Bosques andinos cubiertos de musgo y neblina. El oso de anteojos, el único oso de Suramérica, es el guardián de los Andes.'),
+  (8, 'bosque-andino-oso-de-anteojos', 'Oso de Anteojos',   'Bosque Andino', 'Bosques andinos cubiertos de musgo y neblina. El oso de anteojos, el único oso de Suramérica, es el guardián de los Andes.'),
   (9, 'nevado-condor',                 'Cóndor',            'Nevado',        'La cima de la Ruta. El cóndor de los Andes, símbolo de libertad, vuela sobre todos los paisajes que cruzaste.')
 ON CONFLICT (tier) DO UPDATE SET
   slug = EXCLUDED.slug, name = EXCLUDED.name, habitat = EXCLUDED.habitat, description = EXCLUDED.description;
 
 -- ── 2. Catálogo de insignias ────────────────────────────────────────────────
 INSERT INTO badges (slug, name, description, league_tier, sort_order, category) VALUES
-  ('liga-ballena-jorobada-superada',  'Liga Ballena jorobada superada',  'Dejaste el Mar y llegaste al Manglar.',                        1, 1, 'liga'),
-  ('liga-cangrejo-azul-superada',     'Liga Cangrejo azul superada',     'Saliste del Manglar y seguiste el Río.',                       2, 2, 'liga'),
-  ('liga-delfin-rosado-superada',     'Liga Delfín rosado superada',     'Remontaste el Río y llegaste al Desierto.',                    3, 3, 'liga'),
-  ('liga-cardenal-guajiro-superada',  'Liga Cardenal guajiro superada',  'Cruzaste el Desierto y entraste al Bosque seco.',              4, 4, 'liga'),
-  ('liga-titi-cabeciblanco-superada', 'Liga Tití cabeciblanco superada', 'Dejaste el Bosque seco y bajaste a la Llanura.',              5, 5, 'liga'),
+  ('liga-ballena-jorobada-superada',  'Liga Ballena Jorobada superada',  'Dejaste el Mar y llegaste al Manglar.',                        1, 1, 'liga'),
+  ('liga-cangrejo-azul-superada',     'Liga Cangrejo Azul superada',     'Saliste del Manglar y seguiste el Río.',                       2, 2, 'liga'),
+  ('liga-delfin-rosado-superada',     'Liga Delfín Rosado superada',     'Remontaste el Río y llegaste al Desierto.',                    3, 3, 'liga'),
+  ('liga-cardenal-guajiro-superada',  'Liga Cardenal Guajiro superada',  'Cruzaste el Desierto y entraste al Bosque Seco.',              4, 4, 'liga'),
+  ('liga-titi-cabeciblanco-superada', 'Liga Tití Cabeciblanco superada', 'Dejaste el Bosque Seco y bajaste a la Llanura.',              5, 5, 'liga'),
   ('liga-chiguiro-superada',          'Liga Chigüiro superada',          'Atravesaste la Llanura y llegaste a la Amazonía.',             6, 6, 'liga'),
-  ('liga-jaguar-superada',            'Liga Jaguar superada',            'Saliste de la Amazonía y subiste al Bosque andino.',           7, 7, 'liga'),
-  ('liga-oso-de-anteojos-superada',   'Liga Oso de anteojos superada',   'Atravesaste el Bosque andino y llegaste al Nevado.',           8, 8, 'liga'),
+  ('liga-jaguar-superada',            'Liga Jaguar superada',            'Saliste de la Amazonía y subiste al Bosque Andino.',           7, 7, 'liga'),
+  ('liga-oso-de-anteojos-superada',   'Liga Oso de Anteojos superada',   'Atravesaste el Bosque Andino y llegaste al Nevado.',           8, 8, 'liga'),
   ('cima-del-nevado',                 'Cima del Nevado',                 'Terminaste una semana entre los mejores de la Liga Cóndor: llegaste a la cima de la Ruta.', 9, 9, 'liga'),
   ('primeros-pasos',  'Primeros pasos',  'Completaste tu primera actividad.',                                  NULL, 101, 'logro'),
   ('colibri-veloz',   'Colibrí veloz',   'Completaste 5 actividades.',                                         NULL, 102, 'logro'),
