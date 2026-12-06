@@ -1,48 +1,51 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import A11yProfileSync from './components/A11yProfileSync'
 import ConsentGate from './components/ConsentGate'
 import LandingPage from './pages/LandingPage'
-import CatalogPage from './pages/CatalogPage'
-import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
-import ForgotPasswordPage from './pages/ForgotPasswordPage'
-import ResetPasswordPage from './pages/ResetPasswordPage'
-import DashboardPage from './pages/DashboardPage'
-import CoursePage from './pages/CoursePage'
-import LabPage from './pages/LabPage'
-import PublicProfilePage from './pages/PublicProfilePage'
-import VerifyCertificatePage from './pages/VerifyCertificatePage'
-import AboutPage from './pages/AboutPage'
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
-import TermsOfUsePage from './pages/TermsOfUsePage'
-import AccessibilityPage from './pages/AccessibilityPage'
-import ForumPage from './pages/ForumPage'
-import DonatePage from './pages/DonatePage'
-import DonationResultPage from './pages/DonationResultPage'
-import TrialLabPage from './pages/TrialLabPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ChatWidget from './components/ChatWidget'
 import CookieBanner from './components/CookieBanner'
 import AdsLoader from './components/AdsLoader'
-import AdminDashboardPage from './pages/admin/AdminDashboardPage'
-import AdminCoursesPage from './pages/admin/AdminCoursesPage'
-import AdminCourseDetailPage from './pages/admin/AdminCourseDetailPage'
-import AdminModuleDetailPage from './pages/admin/AdminModuleDetailPage'
-import AdminLabEditorPage from './pages/admin/AdminLabEditorPage'
-import AdminUsersPage from './pages/admin/AdminUsersPage'
-import AdminUserDetailPage from './pages/admin/AdminUserDetailPage'
-import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage'
-import WelcomeSurveyPage from './pages/WelcomeSurveyPage'
-import UnsubscribePage from './pages/UnsubscribePage'
-import AdminFunnelPage from './pages/admin/AdminFunnelPage'
-import AdminForumPage from './pages/admin/AdminForumPage'
-import AdminAccessibilityPage from './pages/admin/AdminAccessibilityPage'
-import LeaguePage from './pages/LeaguePage'
 import BadgeCelebration from './components/BadgeCelebration'
+
+// Las páginas se cargan por partes (code splitting): la portada y el 404 van en el paquete inicial;
+// el resto se descarga al abrirlas. Así la primera carga baja mucho (Lighthouse, prueba del 2026-12-05).
+const CatalogPage = lazy(() => import('./pages/CatalogPage'))
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage'))
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'))
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const CoursePage = lazy(() => import('./pages/CoursePage'))
+const LabPage = lazy(() => import('./pages/LabPage'))
+const PublicProfilePage = lazy(() => import('./pages/PublicProfilePage'))
+const VerifyCertificatePage = lazy(() => import('./pages/VerifyCertificatePage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
+const TermsOfUsePage = lazy(() => import('./pages/TermsOfUsePage'))
+const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
+const ForumPage = lazy(() => import('./pages/ForumPage'))
+const DonatePage = lazy(() => import('./pages/DonatePage'))
+const DonationResultPage = lazy(() => import('./pages/DonationResultPage'))
+const TrialLabPage = lazy(() => import('./pages/TrialLabPage'))
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'))
+const AdminCoursesPage = lazy(() => import('./pages/admin/AdminCoursesPage'))
+const AdminCourseDetailPage = lazy(() => import('./pages/admin/AdminCourseDetailPage'))
+const AdminModuleDetailPage = lazy(() => import('./pages/admin/AdminModuleDetailPage'))
+const AdminLabEditorPage = lazy(() => import('./pages/admin/AdminLabEditorPage'))
+const AdminUsersPage = lazy(() => import('./pages/admin/AdminUsersPage'))
+const AdminUserDetailPage = lazy(() => import('./pages/admin/AdminUserDetailPage'))
+const AdminAnalyticsPage = lazy(() => import('./pages/admin/AdminAnalyticsPage'))
+const WelcomeSurveyPage = lazy(() => import('./pages/WelcomeSurveyPage'))
+const UnsubscribePage = lazy(() => import('./pages/UnsubscribePage'))
+const AdminFunnelPage = lazy(() => import('./pages/admin/AdminFunnelPage'))
+const AdminForumPage = lazy(() => import('./pages/admin/AdminForumPage'))
+const AdminAccessibilityPage = lazy(() => import('./pages/admin/AdminAccessibilityPage'))
+const LeaguePage = lazy(() => import('./pages/LeaguePage'))
 
 // /aprende/** son HTML estáticos (build_seo.py). Si un enlace de la SPA o de Uchi lleva
 // ahí, se recarga una vez para que el servidor entregue el archivo; si aun así cae en la
@@ -116,6 +119,7 @@ function AppShell() {
         Saltar al contenido
       </a>
       <ScrollToTop />
+      <Suspense fallback={<PageLoading />}>
       <Routes>
         {/* Public landing */}
         <Route path="/" element={<LandingPage />} />
@@ -200,12 +204,22 @@ function AppShell() {
         {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
       <ChatWidget />
       <BadgeCelebration />
       <A11yProfileSync />
       <ConsentGate />
       <CookieBanner />
       <AdsLoader />
+    </div>
+  )
+}
+
+/** Mientras llega el código de una página: un aviso discreto, sin saltos de diseño. */
+function PageLoading() {
+  return (
+    <div role="status" style={{ minHeight: '60vh', display: 'grid', placeItems: 'center', color: 'var(--ex-muted, #9FB2E2)', fontSize: '.95rem' }}>
+      Cargando…
     </div>
   )
 }
