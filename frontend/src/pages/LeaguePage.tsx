@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { OUTCOME_LABELS, LEAGUE_EMBLEMS, badgeImage } from '../lib/leagues'
@@ -8,7 +8,7 @@ import { plural } from './student/labels'
 import './student/leagues.css'
 
 interface League { tier: number; slug: string; name: string; habitat: string; description: string }
-interface Standing { position: number; username: string; weeklyXp: number; isMe: boolean; zone: 'up' | 'down' | null }
+interface Standing { position: number; username: string; avatarUrl?: string | null; weeklyXp: number; isMe: boolean; zone: 'up' | 'down' | null }
 interface Badge { slug: string; name: string; description: string; leagueTier: number | null; category: 'liga' | 'logro'; earnedAt: string | null }
 interface HistoryRow { weekStart: string; tier: number; weeklyXp: number | null; finalPosition: number | null; outcome: string | null }
 interface MyLeague {
@@ -98,30 +98,7 @@ export default function LeaguePage() {
           </p>
 
           {data.joined ? (
-            <div className="lg-table-wrap" tabIndex={0} role="region" aria-labelledby="grupo-h">
-              <table className="lg-table">
-                <caption className="sr-only">Tu grupo de la Liga {current.name}: puesto, persona y XP de la semana</caption>
-                <thead>
-                  <tr><th scope="col">Puesto</th><th scope="col">Persona</th><th scope="col" className="text-right">XP de la semana</th></tr>
-                </thead>
-                <tbody>
-                  {data.standings.map(s => (
-                    <tr key={s.username} className={`${s.zone ? `is-${s.zone}` : ''}${s.isMe ? ' is-me' : ''}`}>
-                      <td>
-                        <span className="lg-pos">{s.position}</span>
-                        {s.zone === 'up' && <span className="lg-zone is-up">▲<span className="lg-zone-word"> sube</span></span>}
-                        {s.zone === 'down' && <span className="lg-zone is-down">▼<span className="lg-zone-word"> baja</span></span>}
-                      </td>
-                      <td>
-                        <Link to={`/u/${s.username}`} className="st-link">{s.username}</Link>
-                        {s.isMe && <span className="lg-me"> (tú)</span>}
-                      </td>
-                      <td className="text-right tabular-nums">{s.weeklyXp.toLocaleString('es-CO')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <GroupList standings={data.standings} leagueName={current.name} />
           ) : (
             <p className="st-note">
               Todavía no entras a la liga de esta semana. Gana tu primer XP (envía un quiz, resuelve una actividad o aprueba un lab) y te
@@ -169,6 +146,53 @@ export default function LeaguePage() {
         </section>
       )}
     </StudentShell>
+  )
+}
+
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+const MEDALS = ['oro', 'plata', 'bronce']
+/** Color de las iniciales cuando no hay foto: siempre el mismo para la misma persona. */
+const AVATAR_TONES = ['#2451C8', '#1F9A9A', '#D4608A', '#D9822B', '#2E8B57', '#5B6CC4', '#B0477A', '#0F7C9C']
+const toneFor = (name: string) => AVATAR_TONES[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % AVATAR_TONES.length]
+
+function GroupAvatar({ s }: { s: Standing }) {
+  const [failed, setFailed] = useState(false)
+  if (s.avatarUrl && !failed) {
+    return <img src={`${API_BASE}${s.avatarUrl}`} alt="" width={48} height={48} loading="lazy" decoding="async" className="lg-avatar" onError={() => setFailed(true)} />
+  }
+  return <span className="lg-avatar lg-avatar-initials" aria-hidden="true" style={{ background: toneFor(s.username) }}>{s.username.slice(0, 2).toUpperCase()}</span>
+}
+
+/** Tu grupo como lista (estilo de las ligas de las apps de idiomas): medalla o puesto, foto, nombre y XP,
+ * con separadores de la zona de subida y de la de bajada. */
+function GroupList({ standings, leagueName }: { standings: Standing[]; leagueName: string }) {
+  const lastUp = standings.reduce((acc, s, i) => (s.zone === 'up' ? i : acc), -1)
+  const firstDown = standings.findIndex(s => s.zone === 'down')
+  return (
+    <div className="lg-list-wrap" tabIndex={0} role="region" aria-label={`Tu grupo de la Liga ${leagueName}`}>
+      <ol className="lg-list">
+        {standings.map((s, i) => (
+          <Fragment key={s.username}>
+            {i === firstDown && <li className="lg-divider is-down" aria-hidden="true"><span>▼ Zona de bajada</span></li>}
+            <li className={`lg-row${s.isMe ? ' is-me' : ''}${s.zone ? ` is-${s.zone}` : ''}`}>
+              <span className={`lg-rank${s.position <= 3 ? ` is-medal is-${MEDALS[s.position - 1]}` : ''}`} aria-label={`Puesto ${s.position}`}>{s.position}</span>
+              <GroupAvatar s={s} />
+              <span className="lg-who">
+                <Link to={`/u/${s.username}`} className="lg-name">{s.username}</Link>
+                {(s.isMe || s.zone) && (
+                  <small>
+                    {s.isMe ? 'Tú' : ''}{s.isMe && s.zone ? ' · ' : ''}
+                    {s.zone === 'up' ? 'sube de liga' : s.zone === 'down' ? 'baja de liga' : ''}
+                  </small>
+                )}
+              </span>
+              <span className="lg-xp"><b>{s.weeklyXp.toLocaleString('es-CO')}</b> XP</span>
+            </li>
+            {i === lastUp && i < standings.length - 1 && <li className="lg-divider is-up" aria-hidden="true"><span>▲ Zona de subida</span></li>}
+          </Fragment>
+        ))}
+      </ol>
+    </div>
   )
 }
 

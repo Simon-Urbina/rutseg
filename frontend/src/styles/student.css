@@ -3,7 +3,7 @@
 /* En la capa "components" de Tailwind: así las clases utilitarias (mt-5, mb-0…) ganan sobre estas. */
 @layer components {
 .st { background: var(--ex-bg); color: var(--ex-text); min-height: 100vh; }
-.st-main { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 5rem; }
+.st-main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
 @media (min-width: 640px) { .st-main { padding: 2.5rem 2rem 6rem; } }
 .st-muted { color: var(--ex-muted); }
 .st a.st-link, .st .st-link { color: var(--ex-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ex-text) 40%, transparent); }
