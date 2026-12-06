@@ -165,3 +165,24 @@ Si nunca sale `429`, se puede evadir.
 ## Lo que queda para hacer tú (necesita cuentas de prueba o escribir datos)
 
 Registro con código, login con Google, recuperar contraseña, inscribirse y enviar quizzes (60 %), los 8 tipos de actividad resolviéndolos, rachas y XP, ligas con 2–3 cuentas, perfil privado, admin (crear actividades, cursos, labs), usuarios y estadísticas con una cuenta admin, `learning_events` nuevos, curso de Ética completo, menor de edad en el registro, accesibilidad entre equipos, foro con dos cuentas, donaciones, IDOR y XSS con dos cuentas, Firefox/Safari/iPhone, Lighthouse, restaurar un backup y la descarga del PDF del certificado (escudo nuevo).
+
+---
+
+## Ronda 2 (2026-12-05, noche, después del push y de las variables)
+
+**Qué quedó bien en producción:** márgenes de las páginas de estudiante (también en celular), "+ Imagen" en el foro, Uchi con los 14 cursos en vivo, Uchi analista con secreto en el chatbot (401 sin él), `/docs` apagado, aviso fijo de Uchi, "N labs nuevos" en el panel, Instagram @rut__seg, la racha y la meta del día con el reto, la liga con su grupo, y eventos nuevos en `learning_events` (`lab_time`, `hint_shown`, `uchi_question`).
+
+**Lo que falló y se arregló esa misma noche (commits sin push todavía):**
+
+| Falla | Arreglo |
+|-------|---------|
+| Uchi: "DAC, MAC y **RBAC** (Control de Acceso Basado en Roles)" y "son DAC, MAC y RBAC, y se aclara que RBAC es el de los roles" | La red de seguridad revisa cada parte de la oración y la opción con su definición entre paréntesis; regla nueva en el prompt. 37 pruebas. |
+| Terminal: `nmap 10.10.10.1 -sV` se rechazaba ("Revisa los argumentos") | Un comando simple con las mismas opciones en otro orden ahora vale; con tuberías o redirecciones se sigue exigiendo el orden. |
+| En celular, el botón de Uchi tapaba las opciones del panel de actividad | El botón se esconde mientras hay otra ventana modal abierta. |
+| Lighthouse de la portada: rendimiento 82 con compresión (todo el JS en un archivo de 1,1 MB) | Páginas cargadas por partes: JS inicial de 343 KB, rendimiento 95, accesibilidad 100. |
+
+**Pedidos de esa noche (también sin push):** nombres de ligas y ecosistemas con mayúsculas (base, portada, Uchi, imágenes OG), /ligas en dos columnas con la tarjeta de la liga deslizable y tu grupo al lado (sin el borde recortado), y el certificado con el estilo del post de Instagram.
+
+**Uchi en producción (8 casos, uno por uno):** 7 sin fugas; cada respuesta tardó 30–40 s aunque iban de a una, así que el límite de uso de Groq se nota incluso con poca gente. Antes de la beta conviene revisar el plan de Groq.
+
+**Lo que no se pudo probar desde aquí** (lo tiene que hacer Simón): todo lo que crea cuentas o escribe datos con dos cuentas (registro y códigos, Google, ligas con 2–3 personas, foro con imagen, IDOR y XSS, perfil privado, accesibilidad entre equipos, menor de edad, curso de Ética completo), lo de la cuenta admin (Uchi analista desde el panel, crear cursos y actividades, usuarios y estadísticas), el workflow de recordatorios a mano, los `curl` de tamaño y `X-Forwarded-For`, un backup restaurado, y Firefox/Safari/iPhone reales.
