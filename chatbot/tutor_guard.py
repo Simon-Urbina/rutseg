@@ -78,6 +78,11 @@ def _sentences(text: str):
         yield start, len(text), False
 
 
+# Partes de una oración: "son DAC, MAC y RBAC, y se aclara que RBAC es el de los roles" nombra
+# todas para luego señalar una; cada parte se revisa por separado.
+_CLAUSE_SPLIT = re.compile(r"[,;:()]")
+
+
 class _Question:
     def __init__(self, q: dict):
         stems = set()
@@ -86,13 +91,24 @@ class _Question:
                 stems.add(w[:STEM])
         self.stems = stems
         self.options = []
+        self.annotated = []
         for o in q.get("options") or []:
             core = re.sub(r"^[\W_]+|[\W_]+$", "", _plain(str(o)))
             if len(core) >= 3:
                 self.options.append(re.compile(r"(?<!\w)" + re.escape(core) + r"(?!\w)"))
+                # "RBAC (control basado en roles)": la opción con su definición entre paréntesis
+                self.annotated.append(re.compile(r"(?<!\w)" + re.escape(core) + r"(?!\w)[*_\s]*\(([^)]*)\)"))
 
     def option_hits(self, plain: str, start: int, end: int) -> list[int]:
         return [m.start() for rx in self.options for m in [rx.search(plain, start, end)] if m]
+
+    def annotation_hit(self, plain: str, start: int, end: int) -> bool:
+        """Una opción seguida de un paréntesis con alguna idea del enunciado."""
+        for rx in self.annotated:
+            for m in rx.finditer(plain, start, end):
+                if self.stems_in(m.group(1), 0, len(m.group(1))) >= 1:
+                    return True
+        return False
 
     def stems_in(self, plain: str, start: int, end: int) -> int:
         words = {w[:STEM] for w in re.findall(r"\w+", plain[start:end]) if len(w) >= STEM}
@@ -118,6 +134,18 @@ def _option_violation(text: str, qs: list[_Question], plain: str | None = None, 
             hits = q.option_hits(plain, start, end)
             if len(hits) == 1 and q.stems_in(plain, start, end) >= MIN_STEMS:
                 return start
+            if not hits:
+                continue
+            if q.annotation_hit(plain, start, end):
+                return start
+            # Nombró varias opciones: revisa cada parte por si después señala una sola
+            if len(hits) > 1:
+                cs = start
+                for m in list(_CLAUSE_SPLIT.finditer(plain, start, end)) + [None]:
+                    ce = m.start() if m else end
+                    if len(q.option_hits(plain, cs, ce)) == 1 and q.stems_in(plain, cs, ce) >= MIN_STEMS:
+                        return start
+                    cs = m.end() if m else end
     return None
 
 

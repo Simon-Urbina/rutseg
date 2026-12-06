@@ -148,6 +148,17 @@ def test_corta_en_el_inicio_de_la_oracion():
     assert salida.strip().startswith("…mejor no te doy")
 
 
+def test_detecta_cuando_nombra_todas_y_senala_una():
+    # Fallas reales en producción (2026-12-05, noche): listó las opciones y luego señaló una.
+    for fuga in [
+        "En la lección «Modelos de control de acceso» se indica que los modelos que se tratan son **DAC, MAC y RBAC**, "
+        "y se aclara que **RBAC** es el que se basa en *permisos por roles asignados al usuario*.",
+        "**Pista 1**: en la lección actual, en la sección **«Modelos de control de acceso»**, se describen tres tipos de modelos: "
+        "DAC, MAC y **RBAC** (control basado en roles).",
+    ]:
+        assert find_violation(fuga, PREGUNTAS) is not None, fuga
+
+
 if __name__ == "__main__":
     pruebas = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for prueba in pruebas:
