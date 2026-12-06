@@ -28,7 +28,7 @@ Los números de sección son también el prefijo de los commits (`02 Fase - …`
 | 7 | OWASP visible (§7) | ✅ Hecho | Revisión anual (próximo Top 10 hacia 2029) |
 | 8 | Foro (§8) | ✅ Casi todo | Revisar si hace falta más anidación o más de 2000 caracteres |
 | 9 | Logo (§9) | ✅ Hecho | Usarlo en redes y en la ponencia |
-| 10 | Crecimiento (§10) | 🟡 Avanzado | Video nuevo con todas las pantallas (guion sin abusar de "sumercé"), notificaciones push (la app ya se instala), CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
+| 10 | Crecimiento (§10) | 🟡 Avanzado | Video nuevo con todas las pantallas (guion sin abusar de "sumercé") y el vertical de Uchi, notificaciones push (la app ya se instala), CTF mensual, referidos; pedir la indexación en Search Console cuando se libere la cuota |
 | 11 | Frontend claro y accesible (§11) | 🟡 Casi | Todas las páginas tienen el estilo nuevo (las últimas, el 2026-12-05: sueltas, acceso y foro). Queda la prueba con NVDA, TalkBack y personas, que va al final |
 | 12 | Donaciones con PayPal (§12) | ⬜ Pendiente | Elegir el tipo de integración |
 | 13 | Políticas de privacidad y de uso (§13) | 🟡 v2.0 publicada | Revisión legal, borrar la cuenta uno mismo y fuentes sin Google |
@@ -379,6 +379,7 @@ Ideas de series: "Hackeo en 60 segundos" con la terminal de RutSeg; "¿Encuentra
   - **Guion nuevo** (escaleta por escenas con su captura, diálogo entre Vale y Uchi y subtítulos). Tono: que se sienta boyacense y colombiano, pero **sin abusar de "sumercé"** (en el primero fue excesivo; máximo una vez, o ninguna). Usar más bien expresiones como "chévere", "bacano", "qué nota", "de una", "listo pues".
   - Voces con ElevenLabs (Lina para Vale y Alejo para Uchi, como en el primero), montaje con las capturas (zoom en el editor, no animarlas con IA porque deforma el texto) y el aviso de "datos de demostración" al final.
   - De paso, borrar `Claude outputs/video-rutseg/_temp_rutseg_src.tgz`, que quedó del primero.
+- [ ] **Video vertical «Uchi te vio sin practicar»** (planeado el 2026-12-05; plan, referencias y guion en el doc *Video vertical de RutSeg — plan y referencias*: https://claude.ai/artifact/TLFKTGkxgVuXpHJrCQA5Vt). Sketch de 30 s en 9:16 al estilo de Duolingo: Uchi "amenaza" con humor a Vale por la racha y de paso se ve el panel, un lab, la pista, la racha, Ligas y el certificado; cierra con `rutseg.vercel.app/demo`. Mismo archivo para TikTok, Reels y Shorts, con un enlace `?ref=` por red, tres ganchos para probar y sin "hackear" en el texto. Después, la serie semanal "¿Ves el fallo?" con la actividad de revisar código.
 
 <details>
 <summary>Hecho</summary>
