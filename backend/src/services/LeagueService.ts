@@ -1,3 +1,4 @@
+import { avatarPath } from '../utils/avatars.js'
 import { LeagueDAO, type League } from '../daos/LeagueDAO.js'
 import { BadRequestError } from '../utils/errors.js'
 
@@ -36,6 +37,7 @@ export class LeagueService {
     let standings: {
       position: number
       username: string
+      avatarUrl: string | null
       weeklyXp: number
       isMe: boolean
       zone: 'up' | 'down' | null
@@ -46,6 +48,7 @@ export class LeagueService {
       standings = rows.map(r => ({
         position: r.position,
         username: r.username,
+        avatarUrl: r.hasAvatar ? avatarPath(r.username, r.avatarVersion) : null,
         weeklyXp: r.weeklyXp,
         isMe: r.userId === userId,
         zone:

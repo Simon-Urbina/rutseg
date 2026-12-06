@@ -65,6 +65,15 @@ export class UserController {
     return c.json(await UserService.getPublicProfile(username, viewer?.id))
   }
 
+  static async getAvatar(c: Context) {
+    const thumb = await UserService.getAvatarThumb(c.req.param('username') ?? '')
+    return c.body(new Uint8Array(thumb), 200, {
+      'Content-Type': 'image/webp',
+      // La URL lleva ?v=<versión>: si cambia la foto cambia la URL, así que se puede guardar un día
+      'Cache-Control': 'public, max-age=86400',
+    })
+  }
+
   static async getRanking(c: Context) {
     const page = Math.max(1, Number(c.req.query('page') ?? 1))
     const limit = Math.min(100, Math.max(1, Number(c.req.query('limit') ?? 20)))

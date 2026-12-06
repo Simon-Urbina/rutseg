@@ -13,6 +13,10 @@ export interface StandingRow {
   username: string
   weeklyXp: number
   position: number
+  /** Tiene foto de perfil y su perfil es público (si es privado, en la lista van sus iniciales). */
+  hasAvatar: boolean
+  /** Cambia cuando actualiza su perfil: sirve para el caché de la miniatura. */
+  avatarVersion: number
 }
 
 export interface LeagueHistoryRow {
@@ -69,6 +73,8 @@ export class LeagueDAO {
   static async getStandings(groupId: string): Promise<StandingRow[]> {
     return sql<StandingRow[]>`
       SELECT u.id AS user_id, u.username,
+             (u.profile_image IS NOT NULL AND u.profile_public IS NOT FALSE) AS has_avatar,
+             floor(extract(epoch FROM u.updated_at))::bigint::int AS avatar_version,
              league_weekly_xp(u.id, m.week_start) AS weekly_xp,
              ROW_NUMBER() OVER (ORDER BY league_weekly_xp(u.id, m.week_start) DESC, m.joined_at)::int AS position
       FROM league_memberships m

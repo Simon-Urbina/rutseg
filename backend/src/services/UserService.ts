@@ -1,3 +1,4 @@
+import { cachedAvatarThumb } from '../utils/avatars.js'
 import { UserDAO } from '../daos/UserDAO.js'
 import { CourseEnrollmentDAO } from '../daos/CourseEnrollmentDAO.js'
 import { UserOAuthDAO } from '../daos/UserOAuthDAO.js'
@@ -234,6 +235,16 @@ export class UserService {
     if (file.size > MAX_IMAGE_BYTES)
       throw new BadRequestError('La foto de perfil no puede superar los 5 MB.')
     await UserDAO.updateAvatar(userId, file.buffer)
+  }
+
+  /** Miniatura WEBP de la foto de perfil. Solo de perfiles públicos con foto; si no, 404 (la lista pone iniciales). */
+  static async getAvatarThumb(username: string): Promise<Buffer> {
+    const user = await UserDAO.findByUsername(username)
+    if (!user || !user.profileImage || user.profilePublic === false) throw new NotFoundError('Sin foto de perfil.')
+    const version = Math.floor(new Date(user.updatedAt ?? 0).getTime() / 1000)
+    const thumb = await cachedAvatarThumb(`${user.id}:${version}`, async () => Buffer.from(user.profileImage as Uint8Array))
+    if (!thumb) throw new NotFoundError('Sin foto de perfil.')
+    return thumb
   }
 
   static async getRanking(page = 1, limit = 20) {

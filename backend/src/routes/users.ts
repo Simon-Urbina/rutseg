@@ -28,6 +28,8 @@ router.put('/me/accessibility', requireAuth, AccessibilityController.savePrefs)
 router.get('/me/consent', requireAuth, ConsentController.status)
 router.post('/me/consent', requireAuth, ConsentController.accept)
 router.post('/unsubscribe', GrowthController.unsubscribe)
+// Miniatura de la foto de perfil (solo perfiles públicos); va antes de /:username
+router.get('/:username/avatar', UserController.getAvatar)
 router.get('/:username', optionalAuth, UserController.getPublicProfile)
 
 export default router
