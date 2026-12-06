@@ -116,7 +116,7 @@
     "titulo": "Foro",
     "ruta": "/forum",
     "pide_sesion": false,
-    "texto": "El foro se abre con Foro en el menú de arriba o en el pie de página. Cualquiera puede leerlo; para publicar necesitas iniciar sesión. Escribe en el cuadro de nuevo comentario (máximo 2000 caracteres) y publica; para responder a alguien, usa el cuadro de respuesta de su comentario (las respuestas van a un solo nivel, y se ocultan o muestran con su botón). Puedes eliminar tus comentarios y, al final, Cargar más comentarios trae los anteriores.",
+    "texto": "El foro se abre con Foro en el menú de arriba o en el pie de página. Cualquiera puede leerlo; para publicar necesitas iniciar sesión. Escribe en el cuadro Abre un hilo (máximo 2000 caracteres), si quieres etiquétalo con el curso o el lab, y publica; para responder a alguien, abre las respuestas de su hilo con el botón que dice cuántas tiene (o Responder si no tiene) y usa el cuadro de respuesta (las respuestas van a un solo nivel). Puedes eliminar tus comentarios y, al final, Cargar más hilos trae los anteriores.",
     "preguntas": ["¿cómo publico en el foro?", "¿cómo respondo un comentario?", "¿cómo borro mi comentario?", "comunidad", "¿dónde hago una pregunta a otros estudiantes?"]
   },
   {

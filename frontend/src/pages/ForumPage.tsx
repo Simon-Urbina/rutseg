@@ -3,8 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import { api } from '../lib/api'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { StudentShell } from './student/ui'
 import { REPORT_REASONS } from '../lib/forum'
 
 // El Markdown del foro (con resaltado de código) se carga aparte, solo al abrir el foro
@@ -67,32 +66,12 @@ function banText(ban: NonNullable<MyStatus['ban']>) {
   return `No puedes publicar en el foro ${until} — motivo: ${ban.reason}`
 }
 
-function usePalette(isDark: boolean) {
-  return {
-    text: isDark ? '#C8D5EE' : '#0A1545',
-    body: isDark ? '#8BAAD8' : '#1E2A4A',
-    muted: isDark ? '#7290DC' : '#3A5FBB',
-    secondary: isDark ? '#8AA6EA' : '#2451C8',
-    accent: isDark ? '#2596be' : '#1A3F96',
-    error: isDark ? '#f87171' : '#B23B3B',
-    border: isDark ? 'rgba(26,63,150,0.14)' : 'rgba(26,63,150,0.10)',
-    field: isDark ? 'rgba(6,13,31,0.6)' : '#fff',
-    chipBg: isDark ? 'rgba(37,150,190,0.10)' : 'rgba(26,63,150,0.06)',
-    chipBorder: isDark ? 'rgba(37,150,190,0.30)' : 'rgba(26,63,150,0.20)',
-    warnBg: isDark ? 'rgba(245,197,0,0.07)' : 'rgba(245,197,0,0.12)',
-    warnBorder: isDark ? 'rgba(245,197,0,0.35)' : 'rgba(153,128,0,0.40)',
-  }
-}
-
 // ── Piezas ───────────────────────────────────────────────────────────────────
 
-function CommentBody({ content, isDeleted, isDark, small }: { content: string; isDeleted: boolean; isDark: boolean; small?: boolean }) {
-  const pal = usePalette(isDark)
-  const style = { color: isDeleted ? pal.muted : pal.body, fontStyle: isDeleted ? 'italic' : 'normal' } as const
-  const cls = `${small ? 'text-[0.8125rem]' : 'text-[0.875rem]'} leading-relaxed break-words`
-  if (isDeleted) return <p className={cls} style={style}>{content}</p>
+function CommentBody({ content, isDeleted, isDark }: { content: string; isDeleted: boolean; isDark: boolean }) {
+  if (isDeleted) return <p className="fo-body is-deleted">{content}</p>
   return (
-    <div className={cls} style={style}>
+    <div className="fo-body">
       <Suspense fallback={<p className="whitespace-pre-wrap">{content}</p>}>
         <ForumMarkdown content={content} isDark={isDark} />
       </Suspense>
@@ -100,38 +79,26 @@ function CommentBody({ content, isDeleted, isDark, small }: { content: string; i
   )
 }
 
-function Avatar({ author, size = 36, isDark }: { author: Author | null; size?: number; isDark: boolean }) {
+function Avatar({ author, small }: { author: Author | null; small?: boolean }) {
   const [imgError, setImgError] = useState(false)
   const initial = author?.username?.[0]?.toUpperCase() ?? '?'
   const src = author?.profileImage ? `data:image/jpeg;base64,${author.profileImage}` : null
   return (
-    <div
-      aria-hidden="true"
-      style={{
-        width: size, height: size, borderRadius: '50%', flexShrink: 0,
-        background: isDark ? 'rgba(26,63,150,0.20)' : 'rgba(26,63,150,0.10)',
-        border: `1px solid ${isDark ? 'rgba(26,63,150,0.35)' : 'rgba(26,63,150,0.20)'}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
-      }}
-    >
-      {src && !imgError ? (
-        <img src={src} alt="" onError={() => setImgError(true)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      ) : (
-        <span className="font-mono font-bold" style={{ fontSize: size * 0.38, color: isDark ? '#7B9FE8' : '#1A3F96' }}>{initial}</span>
-      )}
-    </div>
+    <span className={`fo-avatar${small ? ' is-small' : ''}`} aria-hidden="true">
+      {src && !imgError ? <img src={src} alt="" onError={() => setImgError(true)} /> : initial}
+    </span>
   )
 }
 
 function CommentImages({ images }: { images: Comment['images'] }) {
   if (images.length === 0) return null
   return (
-    <div className="flex flex-wrap gap-2 mt-3">
+    <div className="fo-images">
       {images.map(img => (
-        <a key={img.id} href={img.url} target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden"
+        <a key={img.id} href={img.url} target="_blank" rel="noopener noreferrer"
           aria-label={`Ver imagen completa: ${img.alt}`}>
           <img src={img.url} alt={img.alt} width={img.width} height={img.height} loading="lazy"
-            className="block max-h-72 w-auto max-w-full object-contain" style={{ aspectRatio: `${img.width} / ${img.height}` }} />
+            style={{ aspectRatio: `${img.width} / ${img.height}` }} />
         </a>
       ))}
     </div>
@@ -139,8 +106,7 @@ function CommentImages({ images }: { images: Comment['images'] }) {
 }
 
 /** Botón "útil": un voto por persona, que se puede quitar. */
-function VoteButton({ comment, isDark, canVote }: { comment: Comment; isDark: boolean; canVote: boolean }) {
-  const pal = usePalette(isDark)
+function VoteButton({ comment, canVote }: { comment: Comment; canVote: boolean }) {
   const [votes, setVotes] = useState(comment.votes ?? 0)
   const [voted, setVoted] = useState(comment.votedByMe ?? false)
   const [busy, setBusy] = useState(false)
@@ -156,28 +122,25 @@ function VoteButton({ comment, isDark, canVote }: { comment: Comment; isDark: bo
   const label = `${votes} ${votes === 1 ? 'persona lo encontró útil' : 'personas lo encontraron útil'}`
   if (!canVote) {
     return votes > 0
-      ? <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }}><span aria-hidden="true">▲ </span>{votes} útil<span className="sr-only">: {label}</span></span>
+      ? <span className="fo-vote is-static"><span aria-hidden="true">▲ </span>{votes} útil<span className="sr-only">: {label}</span></span>
       : null
   }
   return (
     <>
       {/* El nombre accesible empieza por lo que se ve ("3 útil"), para el control por voz (WCAG 2.5.3);
           aria-pressed dice si ya lo marcaste */}
-      <button type="button" onClick={toggle} disabled={busy} aria-pressed={voted}
-        className="font-mono text-[0.6875rem] px-2 py-0.5 rounded-md border transition-colors"
-        style={{ color: voted ? '#fff' : pal.secondary, background: voted ? '#1A3F96' : 'transparent', borderColor: voted ? '#1A3F96' : pal.chipBorder }}>
+      <button type="button" onClick={toggle} disabled={busy} aria-pressed={voted} className="fo-vote">
         <span aria-hidden="true">▲ </span>{votes} útil<span className="sr-only">: {label}</span>
       </button>
-      {error && <span className="font-mono text-[0.6875rem]" role="alert" style={{ color: pal.error }}>{error}</span>}
+      {error && <span className="st-error" role="alert">{error}</span>}
     </>
   )
 }
 
 /** Adjuntar imágenes con su texto alternativo (obligatorio, para lectores de pantalla). */
-function ImagePicker({ drafts, setDrafts, max, maxMb, isDark, idPrefix }: {
-  drafts: Draft[]; setDrafts: (d: Draft[]) => void; max: number; maxMb: number; isDark: boolean; idPrefix: string
+function ImagePicker({ drafts, setDrafts, max, maxMb, idPrefix }: {
+  drafts: Draft[]; setDrafts: (d: Draft[]) => void; max: number; maxMb: number; idPrefix: string
 }) {
-  const pal = usePalette(isDark)
   const inputRef = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
   function add(files: FileList | null) {
@@ -194,32 +157,31 @@ function ImagePicker({ drafts, setDrafts, max, maxMb, isDark, idPrefix }: {
     if (inputRef.current) inputRef.current.value = ''
   }
   return (
-    <div className="space-y-2">
+    <div className="grid gap-2">
       {drafts.map((d, i) => (
-        <div key={d.preview} className="flex items-start gap-3 rounded-lg p-2" style={{ border: `1px solid ${pal.border}` }}>
-          <img src={d.preview} alt="" className="w-16 h-16 object-cover rounded" />
-          <label className="flex-1 text-[0.75rem]" style={{ color: pal.muted }}>
+        <div key={d.preview} className="fo-draft">
+          <img src={d.preview} alt="" />
+          <label className="st-hint flex-1 min-w-0">
             Describe la imagen (para quien no la ve)
             <input value={d.alt} maxLength={200} required onChange={e => setDrafts(drafts.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)))}
               placeholder="p. ej. Salida de nmap con los puertos 22 y 80 abiertos" id={`${idPrefix}-alt-${i}`}
-              className="tech-input mt-1 px-3 py-1.5 text-[0.8125rem]" style={{ background: pal.field, color: pal.text }} />
+              className="st-input fo-input-sm mt-1" />
           </label>
           <button type="button" onClick={() => { URL.revokeObjectURL(d.preview); setDrafts(drafts.filter((_, j) => j !== i)) }}
-            aria-label={`Quitar la imagen ${i + 1}`} className="w-8 h-8 rounded-lg shrink-0" style={{ color: pal.error, border: `1px solid ${pal.border}` }}>✕</button>
+            aria-label={`Quitar la imagen ${i + 1}`} className="fo-x">✕</button>
         </div>
       ))}
       {drafts.length < max && (
         <>
           <input ref={inputRef} id={`${idPrefix}-file`} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only"
             onChange={e => add(e.target.files)} />
-          <label htmlFor={`${idPrefix}-file`} className="inline-flex items-center gap-1.5 cursor-pointer font-mono text-[0.75rem] px-3 py-1.5 rounded-lg border"
-            style={{ color: pal.secondary, borderColor: pal.chipBorder }}
+          <label htmlFor={`${idPrefix}-file`} className="fo-chip-btn"
             tabIndex={0} role="button" onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click() } }}>
-            ＋ Imagen <span style={{ color: pal.muted }}>({drafts.length}/{max}, hasta {maxMb} MB)</span>
+            ＋ Imagen <span className="st-muted">({drafts.length}/{max}, hasta {maxMb} MB)</span>
           </label>
         </>
       )}
-      {error && <p className="text-[0.75rem]" role="alert" style={{ color: pal.error }}>{error}</p>}
+      {error && <p className="st-error m-0" role="alert">{error}</p>}
     </div>
   )
 }
@@ -234,16 +196,14 @@ async function sendPost<T>(path: string, fields: Record<string, string | null>, 
   return api.postForm<T>(path, form)
 }
 
-function TagChip({ tag, isDark }: { tag: Tag; isDark: boolean }) {
-  const pal = usePalette(isDark)
+function TagChip({ tag }: { tag: Tag }) {
   return (
-    <span className="inline-flex flex-wrap items-center gap-1 rounded-lg px-2 py-0.5 text-[0.75rem]"
-      style={{ background: pal.chipBg, border: `1px solid ${pal.chipBorder}`, color: pal.secondary }}>
-      <Link to={`/forum?curso=${tag.courseSlug}`} className="hover:underline">{tag.courseTitle}</Link>
+    <span className="fo-tag">
+      <Link to={`/forum?curso=${tag.courseSlug}`}>{tag.courseTitle}</Link>
       {tag.labSlug && tag.labTitle && (
         <>
           <span aria-hidden="true">›</span>
-          <Link to={`/forum?curso=${tag.courseSlug}&lab=${tag.labSlug}`} className="hover:underline">{tag.labTitle}</Link>
+          <Link to={`/forum?curso=${tag.courseSlug}&lab=${tag.labSlug}`}>{tag.labTitle}</Link>
         </>
       )}
     </span>
@@ -251,8 +211,7 @@ function TagChip({ tag, isDark }: { tag: Tag; isDark: boolean }) {
 }
 
 /** Botón "reportar" con su formulario: motivo y, si quiere, un detalle. */
-function ReportControl({ comment, isDark, onReported }: { comment: Comment; isDark: boolean; onReported: () => void }) {
-  const pal = usePalette(isDark)
+function ReportControl({ comment, onReported }: { comment: Comment; onReported: () => void }) {
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState('')
   const [detail, setDetail] = useState('')
@@ -260,7 +219,7 @@ function ReportControl({ comment, isDark, onReported }: { comment: Comment; isDa
   const [error, setError] = useState('')
   const [done, setDone] = useState(comment.reportedByMe)
 
-  if (done) return <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }}>reportado</span>
+  if (done) return <span className="fo-act is-static">Reportado</span>
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
@@ -278,18 +237,14 @@ function ReportControl({ comment, isDark, onReported }: { comment: Comment; isDa
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
-        className="font-mono text-[0.6875rem] transition-colors hover:underline" style={{ color: pal.muted }}>
-        reportar
-      </button>
+      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="fo-act">Reportar</button>
       {open && (
-        <form onSubmit={send} className="basis-full mt-2 rounded-xl p-3 space-y-2"
-          style={{ border: `1px solid ${pal.border}`, background: isDark ? 'rgba(6,13,31,0.5)' : '#fff' }}>
+        <form onSubmit={send} className="fo-report">
           <fieldset>
-            <legend className="text-[0.8125rem] font-semibold mb-1.5" style={{ color: pal.text }}>¿Por qué lo reportas?</legend>
-            <div className="space-y-1">
+            <legend className="st-label mb-2">¿Por qué lo reportas?</legend>
+            <div className="grid gap-1.5">
               {REPORT_REASONS.map(r => (
-                <label key={r.id} className="flex items-center gap-2 text-[0.8125rem] cursor-pointer" style={{ color: pal.secondary }}>
+                <label key={r.id} className="flex items-center gap-2 cursor-pointer text-[0.92rem]">
                   <input type="radio" name={`motivo-${comment.id}`} value={r.id} checked={reason === r.id} onChange={() => setReason(r.id)} />
                   {r.label}
                 </label>
@@ -298,30 +253,27 @@ function ReportControl({ comment, isDark, onReported }: { comment: Comment; isDa
           </fieldset>
           <input value={detail} onChange={e => setDetail(e.target.value)} maxLength={300} placeholder="Detalle (opcional)"
             aria-label="Detalle del reporte (opcional)"
-            className="tech-input w-full px-3 py-2 text-[0.8125rem]" style={{ background: pal.field, color: pal.text }} />
-          <div className="flex items-center gap-3">
-            <button type="submit" disabled={!reason || sending} className="px-4 py-1.5 rounded-lg text-[0.75rem] font-semibold disabled:opacity-40"
-              style={{ background: '#1A3F96', color: '#fff' }}>
+            className="st-input fo-input-sm" />
+          <div className="flex items-center gap-4">
+            <button type="submit" disabled={!reason || sending} className="btn-neon st-btn-sm disabled:opacity-40">
               {sending ? 'Enviando…' : 'Enviar reporte'}
             </button>
-            <button type="button" onClick={() => setOpen(false)} className="text-[0.75rem] hover:underline" style={{ color: pal.muted }}>Cancelar</button>
+            <button type="button" onClick={() => setOpen(false)} className="st-text-btn">Cancelar</button>
           </div>
-          <p className="text-[0.6875rem]" style={{ color: pal.muted }}>
+          <p className="st-hint m-0">
             Lo revisa un administrador. Si 3 personas lo reportan, se oculta mientras tanto.
           </p>
-          {error && <p className="text-[0.75rem]" style={{ color: pal.error }}>{error}</p>}
+          {error && <p className="st-error m-0" role="alert">{error}</p>}
         </form>
       )}
     </>
   )
 }
 
-function HiddenNotice({ comment, isDark }: { comment: Comment; isDark: boolean }) {
-  const pal = usePalette(isDark)
+function HiddenNotice({ comment }: { comment: Comment }) {
   const visibleToMe = comment.content !== ''
   return (
-    <p className="text-[0.8125rem] rounded-lg px-3 py-2 mb-2" role="note"
-      style={{ background: pal.warnBg, border: `1px solid ${pal.warnBorder}`, color: pal.text }}>
+    <p className="st-note mb-2 mt-0 text-[0.92rem]" data-tone="warn" role="note">
       {visibleToMe
         ? 'Oculto para los demás mientras un administrador lo revisa (varias personas lo reportaron).'
         : 'Comentario oculto mientras un administrador lo revisa.'}
@@ -338,13 +290,13 @@ function CommentItem({
   onDelete: (id: string) => void
   accepted?: boolean; acceptControl?: React.ReactNode; highlight?: boolean
 }) {
-  const pal = usePalette(isDark)
   const [deleting, setDeleting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const mine = currentUserId !== null && comment.authorId === currentUserId
   const canDelete = !comment.isDeleted && (currentUserRole === 'admin' || mine)
   const canReport = !!currentUserId && !comment.isDeleted && !mine && !(comment.isHidden && comment.content === '')
   const canVote = !!currentUserId && !mine && !comment.isDeleted && !comment.isHidden
+  const name = comment.author?.username ?? (comment.isHidden ? 'Oculto' : 'Usuario eliminado')
 
   async function handleDelete() {
     if (!confirm(small ? '¿Eliminar esta respuesta?' : '¿Eliminar este comentario?')) return
@@ -359,46 +311,35 @@ function CommentItem({
   }
 
   return (
-    <div id={`c-${comment.id}`} className={`flex items-start gap-3 ${highlight ? 'rounded-xl p-2 -m-2' : ''}`}
-      style={highlight ? { outline: `2px solid ${pal.accent}`, outlineOffset: 2 } : undefined}>
-      <Avatar author={comment.author} size={small ? 28 : 36} isDark={isDark} />
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center justify-between gap-x-3 gap-y-1 mb-1.5 flex-wrap">
-          <span className={`font-mono ${small ? 'text-[0.75rem]' : 'text-[0.8125rem]'} font-semibold`} style={{ color: pal.text }}>
-            {comment.author?.username ?? (comment.isHidden ? 'Oculto' : 'Usuario eliminado')}
-          </span>
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }}>{timeAgo(comment.createdAt)}</span>
-            {canReport && <ReportControl comment={comment} isDark={isDark} onReported={() => {}} />}
-            {canDelete && (
-              <button onClick={handleDelete} disabled={deleting} className="font-mono text-[0.6875rem] hover:underline"
-                style={{ color: pal.error, opacity: deleting ? 0.5 : 1 }}>
-                {deleting ? 'eliminando…' : 'eliminar'}
-              </button>
-            )}
-          </div>
+    <div id={`c-${comment.id}`} className={`fo-item${small ? ' is-reply' : ''}${highlight ? ' is-marked' : ''}${accepted ? ' is-accepted' : ''}`}>
+      <Avatar author={comment.author} small={small} />
+      <div className="fo-item-main">
+        <div className="fo-meta">
+          {comment.author ? <Link to={`/u/${encodeURIComponent(comment.author.username)}`} className="fo-name">{name}</Link> : <span className="fo-name is-gone">{name}</span>}
+          <span className="fo-time">{timeAgo(comment.createdAt)}</span>
         </div>
-        {accepted && (
-          <p className="inline-flex items-center gap-1 mb-2 px-2 py-0.5 rounded-md text-[0.75rem] font-semibold"
-            style={{ background: isDark ? 'rgba(74,222,128,0.12)' : 'rgba(26,107,53,0.10)', color: isDark ? '#4ade80' : '#1A6B35', border: `1px solid ${isDark ? 'rgba(74,222,128,0.35)' : 'rgba(26,107,53,0.35)'}` }}>
-            ✓ Respuesta aceptada
-          </p>
-        )}
-        {comment.tag && !small && <div className="mb-2"><TagChip tag={comment.tag} isDark={isDark} /></div>}
-        {comment.isHidden && <HiddenNotice comment={comment} isDark={isDark} />}
+        {accepted && <p className="fo-accepted"><span aria-hidden="true">✓</span> Respuesta aceptada</p>}
+        {comment.tag && !small && <div className="mb-2"><TagChip tag={comment.tag} /></div>}
+        {comment.isHidden && <HiddenNotice comment={comment} />}
         {(!comment.isHidden || comment.content !== '') && (
           <>
-            <CommentBody content={comment.content} isDeleted={comment.isDeleted} isDark={isDark} small={small} />
+            <CommentBody content={comment.content} isDeleted={comment.isDeleted} isDark={isDark} />
             {!comment.isDeleted && <CommentImages images={comment.images ?? []} />}
           </>
         )}
-        {!comment.isDeleted && (
-          <div className="flex flex-wrap items-center gap-3 mt-2">
-            <VoteButton comment={comment} isDark={isDark} canVote={canVote} />
+        {(!comment.isDeleted || canDelete) && (
+          <div className="fo-actions">
+            {!comment.isDeleted && <VoteButton comment={comment} canVote={canVote} />}
             {acceptControl}
+            {canReport && <ReportControl comment={comment} onReported={() => {}} />}
+            {canDelete && (
+              <button type="button" onClick={handleDelete} disabled={deleting} className="fo-act is-danger">
+                {deleting ? 'Eliminando…' : 'Eliminar'}
+              </button>
+            )}
           </div>
         )}
-        {error && <p className="font-mono text-[0.6875rem] mt-1" style={{ color: pal.error }}>{error}</p>}
+        {error && <p className="st-error mt-1 mb-0" role="alert">{error}</p>}
       </div>
     </div>
   )
@@ -413,7 +354,6 @@ function CommentCard({
   onDeleted: (id: string) => void
   startExpanded?: boolean; highlightId?: string | null
 }) {
-  const pal = usePalette(isDark)
   const [expanded, setExpanded] = useState(false)
   const [replies, setReplies] = useState<Comment[]>([])
   const [loadingReplies, setLoadingReplies] = useState(false)
@@ -427,6 +367,7 @@ function CommentCard({
   const blockedReason = post.blockedReason
   const isThreadOwner = currentUserId !== null && comment.authorId === currentUserId
   const canAccept = !comment.isDeleted && (isThreadOwner || currentUserRole === 'admin')
+  const repliesId = `respuestas-${comment.id}`
 
   async function loadReplies() {
     setLoadingReplies(true)
@@ -477,26 +418,22 @@ function CommentCard({
   const markDeleted = (id: string) =>
     setReplies(rs => rs.map(r => (r.id === id ? { ...r, isDeleted: true, content: '[comentario eliminado]', author: null, authorId: null } : r)))
 
-  const cardBg = isDark ? 'rgba(13,27,70,0.70)' : '#f8faff'
+  const count = Math.max(comment.replyCount, replies.length)
 
   return (
-    <article className="hud-panel hud-static" aria-label={`Comentario de ${comment.author?.username ?? 'usuario'}`}
-      style={{ background: cardBg, '--hud-border': pal.border, '--hud-border-hover': pal.border } as React.CSSProperties}>
-      <div className="p-5">
-        <CommentItem comment={comment} isDark={isDark} currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={onDeleted}
-          highlight={highlightId === comment.id} />
-        {!comment.isDeleted && (
-          <button onClick={toggleReplies} aria-expanded={expanded}
-            className="mt-3 ml-[48px] font-mono text-[0.75rem] hover:underline" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
-            {loadingReplies ? 'Cargando…' : expanded ? '▲ ocultar respuestas' : `▼ ${comment.replyCount} respuesta${comment.replyCount !== 1 ? 's' : ''}`}
-          </button>
-        )}
-      </div>
+    <article className="fo-card" aria-label={`Comentario de ${comment.author?.username ?? 'usuario'}`}>
+      <CommentItem comment={comment} isDark={isDark} currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={onDeleted}
+        highlight={highlightId === comment.id} />
+      {!comment.isDeleted && (
+        <button type="button" onClick={toggleReplies} aria-expanded={expanded} aria-controls={expanded ? repliesId : undefined} className="fo-toggle">
+          {loadingReplies ? 'Cargando…' : expanded ? 'Ocultar respuestas'
+            : count === 0 ? 'Responder' : `${count} respuesta${count !== 1 ? 's' : ''}`}
+        </button>
+      )}
 
       {expanded && (
-        <div className="border-t px-5 pt-4 pb-5 space-y-4"
-          style={{ borderColor: pal.border, background: isDark ? 'rgba(6,13,31,0.4)' : 'rgba(26,63,150,0.03)' }}>
-          {acceptError && <p className="text-[0.75rem]" role="alert" style={{ color: pal.error }}>{acceptError}</p>}
+        <div id={repliesId} className="fo-replies">
+          {acceptError && <p className="st-error m-0" role="alert">{acceptError}</p>}
           {replies.map(reply => {
             const isAccepted = reply.id === acceptedId
             const canMark = canAccept && !reply.isDeleted && reply.authorId !== comment.authorId
@@ -504,37 +441,32 @@ function CommentCard({
               <CommentItem key={reply.id} comment={reply} isDark={isDark} small accepted={isAccepted} highlight={reply.id === highlightId}
                 currentUserId={currentUserId} currentUserRole={currentUserRole} onDelete={markDeleted}
                 acceptControl={canMark ? (
-                  <button type="button" onClick={() => setAccepted(isAccepted ? null : reply.id)}
-                    className="font-mono text-[0.6875rem] hover:underline" style={{ color: isDark ? '#4ade80' : '#1A6B35' }}>
-                    {isAccepted ? 'quitar aceptada' : '✓ marcar como respuesta aceptada'}
+                  <button type="button" onClick={() => setAccepted(isAccepted ? null : reply.id)} className="fo-act is-good">
+                    {isAccepted ? 'Quitar aceptada' : '✓ Marcar como aceptada'}
                   </button>
                 ) : null} />
             )
           })}
 
           {!currentUserId ? (
-            <p className="text-[0.8125rem] mt-2" style={{ color: pal.muted }}>
-              <Link to="/login" style={{ color: pal.accent }}>Inicia sesión</Link> para responder.
-            </p>
+            <p className="st-muted m-0"><Link to="/login" className="au-link">Inicia sesión</Link> para responder.</p>
           ) : !canPost ? (
-            <p className="text-[0.8125rem] mt-2" style={{ color: pal.muted }}>{blockedReason}</p>
+            <p className="st-note m-0" data-tone="warn">{blockedReason}</p>
           ) : (
-            <form onSubmit={submitReply} className="space-y-2 mt-2">
-              <div className="flex gap-2">
+            <form onSubmit={submitReply} className="grid gap-2">
+              <div className="fo-reply-row">
                 <input value={replyText} onChange={e => setReplyText(e.target.value)} placeholder="Escribe una respuesta… (menciona con @usuario)" maxLength={2000}
-                  aria-label="Tu respuesta" className="tech-input flex-1 min-w-0 px-4 py-2 text-[0.8125rem]" style={{ background: pal.field, color: pal.text }} />
-                <button type="submit" disabled={submittingReply || !replyText.trim()}
-                  className="px-4 py-2 rounded-xl font-mono text-[0.75rem] font-medium transition-all disabled:opacity-40"
-                  style={{ background: '#1A3F96', color: '#fff' }}>
-                  {submittingReply ? '…' : 'Responder'}
+                  aria-label="Tu respuesta" className="st-input" />
+                <button type="submit" disabled={submittingReply || !replyText.trim()} className="btn-neon st-btn-sm disabled:opacity-40">
+                  {submittingReply ? 'Enviando…' : 'Responder'}
                 </button>
               </div>
               {post.images && (
-                <ImagePicker drafts={drafts} setDrafts={setDrafts} max={post.images.perComment} maxMb={post.images.maxMb} isDark={isDark} idPrefix={`r-${comment.id}`} />
+                <ImagePicker drafts={drafts} setDrafts={setDrafts} max={post.images.perComment} maxMb={post.images.maxMb} idPrefix={`r-${comment.id}`} />
               )}
             </form>
           )}
-          {replyError && <p className="text-[0.75rem] mt-1" role="alert" style={{ color: pal.error }}>{replyError}</p>}
+          {replyError && <p className="st-error m-0" role="alert">{replyError}</p>}
         </div>
       )}
     </article>
@@ -547,7 +479,6 @@ export default function ForumPage() {
   const { user } = useAuth()
   const { theme } = useTheme()
   const isDark = theme === 'dark'
-  const pal = usePalette(isDark)
   const [params, setParams] = useSearchParams()
   const curso = params.get('curso') ?? ''
   const lab = params.get('lab') ?? ''
@@ -661,193 +592,147 @@ export default function ForumPage() {
   const blockedReason = ban ? banText(ban) : reachedDay ? `Llegaste al límite de ${limits!.perDay} publicaciones en 24 horas. Vuelve más tarde.` : null
   const post: PostCtx = { canPost, blockedReason, images: status?.images ?? null }
 
-  const bg = isDark ? '#060D1F' : '#EEF3FC'
-  const heroBg = isDark ? 'linear-gradient(160deg, #0D1630 0%, #060D1F 100%)' : 'linear-gradient(160deg, #E8EEFA 0%, #EEF3FC 100%)'
-  const panel = { background: isDark ? 'rgba(13,27,70,0.70)' : '#f8faff', '--hud-border': pal.border, '--hud-border-hover': pal.border } as React.CSSProperties
-  const selectStyle = { background: pal.field, color: pal.text }
-
   return (
-    <div style={{ background: bg }}>
-      <Header />
-      <main id="contenido" tabIndex={-1}>
+    <StudentShell>
+      <div className="fo">
+        <p className="st-kicker">Comunidad</p>
+        <h1 className="st-h1">Foro</h1>
+        <p className="st-lead">
+          Pregunta, comparte recursos y ayuda a otros estudiantes. Etiqueta tu pregunta con el curso o el lab para que la encuentre quien ya pasó por ahí.
+        </p>
 
-        {/* Hero */}
-        <div className="relative border-b overflow-hidden" style={{ borderColor: pal.border, background: heroBg }}>
-          <div className="relative max-w-4xl mx-auto px-6 lg:px-10 py-14">
-            <p className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>// comunidad</p>
-            <h1 className="font-display mb-3" style={{ fontSize: 'clamp(2rem,4vw,3rem)', lineHeight: 1.1, color: pal.text }}>
-              Foro de la <span style={{ color: isDark ? '#5585E6' : '#1A3F96' }}>Comunidad</span>
-            </h1>
-            <p style={{ color: pal.secondary, maxWidth: '520px', lineHeight: 1.65 }}>
-              Comparte dudas, recursos y experiencias con otros estudiantes de ciberseguridad. Etiqueta tu pregunta con el curso o el lab para que la encuentre quien sabe.
+        {/* Nuevo comentario */}
+        <section className="st-panel fo-compose" aria-labelledby="nuevo-comentario">
+          <h2 id="nuevo-comentario" className="fo-h2">Abre un hilo</h2>
+          {!user ? (
+            <p className="st-muted m-0">
+              <Link to="/login" className="au-link">Inicia sesión</Link> para participar. ¿No tienes cuenta?{' '}
+              <Link to="/register" className="au-link">Regístrate gratis</Link>.
             </p>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6 lg:px-10 py-12 space-y-8">
-
-          {/* Nuevo comentario */}
-          <section className="hud-panel hud-static p-6" style={panel} aria-labelledby="nuevo-comentario">
-            <h2 id="nuevo-comentario" className="font-mono text-[0.625rem] tracking-[0.22em] uppercase mb-4" style={{ color: isDark ? '#7290DC' : '#1A3F96' }}>
-              // nuevo comentario
-            </h2>
-            {!user ? (
-              <p className="text-[0.875rem]" style={{ color: pal.secondary }}>
-                <Link to="/login" style={{ color: pal.accent, fontWeight: 500 }}>Inicia sesión</Link>
-                {' '}para participar en el foro. ¿No tienes cuenta?{' '}
-                <Link to="/register" style={{ color: pal.accent, fontWeight: 500 }}>Regístrate gratis.</Link>
-              </p>
-            ) : !canPost ? (
-              <p className="text-[0.875rem] rounded-lg px-4 py-3" role="status"
-                style={{ background: pal.warnBg, border: `1px solid ${pal.warnBorder}`, color: pal.text }}>
-                {blockedReason}
-              </p>
-            ) : (
-              <form onSubmit={submitComment} className="space-y-3">
-                <textarea ref={textareaRef} value={newComment} onChange={e => setNewComment(e.target.value)}
-                  placeholder="Escribe tu comentario aquí… (menciona a alguien con @usuario)" rows={4} maxLength={2000} aria-label="Tu comentario"
-                  className="tech-input w-full px-4 py-3 text-[0.875rem] resize-none" style={{ background: pal.field, color: pal.text }} />
-                {post.images && (
-                  <ImagePicker drafts={drafts} setDrafts={setDrafts} max={post.images.perComment} maxMb={post.images.maxMb} isDark={isDark} idPrefix="nuevo" />
-                )}
-                <div className="grid sm:grid-cols-2 gap-2">
-                  <label className="text-[0.75rem]" style={{ color: pal.muted }}>
-                    Curso (opcional)
-                    <select value={postCourse} onChange={e => { setPostCourse(e.target.value); setPostLab('') }}
-                      className="tech-input mt-1 px-3 py-2 text-[0.8125rem]" style={selectStyle}>
-                      <option value="">Sin curso: tema general</option>
-                      {tags.map(t => <option key={t.slug} value={t.slug}>{t.title}</option>)}
-                    </select>
-                  </label>
-                  <label className="text-[0.75rem]" style={{ color: pal.muted }}>
-                    Laboratorio (opcional)
-                    <select value={postLab} onChange={e => setPostLab(e.target.value)} disabled={!postCourseTags}
-                      className="tech-input mt-1 px-3 py-2 text-[0.8125rem] disabled:opacity-50" style={selectStyle}>
-                      <option value="">{postCourseTags ? 'Todo el curso' : 'Elige primero un curso'}</option>
-                      {postCourseTags?.labs.map(l => <option key={l.slug} value={l.slug}>{l.title}</option>)}
-                    </select>
-                  </label>
-                </div>
-                <div className="flex items-center justify-between gap-4 flex-wrap">
-                  <span className="font-mono text-[0.6875rem]" style={{ color: pal.muted }}>
-                    {newComment.length}/2000 · Markdown: **negrita**, `código`, bloques con ``` y ||spoiler|| para no regalar respuestas
-                    {limits && ` · ${Math.max(0, limits.perDay - limits.usedToday)} publicaciones más hoy`}
-                  </span>
-                  <button type="submit" disabled={submitting || !newComment.trim()}
-                    className="px-6 py-2.5 rounded-xl font-mono text-[0.8125rem] font-medium transition-all disabled:opacity-40"
-                    style={{ background: '#1A3F96', color: '#fff' }}>
-                    {submitting ? 'Publicando…' : 'Publicar'}
-                  </button>
-                </div>
-                {submitError && <p className="text-[0.8125rem]" role="alert" style={{ color: pal.error }}>{submitError}</p>}
-              </form>
-            )}
-          </section>
-
-          {/* Filtros */}
-          <section aria-label="Filtrar el foro" className="flex flex-col sm:flex-row gap-2 sm:items-end">
-            <label className="text-[0.75rem] sm:w-56" style={{ color: pal.muted }}>
-              Curso
-              <select value={curso} onChange={e => setFilter({ curso: e.target.value })}
-                className="tech-input mt-1 px-3 py-2 text-[0.8125rem]" style={selectStyle}>
-                <option value="">Todos</option>
-                {tags.map(t => <option key={t.slug} value={t.slug}>{t.title}</option>)}
-              </select>
-            </label>
-            <label className="text-[0.75rem] sm:w-56" style={{ color: pal.muted }}>
-              Laboratorio
-              <select value={lab} onChange={e => setFilter({ lab: e.target.value })} disabled={!filterCourse}
-                className="tech-input mt-1 px-3 py-2 text-[0.8125rem] disabled:opacity-50" style={selectStyle}>
-                <option value="">Todos</option>
-                {filterCourse?.labs.map(l => <option key={l.slug} value={l.slug}>{l.title}</option>)}
-              </select>
-            </label>
-            <label className="text-[0.75rem] sm:w-40" style={{ color: pal.muted }}>
-              Orden
-              <select value={orden} onChange={e => setFilter({ orden: e.target.value })}
-                className="tech-input mt-1 px-3 py-2 text-[0.8125rem]" style={selectStyle}>
-                <option value="">Más recientes</option>
-                <option value="utiles">Más útiles</option>
-              </select>
-            </label>
-            <form role="search" className="flex-1 flex gap-2" onSubmit={e => { e.preventDefault(); setFilter({ q: search.trim() }) }}>
-              <label className="flex-1 text-[0.75rem]" style={{ color: pal.muted }}>
-                Buscar
-                <input type="search" value={search} onChange={e => setSearch(e.target.value)} maxLength={80} placeholder="p. ej. sqlmap, JWT, nmap"
-                  className="tech-input mt-1 px-3 py-2 text-[0.8125rem]" style={selectStyle} />
-              </label>
-              <button type="submit" className="self-end px-4 py-2 rounded-xl text-[0.8125rem] font-semibold" style={{ background: '#1A3F96', color: '#fff' }}>
-                Buscar
-              </button>
-            </form>
-          </section>
-          {(curso || lab || q) && (
-            <p className="text-[0.8125rem] -mt-4" style={{ color: pal.secondary }} role="status">
-              {data ? `${data.total} ${data.total === 1 ? 'hilo' : 'hilos'}` : 'Buscando…'}
-              {curso && ` en ${filterCourse?.title ?? curso}`}{lab && ` › ${filterCourse?.labs.find(l => l.slug === lab)?.title ?? lab}`}
-              {q && ` con "${q}"`}
-              {' · '}
-              <button type="button" className="underline underline-offset-2" style={{ color: pal.accent }}
-                onClick={() => { setSearch(''); setParams(new URLSearchParams(), { replace: true }) }}>
-                Quitar filtros
-              </button>
-            </p>
-          )}
-
-          {/* Lista */}
-          {loading && (
-            <div className="space-y-4" aria-hidden="true">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="rounded-2xl animate-pulse" style={{ height: '120px', background: isDark ? 'rgba(13,27,70,0.4)' : '#f0f4ff', border: `1px solid ${pal.border}` }} />
-              ))}
-            </div>
-          )}
-
-          {error && <p className="text-sm text-error" role="alert">{error}</p>}
-
-          {!loading && !error && thread && (
-            <div className="space-y-4">
-              <p className="text-[0.8125rem]" style={{ color: pal.secondary }}>
-                Estás viendo un hilo ·{' '}
-                <Link to="/forum" className="underline underline-offset-2" style={{ color: pal.accent }}>Ver todo el foro</Link>
-              </p>
-              <CommentCard key={thread.id} comment={thread} isDark={isDark} currentUserId={user?.id ?? null} currentUserRole={user?.role ?? null}
-                post={post} onDeleted={() => setThread(t => t && { ...t, isDeleted: true, content: '[comentario eliminado]', author: null, authorId: null })}
-                startExpanded highlightId={marca || null} />
-            </div>
-          )}
-
-          {!loading && !error && data && (
-            <div className="space-y-4">
-              {data.comments.length === 0 ? (
-                <div className="hud-panel hud-static px-6 py-12 text-center" style={panel}>
-                  <p className="font-display mb-2" style={{ fontSize: '1.25rem', color: pal.text }}>
-                    {curso || lab || q ? 'No hay hilos con ese filtro' : 'Sin comentarios aún'}
-                  </p>
-                  <p className="text-[0.875rem]" style={{ color: pal.secondary }}>
-                    {curso || lab ? 'Abre el primero: tu pregunta queda etiquetada con este curso.' : 'Sé el primero en iniciar una conversación.'}
-                  </p>
-                </div>
-              ) : (
-                data.comments.map(comment => (
-                  <CommentCard key={comment.id} comment={comment} isDark={isDark}
-                    currentUserId={user?.id ?? null} currentUserRole={user?.role ?? null}
-                    post={post} onDeleted={handleDeleted} />
-                ))
+          ) : !canPost ? (
+            <p className="st-note m-0" data-tone="warn" role="status">{blockedReason}</p>
+          ) : (
+            <form onSubmit={submitComment} className="grid gap-3">
+              <textarea ref={textareaRef} value={newComment} onChange={e => setNewComment(e.target.value)}
+                placeholder="¿En qué te quedaste? Cuenta qué intentaste… (menciona a alguien con @usuario)" rows={4} maxLength={2000} aria-label="Tu comentario"
+                aria-describedby="nuevo-ayuda" className="st-input fo-textarea" />
+              {post.images && (
+                <ImagePicker drafts={drafts} setDrafts={setDrafts} max={post.images.perComment} maxMb={post.images.maxMb} idPrefix="nuevo" />
               )}
-
-              {data.page < data.totalPages && (
-                <button onClick={loadMore} disabled={loadingMore}
-                  className="w-full py-3 rounded-2xl font-mono text-[0.8125rem] transition-all disabled:opacity-40"
-                  style={{ color: isDark ? '#7B9FE8' : '#1A3F96', background: isDark ? 'rgba(26,63,150,0.08)' : 'rgba(26,63,150,0.06)', border: `1px solid ${isDark ? 'rgba(26,63,150,0.20)' : 'rgba(26,63,150,0.18)'}` }}>
-                  {loadingMore ? 'Cargando…' : 'Cargar más comentarios'}
+              <div className="fo-grid-2">
+                <label className="st-field m-0">
+                  <span className="st-label">Curso <span className="st-muted font-normal">(opcional)</span></span>
+                  <select value={postCourse} onChange={e => { setPostCourse(e.target.value); setPostLab('') }} className="st-input">
+                    <option value="">Sin curso: tema general</option>
+                    {tags.map(t => <option key={t.slug} value={t.slug}>{t.title}</option>)}
+                  </select>
+                </label>
+                <label className="st-field m-0">
+                  <span className="st-label">Laboratorio <span className="st-muted font-normal">(opcional)</span></span>
+                  <select value={postLab} onChange={e => setPostLab(e.target.value)} disabled={!postCourseTags} className="st-input disabled:opacity-50">
+                    <option value="">{postCourseTags ? 'Todo el curso' : 'Elige primero un curso'}</option>
+                    {postCourseTags?.labs.map(l => <option key={l.slug} value={l.slug}>{l.title}</option>)}
+                  </select>
+                </label>
+              </div>
+              <div className="fo-compose-foot">
+                <p id="nuevo-ayuda" className="st-hint m-0">
+                  {newComment.length}/2000 · Markdown: **negrita**, `código`, bloques con ``` y ||spoiler|| para no regalar respuestas
+                  {limits && ` · te quedan ${Math.max(0, limits.perDay - limits.usedToday)} publicaciones hoy`}
+                </p>
+                <button type="submit" disabled={submitting || !newComment.trim()} className="btn-neon st-btn-sm disabled:opacity-40">
+                  {submitting ? 'Publicando…' : 'Publicar'}
                 </button>
-              )}
-            </div>
+              </div>
+              {submitError && <p className="st-error m-0" role="alert">{submitError}</p>}
+            </form>
           )}
-        </div>
-      </main>
-      <Footer />
-    </div>
+        </section>
+
+        {/* Filtros */}
+        <section aria-label="Filtrar el foro" className="fo-filters">
+          <label className="st-field m-0">
+            <span className="st-label">Curso</span>
+            <select value={curso} onChange={e => setFilter({ curso: e.target.value })} className="st-input">
+              <option value="">Todos</option>
+              {tags.map(t => <option key={t.slug} value={t.slug}>{t.title}</option>)}
+            </select>
+          </label>
+          <label className="st-field m-0">
+            <span className="st-label">Laboratorio</span>
+            <select value={lab} onChange={e => setFilter({ lab: e.target.value })} disabled={!filterCourse} className="st-input disabled:opacity-50">
+              <option value="">Todos</option>
+              {filterCourse?.labs.map(l => <option key={l.slug} value={l.slug}>{l.title}</option>)}
+            </select>
+          </label>
+          <label className="st-field m-0">
+            <span className="st-label">Orden</span>
+            <select value={orden} onChange={e => setFilter({ orden: e.target.value })} className="st-input">
+              <option value="">Más recientes</option>
+              <option value="utiles">Más útiles</option>
+            </select>
+          </label>
+          <form role="search" className="fo-search" onSubmit={e => { e.preventDefault(); setFilter({ q: search.trim() }) }}>
+            <label className="st-field m-0 flex-1 min-w-0">
+              <span className="st-label">Buscar</span>
+              <input type="search" value={search} onChange={e => setSearch(e.target.value)} maxLength={80} placeholder="p. ej. sqlmap, JWT, nmap" className="st-input" />
+            </label>
+            <button type="submit" className="btn-neon st-btn-sm">Buscar</button>
+          </form>
+        </section>
+        {(curso || lab || q) && (
+          <p className="fo-filter-note" role="status">
+            {data ? `${data.total} ${data.total === 1 ? 'hilo' : 'hilos'}` : 'Buscando…'}
+            {curso && ` en ${filterCourse?.title ?? curso}`}{lab && ` › ${filterCourse?.labs.find(l => l.slug === lab)?.title ?? lab}`}
+            {q && ` con "${q}"`}
+            {' · '}
+            <button type="button" className="st-text-btn" onClick={() => { setSearch(''); setParams(new URLSearchParams(), { replace: true }) }}>
+              Quitar filtros
+            </button>
+          </p>
+        )}
+
+        {/* Lista */}
+        {loading && (
+          <div className="fo-list" aria-hidden="true">
+            {[1, 2, 3].map(i => <div key={i} className="fo-skel" />)}
+          </div>
+        )}
+
+        {error && <p className="st-note" data-tone="bad" role="alert">{error}</p>}
+
+        {!loading && !error && thread && (
+          <div className="fo-list">
+            <p className="st-muted m-0">Estás viendo un hilo · <Link to="/forum" className="au-link">Ver todo el foro</Link></p>
+            <CommentCard key={thread.id} comment={thread} isDark={isDark} currentUserId={user?.id ?? null} currentUserRole={user?.role ?? null}
+              post={post} onDeleted={() => setThread(t => t && { ...t, isDeleted: true, content: '[comentario eliminado]', author: null, authorId: null })}
+              startExpanded highlightId={marca || null} />
+          </div>
+        )}
+
+        {!loading && !error && data && (
+          <div className="fo-list">
+            {data.comments.length === 0 ? (
+              <div className="st-panel text-center">
+                <p className="font-semibold text-[1.1rem] m-0 mb-1">{curso || lab || q ? 'No hay hilos con ese filtro' : 'Todavía no hay hilos'}</p>
+                <p className="st-muted m-0">{curso || lab ? 'Abre el primero: tu pregunta queda etiquetada con este curso.' : 'Abre el primero con tu duda o un recurso que te sirvió.'}</p>
+              </div>
+            ) : (
+              data.comments.map(comment => (
+                <CommentCard key={comment.id} comment={comment} isDark={isDark}
+                  currentUserId={user?.id ?? null} currentUserRole={user?.role ?? null}
+                  post={post} onDeleted={handleDeleted} />
+              ))
+            )}
+
+            {data.page < data.totalPages && (
+              <button type="button" onClick={loadMore} disabled={loadingMore} className="fo-more">
+                {loadingMore ? 'Cargando…' : 'Cargar más hilos'}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </StudentShell>
   )
 }

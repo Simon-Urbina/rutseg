@@ -87,6 +87,8 @@ const components: Components = {
     : <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc">{children}</a>),
   span: ({ className, children }) => (className === 'spoiler' ? <Spoiler>{children}</Spoiler> : <span className={className}>{children}</span>),
   h1: heading, h2: heading, h3: heading, h4: heading, h5: heading, h6: heading,
+  // Un bloque de código largo se desplaza de lado: con tabIndex se puede hacer con el teclado (WCAG 2.1.1)
+  pre: ({ children }) => <pre tabIndex={0} role="region" aria-label="Bloque de código">{children}</pre>,
 }
 
 /** @usuario → enlace a su perfil, sin tocar los bloques ni los incisos de código. */

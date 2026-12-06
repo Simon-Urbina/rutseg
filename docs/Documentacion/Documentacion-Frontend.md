@@ -363,7 +363,7 @@ Comportamiento clave:
 - **Soft-delete**: Los comentarios eliminados muestran `[comentario eliminado]` en lugar del contenido y no muestran autor.
 - **Autorización de borrado**: El botón de eliminar aparece solo si `!comment.isDeleted && (usuario es admin || el comentario tiene autor y el usuario actual es el autor)`.
 - **Invitados**: En lugar del compositor, se muestra un enlace "Inicia sesión para comentar".
-- **Votos y respuesta aceptada**: `VoteButton` pone o quita el voto de "útil" (`aria-pressed`; en los comentarios propios solo muestra el total). El autor del hilo ve "✓ marcar como respuesta aceptada" en cada respuesta; la aceptada sale primero, con borde y etiqueta verde. El selector "Orden" cambia entre "Más recientes" y "Más útiles".
+- **Votos y respuesta aceptada**: `VoteButton` pone o quita el voto de "útil" (`aria-pressed`; en los comentarios propios solo muestra el total). El autor del hilo ve "✓ Marcar como aceptada" en cada respuesta; la aceptada sale primero, con fondo y etiqueta verdes. El selector "Orden" cambia entre "Más recientes" y "Más útiles".
 - **Imágenes**: `ImagePicker` adjunta hasta 2 imágenes con vista previa y un campo obligatorio "Describe la imagen" (texto alternativo). Con imágenes, el envío va como `FormData` (`postForm` en `lib/api.ts`); sin ellas, JSON. `CommentImages` las muestra con su `alt`, `width`/`height` y `loading="lazy"`.
 - **Menciones**: `ForumMarkdown` convierte `@usuario` (fuera del código) en un enlace interno a `/u/usuario`.
 - **Abrir un hilo desde un aviso**: `/forum?hilo=<id>&c=<comentario>` carga solo ese hilo (`GET /api/forum/:id`), lo despliega, centra el comentario y muestra "Ver todo el foro".
