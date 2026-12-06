@@ -1834,8 +1834,8 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS email_reminders boolean NOT NULL DEFA
 
 CREATE TABLE IF NOT EXISTS email_log (
   user_id uuid        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  kind    varchar(30) NOT NULL CHECK (kind IN ('racha', 'semanal')),
-  ref     varchar(20) NOT NULL,   -- el día (racha) o el lunes de la semana (semanal)
+  kind    varchar(30) NOT NULL CHECK (kind IN ('racha', 'semanal', 'casi')),
+  ref     varchar(80) NOT NULL,   -- el día (racha), el lunes de la semana (semanal) o el slug del curso (casi, 2026-12-05)
   sent_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, kind, ref)
 );

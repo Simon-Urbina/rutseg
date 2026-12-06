@@ -133,7 +133,7 @@ No hay que crear nada más en Supabase: el bucket `forum` ya existe (público, s
 
 ## Paso 6. Secrets de GitHub para los recordatorios
 
-El correo de "tu racha está en peligro" lo dispara un workflow de GitHub cada noche. Necesita saber a dónde llamar (`API_URL`) y con qué secreto (`CRON_SECRET`).
+Los correos de "te falta 1 lab para el certificado" y "tu racha está en peligro" los dispara un workflow de GitHub cada noche. Necesita saber a dónde llamar (`API_URL`) y con qué secreto (`CRON_SECRET`).
 
 1. Abre [github.com/Simon-Urbina/rutseg](https://github.com/Simon-Urbina/rutseg).
 2. En la fila de pestañas de arriba (Code, Issues, Pull requests, Actions…), la última es **Settings** (con un engranaje). Haz clic. Si no la ves, abre el menú **…** al final de esa fila.
@@ -170,7 +170,7 @@ Espera a que terminen los despliegues, unos 2 o 3 minutos después del último D
 1. **Uchi con los cursos en vivo.** Abre en el navegador [chatbot-production-2003.up.railway.app/health](https://chatbot-production-2003.up.railway.app/health). Debe salir algo como `"catalog":{"lastRefreshedAt":1765…,"courseCount":14}`. Antes salía `null`.
 2. **Uchi analista.** Inicia sesión en RutSeg con la cuenta **admin** → `/admin/analytics` → **Pregúntale a Uchi** → por ejemplo "¿qué curso tiene más abandono?". Debe responder con las cifras del panel, no con "no está disponible".
 3. **Imágenes del foro.** En `/forum`, al escribir un comentario debe aparecer el botón **+ Imagen**.
-4. **Recordatorios.** En GitHub → pestaña **Actions** → en la lista de la izquierda **Recordatorios por correo** → a la derecha, el botón **Run workflow** → rama `main`, `kind` = `racha` → botón verde **Run workflow**. Recarga a los pocos segundos: debe terminar con un ✓ verde. Si entras a la corrida y abres el paso "Enviar recordatorios", verás la respuesta del backend. Si nadie tiene la racha en peligro hoy, puede decir que se enviaron 0: eso está bien.
+4. **Recordatorios.** En GitHub → pestaña **Actions** → en la lista de la izquierda **Recordatorios por correo** → a la derecha, el botón **Run workflow** → rama `main`, `kind` = `diario` (envía "te falta 1 lab" y luego "racha") → botón verde **Run workflow**. Recarga a los pocos segundos: debe terminar con un ✓ verde. Si entras a la corrida y abres el paso "Enviar recordatorios", verás la respuesta del backend. Si hoy nadie tiene la racha en peligro ni le falta un solo lab, puede decir que se enviaron 0: eso está bien. Si en la respuesta de `casi` aparece `"error": "Falta la migración…"`, aplica `backend/database/migrations/2026-12-05_correo_falta_un_lab.sql` en Supabase (SQL Editor) y vuelve a correrlo.
 5. **Vista de celular y Uchi.** Ya con el push: abre el panel desde el celular y revisa que haya margen a los lados. Luego abre Uchi y revisa que se vea el aviso "Uchi puede tardar o no responder…".
 
 **Al final:** cierra el Bloc de notas con **No guardar**.

@@ -60,7 +60,7 @@ export class GrowthController {
     const b = Buffer.from(given)
     if (a.length !== b.length || !timingSafeEqual(a, b)) throw new UnauthorizedError('No autorizado.')
     const kind = c.req.query('kind')
-    if (kind !== 'racha' && kind !== 'semanal') throw new BadRequestError('kind debe ser racha o semanal.')
+    if (kind !== 'racha' && kind !== 'semanal' && kind !== 'casi') throw new BadRequestError('kind debe ser racha, semanal o casi.')
     return c.json(await GrowthService.sendReminders(kind, apiOrigin(c)))
   }
 }

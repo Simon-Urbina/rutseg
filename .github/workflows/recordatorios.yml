@@ -1,5 +1,6 @@
-# Correos de recordatorio de RutSeg (§10): "racha en peligro" cada noche y el resumen
-# semanal los domingos. Llama a un endpoint protegido del backend, que elige a quién
+# Correos de recordatorio de RutSeg (§10): cada noche "te falta 1 lab para el certificado"
+# y después "racha en peligro" (quien recibió el primero no recibe el segundo ese día),
+# y el resumen semanal los domingos. Llama a un endpoint protegido del backend, que elige a quién
 # escribir, envía con la Gmail API y registra cada envío para no repetirlo.
 # Requiere los secrets API_URL (p. ej. https://<tu-backend>.up.railway.app) y CRON_SECRET
 # (el mismo valor de la variable CRON_SECRET del backend, mínimo 16 caracteres).
@@ -9,14 +10,14 @@ name: Recordatorios por correo
 
 on:
   schedule:
-    - cron: '7 0 * * *'     # todos los días, 7:07 p. m. hora Colombia → racha en peligro
+    - cron: '7 0 * * *'     # todos los días, 7:07 p. m. hora Colombia → te falta 1 lab + racha en peligro
     - cron: '13 23 * * 0'   # domingos, 6:13 p. m. hora Colombia → resumen semanal
   workflow_dispatch:
     inputs:
       kind:
-        description: 'racha o semanal'
+        description: 'diario (casi + racha), racha, casi o semanal'
         required: true
-        default: racha
+        default: diario
 
 jobs:
   enviar:
@@ -27,12 +28,17 @@ jobs:
         env:
           API_URL: ${{ secrets.API_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          KIND: ${{ github.event.inputs.kind || (github.event.schedule == '13 23 * * 0' && 'semanal' || 'racha') }}
+          KIND: ${{ github.event.inputs.kind || (github.event.schedule == '13 23 * * 0' && 'semanal' || 'diario') }}
         run: |
           if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
             echo "::error::Faltan los secrets API_URL o CRON_SECRET en GitHub: no se envió ningún recordatorio."
             exit 1
           fi
-          curl -fsS --max-time 300 -X POST \
-            -H "x-cron-secret: $CRON_SECRET" \
-            "$API_URL/api/internal/reminders?kind=$KIND"
+          if [ "$KIND" = "diario" ]; then KINDS="casi racha"; else KINDS="$KIND"; fi
+          for k in $KINDS; do
+            echo "→ $k"
+            curl -fsS --max-time 300 -X POST \
+              -H "x-cron-secret: $CRON_SECRET" \
+              "$API_URL/api/internal/reminders?kind=$k"
+            echo
+          done

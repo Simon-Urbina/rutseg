@@ -42,6 +42,22 @@ export interface ReminderCandidate {
   nextLab: { title: string; path: string } | null
 }
 
+export type ReminderKind = 'racha' | 'semanal' | 'casi'
+
+/** Le falta un solo lab de un curso para pedir el certificado (§10, correo "casi"). */
+export interface AlmostCandidate {
+  id: string
+  username: string
+  email: string
+  currentStreak: number
+  activeToday: boolean
+  courseSlug: string
+  courseTitle: string
+  labCount: number
+  labTitle: string
+  labPath: string
+}
+
 /** Reto del día, test de perfil y correos de recordatorio (§10). */
 export class GrowthDAO {
   // ── Reto del día ────────────────────────────────────────────────────────────
@@ -183,6 +199,8 @@ export class GrowthDAO {
       ) nl ON TRUE
       WHERE u.deleted_at IS NULL AND u.email_reminders
         AND NOT EXISTS (SELECT 1 FROM email_log e WHERE e.user_id = u.id AND e.kind = ${kind} AND e.ref = ${ref})
+        -- Quien hoy ya recibió el de "te falta 1 lab" no recibe además el de la racha (un correo por día basta)
+        AND NOT EXISTS (SELECT 1 FROM email_log e WHERE e.user_id = u.id AND e.kind = 'casi' AND e.sent_at > now() - interval '20 hours')
         AND CASE WHEN ${kind} = 'racha'
               THEN s.current_streak >= 2 AND NOT s.active_today
               ELSE EXISTS (SELECT 1 FROM user_daily_activity a WHERE a.user_id = u.id AND a.xp > 0
@@ -193,8 +211,58 @@ export class GrowthDAO {
     `
   }
 
-  static async logEmail(userId: string, kind: 'racha' | 'semanal', ref: string): Promise<void> {
+  /**
+   * "Te falta 1 lab": cursos inscritos, publicados y sin certificado con 2 labs o más donde
+   * solo queda uno, y el último completado fue hace más de 20 horas (no a mitad de una sesión).
+   * Uno por persona (el curso que tocó más recientemente), una sola vez por curso, y nada
+   * si esa persona ya recibió cualquier correo en las últimas 20 horas.
+   */
+  static async getAlmostCertificateCandidates(limit: number): Promise<AlmostCandidate[]> {
+    return sql<AlmostCandidate[]>`
+      SELECT u.id, u.username, u.email, s.current_streak, s.active_today,
+             x.course_slug, x.course_title, x.lab_count, x.lab_title, x.lab_path
+      FROM users u
+      CROSS JOIN LATERAL user_streak(u.id) s
+      JOIN LATERAL (
+        SELECT c.slug AS course_slug, c.title AS course_title, count(*)::int AS lab_count,
+               (array_agg(l.title ORDER BY cm.position, l.position)
+                  FILTER (WHERE COALESCE(p.status::text, '') <> 'completed'))[1] AS lab_title,
+               (array_agg('/courses/' || c.slug || '/' || cm.slug || '/' || l.slug ORDER BY cm.position, l.position)
+                  FILTER (WHERE COALESCE(p.status::text, '') <> 'completed'))[1] AS lab_path
+        FROM course_enrollments ce
+        JOIN courses c ON c.id = ce.course_id AND c.is_published
+        JOIN course_modules cm ON cm.course_id = c.id
+        JOIN laboratories l ON l.module_id = cm.id AND l.is_published
+        LEFT JOIN user_laboratory_progress p ON p.laboratory_id = l.id AND p.user_id = u.id
+        WHERE ce.user_id = u.id
+          AND NOT EXISTS (SELECT 1 FROM certificates ct WHERE ct.user_id = u.id AND ct.course_id = c.id)
+          AND NOT EXISTS (SELECT 1 FROM email_log e WHERE e.user_id = u.id AND e.kind = 'casi' AND e.ref = c.slug)
+        GROUP BY c.id, c.slug, c.title
+        HAVING count(*) >= 2
+           AND count(*) FILTER (WHERE COALESCE(p.status::text, '') <> 'completed') = 1
+           AND max(p.completed_at) < now() - interval '20 hours'
+        ORDER BY max(p.completed_at) DESC
+        LIMIT 1
+      ) x ON TRUE
+      WHERE u.deleted_at IS NULL AND u.email_reminders
+        AND NOT EXISTS (SELECT 1 FROM email_log e WHERE e.user_id = u.id AND e.sent_at > now() - interval '20 hours')
+      ORDER BY u.created_at
+      LIMIT ${limit}
+    `
+  }
+
+  static async logEmail(userId: string, kind: ReminderKind, ref: string): Promise<void> {
     await sql`INSERT INTO email_log (user_id, kind, ref) VALUES (${userId}, ${kind}, ${ref}) ON CONFLICT DO NOTHING`
+  }
+
+  /** Reserva el envío antes de mandarlo: si la fila no entra (p. ej. falta la migración), no se envía. */
+  static async reserveEmail(userId: string, kind: ReminderKind, ref: string): Promise<boolean> {
+    const rows = await sql`INSERT INTO email_log (user_id, kind, ref) VALUES (${userId}, ${kind}, ${ref}) ON CONFLICT DO NOTHING RETURNING user_id`
+    return rows.length > 0
+  }
+
+  static async releaseEmail(userId: string, kind: ReminderKind, ref: string): Promise<void> {
+    await sql`DELETE FROM email_log WHERE user_id = ${userId} AND kind = ${kind} AND ref = ${ref}`
   }
 
   static async today(): Promise<{ day: string; weekStart: string }> {

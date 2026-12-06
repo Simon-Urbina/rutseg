@@ -540,7 +540,7 @@ Límite de publicaciones (comentarios y respuestas juntos, el admin no tiene): 3
 
 | Método | Ruta | Auth | Descripción |
 |--------|------|------|-------------|
-| POST | `/api/internal/reminders?kind=racha\|semanal` | Header `x-cron-secret` | Envía hasta 150 recordatorios: `racha` a quien tiene racha de 2+ días y no ha sumado XP hoy; `semanal` a quien estuvo activo en las últimas 4 semanas. Cada envío queda en `email_log` para no repetirlo |
+| POST | `/api/internal/reminders?kind=racha\|semanal\|casi` | Header `x-cron-secret` | Envía hasta 150 recordatorios: `racha` a quien tiene racha de 2+ días y no ha sumado XP hoy (salvo si hoy ya recibió `casi`); `semanal` a quien estuvo activo en las últimas 4 semanas; `casi` a quien le falta un solo lab de un curso sin certificado (2+ labs, el último hecho hace más de 20 h; una vez por curso y nunca si recibió otro correo en las últimas 20 h; la fila de `email_log` se reserva antes de enviar). Cada envío queda en `email_log` para no repetirlo |
 
 ### Health check
 
