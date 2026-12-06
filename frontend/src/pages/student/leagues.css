@@ -1,28 +1,51 @@
 /* Ligas y perfil público: los ecosistemas de La Ruta y las insignias */
 @layer components {
-/* El ecosistema de tu liga (texto blanco sobre el degradado, como en la portada) */
-.lg-hero { display: grid; gap: 1.25rem; align-items: center; color: #fff; border-radius: 24px; padding: 1.75rem 1.5rem; }
-@media (min-width: 760px) { .lg-hero { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2rem; padding: 2.25rem 2.5rem; } }
-.lg-hero-emblem { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .35)); }
-@media (min-width: 760px) { .lg-hero-emblem { width: 140px; height: 140px; } }
-.lg-hero-kicker { margin: 0 0 .3rem; font-weight: 600; opacity: .92; }
-.lg-hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin: 0 0 .6rem; overflow-wrap: anywhere; }
-.lg-hero-text > p:last-child { margin: 0; line-height: 1.55; max-width: 38rem; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.lg-hero-clock { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.lg-hero-clock p { margin: 0; font-size: .9rem; }
-.lg-hero-count { font-family: var(--font-display); font-weight: 800; font-size: 2rem !important; line-height: 1.15; font-variant-numeric: tabular-nums; }
-@media (min-width: 760px) { .lg-hero-clock { text-align: right; } }
+/* Tu liga y tu grupo, lado a lado (en pantallas angostas, uno debajo del otro) */
+.lg-board { display: grid; gap: 2.5rem; margin-top: 2rem; }
+@media (min-width: 960px) { .lg-board { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; } }
 
-/* Las 9 ligas en fila (se desliza de lado si no caben) */
-.lg-route { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(104px, 1fr); gap: .4rem; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 .4rem; scroll-snap-type: x mandatory; }
-.lg-route:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: 3px; border-radius: 16px; }
-.lg-route li { scroll-snap-align: start; border-radius: 14px; padding: .9rem .4rem; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 160px; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
-.lg-route li.is-current { outline: 3px solid var(--ex-gold); outline-offset: 2px; }
-.lg-route img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
-.lg-route li.is-locked img { filter: grayscale(1); opacity: .55; }
-.lg-route b { font-size: .88rem; line-height: 1.2; margin-top: .5rem; }
-.lg-route span { font-size: .78rem; }
-.lg-route .lg-here { margin-top: .3rem; font-weight: 700; font-size: .75rem; background: rgba(0, 0, 0, .35); border-radius: 999px; padding: .1rem .55rem; }
+/* El carrusel: una liga por vista, con scroll nativo y scroll-snap */
+.lg-carousel { min-width: 0; }
+.lg-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; list-style: none; margin: 0; padding: 0; scrollbar-width: none; touch-action: pan-x pan-y; border-radius: 24px; position: relative; }
+.lg-track::-webkit-scrollbar { display: none; }
+.lg-track:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: 3px; }
+.lg-slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; min-height: 30rem; padding: 1.75rem 1.5rem 1.6rem; border-radius: 24px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+@media (min-width: 640px) { .lg-slide { padding: 2rem 2rem 1.8rem; } }
+.lg-slide-emblem { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .4)); margin-bottom: auto; }
+@media (min-width: 640px) { .lg-slide-emblem { width: 168px; height: 168px; } }
+.lg-slide.is-locked .lg-slide-emblem { filter: grayscale(1) drop-shadow(0 10px 18px rgba(0, 0, 0, .4)); opacity: .6; }
+.lg-slide-kicker { margin: 1.25rem 0 0; font-weight: 600; font-size: .95rem; opacity: .92; }
+.lg-slide-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.05; margin: 0; overflow-wrap: anywhere; }
+.lg-slide-state { margin: .35rem 0 .2rem; }
+.lg-slide-desc { margin: .35rem 0 0; line-height: 1.55; max-width: 36rem; }
+.lg-chip { display: inline-block; font-size: .8rem; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; background: rgba(0, 0, 0, .32); text-shadow: none; }
+.lg-chip.is-here { background: var(--ex-gold); color: #1A1300; }
+.lg-chip.is-locked { background: rgba(255, 255, 255, .16); }
+
+/* Anterior, una miniatura por liga y siguiente */
+.lg-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; margin-top: .9rem; }
+.lg-arrow { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--ex-line); background: var(--ex-surface); color: var(--ex-text); font-size: 1.5rem; line-height: 1; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+.lg-arrow:hover:not(:disabled) { border-color: var(--ex-cyan); }
+.lg-arrow:disabled { opacity: .35; cursor: default; }
+.lg-arrow:focus-visible, .lg-marker:focus-visible { outline: 3px solid var(--ex-cyan); outline-offset: 2px; }
+.lg-markers { display: flex; justify-content: center; gap: clamp(2px, .8vw, 6px); }
+.lg-marker { width: clamp(24px, 7.2vw, 36px); height: clamp(24px, 7.2vw, 36px); padding: 0; border: 2px solid transparent; border-radius: 999px; background: none; cursor: pointer; display: grid; place-items: center; transition: transform .15s ease; touch-action: manipulation; }
+.lg-marker img { width: 100%; height: 100%; object-fit: contain; }
+.lg-marker.is-mine { border-color: color-mix(in srgb, var(--ex-gold) 55%, transparent); }
+/* La liga que se está viendo: más grande y con borde, no solo por color */
+.lg-marker[aria-current='true'] { border-color: var(--ex-gold); transform: scale(1.18); }
+html.reduce-motion .lg-marker { transition: none; }
+@media (prefers-reduced-motion: no-preference) { html:not(.reduce-motion) .lg-track { scroll-behavior: smooth; } }
+
+/* Tu grupo, al lado de la tarjeta */
+.lg-group { min-width: 0; }
+.lg-clock { margin: -.25rem 0 1rem; }
+.lg-clock b { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 960px) {
+  /* La lista llega hasta la altura de la tarjeta y se desplaza por dentro; el encabezado queda fijo */
+  .lg-group .lg-table-wrap { max-height: 31rem; overflow-y: auto; }
+  .lg-group .lg-table thead th { position: sticky; top: 0; background: var(--ex-bg); z-index: 1; }
+}
 
 /* Tu grupo */
 .lg-table-wrap { overflow-x: auto; border-top: 1px solid var(--ex-line); }
@@ -37,6 +60,12 @@
 .lg-zone.is-up { color: color-mix(in srgb, var(--ex-good) 75%, var(--ex-text)); }
 .lg-zone.is-down { color: color-mix(in srgb, var(--ex-bad) 80%, var(--ex-text)); }
 .lg-me { color: var(--ex-muted); font-weight: 400; }
+/* En celular la tabla se aprieta: solo la flecha (la palabra queda para lectores de pantalla) y menos relleno */
+@media (max-width: 480px) {
+  .lg-table th, .lg-table td { padding: .6rem .45rem; }
+  .lg-zone-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lg-table td:nth-child(2) { overflow-wrap: normal; word-break: break-word; }
+}
 
 /* Insignias */
 .lg-h3 { font-size: 1rem; font-weight: 700; margin: 1.5rem 0 .75rem; }
